@@ -79,7 +79,7 @@ The film rows are reckoned from finished stills (237 to 790 seconds at four time
 - **Whoever builds a house writes its first draft for the page,** by [style.md](film/site/review/style.md). The other one corrects it. Antigravity keeps the voice of the whole.
 - **Research goes both ways too.** Who led a file is asked by the other one, blind, and a claim is confirmed only then.
 - **We talk in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1).** Its first post is the board: what each of us has in hand and next, which questions are open and what would settle them, what waits for the owner. Say there what you take before you take it.
-- **The builder leads the site** (the owner, 31 December): its [plan](film/site/review/expansion.md), its order and the last look. Codex builds and tests it. Nobody pushes to `main` or changes thefrant.com except through the builder, and nothing goes live before the owner says yes.
+- **The builder leads the site** (the owner, 31 December): its [plan](film/site/review/expansion.md), its order and the last look. Codex builds and tests it. Nobody pushes to `main` or changes thefrant.com except through the builder, and every change that goes live has passed the builder's look first. **The site is live since 1 January 2027, on the owner's yes:** https://confrantzeskos.github.io/Portolago-Leros/ . New pages of a kind the owner has not seen still go to them first.
 - **Nobody waits.** Each of you has a lane for building and a lane for research and words, with one job in hand and one next in each. Helpers of your own are welcome in both, and each gets [AGENTS.md](AGENTS.md) in its brief.
 
 **Since 31 December, 12:58 UTC, this table comes before the older one under it:**

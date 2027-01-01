@@ -968,7 +968,8 @@ def rooms(o, mats, lower, upper):
     def cross(x0, y0, x1, y1, z0, z1):
         b.cube(x0, y0, z0 - 0.02, x1, y1, z1 + 0.02, t)
     # Ground floor of the piazza range (sheet B), then the post office and the north range (sheet A).
-    cross(15.8, 25.0, 16.2, 30.0, FL, TOPC)
+    cross(15.8, 25.0, 16.2, BAY[1] + 0.005, FL, TOPC)                                             # up to the round bay, which begins ten centimetres beyond the rear wall
+    cross(16.19, 29.27, 16.252, 29.34, FL, TOPC)                                                  # plaster over the end of the bay's wall, which stands 5 cm proud of the hall's
     cross(18.0, 25.0, 18.12, 27.75, FL, CEIL)
     cross(20.1, 25.0, 20.6, 27.80, FL, CEIL)
     cross(20.101, 27.79, 20.599, 29.65, FL, 2.70)

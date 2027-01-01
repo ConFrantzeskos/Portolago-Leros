@@ -295,7 +295,6 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 - Alberghini, *Storia Militare* nos. 149 (2006) and 278 (2016) (r2). *L'Italia a Rodi*, 1946 (r2).
 - Politecnico di Torino, thesis of 2000, library copy only: webthesis.biblio.polito.it/5125 (r2).
 - *L'Albergo in Italia*, Oct 1927 pp.602-608; May-June 1939 pp.157-166: hotel furnishers in Rhodes (r8, S).
-- ISTAT, census of 1936, vol. V, pp.126-131: people and troops by village (r3, reviewer).
 - ~~Two volumes of 2015 on Portolago and the Italian buildings of Leros, by a published local author; titles not found (r3, r5).~~ **Identified (File 24, E0011):** Dimitris Isichos, *Η πόλη του Λακκιού της Λέρου – La città di Portolago* and *Η νήσος Λέρος, το απόρθητο νησί του Μεσογείου* (Athens, 2014); physical volumes still needed.
 - Veniadou, *Λέρος*, Melissa, 1984: measured old houses (r3).
 - Faccioli's album of 1912-13, reprint by Thymeli: the old town before the raids (oldtown).
@@ -356,7 +355,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 ### The people (File 13) · 28 December follow-up
 
 [File 13](dossiers/13-the-people.md) and [register](dossiers/13-the-people.csv). Offline population, garrison, club, school, and parish archives needed:
-- **ISTAT *VII* (1931) & *VIII* (21 April 1936) *Censimento della Popolazione*, Vol. V (pp. 126–131):** Both `ebiblio.istat.it` PDFs returned `HTTP 403` (`refused`) to automated access and AIAL's Issuu excerpt (`censimento.1936_dodecaneso`) blocks automated reading; open manually in a browser or library copy to recover Leros *frazioni* (Portolago town vs old villages), military vs civil split, sex, nationality, and religious community counts (Orthodox, Catholic, Jewish, Muslim).
+- **ISTAT censuses of 1931 and 1936, vol. V:** read, see [dossier 29](dossiers/29-what-the-census-counted.md). Still wanted: the town of Portolago alone in 1936, and soldiers apart from workmen, from the registers at GAK Leros.
 - **1938 peacetime garrison muster & family rolls:** **USMM / USAM / AUSSME** (Rome) and **GAK Rhodes** for exact 1938 Navy, Air Force, Army, Guardia di Finanza, and Carabinieri strengths, I.N.C.I.S. household lists, mixed-marriage counts, and exact 1922 Asia Minor refugee settlement numbers on Leros.
 - **1930s football, sports ground (*campo sportivo*), & *Dopolavoro* / *Balilla* clubs:** **University of Padua *Il Messaggero di Rodi*** (1933–1939) and **GAK Rhodes** (OND/ONB/GIL files) — zero 1930s Leros football club names, match fixtures, or club membership rolls survive online.
 - **Pre-1942 Catholic parish priests (*parroci*) & Portolago Italian school rolls:** **Archdiocese of Rhodes** (`letters/diocesi-rodi.it.md`) for priests serving *Casa del Balilla* and *San Francesco* before Jesuit Don Igino Lega (Feb 1942), and the **Suore Apostole del Sacro Cuore** general archive (Rome) for the ~10 pre-war sisters and pupil counts at Portolago's *Scuola Elementare e Asilo*.
@@ -568,3 +567,8 @@ Searches BA19-01 to 06, Q05, OBS187 and REV75. The two language versions of the 
 |---|---|
 | AINCIS building papers and ALL plans as cited by X0183 p. 237, compare G0048 sheet 29 | A completed section or paid quantities for fill, gate stairs and walls. Start with the Type 3 front and flank. Distinguish the ground before work, the finished beds, and the path at each landing. |
 | ASDMAE AP 1931–1945 Dodecaneso b. 7 fasc. 3, compare X0033 | Check the cross-reference to the contractor's 16 August 1938 progress report in X0183 p. 235. The listed dates of the file are earlier. Precise shelf mark for this report unconfirmed. |
+| [IGM, index of *L'Universo* 1928](https://igmi.org/it/articoli-pubblicati-nella-rivista/anno-1928) and the other years. The host is closed to us here | Bertonelli's "Lero", November 1928, by the government's delegate on the island: the page numbers, then a copy. Any other article on Lero of 1927 to 1938 |
+| [Arena di Pola, article 6702](http://www.arenadipola.com/articoli/6702) and [the account of Raimondo Uda](https://www.orminas.it/sito/wp-content/uploads/2024/06/La-vicenda-di-Raimondo-Uda.pdf). Hosts closed to us here | Both come up for the seaplane base at Lero. Anything on daily life, buildings, dates |
+| The sentry box on the road from Temenia to Monte Zuncona | A photograph of today, with the writing of 26 September 1943 if it is still there. [Its picture of 2002](https://www.dodecaneso.org/content/visita-leros-2003/) |
+| ***Il Messaggero di Rodi*, 8 to 10 November 1932** (Padua's run is behind a login; GAK Rhodes; the national library in Rome) | The governor's day on Leros with Miari, Petracco and Bernabiti, and his afternoon over the plan of Portolago: the whole report. It may say who drew the plan |
+| Politecnico di Torino, paper on [core.ac.uk, no. 234922946](https://core.ac.uk/download/pdf/234922946.pdf) and [L'album di Pippo](https://corsopolaris.net/pippo/pippo.html). Hosts closed to us here | Both came up for Lero and Portolago. What they hold is not known |

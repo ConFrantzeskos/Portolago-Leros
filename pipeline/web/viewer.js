@@ -211,6 +211,7 @@ export async function open({stage, places, onPick, onProgress, base = '', words}
     let moving = false;
     if (walk.on) {
       moving = walk.step(time);
+      beside();
       castShadows(false);
       renderer.render(scene, camera);
       placeLabels(stage.clientWidth, stage.clientHeight);
@@ -254,6 +255,21 @@ export async function open({stage, places, onPick, onProgress, base = '', words}
     camera.position.y += 25;
     stage.dispatchEvent(new CustomEvent('walkchange', {detail: false}));
   }});
+  // Tells the page which buildings one stands in front of, so that it can offer the door. `walknear` carries their keys, the nearest first, and the spot.
+  const whose = new Map([...models].flatMap(([key, m]) => meshes(m.node).map(mesh => [mesh, key])));
+  let last = '';
+  function beside() {
+    const [x, , z] = walk.feet, turned = new Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+    const now = [x / 1.5, z / 1.5, turned.x * 4, turned.z * 4, walk.flying].map(Number).map(Math.round).join();
+    if (now === last) return;
+    last = now;
+    const near = new Map();
+    if (!walk.flying) for (const a of [0, -0.3, 0.3, -0.6, 0.6, -0.9, 0.9]) for (const b of [0.05, 0.4]) {
+      const hit = walk.see(a, b), key = hit && hit.distance < (a ? 18 : 45) && whose.get(hit.mesh);
+      if (key) near.set(key, Math.min(near.get(key) ?? 99, hit.distance * (1 + Math.abs(a) * 3)));
+    }
+    stage.dispatchEvent(new CustomEvent('walknear', {detail: {near: [...near].sort((p, q) => p[1] - q[1]).map(r => r[0]), at: [x, z]}}));
+  }
   // Stand before the chosen building, on the side from which its first view looks.
   // `from` is [x, z, look x, look z] for a building that shares its model with a neighbour.
   function step(key, fly, from) {

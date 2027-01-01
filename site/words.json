@@ -10,6 +10,7 @@
   "model": "Leros in 3D: turn, zoom and select buildings.",
   "archive": "Photographs, plans and drawings of Portolago, each with its source.",
   "books": "Books, articles and papers on Portolago and Leros.",
+  "file": "{}: a research file on Portolago, with its sources.",
   "making": "How the reconstructions of Portolago are made.",
   "visit": "A walk through Lakki in nine old photographs, what still stands and the rest of Italian Leros.",
   "architects": "Rodolfo Petracco, Armando Bernabiti, Florestano Di Fausto and their buildings on Leros.",
@@ -104,6 +105,7 @@
   "drawings": "Plans and drawings",
   "lakki": "Photographs of Lakki",
   "files": "Research files",
+  "working": " · Working file",
   "first": "The first version",
   "shelter": "Under the hill, 1943",
   "walk": "A walk in nine photographs",
@@ -772,7 +774,8 @@
   "plan": "See the whole town plan",
   "map38": "The town on 21 April 1938",
   "today": "Find it today",
-  "walk": "Walk round it"
+  "walk": "Walk round it",
+  "inside": "Go inside"
  },
  "near": {
   "label": "Related pages",
@@ -787,6 +790,7 @@
   "all": "All",
   "building": "Building"
  },
+ "floors": ["Ground floor", "First floor", "Second floor"],
  "onplan": [
   "market",
   "hotel",
@@ -868,12 +872,15 @@
   "from": "It rests on",
   "sum": "What it costs",
   "nosum": "Being worked out",
-  "flag": "A first look. The words are still to come, and every use is being tested against what Leros needs."
+  "flag": "One way Lakki could look in 2038. These ideas have yet to go before the people of Leros."
  },
  "inside": {
   "about": "Walk through the buildings of Portolago, inside and out, in your browser.",
   "wait": "Opening the doors",
-  "map": "The whole town in 3D",
+  "map": "Out to the street",
+  "others": "Other doors",
+  "round": "Show me round",
+  "stop": "Stop here",
   "label": "The building in three dimensions. W A S D or the arrow keys to move, the mouse to look.",
   "failed": "The building couldn’t be opened here. The pictures are on its page.",
   "leave": "Building page"

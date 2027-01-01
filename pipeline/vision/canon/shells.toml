@@ -138,3 +138,16 @@ inferred = [
 ]
 off = "10 cm between one dimension tick and the left pier face. A 30 cm face spans at most 1.79 px on the three distant views. No photographic measurement of the post or either ceiling. Antigravity to check the two sections, both round lights and the joinery from the street and rooms."
 judged = {}
+
+[regina]
+searched = "File 01, the shared index (catalogue.py find regina), I0003 and I0150 (the drawing of 1934, another design), G0103 and I0175 (the postcard), O0720, X0164, today's picture from above"
+solved = "The postcard gives the front; the street picture O0720 gives the end. With the end windows guessed the fit missed by 2.5 px and made the building 20 m deep; with the 14 m seen from above it misses by 1.7 px and the chimney then stands in one place in both, within 0.8 px. Ends of the windows solved on those two stations"
+few = "One print for the end wall, and a soft one"
+pictures = ["regina-card", "regina-street", "Esri picture of 10 August 2024"]
+waiting = ["A photograph of the rear or the yard", "The other end wall", "A plan as built", "Three older ranges behind it on plate 22 of Kostopoulos 2015, which the town does not have"]
+inferred = [
+  "The other end is taken to be like the one we see",
+  "Number of lights in the long end windows, the rear front, the second chimney on the right, rooms and fittings",
+]
+off = "Right-hand end of the upper storey: 29.90 m from the postcard, 28.4 by the two together, good to 0.4 m at best. End windows 0.15 m along, 0.10 m up. Lower sill on the street picture 4 px high at its left end"
+judged = {}

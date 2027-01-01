@@ -23,7 +23,7 @@ These are **checked** readings. Each applies to its own photograph, date and pla
 
 **The command stair.** X0018 pp. 49, 53 dates it to 11 November 1932. I0028 shows the same flags, people and four standards. Its inset reads 11 November 1933, XII. I favour 1933 pending the original, as G0133 already warns. The two three-globe posts on the stair are distinct from the plain balls below. Neri describes 1.30 m supports, opal glass and subsequent reuse of the supports at a gate. OBS122–123. This view cannot justify three globes along the town quay.
 
-**The maker.** X0002 p. 26 nn. 22–23 leads back to X0018 p. 51. One account. X0018 pp. 28–37 documents SCAC products. The Leros section compares the wing with examples at Latina, Sabaudia and EUR. I found no island purchase in it. The text names Savigliano for hangars and crane. Its three foundries are comparisons for iron lamp posts.
+**The maker.** X0002 p. 26 nn. 22–23 leads back to X0018 p. 51. One account. X0018 pp. 28–37 documents SCAC products. The Leros section compares the wing with examples at Latina, Sabaudia and EUR. I found no island purchase in it. The text names Savigliano for hangars and crane. Its three foundries are comparisons for iron lamp posts. **Found, one reader** ([28](28-the-press-of-the-time.md)): SCAC printed lists of its clients, and two are in Italian libraries, unread. They could settle whether it sold to the island.
 
 ## Still to find
 

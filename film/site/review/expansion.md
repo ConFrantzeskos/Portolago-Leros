@@ -16,7 +16,7 @@
 | Page | What it does | Where its facts come from |
 |---|---|---|
 | [town.html](../town.html) | Eleven dates from 1912 to today on one map. Each building opens on its sheet: architect, dates, drawings, sources, how far the model is proved | `canon`, `data/when.csv`, `places.json`, the board |
-| [library.html](../library.html) | 2,638 works and 1,780 records, searched by word, decade, language and kind | `research/bibliography`, `research/catalogue` |
+| [library.html](../library.html) | 2,992 works and 1,780 records, searched by word, decade, language and kind | `research/bibliography`, `research/catalogue` |
 | [everything.html](../everything.html) | All 32 parts, open, in progress or coming soon | `data/rooms.csv` |
 
 `python film/site/grow.py` writes all three again from the records. Run it after any change to them.
@@ -40,9 +40,11 @@
 - **Codex** judges the three pages by eye, on a phone and a wide screen, and reads `data/when.csv` against dossier 02 without looking at the source column first.
 - Codex looked at all three on 31 December (386) and found a covered corner of the map, dates that said more than they knew, and a filter that lost its place. All mended the same day.
 
-## The page that is live now
+## What is live
 
-thefrant.com/ai-lab/portolago opens the market's film and essay, a WordPress page with one frame in it. It was rewritten on 31 December at 16:13 UTC. Its buildings now lead to the guide on GitHub, where they used to say "coming soon". When this site is ready it takes that address, and the market's essay becomes the market's room in it.
+The owner said yes on 1 January 2027, 04:25 UTC. Since 04:36 UTC the one site stands at https://confrantzeskos.github.io/Portolago-Leros/, which is `docs/` on `main`, written by `site/build.py` and then `site/golive.py`. The old guide's addresses lead to the new pages; its pictures and tables stay where they were. El.html and it.html lead to the front page until the Italian and Greek pages are written.
+
+thefrant.com/ai-lab/portolago is to show the same site in its frame. Codex makes that change from the Mac. The folder `mercato-di-portolago` on that server must stay as it is: the photographs of today and both films are shown from it.
 
 ## Open
 

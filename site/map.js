@@ -85,7 +85,7 @@
       model = await viewer.open({ stage: $('stage'), places: sites, onProgress: n => { wait.textContent = `Loading the island, ${(n / 1e6).toFixed(1)} MB`; },
         onPick: k => go({ open: owner[k] || k, group: null }, k) });
       document.querySelectorAll('.model-labels button').forEach(b => { b.textContent = b.title; });
-      wait.hidden = true; bar.hidden = false; window.lerosModel = model;
+      $('stage').append(door); wait.hidden = true; bar.hidden = false; window.lerosModel = model;
     })().catch(e => { console.error(e); loading = null; wait.textContent = 'The island in 3D couldn’t be loaded. The flat map works.'; });
   }
   const moves = { left: () => model.orbit(-.35), right: () => model.orbit(.35), in: () => model.zoom(.7), out: () => model.zoom(1.4) };
@@ -96,7 +96,18 @@
   const FROM = { hotel: [2695.8, 3924.2, 2715.1, 3906.6], cinema: [2751.2, 3945.1, 2768.9, 3927.2] };
   function walk(k) { return load().then(() => { if (model) { model.walk(k || (at.open ? (place[at.open] ? place[at.open].model[0] : at.open) : null), false, FROM[at.open]); box.scrollIntoView({ block: 'nearest' }); } }); }
   $('model-walk').addEventListener('click', () => walk());
-  $('stage').addEventListener('walkchange', e => { bar.hidden = e.detail; });
+  // Beside a building that can be entered its door is offered: a click, or E.
+  const door = el('a', { class: 'walk-door' }); door.hidden = true; let came = null;
+  $('stage').addEventListener('walkchange', e => { bar.hidden = e.detail; came = null; if (!e.detail) door.hidden = true; });
+  $('stage').addEventListener('walknear', e => {
+    const { near, at: [x, z] } = e.detail, far = q => { const f = FROM[q.key]; return f ? Math.hypot(f[2] - x, f[3] - z) : 0; };
+    let p = near.map(k => M.places.filter(q => (M.inside || []).includes(q.key) && q.model.includes(k)).sort((a, b) => far(a) - far(b))[0]).find(Boolean) || null;
+    came ??= [x, z, at.open];
+    if ((M.inside || []).includes(at.open) && came[2] === at.open && Math.hypot(came[0] - x, came[1] - z) < 8) p = place[at.open];
+    door.hidden = !p; if (!p) return;
+    door.href = `walk.html#${p.key}`; door.replaceChildren('Go inside ', el('b', { lang: 'it' }, p.it)); if (matchMedia('(pointer: fine)').matches) door.append(el('kbd', {}, 'E'));
+  });
+  addEventListener('keydown', e => { if (e.code === 'KeyE' && !door.hidden && !e.repeat && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) door.click(); });
   const full = $('model-full'), box = $('model'); full.hidden = !box.requestFullscreen;
   full.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen());
 
@@ -179,6 +190,7 @@
     const go2 = el('p', { class: 'go' }); go2.append(el('a', { href: p.url, class: 'main' }, 'Open the building'));
     if (at.mode === 'flat' && p.model.length) go2.append(button('See it in 3D', () => go({ mode: '3d' })));
     if (at.mode === '3d' && p.model.length) go2.append(button('Walk here', () => walk(p.model[0])));
+    if ((M.inside || []).includes(p.key)) go2.append(el('a', { href: `walk.html#${p.key}` }, 'Go inside'));
     if (at.mode === '3d' && !(p.state === 'never')) go2.append(button('See it on the flat map', () => go({ mode: 'flat', scope: p.where === 'Lakki' ? 'lakki' : 'leros' })));
     s.append(go2);
   }

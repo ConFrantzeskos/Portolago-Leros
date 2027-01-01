@@ -16,6 +16,7 @@ python3 site/test_site.py <live> <out>   # links, pictures, menu, front page's w
 | Captions and credits of old pictures | `film/site/archive/list.csv` | Codex on the Mac |
 | What stood in which year | `film/site/data/when.csv` | Codex on the Mac |
 | Books and papers | `film/site/data/library-data.js` | Codex in the cloud |
+| Research files, one page each | `research/dossiers/`. A reader's edition in `site/files/` under the same name takes the working file's place | Codex |
 | Pictures from the storyboards, and where each hangs | `site/words.json` (`stills`, `hang`, `more`) | Builder |
 | Labels, picture choices, alt texts | `site/words.json` | builder |
 | Design and behaviour | `site/style.css`, `site/site.js` | builder |
@@ -36,6 +37,7 @@ Settled on 31 December from three cold readings: an architect's, a historian's a
 | The architects | Petracco, Bernabiti, Di Fausto: a short life each and their work on Leros in order | |
 | Map | One map. Lakki or the whole island, flat or in 3D, 1912 to today. A place opens a small card that leads to its page | the town by year, the 3D island, the map of thirteen places |
 | On foot in the model | `map.html#walk-market`, from the map, a card or a building's page. W A S D or arrows, mouse, Shift to hurry, F to fly; a stick under the thumb on a phone. Walls stop you. Code: `pipeline/web/walker.js` | |
+| Inside a building | `walk.html#market`, from the building's page and the map, wherever a baked inside stands in `site/walks/`. How one is made: `pipeline/web/README.md` | new |
 | 2038 | The town a hundred years after it opened: one seat in the market four times, then a use for each place, what it rests on and what it costs. Data in `2038.json`, brief in `2038.md` | |
 | Visit | A walk through Lakki in nine stops, what stands and what you can enter, the rest of the island, getting there | new |
 | Films | The market film. The others say "coming soon" | |
@@ -47,4 +49,4 @@ Settled on 31 December from three cold readings: an architect's, a historian's a
 
 **What stays off.** The photographs of today belong to the live page and are bundled only when it is built, never kept here. Pictures that we may read but not show are listed with their rights in `research/catalogue/`. `MATERIAL.md` says what we hold and where each kind of thing went.
 
-Nothing here goes live until the owner has seen the preview and said yes.
+Live since 1 January 2027, on the owner's yes: https://confrantzeskos.github.io/Portolago-Leros/ . Only the builder puts a change there, after `test_site.py` and a look at every page it touches. A page of a new kind goes to the owner first.

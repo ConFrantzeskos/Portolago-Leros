@@ -22,8 +22,8 @@ function collider(mesh) {
 
 export function walker({camera, canvas, stage, solids, earth = solids, water = -Infinity, words, onChange, onLeave}) {
   const made = new Map(), keys = new Set(), feet = new Vector3(), speed = new Vector3(), wish = new Vector3();
-  let on = false, flying = false, yaw = 0, pitch = 0, last = 0, stick = null, drag = null, fall = 0, angle = 0;
-  const say = {walk: 'Walk', fly: 'Fly', leave: 'Leave', stick: 'Move', keys: 'W A S D or arrows to move. Mouse to look. Shift to hurry. F to fly.', touch: 'Left thumb moves. Drag anywhere else to look.', ...words};
+  let goal = null, on = false, flying = false, yaw = 0, pitch = 0, last = 0, stick = null, drag = null, fall = 0, angle = 0, slow = 0;
+  const say = {walk: 'Walk', fly: 'Fly', leave: 'Leave', stick: 'Move', keys: 'W A S D or arrows to move. Drag to look, or press M for the mouse. Click the floor to go there. F to fly.', touch: 'Tap the floor to go there, or move with the left thumb. Drag to look.', ...words};
 
   const seen = m => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
   function near(reach, from = solids) {
@@ -72,12 +72,13 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
   }
   function step(time) {
     if (!on) return false;
-    const dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016);
+    const dt = Math.max(0, Math.min(0.05, last ? (time - last) / 1000 : 0.016));
     last = time;
     const k = (...names) => names.some(n => keys.has(n)) ? 1 : 0;
     let ahead = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'), side = k('KeyD') - k('KeyA');
     yaw += (k('ArrowLeft') - k('ArrowRight')) * 1.7 * dt;
     if (stick) { ahead -= stick.y; side += stick.x; }
+    if (slow && !ahead && !side && !goal) ahead = slow;
     const hurry = k('ShiftLeft', 'ShiftRight') || (stick && Math.hypot(stick.x, stick.y) > 0.97);
     const list = near(flying ? 60 : 4);
     if (flying) {
@@ -91,6 +92,13 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
       wish.set(side, 0, -ahead).applyAxisAngle(UP, yaw);
       if (wish.lengthSq() > 1) wish.normalize();
       wish.multiplyScalar(hurry ? BRISK : PACE);
+      if (ahead || side) goal = null;
+      if (goal) {                                  // on the way to the place that was clicked, until there or stopped by something
+        wish.set(goal.x - feet.x, 0, goal.z - feet.z);
+        const left = wish.length();
+        if (left < goal.near - 0.05) { goal.near = left; goal.since = 0; } else goal.since += dt;
+        if (left < 0.2 || goal.since > 0.6) { goal = null; wish.set(0, 0, 0); } else wish.setLength(Math.min(left > 12 ? BRISK * 0.7 : PACE, left * 4));
+      }
     }
     speed.lerp(wish, 1 - Math.exp(-dt * 11));
     if (wish.lengthSq() === 0 && speed.lengthSq() < 1e-4) speed.set(0, 0, 0);
@@ -107,7 +115,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
       else { fall += 9.8 * dt / n; feet.y = Math.max(f, feet.y - Math.max(fall * dt / n, (feet.y - f) * 14 * dt / n)); }
     }
     pose();
-    return keys.size > 0 || !!stick || speed.lengthSq() > 0;
+    return keys.size > 0 || !!stick || !!goal || slow > 0 || speed.lengthSq() > 0;
   }
 
   /* The controls that a visitor sees */
@@ -120,7 +128,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
   pad.hidden = !touch; pad.setAttribute('aria-label', say.stick); hint.textContent = touch ? say.touch : say.keys; leaveKey.textContent = say.leave;
   const label = () => { flyKey.textContent = flying ? say.walk : say.fly; };
   function toggle() {
-    flying = !flying; fall = 0; label();
+    flying = !flying; goal = null; fall = 0; label();
     if (!flying) { const f = below(feet.x, feet.y + 1.5, feet.z, near(1e5)); if (f !== null && f >= water) feet.y = f; else flying = true; label(); }
     else feet.y += 0.6;
     // Leave flight momentum behind when the ground takes our weight.
@@ -137,24 +145,46 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
   const turn = (x, y, by) => { yaw -= x * by; pitch = Math.max(-1.45, Math.min(1.45, pitch - y * by)); pose(); onChange(); };
   const locked = () => document.pointerLockElement === canvas;
   canvas.addEventListener('pointerdown', e => {
-    if (!on) return;
+    if (!on || locked()) return;
     canvas.focus({preventScroll: true});
-    if (e.pointerType === 'mouse' && canvas.requestPointerLock) { try { canvas.requestPointerLock()?.catch?.(() => {}); } catch { /* a frame may forbid it: dragging still turns the head */ } }
-    drag = {id: e.pointerId, x: e.clientX, y: e.clientY};
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY, way: 0, at: e.timeStamp};
     if (!locked()) try { canvas.setPointerCapture(e.pointerId); } catch { /* gone already */ }
   });
   canvas.addEventListener('pointermove', e => {
     if (!on) return;
     if (locked()) return turn(e.movementX, e.movementY, 0.0022);
-    if (drag?.id === e.pointerId) { turn(e.clientX - drag.x, e.clientY - drag.y, e.pointerType === 'mouse' ? 0.0034 : 0.0058); drag.x = e.clientX; drag.y = e.clientY; }
+    if (drag?.id === e.pointerId) { turn(e.clientX - drag.x, e.clientY - drag.y, e.pointerType === 'mouse' ? 0.0034 : 0.0058); drag.way += Math.hypot(e.clientX - drag.x, e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; }
   });
-  for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
+  // A click or a tap that isn't a drag: walk to that spot of the floor.
+  const sight = new Ray(), spot = new Vector3();
+  function see(x, y) {                                                     // what stands at this point of the picture, -1 to 1 each way
+    camera.updateMatrixWorld(); spot.set(x, y, 0.5).unproject(camera);
+    sight.origin.copy(camera.position); sight.direction.copy(spot).sub(camera.position).normalize();
+    let hit = null;
+    for (const c of near(60)) { const h = c.tree.raycastFirst(sight, 2); if (h && (!hit || h.distance < hit.distance)) hit = h, hit.mesh = c.mesh; }
+    if (hit) hit.back = hit.face.normal.dot(sight.direction) > 0;
+    return hit;
+  }
+  function send(x, y) {
+    const b = canvas.getBoundingClientRect(), hit = see((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2);
+    if (!hit || hit.distance > 60) return;
+    const flat = Math.hypot(hit.point.x - feet.x, hit.point.z - feet.z), short = Math.abs(hit.face.normal.y) < 0.7 ? 0.8 : 0;   // a wall: walk up to it
+    if (flat < 0.3 + short) return;
+    const part = (flat - short) / flat;
+    goal = {x: feet.x + (hit.point.x - feet.x) * part, z: feet.z + (hit.point.z - feet.z) * part, near: Infinity, since: 0}; onChange();
+  }
+  canvas.addEventListener('pointerup', e => {
+    if (on && !flying && drag?.id === e.pointerId && drag.way < 7 && e.timeStamp - drag.at < 450) send(e.clientX, e.clientY);
+    drag = null;
+  });
+  canvas.addEventListener('pointercancel', () => { drag = null; });
   const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox';
   const ours = /^(Key[WASDQEC]|Arrow(Up|Down|Left|Right)|Shift(Left|Right)|Space)$/;
   addEventListener('keydown', e => {
     if (!on || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.code === 'Escape') { if (!locked()) leave(); return; }
     if (e.code === 'KeyF' && !e.repeat) { e.preventDefault(); return toggle(); }
+    if (e.code === 'KeyM' && !e.repeat) { if (locked()) document.exitPointerLock(); else try { canvas.requestPointerLock?.()?.catch?.(() => {}); } catch { /* a frame may forbid it: dragging still turns the head */ } return; }
     if (!ours.test(e.code) || (e.code === 'Space' && e.target.tagName === 'BUTTON')) return;
     e.preventDefault(); keys.add(e.code); onChange();
   });
@@ -168,13 +198,17 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     return near(3).some(c => { const h = c.tree.raycastFirst(upward, 2); return h && h.distance < 60; });
   }
   // Set a person down at a place, facing something. If there is water or a wall there, walk round until there is room.
-  function enter({at, look, away = 0, fly = false}) {
+  function enter({at, look, away = 0, fly = false, here = false}) {
     if (!hud.isConnected) stage.append(hud);
     const p = new Vector3(...at), to = new Vector3(...look), out = new Vector3(p.x - to.x, 0, p.z - to.z);
     if (out.lengthSq() < 1e-6) out.set(0, 0, 1);
     const reach = away || out.length(); out.normalize();
     let best = null;
     const dry = d => { const land = near(1e5, earth); return [0.95, 0.8, 0.65, 0.5].every(t => { const g = below(to.x + d.x * t, 5000, to.z + d.z * t, land); return g !== null && g > water + 0.5; }); };
+    if (here) {                                    // a place that somebody has chosen, under a roof or not
+      const low = below(p.x, p.y + 0.3, p.z, near(1e5));
+      if (low !== null) best = new Vector3(p.x, low, p.z);
+    }
     for (let i = 0; i < 48 && !best; i++) {
       const n = i % 24, turnBy = Math.ceil(n / 2) * (n % 2 ? 1 : -1) * Math.PI / 12, d = out.clone().applyAxisAngle(UP, turnBy).multiplyScalar(reach * (i < 24 ? 1 : 0.75));
       if (away && !dry(d)) continue;
@@ -185,7 +219,7 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
       const free = feet.clone(); clear(free, near(4));
       if (free.distanceTo(feet) < 0.05 && !roofed(low)) best = feet.clone();
     }
-    on = true; flying = fly; fall = 0; last = 0; speed.set(0, 0, 0); keys.clear();
+    slow = 0; on = true; goal = null; flying = fly; fall = 0; last = 0; speed.set(0, 0, 0); keys.clear();
     if (best) feet.copy(best); else { feet.copy(p); flying = true; }
     yaw = Math.atan2(feet.x - to.x, feet.z - to.z);
     pitch = Math.max(-0.5, Math.min(0.6, Math.atan2(to.y - feet.y - EYE, Math.hypot(feet.x - to.x, feet.z - to.z))));
@@ -202,5 +236,5 @@ export function walker({camera, canvas, stage, solids, earth = solids, water = -
     if (locked()) document.exitPointerLock();
     camera.fov = angle; onLeave?.(); onChange();
   }
-  return {enter, leave, step, toggle, wide, get on() { return on; }, get flying() { return flying; }, get feet() { return feet.toArray(); }, face(y, p = 0) { yaw = y; pitch = p; pose(); onChange(); }, get yaw() { return yaw; }};
+  return {stroll(v) { slow = v; onChange(); }, enter, leave, step, toggle, wide, see, get on() { return on; }, get flying() { return flying; }, get feet() { return feet.toArray(); }, face(y, p = 0) { yaw = y; pitch = p; pose(); onChange(); }, get yaw() { return yaw; }, get pitch() { return pitch; }};
 }

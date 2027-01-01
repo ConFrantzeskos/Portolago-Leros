@@ -151,7 +151,7 @@ Four studies are finished and four nearly so (dimokratiki.gr, 1.11.2026). The mi
 2. **Market.** `places.json` says that the council voted to seek funds for a study. The money was accepted on 14.9.2026. And the 2,014,800 € was a real grant, later withdrawn, not only a budget shown to the public.
 3. **Market gazette.** `funders.md` calls it unpublished. It is Β 856/1997. For cinema and hotel, Β 503/1995.
 4. **Monuments of 2023.** Listed by gazettes of 25 and 31 May, not on 9 August, which is the press date.
-5. **Hotel cost.** 2,197,323.43 € is what was granted; 2,165,055.92 € what it came to.
+5. **Hotel cost.** 2,197,323.43 € is what was granted; 2,165,055.92 € the revised budget of July 2026, equipment included. No final account has been found (corrected by Codex from the originals, 31 December).
 6. **The two 2.33 millions.** The cinema (2,327,800 €, 2005–09) and a ministry press release of 2022 (2,330,000 € for culture on Leros, mainly the hotel) are different money. The cinema's figure needs its primary paper before it is printed.
 7. **Market size.** 1,000 or 1,739 m².
 8. **People in 2021.** 7,992 or 7,990; the hospital's director says about 8,000.

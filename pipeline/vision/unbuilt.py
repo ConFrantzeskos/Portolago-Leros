@@ -539,6 +539,7 @@ def club():
             curtain(hallin, shell, s + k * 0.72, s + k * 0.12, q, q + h + 0.6, -0.50, tie=0.5, seed=90 + 2 * i + k)
     deck = box(RIGHT + 0.002, -DEEP + 0.41, FAR - 0.41, REAR - 0.41)
     hallin.slab(deck, 0.0, H, "oak")
+    hallin.slab(box(RIGHT + 0.002, -DEEP + 0.43, RIGHT + 0.15, REAR - 0.43), H - 0.01, HT - 0.34, "inside")      # the hall's side of the house wall is plastered; the stone and the ochre stay outside
     hallin.slab(deck, HT - 0.35, HT + 0.06, "roof", under="inside")
     for i in range(1, 5):
         x = RIGHT + (FAR - RIGHT) * i / 5

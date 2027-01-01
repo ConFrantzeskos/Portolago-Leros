@@ -639,7 +639,7 @@ def warehouse():
         for (a, ha), (b, hb) in zip(ys, ys[1:]):
             q = [(s * 0.02, a, z_at(0) + ha), (s * (W + over), a, z_at(W + over) + ha), (s * (W + over), b, z_at(W + over) + hb), (s * 0.02, b, z_at(0) + hb)]
             o.tiles.face(q if s > 0 else q[::-1], "sheet")
-        q = [(s * 0.02, 0.45, z_at(0) - 0.01), (s * W, 0.45, z_at(W) - 0.01), (s * W, L, z_at(W) - 0.01), (s * 0.02, L, z_at(0) - 0.01)]
+        q = [(0.0, 0.45, z_at(0) - 0.04), (s * W, 0.45, z_at(W) - 0.04), (s * W, L, z_at(W) - 0.04), (0.0, L, z_at(0) - 0.04)]
         o.tiles.face(q[::-1] if s > 0 else q, "inside")
         q = [(s * (W - 0.05), 4.65, z_at(W) - 0.012), (s * (W + over), 4.65, z_at(W + over) - 0.012), (s * (W + over), L + 0.25, z_at(W + over) - 0.012), (s * (W - 0.05), L + 0.25, z_at(W) - 0.012)]
         o.tiles.face(q[::-1] if s > 0 else q, "eaves")

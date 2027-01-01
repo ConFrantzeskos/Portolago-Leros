@@ -24,6 +24,9 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import notes
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GUIDE = ROOT / "film" / "site"
@@ -55,6 +58,7 @@ INDOORS = set("""villas-north-hall villas-north-living villas-north-kitchen vill
 # Where an address of the old guide lives now.
 PLACE = {"16": "market", "17": "hotel", "18": "school", "19": "church", "20": "hospital", "21": "barracks", "22": "townhall", "22W": "townhall", "23": "customs", "24": "regina",
          "25": "gonia", "03": "villas", "06": "palazzine", "11": "workers", "X4": "club", "D3": "balilla", "F1": "dogana", "F2": "lepida", "F3": "merikia", "F4": "ascolto", "D6": "cimitero", "D7": "cappella"}
+INSIDE = {w["key"] for w in json.loads((HERE / "inside.json").read_text(encoding="utf-8"))["walks"] if (HERE / "walks" / w["file"]).exists()}       # buildings with a baked inside
 OLD_PAGES = {"": "index.html", "#town1938": "films.html", "architecture.html": "market.html", "architecture.html#ground-plan": "buildings/market.html#plans", "battle-of-leros.html": "battle.html",
              "buildings.html": "buildings.html", "buildings.html#officers": "buildings/villas.html", "drawings.html": "archive.html#drawings", "drawings.html#survey": "map.html",
              "buildings.html#plate-17": "buildings/cinema.html", "drawings.html#listening": "buildings/ascolto.html", "film.html": "films.html", "maps.html": "map.html", "maps.html#bay": "map.html",
@@ -143,7 +147,7 @@ class Site:
         self.live, self.out = Path(live), Path(out)
         if self.out.exists():
             shutil.rmtree(self.out)
-        for d in ("", "buildings", "story", "pictures", "archive", "island", "fonts", "live", "board", "data", "drawn"):
+        for d in ("", "buildings", "story", "pictures", "archive", "island", "fonts", "live", "board", "data", "drawn", "files"):
             (self.out / d).mkdir(parents=True, exist_ok=True)
         self.page = (self.live / "embed.html").read_text(encoding="utf-8")
         self.sizes = {}
@@ -419,6 +423,8 @@ class Site:
             out += f'<a href="{up}map.html#{"leros" if key in ISLAND else "21-April-1938"}-{key}">{W["ways"]["map"]}</a>'
         if s["model"]:
             out += f'<a href="{up}map.html#3d-{key}">{W["ways"]["model"]}</a><a href="{up}map.html#walk-{key}">{W["ways"]["walk"]}</a>'
+        if key in INSIDE:
+            out += f'<a href="{up}walk.html#{key}">{W["ways"]["inside"]}</a>'
         return f'<p class="go">{out}</p>' if out else ""
 
     def near(self, key, up):
@@ -498,12 +504,13 @@ class Site:
         essay = f'<p class="on"><a href="../market.html">{W["essay"]}</a></p>' if key == "market" else ""
         parts.append(f'<section class="words"><div class="prose">{text}{essay}</div>{aside}</section>')
         ours = W["ours"].get(key)
-        if ink or ours:
+        floors = self.floors(key)
+        if ink or ours or floors:
             body = "".join(self.archive(f, up) for f in ink)
             if ours:
                 addr = self.put(REVIEW / "drawings" / f"{ours[0]}.png", "drawn")
                 body += self.figure("old", addr, ours[1], f'<span class="mark">{W["mark"]["drawn"]}</span> {E(ours[1])}.', up)
-            add("plans", W["block"]["plans"], f'<div class="hang">{body}</div>' + (f'<p class="on"><a href="../townplan.html">{W["ways"]["plan"]}</a></p>' if key in W["onplan"] else ""))
+            add("plans", W["block"]["plans"], f'<div class="hang">{body}</div>{floors}' + (f'<p class="on"><a href="../townplan.html">{W["ways"]["plan"]}</a></p>' if key in W["onplan"] else ""))
         elif key in W["onplan"]:
             add("plans", W["block"]["plans"], f'<div class="hang">{self.archive("plan-1934.jpg", up)}</div><p class="on"><a href="../townplan.html">{W["ways"]["plan"]}</a></p>')
         spot = {"market": ("market-1936", "market-1936.jpg"), "regina": ("regina", "regina-card.jpg")}.get(key)
@@ -821,6 +828,7 @@ class Site:
         intro = re.search(r'<h1>.*?</h1><p class="lede">(.*?)</p>', h, re.S)[1]
         text = h[h.index('<div class="article">') + 21:h.index('<div class="links">')]
         text = re.sub(r'href="((?:maps|island|film|drawings|buildings)\.html[^"]*)"', lambda m: f'href="{inside(OLD + html.unescape(m[1]))}"', text)
+        text = re.sub(r"(<h2[^>]*>)([^<]*?) · ", r"\1\2<br>", text)
         parts = re.split(r"(?=<h2)", text)
         hang = {1: ["bay-chart.jpg", "battery-227.jpg"], 2: ["olga.jpg", "aerial.jpg"], 3: ["partheni-air.jpg", "sub-base.jpg"], 5: ["church-bombed.jpg", "church-inside.jpg"]}
         out = parts[0]
@@ -846,6 +854,29 @@ class Site:
 <section class="block"><h2>{W["block"]["making"]}</h2><div class="three">{cards}</div></section></main>"""
         self.save("films.html", body + self.foot())
 
+    def plans(self, key):
+        """The floors of a building, cut from its model by pipeline/vision/walk/plan.py."""
+        f = HERE / "plans" / f"{key}.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+    def floors(self, key):
+        """The same floors as drawings for the building's page, all at one scale: north is up, the bar gives the metres."""
+        out, all_ = "", self.plans(key)
+        if not all_:
+            return ""
+        x0, y0, x1, y1 = [f(p["box"][i] for p in all_) * 100 for i, f in enumerate((min, min, max, max))]
+        long = 5 if x1 - x0 < 2400 else 10 if x1 - x0 < 6000 else 20
+        k = max(x1 - x0, (y1 - y0) * 0.8) / 3200                                # lettering and margins keep their size on the page
+        m, low = 110 * k, y1 + 230 * k
+        for name, p in zip(W["floors"], all_):
+            name = p.get("name", name)
+            say = f'{PLACES[key]["en"]}: {name[0].lower() + name[1:]}'
+            bar = (f'<g class="bar" transform="translate({x0:.0f} {low:.0f})" stroke-width="{11 * k:.1f}" font-size="{105 * k:.0f}"><path d="M0{-28 * k:.0f}V0H{long * 100}V{-28 * k:.0f}"/><text x="{long * 100 + 60 * k:.0f}" y="{12 * k:.0f}">{long} m</text>'
+                   f'<path transform="translate({x1 - x0:.0f} 0) scale({k:.3f})" stroke-width="11" d="M0 0V-170M-42-112L0-170L42-112"/><text x="{x1 - x0 - 85 * k:.0f}" y="{12 * k:.0f}" text-anchor="end">N</text></g>')
+            w, h = x1 - x0 + 2 * m, low + 60 * k - y0 + m
+            out += f'<figure class="floor" style="--a:{w / h:.3f}"><svg role="img" aria-label="{E(say, True)}" viewBox="{x0 - m:.0f} {y0 - m:.0f} {w:.0f} {h:.0f}"><path class="mass" d="{p["mass"]}" fill-rule="evenodd"/><path class="wall" d="{p["d"]}" fill-rule="evenodd"/>{bar}</svg><figcaption><span class="mark">{W["mark"]["drawn"]}</span> {E(name)}</figcaption></figure>'
+        return f'<div class="floors">{out}</div>'
+
     def inside(self):
         """The buildings that can be walked inside, each a file with its light baked in. One page, the building in the address."""
         walks = [w for w in json.loads((HERE / "inside.json").read_text(encoding="utf-8"))["walks"] if (HERE / "walks" / w["file"]).exists()]
@@ -853,13 +884,17 @@ class Site:
             return
         w = W["inside"]
         for x in walks:
-            shutil.copy2(HERE / "walks" / x["file"], self.out / x["file"])
+            for f in (x["file"], x["phone"]):
+                (self.out / f).unlink(missing_ok=True)
+                try: os.link(HERE / "walks" / f, self.out / f)              # half a gigabyte: no second copy where the disk can share it
+                except OSError: shutil.copy2(HERE / "walks" / f, self.out / f)
+            x["plans"] = self.plans(x["key"])
             x["name"], x["en"] = PLACES[x["key"]]["it"], PLACES[x["key"]]["en"]
         shutil.copy2(ROOT / "docs" / "inside-3d.js", self.out / "inside-3d.js")
         data = json.dumps({"walks": walks, "words": w}, ensure_ascii=False).replace("</", "<\\/")
         body = self.head("On foot · Portolago", w["about"], here="walk.html", cls="onfoot")
-        body += f"""<main id="content" class="sheet dark"><div id="stage" data-inside></div><p id="model-wait">{w["wait"]}</p><div class="onfoot-bar"><h1 lang="it"></h1><div class="stops"></div><a href="map.html#3d">{w["map"]}</a></div></main>
-<script type="application/json" id="inside">{data}</script>"""
+        body += f"""<main id="content" class="sheet dark"><div id="stage" data-inside></div><p id="model-wait">{w["wait"]}</p><div class="onfoot-bar"><h1 lang="it"></h1><div class="stops"></div><a class="street" href="map.html#3d">{w["map"]}</a></div><nav class="doors" aria-label="{w["others"]}"><span>{w["others"]}</span></nav></main>
+<script type="application/json" id="walks">{data}</script>"""
         self.save("walk.html", body + self.foot(js=["inside.js"]))
         shutil.copy2(HERE / "inside.js", self.out / "inside.js")
 
@@ -897,7 +932,7 @@ class Site:
             pics += pair if pair.count("<figure") > 1 else pair.replace('class="model ', 'class="model full ')
             if not p.get("dream"):
                 pics += f'<p class="waits">{w["waits"]}</p>'
-            facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in ((w["use"], E(p["use"])), (w["from"], E(p["from"])), (w["sum"], E(p["sum"]) or w["nosum"])))
+            facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in ((w["use"], E(p["use"])), (w["from"], E(p["from"])), (w["sum"], E(p["sum"]))) if b)
             rows += f'<section class="seen{" done" if p.get("done") else ""}" id="{k}"><div class="seen-pics">{pics}</div><div class="seen-words"><h2><a href="buildings/{k}.html" lang="it">{E(place["it"])}</a></h2><p class="en">{E(place["en"])}</p><dl>{facts}</dl></div></section>'
         body = self.head("2038 · Portolago", w["about"], here="2038.html", cls="future")
         body += f"""<main id="content" class="sheet dark vision"><section class="seat"><div class="seat-frame">{shows}</div>
@@ -925,6 +960,7 @@ class Site:
         own = {r for s in SITES.values() for r in s["model"]}
         notes = {k: v for k, v in re.findall(r"'?(\w+)'?: '([^']*)'", js[a:js.index("};", a)]) if k not in own}
         data = {k: town[k] for k in ("base", "wall", "kerbs", "parts")} | {"places": places, "notes": notes, "state": W["state"], "spots": W["spots"]}
+        data["inside"] = sorted(INSIDE)
         (self.out / "data" / "map-data.js").write_text("window.MAP=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         shutil.copy(HERE / "map.js", self.out / "map.js")
         for f in ("leros-3d.js", "leros-3d.json", "leros-ground.glb", "leros-sites.glb", "island.geojson", "CDLA-Permissive-2.0.txt"):
@@ -997,10 +1033,8 @@ class Site:
         chosen = "".join(f'<option value="{k}">{E((PLACES.get(k) or ISLAND[k])["it"])}, {E((PLACES.get(k) or ISLAND[k])["en"])}</option>' for k in [*ORDER, *ISLAND] if k in have)
         sieve = f'<form class="picks" data-sieve><label>{W["pick"]["building"]}<select><option value="">{W["pick"]["all"]}</option>{chosen}</select></label><output></output></form>'
         files = ""
-        for f in sorted((ROOT / "research" / "dossiers").glob("[0-9][0-9]-*.md")):
-            title = f.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").split("·", 1)[-1].strip()
-            title = re.sub(r"^File \d+ [—–-] ", "", title)
-            files += f'<li><a href="https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/{f.name}" target="_blank" rel="noopener">{E(title)}</a></li>'
+        for f in notes.files():
+            files += f'<li><a href="files/{f.stem}.html">{E(notes.title(f))}</a></li>'
         body = self.head("The archive · Portolago", W["about"]["archive"], here="archive.html")
         body += f"""<main id="content" class="sheet"><div class="title"><h1>{W["title"]["archive"]}</h1><nav class="jump" aria-label="On this page"><a href="#prints">{W["block"]["prints"]}</a><a href="#drawings">{W["block"]["drawings"]}</a><a href="#photographs">{W["block"]["lakki"]}</a><a href="#files">{W["block"]["files"]}</a><a href="books.html">{W["title"]["booksplain"]}</a><a href="making.html">{W["title"]["makingplain"]}</a></nav></div>
 {sieve}
@@ -1009,6 +1043,17 @@ class Site:
 <section class="block" id="photographs"><h2>{W["block"]["lakki"]}</h2><div class="masonry">{mine}</div></section>
 <section class="block" id="files"><h2>{W["block"]["files"]}</h2><ol class="files">{files}</ol></section></main>"""
         self.save("archive.html", body + self.foot())
+
+    def files(self):
+        """Each research file is a page of its own."""
+        books, all_ = notes.library(), notes.files()
+        for i, f in enumerate(all_):
+            name, (one, last) = notes.title(f), (all_[i - 1], all_[(i + 1) % len(all_)])
+            body = self.head(f"{name} · Portolago", W["about"]["file"].format(name), "../", "archive.html", cls="read")
+            body += f'''<main id="content" class="sheet"><div class="title"><div><p class="over"><a href="../archive.html#files">{W["block"]["files"]}</a> {i + 1} / {len(all_)}{"" if f.parent == notes.EDITED else W["block"]["working"]}</p><h1>{E(name)}</h1></div></div>
+<article class="note">{notes.Page(f, books).body()}</article>
+<nav class="turns" aria-label="{W["block"]["files"]}"><a href="{one.stem}.html">← {E(notes.title(one))}</a><a href="{last.stem}.html">{E(notes.title(last))} →</a></nav></main>'''
+            self.save(f"files/{f.stem}.html", body + self.foot("../"))
 
     def books(self):
         shutil.copy(GUIDE / "library.js", self.out / "library.js")
@@ -1020,6 +1065,10 @@ class Site:
             if w[5].startswith("Full-text hit") or w[0].startswith("["):
                 continue
             w[5] = re.sub(r"^(names the town|mention)\b.*", "Names the town", w[5], flags=re.S)
+            if re.search(r"\bIndia\b|Lakhi", w[5]) and "entry on" in w[5]:                # an index line about Lakki in India
+                continue
+            if '"' in w[5] and re.search(r"[«»<>|~^{}\\=]|//|\d[a-z]\d|[a-z]\W[a-z]\W[a-z]\W", w[5]):          # a scanner's raw text, with its misreadings
+                w[5] = "Names the town"
             if w[6] in ("not known", "search inside", "search view", "web", "?", "not given by the search", "web page"):
                 w[6] = ""
             keep.append(w)
@@ -1058,6 +1107,7 @@ class Site:
         self.map()
         self.archive_page()
         self.books()
+        self.files()
         self.making()
 
 
