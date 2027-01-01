@@ -16,7 +16,7 @@ import numpy as np
 from numba import njit, prange
 from scipy.spatial import cKDTree
 
-from buried import lift
+from glow import even
 from rays import grow, meets
 
 began = time.time()
@@ -144,6 +144,12 @@ for turn in range(12):
     if not len(owner): break
     order = np.lexsort((np.abs(t - 0.5), owner)); owner, found, t = owner[order], found[order], t[order]; _, f1 = np.unique(owner, return_index=True)
     where = np.full(len(names), 2.0); onto = np.zeros(len(names), np.int64); where[lone[owner[f1]]] = t[f1]; onto[lone[owner[f1]]] = found[f1]; divide(edge, turned, where, onto); say("seams closed", len(f1))
+# Beside a lamp the light falls off within a hand's breadth, so the wall gets corners that close. glow.py evens them at the end.
+for turn in range(12 if (shine > 0).any() else 0):
+    ends = at[tri]; long = np.linalg.norm(ends - np.roll(ends, -1, 1), axis=2); far = cKDTree(at[shine > 0]).query(ends.mean(1), distance_upper_bound=3, workers=4)[0] - long.max(1) / 2
+    want = np.flatnonzero((long.max(1) > 0.05 + 0.3 * np.maximum(far, 0)) & (far < 0.9) & (shine[tri] <= 0).all(1) & (np.abs(ends).max(2).max(1) < near + 6))
+    if not len(want): break
+    names, edge, turned = edges(); where = np.full(len(names), 2.0); where[edge[want, long[want].argmax(1)]] = 0.5; divide(edge, turned, where); say("beside lamps halved", len(want))
 c, hits, c2, hits2 = light(np.arange(len(at))); say("light carried; median", np.median(c[hits], 0).round(3), "without any:", round(100 * float((~hits & ~hits2).mean())), "%")
 for turn in range(7):
     ends = at[tri]; long = np.linalg.norm(ends - np.roll(ends, -1, 1), axis=2); u1 = (np.ptp(x := c[tri].mean(2), axis=1) > 0.03 + 0.4 * x.min(1)) & hits[tri].any(1)
@@ -207,10 +213,10 @@ for f, a in ((c, hits), (c2, hits2)):
         about = np.bincount(t.ravel(), rest.ravel(), len(f)) / np.maximum(2 * np.bincount(t.ravel(), minlength=len(f)), 1); low = have & (lum < 0.5 * about)
         f[low] *= (0.5 * about[low] / np.maximum(lum[low], 1e-6))[:, None]
 say("evened"); own, had = c[~hits2], ~hits2; c[~hits] = c2[~hits]; c2[had] = own
-c, c2, many = lift(at, nor, tri, c, c2, A, U, V, box); say("buried corners lit", many)
 seen = (hits | hits2)[tri].any(1); del f, g, a, t, own, had, A, U, V, box, tree, spot, sides, soft, place, home, hits, hits2       # a street of shops fills the memory here
 say(len(tri), "triangles;", int((~seen).sum()), "lie buried and are left out")
 used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, c2, paint, n = at[used], nor[used], c[used], c2[used], paint[used], len(used); tri = tri.reshape(-1)
+(c, c2), many = even(at, nor, shine[used] > 0, c, c2); say("beside lamps evened", many)
 eight = lambda x: np.concatenate([(np.sqrt(np.clip(x, 0, 1)) * 255 + 0.5).astype(np.uint8), np.full((n, 1), 255, np.uint8)], 1).tobytes()
 up3 = lambda x: np.stack([x[:, 0], x[:, 2], -x[:, 1]], 1).astype("<f4")
 at = up3(at); blob = [at.tobytes(), up3(nor).tobytes(), eight(paint), eight(c / 4), eight(c2 / 4), tri.astype("<u4").tobytes()]

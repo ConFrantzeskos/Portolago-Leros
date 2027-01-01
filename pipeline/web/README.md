@@ -20,8 +20,8 @@ The published `Leros.blend` (v1.1.0) has no ground in one patch of about 2.8 kmÂ
 
 `inside.js` opens one building as `docs/inside-3d.js`, for the page `walk.html`. Its file comes from `pipeline/vision/walk/bake.py` and `light.py`, and holds three colours for every corner: the paint, and the soft light of sky and sunlit walls on either face. The page shows the light of the face that is looked at, so it doesn't matter which way a wall was modelled. The sun itself is drawn in the browser, so shadows stay sharp up close.
 
-1. Bake: `python pipeline/vision/walk/bake.py <town or module>.blend raw.npz --at <east> <north> --rays 160 --cards cards.npz`, with Blender's Python, then `python pipeline/vision/walk/light.py raw.npz out.glb`, with numpy, scipy and numba. With the cards kept, a second run takes a few minutes. The last lines give the sun for `site/inside.json`. Parts named Scar, which show a building's ruins, are left out. `--thin name=share` lightens heavy planting, for example `--thin tamarisk=0.03`.
-2. Pack both files: `bash pipeline/vision/walk/pack.sh <key> <absolute path of out.glb>`. The thinning may move nothing by more than 1 cm on a computer and 2.5 cm on a phone, and the phone file is held to about a million triangles.
+1. Bake: `python pipeline/vision/walk/bake.py <town or module>.blend raw.npz --at <east> <north> --rays 160 --cards cards.npz`, with Blender's Python, then `python pipeline/vision/walk/light.py raw.npz out.glb`, with numpy, scipy and numba. With the cards kept, a second run takes a few minutes. The last lines give the sun for `site/inside.json`. Parts named Scar, which show a building's ruins, are left out. `--thin name=share` lightens heavy planting, for example `--thin tamarisk=0.03`. `--bulbs 10` burns the building's own lamps in rooms that no daylight reaches.
+2. Pack both files: `bash pipeline/vision/walk/pack.sh <key> <absolute path of out.glb>`. The thinning may move nothing by more than 1 cm on a computer and 2.5 cm on a phone, and the phone file is held to about a million triangles. Last, `buried.py` gives the faces inside the walls the light of the nearest visible one, or they would show as black specks through joints thinner than a hair. `glow.py` evens the light on a wall beside a lamp, which the baker's half-metre steps leave torn.
 3. Add the building and its stops to `site/inside.json`. The site then grows its own "Go inside" on the building's page and on the map.
 
 ## The floor plans
@@ -42,6 +42,9 @@ The published `Leros.blend` (v1.1.0) has no ground in one patch of about 2.8 kmÂ
 | flats | `palazzine:palazzina-08` | 2917.67 -3745.49 | 1.7 5.3, `--reach 24` |
 | workers' houses | `workers:workers-13` | | 2.45 6.1, `--reach 30` |
 | Via Querini | `querini:querini` | | 1.7 6, `--reach 70` |
+| Caserma Regina | `regina:regina` | 2575.81 -3607.52 | 2.6 7.6, `--reach 50` |
+| sailors' barracks | `barracks:barracks` | 2363.21 -4044.77 | 2.2 7.9 12.9, `--reach 90` |
+| Gonia store | `gonia:warehouse-25` | 2308.1 -4036.8 | 2.0, `--reach 90` |
 | officers' club, secondary school, Casa del Balilla | `unbuilt:club`, `unbuilt:ginnasio`, `unbuilt:balilla` | | 1.7 6, `--reach 50` |
 
 Where the model is given as `module:key` the building is made afresh on its plot, nothing is saved, and the cuts are heights above the building's own ground; otherwise they are heights in the town. `name` is added by hand where one of several blocks is drawn.
