@@ -22,7 +22,7 @@
 - **Demolished or heavily altered after 1948:**
   - **Casa del Balilla (1933, Bernabiti):** Pulled down after union with Greece (replaced by an anonymous 3-storey commercial/bank building, `C018`, `E0039` L187) — **checked** (exact demolition year open).
   - **Mercato Centrale (1934–36, Petracco):** Original open colonnade progressively enclosed into modern shopfronts (`X0147` KAAF *CICLOS*); clock-tower brick arch severely cracked and braced with temporary steel clamps as of 5 Nov 2025 (`C057`, Amalie Elfallah SAH) — **checked**.
-  - **Chiesa di San Francesco → Agios Nikolaos:** Converted to Greek Orthodox parish church with post-war belfry/façade alterations; **Elementary School** remains in active school use (`C056`); **Customs House** & **T.E.M.I.** survive intact though weathered (`File 01`) — **checked**.
+  - **Chiesa di San Francesco → Agios Nikolaos:** Converted to Greek Orthodox parish church with post-war belfry/façade alterations; **Elementary School** remains in active school use (`C056`); **Customs House** stands, weathered (`File 01`) — **checked**. **T.E.M.I.:** destroyed almost entirely in 1943, a small store was left (E0027, O0755 p. 308). This file said until 1 January 2027 that it survives; that was wrong.
 - **Protection orders & registers:**
   - **1995:** Hotel Roma & Cinema-Teatro Roma designated **"Historic Protected Monument"** (*ιστορικό διατηρητέο μνημείο*) by Greek Ministry of Culture (`ΥΠ.ΠΟ.`, `O0317` p. 3) — **checked** (blind-read by Codex; exact 1995 `ΦΕΚ` number offline).
   - **25 September 1997 (`ΦΕΚ 856/Β/25-9-1997`, `ΥΑ ΥΠΠΟ/ΔΙΛΑΠ/Γ/3556/48872`):** Listing of the **Municipal Market** (`wanted.md` L84) — **checked** (catalogue/search reference; Gazette text offline).
