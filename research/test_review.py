@@ -1,10 +1,14 @@
 """Offline fault tests. Run with python3 -B research/test_review.py."""
 import copy
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 import review
+
+sys.path.insert(0, str(Path(__file__).parent / "bibliography"))
+import merge
 
 
 class ReviewTests(unittest.TestCase):
@@ -151,6 +155,16 @@ class ReviewTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     review.restore(row,folder)
             self.assertEqual(list((folder / "X0001").iterdir()), [])
+
+
+class MergeTests(unittest.TestCase):
+    def test_a_list_given_twice_counts_once(self):
+        row = lambda **k: {c: k.get(c, "") for c in merge.COLUMNS} | {"state": "not said"}
+        page = "https://example.org/a/long/address/of/a/list"
+        works = [row(title="Lero", author="Rossi", year="1933"), row(title="Lero", author="Bianchi", year="1933"),
+                 row(title="Il porto militare", author="Neri", where_to_read=page), row(title="Carta nautica", author="Verdi", where_to_read=page),
+                 row(title="Porto militare di Lero", author="Neri", where_to_read=page)]
+        self.assertEqual([len(merge.merge(map(dict, x))) for x in (works, works * 2)], [4, 4])
 
 
 if __name__ == "__main__":
