@@ -23,14 +23,14 @@
 ### Sequence of Pictures (In Order)
 1. **Lakki Bay at first light (`lago-02` standard — reeds & marsh, 11 cm above the water, low sun ahead, lens nearly wide open, more than half the frame nearly black).** Dark standing winter rainwater among tangled reeds at the flat head of the bay. Overlapping bare headlands lock the horizon shut so the open Aegean vanishes completely; it looks like a mountain lake.
 2. **Low glide across the flooded flats (pre-1933 basin).** No quay, no road along the water's edge, no curved white walls—only winter pools, reed beds, a sparse scatter of hillside houses, a handful of neoclassical villas built by Lerian families from Egypt, and the small Greek Orthodox chapel of *Panagia Limniotissa*, Our Lady of the Lake, standing near the water's edge.
-3. **Young eucalyptus planted across the marsh (`story-gum`).** Low-angle Malick tilt up pale young trunks and papery leaves shivering against low morning sun—the thirsty trees Italy brought to Leros to drink the waterlogged ground dry.
+3. **Eucalyptus planted across the marsh (`story-gum`).** Low-angle Malick tilt up pale trunks and papery leaves shivering against low morning sun—the thirsty trees Italy brought to Leros to drink the waterlogged ground dry.
 4. **Lepida seaplane base across the southern shore (`lepida-plan` / `story-lepida`, 1923–30).** A sudden widening of scale: from the reeds, the camera rises across glassy water to the three cavernous steel hangars and concrete slipways Italy began at Lepida in 1923 after taking Leros in 1912 and confirming rule at Lausanne. A Dornier Wal flying boat banks low over the bay, its twin wake slicing the mirror-flat basin.
 5. **Gonià naval waterfront (western shore, 1925–30).** Behind a stone perimeter wall, the Italian navy's sixty-one-metre Renaissance-styled *Caserma Marinai* (1929–30) and the pale, flat-roofed *Casa Rossa* headquarters stand watch over the western arm. Between the airmen on the south shore and the sailors on the west lies the drained flat basin—empty, staked out, waiting.
 6. **White ink on dark ground (`plan-1934`).** One brief, crisp cut to Governor Mario Lago's town plan of 20 January 1934—fewer streets, generous curving avenues built to carry the sea breeze inland—before the line of the sea wall cuts straight into a real wave striking newly laid pale stone.
 
 ### What We Hear
 - Wind combing through dry reeds and slapping shallow standing water; a distant gull.
-- Papery rustle of young eucalyptus leaves in a freshening breeze.
+- Papery rustle of eucalyptus leaves in a freshening breeze.
 - The deep, swelling beat of flying-boat propellers echoing off the enclosed hills, followed by hull spray planing cleanly across calm water.
 - The first real sea wave breaking against new masonry along the quay.
 

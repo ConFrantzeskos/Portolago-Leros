@@ -132,7 +132,7 @@ Stand on the waterfront at Lakki on a still evening and it takes a moment to wor
 
 Before Italy drew a single street across it, the flat ground at the head of the bay was mostly marsh. In winter, rainwater pooled across the low basin and lingered there for months. No road ran along the water’s edge. Only a thin scatter of houses clung to the drier margins, beside a handful of fine neoclassical villas raised by Lerian families who had made their fortunes in Egypt. Near the shore stood a modest Greek Orthodox church, Panagia Limniotissa, Our Lady of the Lake, its name recalling the winter water that pooled around its walls.
 
-[[two story-reeds story-gum | The coastal marsh at the head of Lakki Bay before drainage and street-building began | Young eucalyptus trees, imported by the Italians to drink up the waterlogged ground]]
+[[two story-reeds story-gum | The coastal marsh at the head of Lakki Bay before drainage and street-building began | Eucalyptus trees, imported by the Italians to drink up the waterlogged ground]]
 
 [[side officers-1912 | Italian officers on the waterfront at Leros, dated to 1912 by Leros Military History]]
 
@@ -390,7 +390,7 @@ Early the next morning, the Italian flag was still flying over one of the naval 
 
 The German garrison held Leros until the surrender in May 1945. A British military administration governed the island for nearly two years after that, handing the Dodecanese to Greece at the end of March 1947. On 7 March 1948 the islands formally celebrated union with Greece, and a royal decree of 16 September 1948 entered the harbour town in Greek law under its older name, Lakki. Portolago had been the name of an Italian governor; Lakki was what the islanders had called the marshy bay long before Italian surveyors first staked out the shore.
 
-Around the wide avenues and young eucalyptus trees, the war left a battered modern town. The Catholic church of San Francesco, hit in 1940 and bombed again in 1943, stood roofless. In 1950 a local committee set about repairing it, gathering in dark coats and cassocks outside the jagged breach in the stone wall and beneath timber scaffolding inside the nave. By the next year the roof was back on. Built in bare island ashlar for Italian sailors, San Francesco reopened as the Orthodox church of St Nicholas, keeping its clean rationalist shell while quietly changing tongue.
+Around the wide avenues and eucalyptus trees, the war left a battered modern town. The Catholic church of San Francesco, hit in 1940 and bombed again in 1943, stood roofless. In 1950 a local committee set about repairing it, gathering in dark coats and cassocks outside the jagged breach in the stone wall and beneath timber scaffolding inside the nave. By the next year the roof was back on. Built in bare island ashlar for Italian sailors, San Francesco reopened as the Orthodox church of St Nicholas, keeping its clean rationalist shell while quietly changing tongue.
 
 [[two church-bombed church-inside | The bombed stone flank of San Francesco in 1950, with clergy, the rebuilding committee and builders outside the breach before it reopened as the Orthodox church of St Nicholas | Inside the roofless nave in 1950, with timber scaffolding raised against the shattered wall]]
 
