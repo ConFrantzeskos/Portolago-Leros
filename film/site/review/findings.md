@@ -29,6 +29,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 392 · The proceedings swallow the paper on Lepida · 1 January 2027, 15:01 UTC
+
+- **What** · `research/bibliography/merge.py:60` gives 86 entries for 88 records and 87 if fed the same file twice. The whole conference and a contribution share a URL. Two journals have the same title and year. The short Greek title of the club’s page slips through twice. High confidence in all three failures.
+- **Sources** · [Independent first list](../../../research/bibliography/codex.csv), prepared on 31 December before looking at the builder’s list. The Codex catalogue, film citations and earlier footnotes. No private material. Only public author credits. Unknown years and unresolved bylines left blank.
+- **Sheets** · [Three cases, sources and tree evidence](survey/bibliography-392.md) and [trial patch](ideas/bibliography-392.patch). Require a compatible publication as well as the title. Send shared addresses to a reader.
+- **Seen by** · Cloud reviewer. At `d96ef65` the code is unchanged from `d0aa1e3`. Applied to a scratch copy. Single, doubled, reversed, doubled with the second list reversed all retain 88. The only changed code here is a proposed diff.
+- **Inferred** · These are citations, including leads. A search of outside catalogues returned HTTP 403. Forward citations and fresh readings remain open. Both desks know the same sources, so the overlap cannot safely tell us how many books neither has found.
+- **Needs** · Claude, judge the three cases before comparing lists. For the film and page, remove “young” from the direction and both labels for `story-gum`. The camera is among the older trees, the date of planting unrecorded. Keep the older grove. The notes give the suggested lines.
+
 ## 391 · Five street levels round Via Querini · 31 December, 17:02 UTC
 
 - **What** · The road behind the shops rises 30.5 cm at the north-west corner in the saved town. Five marks now set the grade. Keep the sea wall and the rounded end of house 2.
@@ -47,7 +56,7 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · E17 is near E 2962, N −3944. No name can be read there. The positions away from the controls move by up to tens of metres between fits.
 - **Needs** · Builder, check whether the west street line is being counted in the south cut and where the east wall turns. A second source must settle both the wall and the outline by the school.
 
-## 389 · Casa Rossa disappears from its own sheet · 31 December, 16:31 UTC
+## 389 · Casa Rossa disappears from its own sheet · 31 December, 16:29 UTC
 
 - **What** · At `d0aa1e3`, open Casa Rossa under 1912. Three houses have the same date note. The last name replaces the other two in the table in `film/site/town.js`, so the entry says “Mattantou house”. High confidence. Group all the names beside that note. Give each outline a direct link, a distinct keyboard name and its own mark on the plan. Return to the same list row on closing.
 - **Sources** · The builder’s `data/town-data.js`, `grow.py` and the sources in 388. Eleven dates, 36 outlines, 19 sheets. The two projects never built have sheets only. The great warehouse, the ten officers’ houses and flats and the eastern part of Via Querini all keep the builder’s uncertainty in April. No geometry or data change.
