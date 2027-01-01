@@ -18,6 +18,14 @@ class Planted(unittest.TestCase):
     def test_the_record_as_it_stands_has_no_fault(self):
         self.assertEqual(record.faults(self.whole), [])
 
+    def test_surviving_roof_does_not_prove_a_building_in_1938(self):
+        for key in ("plot-118", "plot-145", "plot-40a", "plot-north", "plot-west", "regina-low", "regina-long"):
+            claims = [c for c in self.whole.claims if c["about"] == key]
+            self.assertTrue(any(c["period"] == "2024" and c["asks"] == "where" for c in claims))
+            self.assertTrue(any(c["period"] == "2015" and c["unit"] == "storeys" for c in claims))
+            early = [c for c in claims if c["period"] == "1938"]
+            self.assertEqual([(c["asks"], c["basis"]) for c in early], [("was it there", "inferred")])
+
     def test_a_claim_without_a_source_is_refused(self):
         r = self.fresh()
         r.claim("market", "where", [0, 0])

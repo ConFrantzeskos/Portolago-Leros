@@ -115,6 +115,19 @@ def places(rec):
     for key, p in toml("places").items():
         rec.thing(key, p["name"], "building", 4, p["state"])
         about = dict(grade=p.get("grade", ""), period="1938", kept_in="canon/places.toml")
+        # A surviving roof and a coloured parcel do not date a wall.
+        if "in_1938" in p:
+            rec.claim(key, "was it there", p["in_1938"], p["sources"], basis="inferred", **about)
+            rec.claim(key, "how high", p["storeys_2015"], ["O0754 map A2, p. 95"], unit="storeys",
+                      period="2015", part="survey", limits="For the property as surveyed, not an elevation in metres.", kept_in=about["kept_in"])
+            about["period"] = p["roof_period"]
+            if p["state"] == "proposed":
+                rec.claim(key, "where", p["roof_grid"], p["sources"], unit="m east, m north",
+                          part="roof", basis="inferred", limits="Apparent roof centres only. No position at street level.",
+                          out_by=p["roof_out_by"], **about)
+                continue
+            rec.claim(key, "how high", p["high"], ["O0616 hill view"], part="roof", basis="inferred",
+                      period="hill panorama, undated", unit="m above local grade", out_by=p["high_out_by"], kept_in=about["kept_in"])
         if p["state"] == "never built":
             if p["sources"] == ["None for the place"]:
                 # Dossier 02 carries the separate evidence for unbuilt designs.
@@ -123,7 +136,7 @@ def places(rec):
                 rec.claim(key, "was it there", "never built", p["sources"], **about)
             continue
         seen = sorted({roots.get(k, "") for k in p.get("measured", {})} - {""})
-        rec.claim(key, "where", [*p["grid"], p["turn"]], p["sources"], unit="m east, m north, degrees", out_by=p.get("allowed", ""), roots=seen, **about)
+        rec.claim(key, "where", [*p["grid"], p["turn"]], p["sources"], unit="m east, m north, degrees", out_by=p.get("allowed", ""), roots=seen, basis="inferred" if "roof_period" in p else "source", **about)
         said = p.get("level_from", "")
         rec.claim(key, "how high", p["level"], [said], unit="m above the sea", out_by=p.get("level_may_be_out", ""), basis="inferred" if said.startswith("Inferred") or "Not measured" in said else "source", **about)
         if p.get("not_known"):
