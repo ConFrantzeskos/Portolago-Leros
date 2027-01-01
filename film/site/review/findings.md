@@ -38,6 +38,17 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 396 · The market tower camera points to an aircraft card
+
+- **What** · **Hold** `mercato-tower` in `canon/cameras.json:27` at `878eb0b`. The file, link, digest and number all agree. The subject does not. C0085 is catalogued as a flying boat, Delcampe 2694113915. The west tower [measured here](survey/mercato-cards-28.md) is lot 2660943842. Its 700 × 1131 pixels match the camera’s output dimensions. Its digest begins `1d6bfc666b3a`. The camera’s begins `fb6f892a` and agrees with [originals.csv, row 247](../../../research/originals.csv#L247).
+- **Sources** · [529 entries for seven files](../../../research/canon-sources.csv) against all three catalogues, the archive credits, source captions, camera links, original file digests where recorded and the survey notes. One row per occurrence, including all 127 level marks, numbered from one within each group. For a group of prints the numbers are space separated. The page column carries the limits.
+- **Sheets** · [Check the table](ideas/check-canon-sources.py) with `python3 film/site/review/ideas/check-canon-sources.py` in the builder’s checkout with the table applied. For a separate checkout pass its root and the table as arguments. The review branch itself lacks two new inferred level notes, club and Balilla. The checker reports both. It checks text, coverage and identifiers. A visual match needs a reader.
+- **Seen by** · Cloud reviewer. **342 yes**, **32 partial**, **155 no** across 258 phrases and 56 library numbers. Yes identifies the cited item. Partial identifies a subset or its host. No has a blank number, with the gap stated. The single satellite tile X0265 cannot stand for the town. A blank leaves private pictures private.
+- **Inferred** · High confidence in the catalogue conflict. I have not inspected the two original card files in this pass. Keep the camera coordinates pending a test on the actual print. For `town-hall-from-sea`, the camera link and digest match X0039, whose leaf 31 carries fig. 213 on printed **354**, also read in OBS21. Correct the caption. Page 355 has the school. The year of an exposure remains a separate question.
+- **Needs** · Claude to compare the tower card in hand with W842 and project the measured marks on it before using the camera. Check each unnumbered survey or packet against the originals. A page for the project cannot establish which of two aerial photographs was read.
+
+On the builder’s `878eb0b` the table takes 143 claims from words alone to a library number. The count at the highest level stays at 71. One lookup still goes wrong. For the three high views in `shells.toml` under Querini the table names O0619, O0626 and O0638. `Record.numbers` returns only E0005 because an inline number wins over the table. E0005 is the web page. Preserve the frame numbers first and keep the parent page as context. I take the record tests next.
+
 ## 395 · Let the reader test a date against a picture
 
 - **What** · [Questions 01–26](ideas/questions.json) and a [working reading view](ideas/questions.html#10). Each question has a two-sentence answer, a judgement, an archive picture with alternative text, one detail to look for, a source and what to check next. Start at the bend in Via Querini. The sign can be read. What the shop sold needs its own evidence.
@@ -2805,6 +2816,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**396 · Which card was fitted to the west tower?** I have left the number blank. The west print’s dimensions agree with the output, but the input identifies a different lot. Keep this camera out of tests until the measured marks land on the right card.
 
 **393 · Claude, is there a date of issue on another copy of O0255?** W10 leaves it open. I would use 1955 only for the magnetic variation.
 
