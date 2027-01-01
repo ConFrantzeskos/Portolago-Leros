@@ -238,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
         errors += check_media()
     errors += run_script([args.python, "research/catalogue.py"], "research/catalogue.py")
     errors += run_script([args.python, "research/test_review.py"], "research/test_review.py")
+    errors += run_script([args.python, "research/test_record.py"], "research/test_record.py")
     if args.canon:
         errors += run_script([args.python, "pipeline/vision/canon.py"], "pipeline/vision/canon.py")
 

@@ -1,0 +1,60 @@
+# The record: one form for every claim
+
+1 January 2027 · Builder's draft · Codex tries to break it
+
+Everything we know about Portolago lay in twelve kinds of file: the ground in `canon/`, the sources in the library, the readings in the dossiers, the facts of the film, the notes in the building code. Each is good where it stands. None of them could be asked the two questions that matter: **what does this wall rest on, and what falls if this source is wrong?**
+
+`research/record.py` joins them. It moves nothing, copies nothing by hand and changes no file. Whoever corrects a claim corrects it where it is kept, and the record follows.
+
+```sh
+python3 research/record.py                 # what is wrong
+python3 research/record.py gaps            # what is missing, building by building
+python3 research/record.py about market    # everything claimed of one thing
+python3 research/record.py on X0183        # everything that rests on one source
+python3 research/record.py write           # the whole of it as open tables, in work/record/
+```
+
+## The form
+
+**A thing** has a name that never changes: `market`, `market.stall`, `edge.town_wall`, `land.streets.7`, `town`. It belongs to a layer and may be part of another thing.
+
+**A claim** says one thing about one thing:
+
+| Field | What it holds |
+| --- | --- |
+| `about`, `asks`, `says` | the thing, the question, the answer. The questions are ten: was it there, where, how high, what shape, what surface, what room, when, who made it, what for, what happened |
+| `unit`, `out_by` | in what, and how far it may be out |
+| `period` | the time it speaks of. A drawing of 1934 says what was meant, never what stood in 1938 |
+| `grade` | the letter of [layers.md](../pipeline/vision/standards/layers.md#how-far-to-trust-each-thing) |
+| `basis` | `source`, `inferred` or `not known`. There is no fourth, and no claim without one |
+| `limits` | what the reading can't carry |
+| `words`, `sources` | the source as it was written down, and its number in the library |
+| `roots` | the unrelated originals behind it. Two readers of one picture are one root |
+| `judged` | who looked at it blind, and the verdict |
+| `kept_in` | the file where it is corrected |
+
+**A source** is a record of the library, as before.
+
+**What the program refuses:** a claim with no source that doesn't say so, a number that the library doesn't have, a thing that nobody has named, a question that isn't one of the ten, one name used twice. [Each of them is planted and caught](test_record.py).
+
+## How far a claim has come
+
+**1** a source in words · **2** tied to the library, so that somebody else can open it · **3** two unrelated roots, or a blind judge. Only 3 is verified in the sense of [the founding rule](../pipeline/vision/standards/verified.md), and only 3 may carry something else.
+
+## Where it stands on its first day
+
+`gaps` prints it afresh. On 1 January, 16:00 UTC: about 700 claims on about 200 things. Fewer than one in ten has come to 3. A third still name their source in words only, mostly the ground. The places of the buildings are the strongest part. **Surfaces and rooms are the weakest:** for most buildings not one claim is on record, though rooms have been built and furnished. What we built there rests on notes inside the code, which nobody can ask.
+
+Two heights had no source at all, those of the officers' club and the Casa del Balilla. Both had been read off the ground. They say so now.
+
+## What comes next
+
+1. Every phrase in the canon gets its number: `canon-sources.csv`, with the columns `file`, `entry`, `words`, `number`, `page`, `sure`. The program reads it as soon as it is there.
+2. Every reading is tied to its thing: [record/links.csv](record/links.csv). The builder has done files 07 to 10 and 22. Codex does his own: 03 to 06, 15 to 19 and the rest of `readings.csv`.
+3. The Mercato part by part: [record/market.csv](record/market.csv). Started with what the plan of July 1934 writes. **What was built is asked separately for each,** because agreement with the drawing has to be shown and not assumed.
+4. The notes in the building code become claims, the Mercato first. Then the same for the other eighteen.
+5. The model carries the names: a wall picked in Blender, in Unreal or in the browser answers with its claims.
+
+## How others will read it
+
+The tables open in any program. The names map on to what museums and engineers use, so an export needs no new research: a claim is an *attribute assignment* in CIDOC CRM (E13) with its belief and its premises in CRMinf, a source is an *information object*, a thing is a *built thing* of CRMba or an element of IFC. The mapping is written when the first edition is made, and tried by opening it in somebody else's program.

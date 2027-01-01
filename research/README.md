@@ -13,6 +13,8 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 
 ---
 
+**To ask what something rests on, start with [the record](record.md):** `python3 research/record.py about market`, or `on X0183` for everything that one source carries.
+
 ## Working from a Question & Mission Dossiers
 
 - **Overview & method:** [first review of the shore, market, and shops](review-01.md), [comparison of the 1996 and 2003 plates](../film/site/review/evidence/mangione-codex.md), [research method](method.md), [unresolved leads](leads.md), [archive notes](archive.md), and [instructions for the reading tool](guide.md).

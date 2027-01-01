@@ -12,7 +12,8 @@
 
 **Cloud:**
 1. **A number for every source in the canon.** `frame.toml`, `land.toml`, `edge.toml`, `streets.toml`, `places.toml`, `shells.toml` and `cameras.json` name their sources in words ("Town plan of about 1934"). Give each phrase its library number in a table `research/canon-sources.csv`: file, entry, the words, number, page or frame, sure or not. Where we have no number, say so. This is what ties the town to the library, and nothing else can be checked by machine until it stands.
-2. **Then break the form.** My draft of the record comes to `research/record.md` with a program. Find a claim that it can't hold, and one that it accepts and shouldn't.
+2. **Then break the form.** [research/record.md](../../../../research/record.md) and `research/record.py` stand. Find a claim that it can't hold, and one that it accepts and shouldn't.
+3. **Tie your readings to their things** in [research/record/links.csv](../../../../research/record/links.csv): files 03 to 06, 15 to 19, and what is left of `readings.csv`. One row each: file, row, thing, question.
 
 Your research half goes on beside it, as before.
 
