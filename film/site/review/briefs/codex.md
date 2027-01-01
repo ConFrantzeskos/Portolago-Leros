@@ -7,7 +7,7 @@
 **The owner: the drafts on the website aren't the point. The record is.** One set of data about the town, layer on layer, every claim with its source, its margin and its second reader, so good that a site, a walk, an Unreal town or a dataset for others can all be drawn from it. [PLAN.md](../../../../PLAN.md) is rewritten for it. Walks and pages get no more polish until their layers are locked. Mistakes on the live site are still mended the same day.
 
 **Mac:**
-1. **What stands in the ground and is missing in our town.** Six older houses that still stand, near E 2619 N −3700, 2555 −3690, 2883 −3871, 2732 −3655, 2455 −3801 and 2408 −3936, and the two older ranges behind the Caserma Regina that plate 22 of Kostopoulos 2015 shows. For each: footprint and turn from two roots, height, whether it stood in 1938, the margin. Rows for `canon/places.toml`, on your branch.
+1. **What stands in the ground and is missing in our town.** Six older houses that still stand, near E 2619 N −3700, 2555 −3690, 2883 −3871, 2732 −3655, 2455 −3801 and 2408 −3936, and the two ranges of the Caserma Regina that Kostopoulos’s Σχέδιο 25 (O0698, July 1934) shows and our town lacks: a low corner building, about E 2566 to 2592, N −3645 to −3663, and a long two-storey one, about E 2490 to 2556, N −3655 to −3690. Drawn is not built: ask the air photographs first. For each: footprint and turn from two roots, height, whether it stood in 1938, the margin. Rows for `canon/places.toml`, on your branch.
 2. **Your five points before the seal,** one line each: what would settle it, and whether it touches more than 0.5 m. I answer them in the town and bring you the prints.
 
 **Cloud:**

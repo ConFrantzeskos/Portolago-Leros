@@ -189,7 +189,10 @@ def dossiers(rec):
 def parts(rec):
     """Parts of a building, one file each: record/market.csv and so on."""
     for path in sorted((HERE / "record").glob("*.csv")):
-        for r in rows(path) if path.stem != "links" else []:
+        for n, r in enumerate(rows(path) if path.stem != "links" else []):
+            if "about" in r:                                                 # claims about whole buildings, several to a file
+                rec.claim(r["about"], r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"r{n + 1}")
+                continue
             key = f"{path.stem}.{r['part']}"
             if key not in rec.things:
                 rec.thing(key, r["name"], "part", int(r["layer"]), r["state"] or "built", path.stem)
@@ -239,12 +242,15 @@ def standing(c):
 
 def gaps(rec):
     real = [k for k, t in rec.things.items() if t["kind"] == "building" and t["state"]]
-    print("3 = two unrelated roots or a blind judge, 2 = tied to a number of the library, 1 = source in words only, . = nothing\n")
+    print("3 = two unrelated roots or a blind judge, 2 = tied to a number of the library, 1 = source in words only, i = some of it is inferred, ? = some of it is said to be not known, . = nothing\n")
     print(f"{'':15}" + "".join(f"{a:>13}" for a in ASKS))
     for k in real:
         group = rec.things[k]["part_of"]
         best = {a: max([standing(c) for c in rec.claims if c["asks"] == a and (c["about"] == k or c["about"].startswith(k + ".") or a not in ("where", "how high", "what shape") and c["about"] == group)], default=0) for a in ASKS}
-        print(f"{k:15}" + "".join(f"{best[a] or '.':>13}" for a in ASKS))
+        ours = {c["asks"] for c in rec.claims if c["basis"] == "inferred" and (c["about"] == k or c["about"].startswith(k + ".") or c["about"] == group)}
+        said = {c["asks"] for c in rec.claims if c["basis"] == "not known" and (c["about"] == k or c["about"].startswith(k + ".") or c["about"] == group)}
+        mark = lambda a: (str(best[a]) if best[a] else "") + ("i" if a in ours else "") + ("?" if a in said else "") or "."
+        print(f"{k:15}" + "".join(f"{mark(a):>13}" for a in ASKS))
     print()
     summary(rec)
 
