@@ -622,6 +622,7 @@ grid = [2477.9, -4034.8]
 turn = 129.0
 allowed = 4.0
 level = 1.2
+level_from = "Inferred. No sheet of the house writes a height. The natural ground of land.toml reads 1.16 here"
 sources = ["Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone", "Town plan of 16 September 1933, read by Antigravity"]
 note = "Destroyed in 1943. The house stands behind the round landing with its stair towards it, front 14 to 17.5 m, depth 13 to 15. The low wing with five arches is on the elevation and on neither plan, so it came after 1935 or never"
 not_known = "Its place to better than 4 m. The house was destroyed in 1943, and only two plans show it, one of 1933 and one of a few years later, 4 to 6 m apart"
@@ -652,6 +653,7 @@ grid = [2877.66, -3906.12]
 turn = -102.8
 allowed = 1.2
 level = 1.5
+level_from = "Inferred. The natural ground of land.toml reads 1.35 here. Codex reckoned the ground between 0.05 below this zero and 0.16 above it (survey/balilla-ground-29.csv)"
 sources = ["Air photograph of 1940", "Town plan of about 1934, where it is named", "Bernabiti's perspective, Martinoli and Perotti p. 232"]
 note = "Stood until after 1947. Placed by the foot of its east front in the photograph of 1940; that front is 11.0 m wide to the corner and 22.1 m with the porch"
 points = { middle = [7.74, 5.47], "south-east foot" = [20.36, 13.0], "foot of the inner corner" = [9.12, 13.3] }
