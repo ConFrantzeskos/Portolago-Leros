@@ -701,3 +701,8 @@ date,desk,question,collection,words used,looked through,kept
 2027-01-01,Codex,Q11,MY01-08 / Shared catalogues and indexed dossiers,Lakki Bay aerial,"1 index results returned, 1 catalogue results, 1 dossier excerpts",Use the shared 1940 camera for the centre only.
 2027-01-01,Codex,Q09,MH01-09 / University of Thessaly catalogue,11615/46547,Both files attached to the catalogue entry,O0754 matched by SHA-256. X0287 is its 48-slide companion. HTTP server only on this check.
 2027-01-01,Codex,Q09,MH01-10 / World Imagery and local survey library,Lakki centre and the two ranges,"12 z18 tiles, the 2021 comparison, the Microsoft tile and the KAAF drone photographs",One tile matches X0265. Roof picks and limitations in older-01.md.
+2027-01-01,builder,Q11,FIO / web,Fiorillo fotografo Portolago Lero Egeo anni Trenta cartolina,19 hits,"O0758 through Wikipedia, Luigi Fiorillo"
+2027-01-01,builder,Q11,FIO / web,"""Foto Fiorillo"" Lero OR Leros OR Portolago",18 hits,nothing new; no print credited
+2027-01-01,builder,Q11,FIO / web,Φιορίλλο φωτογράφος Λέρος Λακκί,9 hits,nothing new
+2027-01-01,builder,Q11,FIO / web,"""Ed. Fiorillo"" OR ""F. Fiorillo"" Isola di Lero Garioni Piacenza",19 hits,nothing
+2027-01-01,builder,Q11,FIO / web,Federico Fiorillo photographer Rhodes Leros son of Luigi,"9 hits, extended search","Silingardi, museidigenova.it: hosts closed to us"

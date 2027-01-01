@@ -35,6 +35,12 @@ W0145 shows a collection watermark over the lower street beneath the bicycle. Us
 
 A straight fit gives gallery x = 4.249 × book x − 159.2, largest miss 10.2 gallery pixels. Book image edges 41 and 395 map to 15 and 1519 against usable gallery limits about 68 and 1431. Dropping each landmark in turn gives 13–18 and 1517–1520. Even allowing 20 px for reading and print distortion, the book goes farther on both sides. Check the extra stretch of rail after the round pier. This compares horizontal extent only. It gives no grounds for stretching the camera or dating the photograph. Search PH05-E118.
 
+## A photographer of the town itself · 1 January 2027
+
+**Federico Fiorillo had his studio in Portolago.** His house is the round north-east corner of the shop streets, and the architects drew it with a darkroom, a waiting room and a studio with north light (O0704). O0758, a collector's library, gives him a shop in Rhodes and a branch on Leros until 1947. The two don't know each other. The firm signed *Fiorillo & Figlio, Rodi, Egeo* or *F. Fiorillo, Rodi Egeo*. His son-in-law Caruana carried on the business in Rhodes.
+
+It makes nothing his by itself. Cards C0027 (no. 159) and C0043 (no. 402) carry his name as publisher. For every other print of the town: turn it over and look for *Fiorillo*, Agfa paper, or the same lettering. His negatives went with him to Bari or stayed behind. Nobody we have read says which.
+
 ## Next originals to seek
 
 [Four targeted searches](../wanted.md#photographic-prints-and-card-backs--29-december) for the uncropped prints, backs, mounts and accession sheets. No negative location established. The [search log](../searches.csv) records PH05-01 to PH05-13, including the unsuccessful serial and photographer searches. For the observations see [OBS72–84](../readings.csv) and [REV31–33](../assessments.csv).
