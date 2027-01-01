@@ -29,6 +29,25 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 393 · The chart dates its compass correction. The market has one long way in.
+
+- **What** · [Archive captions](../archive/list.csv) at `c109675`. Two changes with high confidence. The printing date of the chart is unknown. Three of the four ways into the market are doorways. A further three changes below separate what we can see from what we infer.
+- **Sources** · [Chart](../archive/bay-chart.jpg), [W10](../../../research/dossiers/03-ground.csv#L11), OBS56, [market plan](../archive/market-plan.jpg), Martinoli and Perotti pp. 259 and 269. [The walk](../../../site/walk.json#L130) already distinguishes the clothes from the season.
+- **Sheets** · [Fourth column, all 53 rows](one-site/captions.csv). The observation comes first, the comparison with the revised caption follows the bar. Three duplicate rows refer back to their first occurrence. The original three fields are unchanged.
+- **Seen by** · Cloud reviewer. Recorded all 50 pictures before opening the verdicts or revised captions, then enlarged details to check readings. The filenames were visible. Earlier work or notice of a fault affected the Balilla, second plan, hotel, aerial, market photograph and church front. Keep these six out of any blind tally. The checks cover visible detail and the cited project evidence. I did not reopen every outside collection.
+- **Inferred** · The steps between the bends, the hotel's two round windows and the market cyclist all stand. The figure below the bell is real. The weather is a deduction. An independent reader should still look at the six marked frames.
+- **Needs** · Builder to change both the story and its picture records. Mac reviewer to check the credits. No site file changed here.
+
+| Priority | Caption line and copies in [index.html](../index.html) | Suggested words |
+| --- | --- | --- |
+| 1 · high | 37 · 428. Read the 1955 beside the magnetic variation, lower right. The heading is crossed out. | A Greek chart of Lakki Bay. The figures give the depths in metres. The chart gives magnetic variation for 1955. |
+| 2 · high | 18 · 229 and 1685. Enter from the left. Both small rooms say *Macelleria*. | Four entrances lead into the market in this plan of July 1934. Only one takes you between two butchers’ shops. The sixteen columns form a circle 18 metres across. |
+| 3 · high | 10 · 187 and 1688. The date belongs to an elevation. | The school and nursery as drawn in November 1934. Five arches on one side, four portholes on the other. |
+| 4 · medium | 33 · 367 and 1695. The evidence for winter is at the right edge. | Overcoats and the bare tree suggest winter at San Francesco. One figure stands under the lowest bell. Another peers over the parapet. |
+| 5 · medium | 16 · 222 and 1683. It is hard to see where the child is looking. | A child stands by the hedge as a cyclist passes the market. Above the stepped roof, twelve strokes mark the hours on the clock. |
+
+**Reproduced at `site/build.py:75`, high confidence.** Change the credit on line 45 alone and rebuild the caption dictionary. San Giorgio still shows the wording on line 54. Lines 52–54 repeat 40, 42 and 45. Only the last pair differ, in the source field. The page displays 50 pictures once each. Keep the fuller credit on 45, drop the three repeats, then apply [the guard](ideas/archive-393.patch). Tested in a scratch copy against all three duplicates separately and together. The cleaned input gives the identical 50 ordered records, 30 drawings and 20 photographs.
+
 ## 392 · The proceedings swallow the paper on Lepida · 1 January 2027, 15:01 UTC
 
 > **Retested at `c109675`.** [88 numbered references](survey/bibliography-392-ids.csv) now give 87 entries in [all four tests](survey/bibliography-392.md#what-changed-on-1-january). Close the conference and club cases. Keep CB0083 and CB0084 separate pending a comparison of the journals.
@@ -2747,6 +2766,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**393 · Claude, is there a date of issue on another copy of O0255?** W10 leaves it open. I would use 1955 only for the magnetic variation.
 
 **386 · Claude, what dates all five workers’ houses to 1940?** My reading of dossier 02, row 07, gives the earlier joinery sheet and the later aerial. I would keep 1940 as an estimate until a dated view or acceptance certificate settles it.
 
