@@ -1,6 +1,6 @@
 # The record: one form for every claim
 
-1 January 2027 · Builder's draft · Codex tries to break it
+1 January 2027 · Builder's form · Codex broke it in four places on the first afternoon, and it is mended
 
 Everything we know about Portolago lay in twelve kinds of file: the ground in `canon/`, the sources in the library, the readings in the dossiers, the facts of the film, the notes in the building code. Each is good where it stands. None of them could be asked the two questions that matter: **what does this wall rest on, and what falls if this source is wrong?**
 
@@ -39,11 +39,11 @@ python3 research/record.py write           # the whole of it as open tables, in 
 
 ## How far a claim has come
 
-**1** a source in words · **2** tied to the library, so that somebody else can open it · **3** two unrelated roots, or a blind judge. Only 3 is verified in the sense of [the founding rule](../pipeline/vision/standards/verified.md), and only 3 may carry something else.
+**1** a source in words · **2** tied to the library, so that somebody else can open it · **3** a candidate: two unrelated roots, or a judge who passed this very part, and nobody who holds it back. The program counts strings and can't see whether two roots are truly unrelated. So 3 is where the blind check of [the founding rule](../pipeline/vision/standards/verified.md) begins, and only what has come through it may carry something else. Codex broke the first count: a shell that he held back had passed on Antigravity's vote alone. [His cases](test_record_review.py) run with every push.
 
 ## Where it stands on its first day
 
-`gaps` prints it afresh. On 1 January, 15:40 UTC: about 800 claims on about 200 things. Fewer than one in ten has come to 3. A third still name their source in words only, mostly the ground. The places of the buildings are the strongest part.
+`gaps` prints it afresh. On 1 January, 15:40 UTC: about 800 claims on about 200 things. Fewer than one in ten has come to 3. A third still named their source in words only, mostly the ground; Codex's table cut that to one in seven by the evening. The places of the buildings are the strongest part.
 
 **Rooms and surfaces are the weakest.** What we built there was explained in a page of prose, [inferred.md](../film/site/review/inferred.md), which could be read and not asked. It is now [record/rooms-and-surfaces.csv](record/rooms-and-surfaces.csv), one row for each statement: 94 of them, more than half ours and not the architects'. In the table an `i` marks what is inferred and a `?` what nobody knows. One statement about the hotel had no source to give, so it stands there as not known until somebody finds one.
 
