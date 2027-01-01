@@ -625,6 +625,10 @@ main:not(.one-building) .masonry.short>figure:nth-of-type(n+13),.one-building .m
 .onfoot #stage{height:calc(100svh - 150px);min-height:440px;background:#9fb3b0}
 .onfoot #model-wait{bottom:72px;color:#fffaf0;background:var(--water)}
 .onfoot-bar{display:flex;align-items:center;gap:10px clamp(18px,3vw,52px);padding:14px var(--edge);min-height:72px;flex-wrap:wrap;font-size:17px}
+.doors{display:flex;flex-wrap:wrap;gap:4px 22px;padding:0 var(--edge) 26px;font-size:16px;align-items:baseline}.doors span{opacity:.72;margin-right:4px}
+.doors a{padding:8px 0;text-decoration:none}.doors a:hover{text-decoration:underline;text-underline-offset:5px}.doors a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.walk-door{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:.45em;padding:14px 22px;background:var(--red);color:#fffaf0;font-size:18px;text-decoration:none;max-width:calc(100% - 32px)}
+.walk-door[hidden]{display:none}.walk-door b{font-weight:600}.walk-door:hover{background:#202e2c}.walk-door kbd{font:600 14px var(--sans);border:1px solid #fffaf099;border-radius:4px;padding:2px 7px;margin-left:.5em}
 .onfoot-bar h1{font:400 clamp(24px,2vw,34px)/1.1 var(--serif);letter-spacing:-.02em}.onfoot-bar h1 a{text-decoration:none}
 .onfoot-bar .stops{display:flex;gap:6px 22px;flex-wrap:wrap;margin-right:auto}.onfoot-bar .stops button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:inherit;padding:8px 0}
 

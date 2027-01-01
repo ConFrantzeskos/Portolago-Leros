@@ -891,7 +891,7 @@ class Site:
         shutil.copy2(ROOT / "docs" / "inside-3d.js", self.out / "inside-3d.js")
         data = json.dumps({"walks": walks, "words": w}, ensure_ascii=False).replace("</", "<\\/")
         body = self.head("On foot · Portolago", w["about"], here="walk.html", cls="onfoot")
-        body += f"""<main id="content" class="sheet dark"><div id="stage" data-inside></div><p id="model-wait">{w["wait"]}</p><div class="onfoot-bar"><h1 lang="it"></h1><div class="stops"></div><a href="map.html#3d">{w["map"]}</a></div></main>
+        body += f"""<main id="content" class="sheet dark"><div id="stage" data-inside></div><p id="model-wait">{w["wait"]}</p><div class="onfoot-bar"><h1 lang="it"></h1><div class="stops"></div><a class="street" href="map.html#3d">{w["map"]}</a></div><nav class="doors" aria-label="{w["others"]}"><span>{w["others"]}</span></nav></main>
 <script type="application/json" id="walks">{data}</script>"""
         self.save("walk.html", body + self.foot(js=["inside.js"]))
         shutil.copy2(HERE / "inside.js", self.out / "inside.js")

@@ -3,6 +3,9 @@
   const { walks, words } = JSON.parse(document.getElementById('walks').textContent), stage = document.getElementById('stage'), wait = document.getElementById('model-wait');
   const bar = document.querySelector('.onfoot-bar'), key = location.hash.slice(1), it = walks.find(w => w.key === key) || walks[0], page = `buildings/${it.key}.html`;
   const h = bar.querySelector('h1'), a = document.createElement('a'); a.href = page; a.textContent = it.name; h.append(a);
+  bar.querySelector('.street').href = `map.html#walk-${it.key}`;
+  walks.forEach(w => { const d = document.createElement('a'); d.href = `#${w.key}`; d.lang = 'it'; d.textContent = w.name; d.title = w.en; if (w === it) d.setAttribute('aria-current', 'page'); document.querySelector('.doors').append(d); });
+  addEventListener('hashchange', () => { if (walks.some(w => w.key === location.hash.slice(1)) && location.hash.slice(1) !== it.key) location.reload(); });
   // The plan of the floor one is on, cut from the same model: where one stands, which way one looks, and the rooms to go to.
   const chart = document.createElement('div'); chart.className = 'chart'; let model = null, shown = -1;
   const svg = (tag, attrs, ...inside) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...inside); return e; };

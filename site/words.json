@@ -877,7 +877,8 @@
  "inside": {
   "about": "Walk through the buildings of Portolago, inside and out, in your browser.",
   "wait": "Opening the doors",
-  "map": "The whole town in 3D",
+  "map": "Out to the street",
+  "others": "Other doors",
   "label": "The building in three dimensions. W A S D or the arrow keys to move, the mouse to look.",
   "failed": "The building couldn’t be opened here. The pictures are on its page.",
   "leave": "Building page"
