@@ -35,14 +35,15 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   scene.add(lamp);
   const lit = new MeshLambertMaterial({vertexColors: true, side: DoubleSide, shadowSide: DoubleSide});
-  // A file that holds the light of both faces shows the one that is looked at. The inside of a wall, seen through a hair's breadth between two stones, shows the wall's outer face instead of black.
+  // A file that holds the light of both faces shows the one that is looked at.
+  // `centroid`: where an edge covers only part of a point of the picture, the light is read on the face itself, not beyond its edge.
   gltf.scene.traverse(o => { if (o.isMesh && o.geometry.attributes.color_2) lit.defines = {BOTH: 1}; });
   lit.onBeforeCompile = s => {
     s.uniforms.sunlight = {value: new Color(...strength)};
-    s.vertexShader = 'attribute vec4 color_1; varying vec3 vSoft, vAt;\n#ifdef BOTH\nattribute vec4 color_2; varying vec3 vBack;\n#endif\n' + s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvSoft = color_1.rgb * color_1.rgb * 4.0;\n#ifdef BOTH\nvBack = color_2.rgb * color_2.rgb * 4.0;\n#endif\nvAt = (modelMatrix * vec4(position, 1.0)).xyz;');
-    s.fragmentShader = 'varying vec3 vSoft, vAt; uniform vec3 sunlight;\n#ifdef BOTH\nvarying vec3 vBack;\n#endif\n' + GRAIN + s.fragmentShader
+    s.vertexShader = '#undef varying\n#define varying centroid out\nattribute vec4 color_1; varying vec3 vSoft, vAt;\n#ifdef BOTH\nattribute vec4 color_2; varying vec3 vBack;\n#endif\n' + s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvSoft = color_1.rgb * color_1.rgb * 4.0;\n#ifdef BOTH\nvBack = color_2.rgb * color_2.rgb * 4.0;\n#endif\nvAt = (modelMatrix * vec4(position, 1.0)).xyz;');
+    s.fragmentShader = '#undef varying\n#define varying centroid in\nvarying vec3 vSoft, vAt; uniform vec3 sunlight;\n#ifdef BOTH\nvarying vec3 vBack;\n#endif\n' + GRAIN + s.fragmentShader
       .replace('#include <color_fragment>', 'diffuseColor.rgb = vColor.rgb * vColor.rgb * grain(vAt, length(vViewPosition));')
-      .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal), soft = vSoft;\n#ifdef BOTH\nif (!gl_FrontFacing && (dot(vBack, vec3(0.3333)) > 0.006 || dot(vSoft, vec3(0.3333)) < 0.05)) { normal = -normal; soft = vBack; }\n#endif\nvec3 nonPerturbedNormal = normal;')
+      .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal), soft = vSoft;\n#ifdef BOTH\nif (!gl_FrontFacing) { normal = -normal; soft = vBack; }\n#endif\nvec3 nonPerturbedNormal = normal;')
       .replace('#include <opaque_fragment>', `float shade = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
         outgoingLight = diffuseColor.rgb * (soft + sunlight * shade * max(dot(normal, directionalLights[0].direction), 0.0));
         #include <opaque_fragment>`);

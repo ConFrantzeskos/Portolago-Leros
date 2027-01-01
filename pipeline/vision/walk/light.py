@@ -16,69 +16,15 @@ import numpy as np
 from numba import njit, prange
 from scipy.spatial import cKDTree
 
+from buried import lift
+from rays import grow, meets
+
 began = time.time()
 say = lambda *x: print(f"{time.time() - began:6.1f} s", *x, flush=True)
 raw = np.load(sys.argv[1]); at, tri, nor, paint, shine = (raw[k] for k in ("at", "tri", "nor", "paint", "shine"))
 at, nor, tri = at.astype(np.float64), nor.astype(np.float64), tri.astype(np.int64)
 spot, sides, soft, near = raw["spot"].astype(np.float64), raw["sides"].astype(np.float64), raw["soft"].astype(np.float64), float(raw["near"])
 OFF, FAR, MANY, LEAST = 0.015, 1.3, 96, float(sys.argv[3]) if len(sys.argv) > 3 else 0.06
-
-
-@njit(cache=True)
-def grow(lo, hi, mid):
-    """A tree of boxes over the triangles, four to a leaf."""
-    n = len(mid); order = np.arange(n); size = 2 * (n // 2 + 2) + 4 * 64
-    a, b = np.empty((size, 3)), np.empty((size, 3)); left, first, count = np.zeros(size, np.int64), np.zeros(size, np.int64), np.zeros(size, np.int64)
-    first[0], count[0] = 0, n; used = 1; heap = [0]
-    while len(heap):
-        k = heap.pop(); f, c = first[k], count[k]; own = order[f:f + c]
-        for j in range(3):
-            a[k, j], b[k, j] = 1e18, -1e18
-        for i in own:
-            for j in range(3):
-                a[k, j] = min(a[k, j], lo[i, j]); b[k, j] = max(b[k, j], hi[i, j])
-        if c <= 4: continue
-        axis, best = 0, -1.0
-        for j in range(3):
-            p, q = 1e18, -1e18
-            for i in own:
-                p, q = min(p, mid[i, j]), max(q, mid[i, j])
-            if q - p > best: axis, best = j, q - p
-        val = mid[own, axis]; m = c // 2; order[f:f + c] = own[np.argpartition(val, m)] if c > 32 else own[np.argsort(val)]
-        left[k] = used; first[used], count[used] = f, m; first[used + 1], count[used + 1] = f + m, c - m; count[k] = 0
-        heap.append(used); heap.append(used + 1); used += 2
-    return a[:used], b[:used], left[:used], first[:used], count[:used], order
-
-
-@njit(cache=True)
-def meets(o, d, A, U, V, box, t0, t1, nearest):
-    """How far along o + t d the first triangle stands between t0 and t1, or 2. With `nearest` false, any one will do."""
-    a, b, left, first, count, order = box; heap = np.empty(96, np.int64); heap[0] = 0; top = 1; found = 2.0; lim = t1
-    while top:
-        top -= 1; k = heap[top]; p, q = t0, lim; miss = False
-        for j in range(3):
-            if abs(d[j]) < 1e-12:
-                if o[j] < a[k, j] or o[j] > b[k, j]: miss = True; break
-            else:
-                u, v = (a[k, j] - o[j]) / d[j], (b[k, j] - o[j]) / d[j]
-                if u > v: u, v = v, u
-                p, q = max(p, u), min(q, v)
-                if p > q: miss = True; break
-        if miss: continue
-        if count[k] == 0: heap[top] = left[k]; heap[top + 1] = left[k] + 1; top += 2; continue
-        for i in order[first[k]:first[k] + count[k]]:
-            hx, hy, hz = d[1] * V[i, 2] - d[2] * V[i, 1], d[2] * V[i, 0] - d[0] * V[i, 2], d[0] * V[i, 1] - d[1] * V[i, 0]
-            det = U[i, 0] * hx + U[i, 1] * hy + U[i, 2] * hz
-            if abs(det) < 1e-12: continue
-            sx, sy, sz = o[0] - A[i, 0], o[1] - A[i, 1], o[2] - A[i, 2]; u = (sx * hx + sy * hy + sz * hz) / det
-            if u < 0 or u > 1: continue
-            qx, qy, qz = sy * U[i, 2] - sz * U[i, 1], sz * U[i, 0] - sx * U[i, 2], sx * U[i, 1] - sy * U[i, 0]; v = (d[0] * qx + d[1] * qy + d[2] * qz) / det
-            if v < 0 or u + v > 1: continue
-            t = (V[i, 0] * qx + V[i, 1] * qy + V[i, 2] * qz) / det
-            if t0 < t < lim:
-                if not nearest: return t
-                found = lim = t
-    return found
 
 
 @njit(parallel=True, cache=True)
@@ -261,6 +207,7 @@ for f, a in ((c, hits), (c2, hits2)):
         about = np.bincount(t.ravel(), rest.ravel(), len(f)) / np.maximum(2 * np.bincount(t.ravel(), minlength=len(f)), 1); low = have & (lum < 0.5 * about)
         f[low] *= (0.5 * about[low] / np.maximum(lum[low], 1e-6))[:, None]
 say("evened"); own, had = c[~hits2], ~hits2; c[~hits] = c2[~hits]; c2[had] = own
+c, c2, many = lift(at, nor, tri, c, c2, A, U, V, box); say("buried corners lit", many)
 seen = (hits | hits2)[tri].any(1); del f, g, a, t, own, had, A, U, V, box, tree, spot, sides, soft, place, home, hits, hits2       # a street of shops fills the memory here
 say(len(tri), "triangles;", int((~seen).sum()), "lie buried and are left out")
 used, tri = np.unique(tri[seen], return_inverse=True); at, nor, c, c2, paint, n = at[used], nor[used], c[used], c2[used], paint[used], len(used); tri = tri.reshape(-1)
