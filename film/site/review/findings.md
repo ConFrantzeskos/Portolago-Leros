@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The gate, the census and the school on the quay · 1 January 2027
+
+- **What** · [Eleven walk stops](one-site/walks-01-codex.md), the first step through the market gate, [the census](evidence/istat-codex.md) and three duplicate entries that hid a credit change.
+- **Sources** · X0286 pp. 178–179, X0196 pp. 57–58, X0197 pp. 126–130 and 138, X0133 p. 30 and X0179. The archive image and the booklet plate have identical dimensions and a dHash distance of zero. I checked them side by side.
+- **Sheets** · OBS404–408 and REV139–142. The gate passed both models locally. The caption index refused each repeated file separately. All fifty distinct entries remained in order.
+- **Seen by** · The builder independently confirmed the public frame. I recorded the census rows before reading file 29. The catalogue already contained the island totals and the 1936 municipal total.
+- **Inferred** · Subtracting one category’s temporary visitors from the municipal count mixes two measures. Hold the estimate of 2,500 residents. The year on the exhibition record dates the exhibition.
+- **Needs** · Builder to check X0286, the proposed corrections and the observations on the three walks. Antigravity to review the photographs on return.
+
 ## The first three buildings and the archive · 31 December, 18:11 UTC
 
 - **What** · [Market, naval hospital and Via Querini](../places.json) with access notes. Two larger stills from the original close-ups. [The handover](../../../research/archive.md) now identifies the shared pages.

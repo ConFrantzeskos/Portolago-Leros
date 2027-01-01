@@ -1,4 +1,10 @@
-# Shared archive handover · 31 December 2026
+# Shared archive handover · 1 January 2027
+
+## The census and the school on the quay
+
+X0286 is the ISTAT volume containing the 20 August 1922 return, printed pp. 178–179. The private copy matches the local original in bytes and SHA-256. X0196 and X0197 hold the later two censuses. [The independent reading](../film/site/review/evidence/istat-codex.md) explains why a total of usual residents across all groups remains unknown. X0133 p. 30 reproduces the San Giorgio photograph. The exact date of the exposure remains open.
+
+The dated inventory covers 361 identifiers. The 244 originals and 75 comparison files total 1,250,946,244 bytes across 318 distinct digests. A further 34 records are links and eight retrievals remain blocked. The original receipt register and the updated inventory have both been checked after upload. The two gate test screenshots are working material, excluded from the source count.
 
 ## Five sources for dossier 27 · 31 December, 19:06 UTC
 

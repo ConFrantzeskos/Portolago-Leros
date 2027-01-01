@@ -72,7 +72,19 @@ def rows(path):
 
 GUIDE_HTML = (GUIDE / "index.html").read_text(encoding="utf-8")
 PLACES = {p["key"]: p for p in json.loads((GUIDE / "places.json").read_text(encoding="utf-8"))["places"]}
-CAPTIONS = {r["file"]: r for r in rows(GUIDE / "archive" / "list.csv")}
+
+
+def caption_index(records):
+    result = {}
+    for line, record in enumerate(records, 2):
+        name = record["file"]
+        if name in result:
+            raise ValueError(f"archive/list.csv line {line} repeats {name}")
+        result[name] = record
+    return result
+
+
+CAPTIONS = caption_index(rows(GUIDE / "archive" / "list.csv"))
 HELD = {}
 for r in rows(GUIDE / "data" / "pictures.csv"):
     HELD.setdefault(r["site"], []).append(r["file"])
