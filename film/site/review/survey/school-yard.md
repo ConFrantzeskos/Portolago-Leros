@@ -17,7 +17,12 @@ The place of the scrub comes from five points at the foot of it, put back on the
 
 ## What follows
 
-- **The cut goes.** With the plot ended at y 22 behind the wing and y 37 behind the round end, the ground meets the natural slope near its foot: 1.7 to 2.1 m against a yard of 1.3. A trial of this is being built, off the branch.
+- **The cut goes.** With the plot ended at y 22 behind the wing and y 37 behind the round end, the ground meets the natural slope near its foot: 1.7 to 2.1 m against a yard of 1.3.
+- **The trial holds.** Town built with the school alone, and this one line changed in `school.py`:
+
+  `plot=[(-7, -4.5), (71, -4.5), (75.5, 8), (76, 32), (62, 37), (33, 37), (33, 22), (-7, 22)]`
+
+  Ten cuts of 90 m, no hole. Through N −3943.75 the yard is level at 1.31 to 1.36 m for seven metres behind the wing, then the hill begins: 1.8 m at ten metres, 3.8 at eighteen, 7.0 at twenty-eight. The steps left are the building's own walls. Seen [from the west](school-yard/west.jpg), [from the south](school-yard/south.jpg), [from the hill](school-yard/back.jpg). Nothing of this is in the town until Codex has judged it.
 - **Trees belong close behind the wing.** How many, and of what kind, can't be told at five pixels to the metre.
 - **Not known:** whether the yard was cleared further between that flight and 1938. If it was, today's wall at y 33 is the furthest it can have gone. The slope there stands about three metres above the yard.
 
