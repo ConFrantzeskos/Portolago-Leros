@@ -1,5 +1,5 @@
 // One building, walked inside and out. The light is worked out beforehand by pipeline/vision/walk/bake.py and lies in the colours.
-import {AgXToneMapping, BackSide, Color, DirectionalLight, DoubleSide, Mesh, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry, WebGLRenderer} from 'three';
+import {AgXToneMapping, BackSide, Box3, Color, DirectionalLight, DoubleSide, Mesh, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {walker} from './walker.js';
@@ -14,7 +14,7 @@ float grain(vec3 p, float far) {
   return 1.0 + 0.10 * drift(p * 2.3) + 0.10 * drift(p * 17.0) * smoothstep(22.0, 8.0, far) + 0.16 * drift(p * 110.0) * smoothstep(6.0, 1.5, far); }
 `;
 
-export async function open({stage, file, start, stops = [], onProgress = () => {}, onMove, onLeave, words, sun, strength, exposure = 1.7, reach = 34}) {
+export async function open({stage, file, start, stops = [], onProgress = () => {}, onMove, onLeave, words, sun, strength, exposure = 1.7}) {
   const answer = await fetch(file);
   if (!answer.ok) throw new Error(file + ' ' + answer.status);
   const parts = []; let size = 0;
@@ -30,7 +30,7 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   const lamp = new DirectionalLight(0xffffff, 1);
   lamp.position.set(...sun).multiplyScalar(60); lamp.castShadow = true;
   const phone = matchMedia('(pointer: coarse)').matches, cam = lamp.shadow.camera;
-  lamp.shadow.mapSize.setScalar(phone ? 2048 : 4096); cam.left = cam.bottom = -reach; cam.right = cam.top = reach; cam.near = 1; cam.far = 140;
+  lamp.shadow.mapSize.setScalar(phone ? 2048 : 4096);
   lamp.shadow.bias = -0.0004; lamp.shadow.normalBias = 0.03;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   scene.add(lamp);
@@ -49,6 +49,13 @@ export async function open({stage, file, start, stops = [], onProgress = () => {
   };
   const solids = [];
   gltf.scene.traverse(o => { if (o.isMesh) { o.material = lit; o.castShadow = o.receiveShadow = true; solids.push(o); } });
+  // The shadow picture is cut to what stands above the ground, as the sun sees it, so that the far end of a long building is covered too.
+  const seen = new Box3(), spot = new Vector3(), low = start.at[1] - 1.3;
+  cam.position.copy(lamp.position); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); gltf.scene.updateMatrixWorld(true);
+  for (const o of solids) for (let i = 0, at = o.geometry.attributes.position; i < at.count; i += 7) {
+    spot.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld); if (spot.y > low) seen.expandByPoint(spot.applyMatrix4(cam.matrixWorldInverse));
+  }
+  Object.assign(cam, {left: seen.min.x - 1, right: seen.max.x + 1, bottom: seen.min.y - 1, top: seen.max.y + 1, near: -seen.max.z - 2, far: -seen.min.z + 20}); cam.updateProjectionMatrix();
   const sky = new Mesh(new SphereGeometry(300, 32, 16), new ShaderMaterial({side: BackSide, depthWrite: false, toneMapped: false,
     vertexShader: 'varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: 'varying float h; void main(){ vec3 c = mix(vec3(0.80,0.87,0.90), vec3(0.27,0.47,0.72), pow(clamp(h, 0.0, 1.0), 0.55)); gl_FragColor = vec4(c, 1.0); }'}));
