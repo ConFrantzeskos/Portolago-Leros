@@ -51,7 +51,7 @@ python3 research/record.py write           # the whole of it as open tables, in 
 
 O0704 did it again. It is the drawing for a shop house with the owner's name on the roof, Fiorillo. Our model has the tall window between two round lights that the drawing shows, and nobody had asked what it was for. The plan beside it says: a studio, a darkroom, a waiting room. He was the town's photographer.
 
-And once more in the middle of the town. The plans of the Mercato's clock tower, July 1934, put a kitchen and a room on the second floor, a room, a washroom and the works of the clock on the third, and a water tank with a terrace on the fourth. So the tower was planned as a clock, a water tower and somebody's lodging. Who lived there, and whether anybody did, isn't known.
+And once more in the middle of the town. The plans of the Mercato's clock tower, July 1934, put a kitchen and a room on the second floor, a room, a washroom and the works of the clock on the third, and a water tank with a terrace on the fourth. So the tower was planned as a clock, a water tower and a home. The thesis that printed the sheets says whose: the caretaker's (Raspollini 2020, p. 41). We had used her drawings for weeks and not taken in the page beside them.
 
 **Rooms and surfaces are the weakest.** What we built there was explained in a page of prose, [inferred.md](../film/site/review/inferred.md), which could be read and not asked. It is now [record/rooms-and-surfaces.csv](record/rooms-and-surfaces.csv), one row for each statement: 94 of them, more than half ours and not the architects'. In the table an `i` marks what is inferred and a `?` what nobody knows. One statement about the hotel had no source to give, so it stands there as not known until somebody finds one.
 

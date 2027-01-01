@@ -394,24 +394,24 @@ balilla,Length on the siting plan,what shape,23.65,m,,,February 1933,C,source,"O
 balilla,From the west line of the plot,what shape,3.00,m,,,February 1933,C,source,"O0697, siting plan, 1:200",As set out. We built 22.8 long from photographs
 balilla,From the north line of the plot,what shape,4.40,m,,,February 1933,C,source,"O0697, siting plan, 1:200",As set out. We built 22.8 long from photographs
 balilla,From the south wall to the next line,what shape,7.00,m,,,February 1933,C,source,"O0697, siting plan, 1:200",As set out. We built 22.8 long from photographs
-market,"Section, office side: ground line to the coping",how high,9.50,m,"section, office side",total,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The 6 of 4.60 is under a blot and follows from the total
-market,"Section, office side: ground floor, clear",how high,4.60,m,"section, office side",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, office side: floor between",how high,0.30,m,"section, office side",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, office side: upper floor, clear",how high,3.90,m,"section, office side",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, office side: roof slab",how high,0.30,m,"section, office side",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, office side: parapet above the roof",how high,0.40,m,"section, office side",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, over the ring: ring, clear",how high,5.00,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
-market,"Section, over the ring: floor",how high,0.25,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
-market,"Section, over the ring: upper floor, clear",how high,3.55,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
-market,"Section, over the ring: ceiling to the coping",how high,0.70,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
-market,"Section, court: floor to the highest rim",how high,8.20,m,"section, court",total,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
-market,"Section, court: floor to the underside of the ring roof",how high,5.00,m,"section, court",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, court: from there to the highest rim",how high,3.20,m,"section, court",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, outer wall: floor to the coping",how high,6.20,m,"section, outer ring",total,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
-market,"Section, outer wall: floor to the top of the canopy",how high,3.75,m,"section, outer ring",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section, outer wall: canopy to the coping",how high,2.45,m,"section, outer ring",part,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",
-market,"Section: floor above the street, office side",how high,0.30,m,,,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
-market,"Section: floor above the street, other side",how high,0.15,m,,,July 1934,C,source,"X0002 fig. 6, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
+market,"Section, office side: ground line to the coping",how high,9.50,m,"section, office side",total,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The 6 of 4.60 is under a blot and follows from the total
+market,"Section, office side: ground floor, clear",how high,4.60,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, office side: floor between",how high,0.30,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, office side: upper floor, clear",how high,3.90,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, office side: roof slab",how high,0.30,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, office side: parapet above the roof",how high,0.40,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, over the ring: ring, clear",how high,5.00,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
+market,"Section, over the ring: floor",how high,0.25,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
+market,"Section, over the ring: upper floor, clear",how high,3.55,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
+market,"Section, over the ring: ceiling to the coping",how high,0.70,m,"section, office over the ring",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The four make 9.50
+market,"Section, court: floor to the highest rim",how high,8.20,m,"section, court",total,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
+market,"Section, court: floor to the underside of the ring roof",how high,5.00,m,"section, court",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, court: from there to the highest rim",how high,3.20,m,"section, court",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, outer wall: floor to the coping",how high,6.20,m,"section, outer ring",total,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
+market,"Section, outer wall: floor to the top of the canopy",how high,3.75,m,"section, outer ring",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section, outer wall: canopy to the coping",how high,2.45,m,"section, outer ring",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
+market,"Section: floor above the street, office side",how high,0.30,m,,,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
+market,"Section: floor above the street, other side",how high,0.15,m,,,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv
 market,"Upper floor, north front of the offices",what shape,12.80,m,"upper floor, across",total,July 1934,C,source,"X0002 fig. 3, PDF 21: Mercato, upper floor, 1:100",As drawn. What was built has its own row in market.csv
 market,Upper floor: wall to the street,what shape,0.40,m,"upper floor, across",part,July 1934,C,source,"X0002 fig. 3, PDF 21: Mercato, upper floor, 1:100",
 market,Upper floor: room to the street,what shape,4.50,m,"upper floor, across",part,July 1934,C,source,"X0002 fig. 3, PDF 21: Mercato, upper floor, 1:100",
