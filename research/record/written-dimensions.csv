@@ -159,18 +159,18 @@ market,"Tower porch, clear depth",what shape,3.00,m,,,July 1934,C,source,"O0709,
 market,"Outer pavement, wide",what shape,1.50,m,,,July 1934,C,source,"O0709, Mercato di Portolago, pianoterra, 1:100",
 market,"First ring over the court, across",what shape,14.30,m,,,July 1934,C,source,"O0709, Mercato di Portolago, pianoterra, 1:100",
 market,"Second ring over the court, across",what shape,12.00,m,,,July 1934,C,source,"O0709, Mercato di Portolago, pianoterra, 1:100",
-church,"Bell tower, ground to parapet, without the cross",how high,16.00,m,,,undated sheet,C,source,X0002 fig. 43,The tower that was built stands about 0.45 higher than drawn (church-front-30.md)
-church,"Nave, ground to parapet",how high,8.80,m,,,undated sheet,C,source,X0002 fig. 43,"What is left above the ceiling, 0.90, has no figure of its own"
-church,Ground to nave floor,how high,0.90,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Nave, clear height",how high,7.00,m,,,undated sheet,C,source,X0002 fig. 43,
-church,Ground to the floor of the sanctuary,how high,1.35,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Side windows of the nave, sill above ground",how high,2.50,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Side windows of the nave, height",how high,3.50,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Main door, height",how high,3.00,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Priest's house, ground to parapet",how high,4.80,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Priest's house, ground to floor",how high,0.30,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Priest's house, clear height",how high,4.00,m,,,undated sheet,C,source,X0002 fig. 43,
-church,"Priest's house, inner door, height",how high,2.60,m,,,undated sheet,C,source,X0002 fig. 43,
+church,"Bell tower, ground to parapet, without the cross",how high,16.00,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",The tower that was built stands about 0.45 higher than drawn (church-front-30.md)
+church,"Nave, ground to parapet",how high,8.80,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet","What is left above the ceiling, 0.90, has no figure of its own"
+church,Ground to nave floor,how high,0.90,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Nave, clear height",how high,7.00,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,Ground to the floor of the sanctuary,how high,1.35,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Side windows of the nave, sill above ground",how high,2.50,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Side windows of the nave, height",how high,3.50,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Main door, height",how high,3.00,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Priest's house, ground to parapet",how high,4.80,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Priest's house, ground to floor",how high,0.30,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Priest's house, clear height",how high,4.00,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
+church,"Priest's house, inner door, height",how high,2.60,m,,,undated sheet,C,source,"X0002 fig. 43; W0127, the same sheet",
 church,"Nave, length inside",what shape,16.00,m,,,undated sheet,C,source,X0002 figs. 41 and 43,"The foundation sheet, fig. 40, draws it about 3.5 shorter. The photographs agree with 16.00"
 church,"Sacristy door, width",what shape,0.90,m,,,undated sheet,C,source,"X0002 fig. 41, 1:20",
 church,"Door to the sanctuary, width",what shape,1.20,m,,,undated sheet,C,source,"X0002 fig. 41, 1:20",
@@ -180,8 +180,8 @@ church,"Sacristy door, height",how high,2.20,m,,,undated sheet,C,source,"X0002 f
 church,"Door to the sanctuary, height",how high,2.60,m,,,undated sheet,C,source,"X0002 fig. 41, 1:20",
 church,"Altar table, height",how high,1.00,m,,,undated sheet,C,source,"X0002 fig. 41, 1:20",
 church,"Communion rail, height",how high,0.65,m,,,undated sheet,C,source,"X0002 fig. 41, 1:20",
-church,"Priest's house, wall",what shape,0.40,m,,,undated sheet,C,source,X0002 fig. 40,
-church,Ground to the underside of the footings,how high,-1.20,m,,,undated sheet,C,source,X0002 fig. 40,
+church,"Priest's house, wall",what shape,0.40,m,,,undated sheet,C,source,"X0002 fig. 40; W0128, the same sheet",
+church,Ground to the underside of the footings,how high,-1.20,m,,,undated sheet,C,source,"X0002 fig. 40; W0128, the same sheet",
 townhall,Pavement to the top of the parapet,how high,9.60,m,,,"undated sheet, 1935",C,source,"X0002 fig. 35, sheet C",As drawn. Solved from the photographs it stands 9.30 (canon/shells.toml)
 townhall,Pavement to the floor of the shops,how high,0.15,m,,,"undated sheet, 1935",C,source,"X0002 fig. 35, sheet C",
 townhall,"Ground floor, clear",how high,4.00,m,,,"undated sheet, 1935",C,source,"X0002 fig. 35, sheet C",
@@ -205,8 +205,8 @@ regina,First-floor slab,how high,0.30,m,,,June 1934,C,source,"O0715, I0003, Tav.
 regina,"First floor, clear",how high,4.50,m,,,June 1934,C,source,"O0715, I0003, Tav. 3",A project. The walls that stood have not been checked against it
 regina,Roof slab,how high,0.30,m,,,June 1934,C,source,"O0715, I0003, Tav. 3",A project. The walls that stood have not been checked against it
 regina,Whole front with the gateway and the kitchen wing,what shape,107.00,m,,,August 1934,C,source,"O0716, ground plan",The project
-querini.temi,"Corner block, ground to parapet",how high,9.40,m,,,undated sheet,C,source,"T.E.M.I. elevation, AIAL exhibition panel 20",
-querini.temi,"Street wing, ground to parapet",how high,5.80,m,,,undated sheet,C,source,"T.E.M.I. elevation, AIAL exhibition panel 20",
+querini.temi,"Corner block, ground to parapet",how high,9.40,m,,,undated sheet,C,source,"G0043, W0130: T.E.M.I. elevation, AIAL exhibition panel 20",
+querini.temi,"Street wing, ground to parapet",how high,5.80,m,,,undated sheet,C,source,"G0043, W0130: T.E.M.I. elevation, AIAL exhibition panel 20",
 villa-03,"High part, ground to parapet",how high,5.10,m,high part,total,August 1935,C,source,X0002 fig. 52,
 villa-03,"High part, ground to floor",how high,0.60,m,high part,part,August 1935,C,source,X0002 fig. 52,
 villa-03,"High part, clear height",how high,3.80,m,high part,part,August 1935,C,source,X0002 fig. 52,
@@ -422,3 +422,5 @@ market,Upper floor: room to the court,what shape,5.50,m,"upper floor, across",pa
 market,Upper floor: wall to the court,what shape,0.40,m,"upper floor, across",part,July 1934,C,source,"X0002 fig. 3, PDF 21: Mercato, upper floor, 1:100",
 market,"Tower, north to south",what shape,9.00,m,,,July 1934,C,source,"X0002 fig. 4, PDF 22: Mercato, tower, second to fourth floors, 1:100",As drawn. What was built has its own row in market.csv
 market,"Tower, east to west",what shape,6.00,m,,,July 1934,C,source,"X0002 fig. 4, PDF 22: Mercato, tower, second to fourth floors, 1:100",As drawn. What was built has its own row in market.csv
+church,"Foundations of the nave, width",what shape,1.20,m,,,"undated sheet, 1935 to 1937",C,source,"X0002 fig. 40; W0128, the same sheet","Read on W0128 as 35, 50, 35 and 120"
+church,"Foundations of the nave, wall standing on them",what shape,0.50,m,,,"undated sheet, 1935 to 1937",C,source,"X0002 fig. 40; W0128, the same sheet","Read on W0128 as 35, 50, 35 and 120"
