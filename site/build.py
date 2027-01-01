@@ -24,6 +24,9 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import notes
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GUIDE = ROOT / "film" / "site"
@@ -144,7 +147,7 @@ class Site:
         self.live, self.out = Path(live), Path(out)
         if self.out.exists():
             shutil.rmtree(self.out)
-        for d in ("", "buildings", "story", "pictures", "archive", "island", "fonts", "live", "board", "data", "drawn"):
+        for d in ("", "buildings", "story", "pictures", "archive", "island", "fonts", "live", "board", "data", "drawn", "files"):
             (self.out / d).mkdir(parents=True, exist_ok=True)
         self.page = (self.live / "embed.html").read_text(encoding="utf-8")
         self.sizes = {}
@@ -1003,10 +1006,8 @@ class Site:
         chosen = "".join(f'<option value="{k}">{E((PLACES.get(k) or ISLAND[k])["it"])}, {E((PLACES.get(k) or ISLAND[k])["en"])}</option>' for k in [*ORDER, *ISLAND] if k in have)
         sieve = f'<form class="picks" data-sieve><label>{W["pick"]["building"]}<select><option value="">{W["pick"]["all"]}</option>{chosen}</select></label><output></output></form>'
         files = ""
-        for f in sorted((ROOT / "research" / "dossiers").glob("[0-9][0-9]-*.md")):
-            title = f.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").split("·", 1)[-1].strip()
-            title = re.sub(r"^File \d+ [—–-] ", "", title)
-            files += f'<li><a href="https://github.com/ConFrantzeskos/Portolago-Leros/blob/main/research/dossiers/{f.name}" target="_blank" rel="noopener">{E(title)}</a></li>'
+        for f in notes.files():
+            files += f'<li><a href="files/{f.stem}.html">{E(notes.title(f))}</a></li>'
         body = self.head("The archive · Portolago", W["about"]["archive"], here="archive.html")
         body += f"""<main id="content" class="sheet"><div class="title"><h1>{W["title"]["archive"]}</h1><nav class="jump" aria-label="On this page"><a href="#prints">{W["block"]["prints"]}</a><a href="#drawings">{W["block"]["drawings"]}</a><a href="#photographs">{W["block"]["lakki"]}</a><a href="#files">{W["block"]["files"]}</a><a href="books.html">{W["title"]["booksplain"]}</a><a href="making.html">{W["title"]["makingplain"]}</a></nav></div>
 {sieve}
@@ -1015,6 +1016,17 @@ class Site:
 <section class="block" id="photographs"><h2>{W["block"]["lakki"]}</h2><div class="masonry">{mine}</div></section>
 <section class="block" id="files"><h2>{W["block"]["files"]}</h2><ol class="files">{files}</ol></section></main>"""
         self.save("archive.html", body + self.foot())
+
+    def files(self):
+        """Each research file is a page of its own."""
+        books, all_ = notes.library(), notes.files()
+        for i, f in enumerate(all_):
+            name, (one, last) = notes.title(f), (all_[i - 1], all_[(i + 1) % len(all_)])
+            body = self.head(f"{name} · Portolago", W["about"]["file"].format(name), "../", "archive.html", cls="read")
+            body += f'''<main id="content" class="sheet"><div class="title"><div><p class="over"><a href="../archive.html#files">{W["block"]["files"]}</a> {i + 1} / {len(all_)}{"" if f.parent == notes.EDITED else W["block"]["working"]}</p><h1>{E(name)}</h1></div></div>
+<article class="note">{notes.Page(f, books).body()}</article>
+<nav class="turns" aria-label="{W["block"]["files"]}"><a href="{one.stem}.html">← {E(notes.title(one))}</a><a href="{last.stem}.html">{E(notes.title(last))} →</a></nav></main>'''
+            self.save(f"files/{f.stem}.html", body + self.foot("../"))
 
     def books(self):
         shutil.copy(GUIDE / "library.js", self.out / "library.js")
@@ -1068,6 +1080,7 @@ class Site:
         self.map()
         self.archive_page()
         self.books()
+        self.files()
         self.making()
 
 

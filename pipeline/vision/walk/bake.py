@@ -74,6 +74,16 @@ def cut(v, look, fine, wide):
     return np.concatenate(done), np.concatenate(marks)
 
 
+def rise(v, least=0.003, to=0.006):
+    """A line inlaid in a floor one millimetre proud sinks into it when the file is packed. Here it stands six proud."""
+    low, high = v[..., 2].min(1), v[..., 2].max(1); side = (high - low > 0.0003) & (high - low < least)
+    if not side.any(): return v
+    name = lambda p: np.round(p / 0.0002).astype(np.int64) @ np.array([1, 2000003, 4000037000])
+    top = v[side][v[side][..., 2] > (low[side] + high[side])[:, None] / 2]; v = v.copy()
+    v[..., 2] += np.isin(name(v.reshape(-1, 3)), name(top)).reshape(-1, 3) * to
+    return v
+
+
 def corners(me, m):
     """The mesh as loose triangles in the walk's own metres, with the paint of each."""
     me.calc_loop_triangles()
@@ -101,9 +111,9 @@ for name, me, m in parts:
     if m.determinant() < 0: v = v[:, ::-1]
     keep = np.linalg.norm(np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]), axis=1) > 1e-8
     v, k = v[keep], k[keep]
-    if not leafy: v, k = cut(v, k, a.fine, a.wide)
+    if not leafy: v, k = cut(rise(v), k, a.fine, a.wide)
     base = {}
-    pane = [i for i, mat in enumerate(me.materials) if mat and re.fullmatch(r"Glass(\.\d+)?", mat.name)]                # clear panes: seen through, so left out
+    pane = [i for i, mat in enumerate(me.materials) if mat and re.fullmatch(r"(Town hall g|G)lass(\.\d+)?", mat.name)]                # clear panes: seen through, so left out
     if pane: v, k = v[~np.isin(k, pane)], k[~np.isin(k, pane)]
     if not len(v): continue
     for i, mat in enumerate(me.materials or [None]):
@@ -219,12 +229,13 @@ def cell(p, d, side, slip, deep=0):
     return name
 
 
-# Where the corners lie far apart, a speckled floor or wall would smear its grain from one to the next: there each takes the mean of its half metre.
+# Where the corners lie far apart, a speckled floor or wall would smear its grain from one to the next: there each takes the mean of
+# two metres along and half a metre up. A tiled floor so keeps its colour, though not its tiles.
 what = np.empty(len(tri), np.int32); me.polygons.foreach_get("material_index", what)
-broad = np.zeros(n, bool); broad[tri[np.linalg.norm(at[tri] - at[np.roll(tri, 1, 1)], axis=2).max(1) > 0.3]] = True; kind = np.zeros(n, np.int64); kind[tri] = what[:, None]
+broad = np.zeros(n, bool); broad[tri[np.linalg.norm(at[tri] - at[np.roll(tri, 1, 1)], axis=2).max(1) > 0.14]] = True; kind = np.zeros(n, np.int64); kind[tri] = what[:, None]
 even, turns = np.zeros((n, 3)), 6
 for _ in range(turns):
-    _, back = np.unique(cell(at, nor * 0, 0.5, np.concatenate([np.random.default_rng(_).random(3), np.zeros(3)])) * 1000 + kind, return_inverse=True)
+    _, back = np.unique(cell(at * (0.25, 0.25, 1), nor * 0, 0.5, np.concatenate([np.random.default_rng(_).random(3), np.zeros(3)])) * 1000 + kind, return_inverse=True)
     count = np.bincount(back); even += (np.stack([np.bincount(back, paint[:, k]) for k in range(3)], 1) / count[:, None])[back] / turns
 paint[broad] = even[broad]
 
