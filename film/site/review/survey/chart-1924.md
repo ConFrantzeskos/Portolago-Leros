@@ -33,3 +33,19 @@ It shows the strip that a ship sees and little behind it. A house inland that is
 ## To be read blind
 
 Codex, from X0017 fig. 3 without this page: (1) the fit, by your own ties; (2) the number of houses on the shore between the big garden's east corner and the lane to the north; (3) the size and place of the house alone in the western garden; (4) whether anything is drawn at the club's place; (5) the water's edge against `edge.toml`, every 25 m.
+
+## A second sheet of 1924, signed and dated (read 2 January 2027)
+
+The Genio Militare's proposal for magazines at Merikia (`O0858`, GAK Leros, drawing series V/1 no. 5, "Leros Marzo 1924", signed by a lieutenant colonel) carries an extract of the 1:25,000 map of the island. It is small and drawn by hand, so nothing is measured from it. It was made apart from the chart above, and it says this of our shore:
+
+| What it shows | Against the chart |
+|---|---|
+| "Comando Base e baraccamenti marina" on the western headland, under the hill, with one dark building or more | New: the navy's command and its huts were there by March 1924, and the base was already called "Base Navale di Porto Laki" |
+| A row of about seven small houses and a longer one close to the water at the head of the bay | Agrees: the houses of the old front |
+| Some dozen single houses scattered behind and towards the headland | Agrees in kind; not paired one by one |
+| The road "a Leros" leaving the beach at the eastern end of the row and running north | Agrees with the old road; the town's Via to the north took its place |
+| One dark building on the hill east of the road, beside a small walled plot | To be paired with what the photographs show on that hill |
+| At Lepida, a long building "idrovolanti" on the south shore and the walled house of Madiè Pascià | The seaplane station stood by March 1924 |
+| At Merikia, a coal depot and a small temporary jetty, both called existing | Outside the town |
+
+Read by the builder alone. The words are written out from the print: "attuale deposito carbone", "pontiletto esistente provvisorio". Nothing in the list of the ground changes by it.
