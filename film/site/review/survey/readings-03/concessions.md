@@ -34,7 +34,7 @@ Two lists, each written without the other: [Codex's](concessions-codex.md), 36 i
 | the mole on the east horn | against the two town plans | Codex |
 | mooring and southern jetties | the axis against the navy's plan and the three pieces that still stand | Codex |
 | mole's end | **Done:** [one blind mark](mole-east.md), 5.3 m from ours with a margin of 51. It closes at 5.3, seen in 1943 only | Codex |
-| ten kerbs other than the two before the shops and the one by the sea | **Done:** [Codex's replay](kerb-replay.md). Each closes at the larger of its maker's margin and the worst mark at the street's own height. Left: the strip north of the customs house and the width of the Mercato's gutter, each on a second picture | both |
+| ten kerbs other than the two before the shops and the one by the sea | **Done:** [Codex's replay](kerb-replay.md). Each closes at the larger of its maker's margin and the worst mark at the street's own height. The two last questions had their second picture (Codex, [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1), 05:53). North of the customs house the strip lies at street height in O0638 too, so it isn't the top of a wall, as the builder thought, and the kerb may be 1.2 m further south: 1.25. The Mercato's gutter is 0.77 to 0.92 m wide today, which doesn't tell us its width in 1940: 1.78 | both |
 
 ## Four jetties with one source
 
