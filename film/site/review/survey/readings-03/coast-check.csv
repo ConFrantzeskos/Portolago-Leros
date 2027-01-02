@@ -1,0 +1,35 @@
+file,line,mark,item,source_id,tile_x,tile_y,u,v,reading_doubt_m,along_m,offset_m,edge,use
+coast-west.csv,2,C1,punta_cazzuni_to_merikia_rock,X0337,150607,101930,56.0,56.0,4.3,43.93,22.08,open sea face of the cape,locator
+coast-west.csv,3,C2,punta_cazzuni_to_merikia_rock,X0328,150607,101926,102.0,43.0,2.9,858.21,1.96,rock,reach
+coast-west.csv,4,C3,punta_cazzuni_to_merikia_rock,X0322,150612,101922,24.0,171.0,2.4,1792.77,4.45,rock,reach
+coast-west.csv,5,M1,merikia_beach_and_rocks,X0314,150613,101920,246.0,144.0,3.4,0.00,64.11,approach before main beach,locator
+coast-west.csv,6,M2,merikia_beach_and_rocks,X0316,150615,101920,96.0,60.0,4.3,140.85,4.70,sand and road,reach
+coast-west.csv,7,M3,merikia_beach_and_rocks,X0317,150616,101920,143.0,122.0,3.4,288.62,0.20,sand and road,reach
+coast-west.csv,8,G1,merikia_to_gonia_rock,X0321,150618,101921,184.0,38.0,2.4,0.00,2.77,headland between reaches,locator
+coast-west.csv,9,G2,merikia_to_gonia_rock,X0313,150619,101919,156.0,91.0,4.8,318.98,3.95,rock,reach
+coast-west.csv,10,G3,merikia_to_gonia_rock,X0312,150620,101918,99.0,171.0,2.9,476.78,2.69,rock,reach
+coast-west.csv,11,M4,merikia_beach_and_rocks,X0315,150614,101920,183.0,18.0,3.9,57.91,0.38,sand and road,reach
+coast-west.csv,12,G4,merikia_to_gonia_rock,X0318,150619,101920,161.0,43.0,2.9,199.79,4.31,rock,reach
+coast-west.csv,13,C4,punta_cazzuni_to_merikia_rock,X0332,150606,101928,105.0,244.0,3.9,319.63,2.73,rock,reach
+coast-east.csv,2,T1,temenia_bight,X0304,150627,101914,24.5,195.5,3.4,0.00,161.76,town side before ferry berth,locator
+coast-east.csv,3,T2,temenia_bight,X0308,150627,101915,132.0,12.5,2.7,0.00,106.07,town side before ferry berth,locator
+coast-east.csv,4,T3,temenia_bight,X0308,150627,101915,155.5,104.5,2.1,0.00,62.03,town side before ferry berth,locator
+coast-east.csv,5,E1,east_shore_rock,X0320,150628,101920,69.0,28.5,3.4,243.47,0.03,rock,reach
+coast-east.csv,6,E2,east_shore_rock,X0319,150627,101920,245.0,192.5,3.4,364.28,1.18,rock,reach
+coast-east.csv,7,E3,east_shore_rock,X0323,150628,101922,204.5,141.5,2.7,684.19,3.82,rock,reach
+coast-east.csv,8,L1,lepida_head_of_the_bay,X0324,150630,101923,128.5,182.0,2.8,116.81,5.99,mixed edge,reach
+coast-east.csv,9,L2,lepida_head_of_the_bay,X0327,150631,101925,209.5,176.5,2.8,428.13,2.09,mixed edge,reach
+coast-east.csv,10,L3,lepida_head_of_the_bay,X0330,150631,101926,108.5,80.0,4.1,467.96,53.43,return of naval frontage,locator
+coast-east.csv,11,T4,temenia_bight,X0309,150628,101915,141.5,143.0,3.4,95.21,6.82,built margin,reach
+coast-east.csv,12,T5,temenia_bight,X0310,150629,101915,159.5,49.0,2.7,241.01,2.45,built margin,reach
+coast-east.csv,13,T6,temenia_bight,X0311,150630,101915,248.0,158.5,2.7,487.33,28.67,built margin,reach
+coast-east.csv,14,L4,lepida_head_of_the_bay,X0325,150631,101924,80.5,232.5,2.8,315.06,0.61,mixed edge,reach
+coast-south.csv,2,L1,lepida_point_to_san_giorgio,X0326,150626,101925,90.5,108.5,3.4,65.12,2.69,road bank,reach
+coast-south.csv,3,L2,lepida_point_to_san_giorgio,X0329,150625,101926,113.0,197.5,3.2,271.81,5.43,road bank,reach
+coast-south.csv,4,L3,lepida_point_to_san_giorgio,X0331,150625,101927,142.5,149.5,3.4,374.72,8.06,road bank,reach
+coast-south.csv,5,G1,san_giorgio_quays,X0334,150624,101928,140.5,199.0,1.7,154.79,2.01,quay lip,reach
+coast-south.csv,6,G2,san_giorgio_quays,X0333,150623,101928,190.5,185.5,2.0,257.73,0.68,quay lip,reach
+coast-south.csv,7,G3,san_giorgio_quays,X0336,150622,101929,193.5,59.0,2.0,393.06,1.05,quay lip,reach
+coast-south.csv,8,R1,san_giorgio_to_punta_angistro_rock,X0335,150617,101929,233.5,26.5,3.2,646.50,1.64,rock,reach
+coast-south.csv,9,R2,san_giorgio_to_punta_angistro_rock,X0338,150614,101931,95.5,106.5,3.0,1213.20,0.07,rock,reach
+coast-south.csv,10,R3,san_giorgio_to_punta_angistro_rock,X0339,150610,101932,57.5,216.5,3.0,1857.17,2.17,rock,reach

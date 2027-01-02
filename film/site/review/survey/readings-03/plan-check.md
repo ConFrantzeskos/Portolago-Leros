@@ -4,6 +4,10 @@
 
 For comparison, [the hand transfer](plan-check.csv) against the same Microsoft outlines gives a median separation of 3.44 m, radial RMS 4.90 m and a maximum of 9.90 m, also at villa B. The [original 23 fit points](used.md) are unnamed. Any of these six might be among the 16 retained or the seven rejected. They cannot be certified as holdouts. The plan shows intent, and the modern outlines can include roofs, stairs, shadow and later work. The six differences cannot isolate registration error or establish 2 m accuracy.
 
+## Can the 23 controls be named?
+
+**Unknown.** I inspected the whole O0337 slide, including the margins. It has the drawn plan and labels but no key giving 23 paired points or an indication of the seven rejected. The [frame entry](../../../../../pipeline/vision/canon/frame.toml) and its first version at c7764ac2 give the scale, turn, origin and counts. The earlier atlas alignment concerns a different image. The fitted transformation alone cannot identify its inputs. The six comparisons above remain the only named checks here. A list of pixel and ground pairs from the original fit could change that.
+
 ## Order of reading
 
 I first marked six separate houses on **X0183**, Martinoli and Perotti, 1999, printed p. 264, PDF p. 290, embedded plate 10918, 2071 × 1559 px. Its credit gives the Rhodes archive and brackets the date [1934]. Pages 234 and 236 identify the villa and palazzina groups. The [archive copy](../../../archive/plan-1934.jpg) starts 10 px right and 14 px down from the plate origin. Seven 180 px windows matched at that same offset. The first marks below use the full plate.

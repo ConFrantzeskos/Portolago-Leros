@@ -12,7 +12,7 @@
 | North street west, 1940 | 24B | 4.32 | 4.23 | 0.86 |
 | North street west, 2024 | 39B | 5.75 | 5.73 | 0.48 |
 
-Metres. Labels give the physical row in kerbs.csv and its first or second mark. To repeat, project each published point onto the finite line from [canon.line](../../../../../pipeline/vision/canon.py). At an end, use a chord over the last or first 0.02 m to split the vector into components parallel and perpendicular to that end. The original distance remains in force. Extending a tangent would assume a continuation we have not measured.
+Metres. Labels give the physical row in kerbs.csv and its first or second mark. To repeat, project each published point onto the finite line from [canon.line](../../../../../pipeline/vision/canon.py). At an end, use a chord over the last or first 0.02 m to split the vector into components parallel and perpendicular to that end. The full distances remain in the original comparison. The street check uses the component across the tangent for these five alone. For the three runs in order the revised limits are 2.89, 1.77 and 0.86 m. All remain outside half a metre. This does not establish any continuation past the end.
 
 ## Three identifications
 

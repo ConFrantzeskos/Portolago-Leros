@@ -135,3 +135,37 @@ jetties.csv,south,7,1,O0633,7.88,29,reading
 jetties.csv,south,7,2,O0633,9.76,29,reading
 jetties.csv,north,8,1,O0633,3.79,21,reading
 jetties.csv,north,8,2,O0633,7.79,21,reading
+coast-west.csv,punta_cazzuni_to_merikia_rock,2,1,2024-08-10 GeoEye-1 z18,22.08,4.3,neighbouring stretch
+coast-west.csv,punta_cazzuni_to_merikia_rock,3,1,2024-08-10 GeoEye-1 z18,1.96,2.9,same rock
+coast-west.csv,punta_cazzuni_to_merikia_rock,4,1,2024-08-10 GeoEye-1 z18,4.45,2.4,same rock
+coast-west.csv,merikia_beach_and_rocks,5,1,2024-08-10 GeoEye-1 z18,64.11,3.4,neighbouring stretch
+coast-west.csv,merikia_beach_and_rocks,6,1,2024-08-10 GeoEye-1 z18,4.70,4.3,check
+coast-west.csv,merikia_beach_and_rocks,7,1,2024-08-10 GeoEye-1 z18,0.20,3.4,reading
+coast-west.csv,merikia_to_gonia_rock,8,1,2024-08-10 GeoEye-1 z18,2.77,2.4,neighbouring stretch
+coast-west.csv,merikia_to_gonia_rock,9,1,2024-08-10 GeoEye-1 z18,3.95,4.8,same rock
+coast-west.csv,merikia_to_gonia_rock,10,1,2024-08-10 GeoEye-1 z18,2.69,2.9,same rock
+coast-west.csv,merikia_beach_and_rocks,11,1,2024-08-10 GeoEye-1 z18,0.38,3.9,reading
+coast-west.csv,merikia_to_gonia_rock,12,1,2024-08-10 GeoEye-1 z18,4.31,2.9,same rock
+coast-west.csv,punta_cazzuni_to_merikia_rock,13,1,2024-08-10 GeoEye-1 z18,2.73,3.9,same rock
+coast-east.csv,temenia_bight,2,1,2024-08-10 GeoEye-1 z18,161.76,3.4,neighbouring stretch
+coast-east.csv,temenia_bight,3,1,2024-08-10 GeoEye-1 z18,106.07,2.7,neighbouring stretch
+coast-east.csv,temenia_bight,4,1,2024-08-10 GeoEye-1 z18,62.03,2.1,neighbouring stretch
+coast-east.csv,east_shore_rock,5,1,2024-08-10 GeoEye-1 z18,0.03,3.4,same rock
+coast-east.csv,east_shore_rock,6,1,2024-08-10 GeoEye-1 z18,1.18,3.4,same rock
+coast-east.csv,east_shore_rock,7,1,2024-08-10 GeoEye-1 z18,3.82,2.7,same rock
+coast-east.csv,lepida_head_of_the_bay,8,1,2024-08-10 GeoEye-1 z18,5.99,2.8,check
+coast-east.csv,lepida_head_of_the_bay,9,1,2024-08-10 GeoEye-1 z18,2.09,2.8,reading
+coast-east.csv,lepida_head_of_the_bay,10,1,2024-08-10 GeoEye-1 z18,53.43,4.1,neighbouring stretch
+coast-east.csv,temenia_bight,11,1,2024-08-10 GeoEye-1 z18,6.82,3.4,check
+coast-east.csv,temenia_bight,12,1,2024-08-10 GeoEye-1 z18,2.45,2.7,reading
+coast-east.csv,temenia_bight,13,1,2024-08-10 GeoEye-1 z18,28.67,2.7,check
+coast-east.csv,lepida_head_of_the_bay,14,1,2024-08-10 GeoEye-1 z18,0.61,2.8,reading
+coast-south.csv,lepida_point_to_san_giorgio,2,1,2024-08-10 GeoEye-1 z18,2.69,3.4,reading
+coast-south.csv,lepida_point_to_san_giorgio,3,1,2024-08-10 GeoEye-1 z18,5.43,3.2,check
+coast-south.csv,lepida_point_to_san_giorgio,4,1,2024-08-10 GeoEye-1 z18,8.06,3.4,check
+coast-south.csv,san_giorgio_quays,5,1,2024-08-10 GeoEye-1 z18,2.01,1.7,check
+coast-south.csv,san_giorgio_quays,6,1,2024-08-10 GeoEye-1 z18,0.68,2.0,reading
+coast-south.csv,san_giorgio_quays,7,1,2024-08-10 GeoEye-1 z18,1.05,2.0,reading
+coast-south.csv,san_giorgio_to_punta_angistro_rock,8,1,2024-08-10 GeoEye-1 z18,1.64,3.2,same rock
+coast-south.csv,san_giorgio_to_punta_angistro_rock,9,1,2024-08-10 GeoEye-1 z18,0.07,3.0,same rock
+coast-south.csv,san_giorgio_to_punta_angistro_rock,10,1,2024-08-10 GeoEye-1 z18,2.17,3.0,same rock
