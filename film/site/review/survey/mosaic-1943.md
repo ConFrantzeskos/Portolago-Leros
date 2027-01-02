@@ -18,6 +18,23 @@ One plain straight-line fit, found on twenty-five of our roofs outside the squar
 
 6. **The Caserma Regina never closed its yard.** The coloured plan gives it ranges on four sides, and [an air picture of the same month](town-plan-g0033.md) (O0365) had already shown two of them missing. It is plainer here. In August 1943 three stand, on two sides: the front range, and the low and the long one along the south. West and north are trees and paths. Their places fit ours to 1.1, 1.3 and 2.4 m. One reader so far, the builder.
 
+## The older houses in August 1943
+
+Two readings, neither knowing the other's. The places are those that the photographs of about 1935 and 1940 gave.
+
+| House | Builder | Codex | So |
+|---|---|---|---|
+| F.110, behind the town hall | Its shadow runs some 50 m inland in one line, on the west edge of its place | The dark strip runs from 5.4 to 51.5 m inland, 6 m wide at the far end, 11 to 12 nearer the sea. F.110 is the best candidate for the narrow part | **Stands to its full length**, unless Codex keeps the hold. It stood about 1935 too, so then it stood in April 1938 |
+| F.104, F.66, F.47, F.36 | stand | likely | stand |
+| F.108 | gone, a path crosses it | a white diagonal, no closed roof | gone |
+| F.118 | gone, bare square | leans gone | probably gone |
+| F.113 | something small at its sea end | something stands, length open | open |
+| F.45, west group c | gone | weak signs of something | open |
+| West group a, d | gone | a's bright patch lies 12 m south, d undecided | open |
+| F.24, F.40, F.59, F.65 south, F.70 | can't be told | | open |
+
+What is gone by 1943 stays open for April 1938.
+
 ## What stays open
 
 * **The stores and the petty officers' quarters.** The builder sees a pale roof filling today's outline at both, the second with a shadow. Codex finds light areas 4 to 8 m from there and can't close either outline. Probably standing in August 1943, not proved.
