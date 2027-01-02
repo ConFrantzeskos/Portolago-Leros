@@ -2332,7 +2332,7 @@ def build(names, grey=False):
     field.kind["built"] |= field.cells(Polygon(MARKET_PLAN))
 
     beds, courts, retained = [], [], []
-    gardens, outer_walks = [], []
+    gardens, outer_walks, laid_out = [], [], []
     sites, sight, eyes, looks, keep, deep, floors = {}, [], [], [], [Polygon(MARKET_PLAN).buffer(-1.3)], [], [(court, paving)]
     grades = floors.copy()
     tiles = []
@@ -2434,6 +2434,7 @@ def build(names, grey=False):
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 plot = on(p["plot"])
+                laid_out.append((key, plot))
                 c = field.cells(plot)
                 if key == "school":
                     # Let the grade continue past the two corners of the plot.
@@ -2442,7 +2443,7 @@ def build(names, grey=False):
                 # Keep the north yard wall at the town hall and the separate
                 # wall before the command porch. See survey/plots-30.md.
                 edge = {"barracks": [(-51, -6), (54, -6)], "casarossa-27": [(4, -19), (11, -19)],
-                        "regina": [(30, -9.6), (55, -9.6)], "club": [(-26.3, -4), (-26.3, 3)],
+                        "regina": [(30, -9.6), (55, -9.6)], "club": [(-22.5, -4), (-21.4, 3)],
                         "palazzina-10": [(-6, 1), (-8, 13)]}.get(key)
                 if edge:
                     field.open_edges |= field.cells(LineString(canon.on_grid(key, edge)).buffer(4 * STEP))
@@ -2580,6 +2581,10 @@ def build(names, grey=False):
     blocks = blocks.union(Polygon(MARKET_PLAN))          # its own walk and steps come down to the road: no kerb and no footpath before them
     net = streets.Network(window, unary_union(keep), blocks, unary_union([front, strip(0, -40), inland(0, -40)]), unary_union([shore_road, apron.difference(inland(0, EDGE + streets.KERB))]),
                           [(ROAD, promenade_back.offset_curve(streets.KERB + ROAD / 2, join_style=1))] + [(26.0, q.offset_curve(12.1 * way, join_style=1)) for q, way in edges[:1]] + [(9.0, q.offset_curve(5.4 * way, join_style=1)) for q, way in edges[1:]], unary_union(courts), unary_union(outer_walks))
+    for key, plot in laid_out:                    # a garden that lies across a road is a mistake in one of them
+        over = plot.intersection(net.road).area
+        if over > 1:
+            print("PLOT IN THE ROAD", key, round(over, 1), "m2", flush=True)
     # The usual 30 cm overlap at a house would project over a retaining wall.
     if retained:
         net.walk = net.walk.difference(unary_union(retained))
