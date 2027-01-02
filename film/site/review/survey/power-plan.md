@@ -21,3 +21,19 @@ The air photograph of August 1943 has a pale band, 10 to 15 m wide, along that w
 ## For a second pair of eyes
 
 Read these on O0370 before this page: the dashed streets, the island's two ends, the Balilla's width against the customs house, and the line's way from the cabin to the market.
+
+## The same sheet without the retouching (2 January 2027)
+
+O0370 is a doctored print: the editors of 1996 inked the new buildings black and added large numbers. **The sheet itself, in colour, is in Nikiforos 2016, p. 83 (O0873).** New buildings are hatched in light brown and older houses are solid dark brown. So the sheet says which is which, and the black of the town hall comes apart: the long dark bar at its west side is an older house, the long building of F.110 (5 m from where the picture of about 1935 puts it). The solid block west of it, by the sea road, about E 2631 N −3922, is inside F.110's ground too.
+
+Laid on the town by the middles of sixteen buildings, each left out in turn: 3.6 m in the middle case. Seven of the eleven older houses in the trial town have a solid block within 4 m.
+
+**Three streets are drawn much wider than ours.** The line-to-line widths come out about 1.5 to 2 m under the widths written on the street plan (O0874, 16, 14 and 11 m), and evenly so. Where we have 16, 14 and 11 the two agree with us. They don't here:
+
+| Street | Ours | Electricity plan, line to line | Street plan, written |
+|---|---|---|---|
+| Along the base's wall on the west (way 303513037) | 9 | 12.5 | 14 |
+| The upper avenue west of the centre, before the low ranges of the Regina (976319995) | 9 | 12.8 | 14 |
+| The upper avenue east of the centre (303513051) | 9 | 12.4 | 14 |
+
+Our 9 was a first guess of 25 December from today's road and never had a source. Both sheets are plans, perhaps one drawn over the other, so they prove the design and not the cement. The air picture of 1940 ends before all three. Codex reads next.

@@ -29,6 +29,8 @@ with tempfile.TemporaryDirectory() as tmp:
     # A page is found in any language, without its accents; what a script says isn't a page
     assert lib.ask("customs qwertz")[0]["page"][0][0] == "deck/p1.txt"
     assert lib.ask("κουρειον")[0]["page"] and lib.ask("uiopas")[0]["page"] and not lib.ask("zxcvb")[0]["page"]
+    wrong = ("Το Λακκί της Λέρου " * 30).encode("cp1253").decode("latin-1")
+    assert "Λακκί" in lib.greek(wrong) and lib.greek("perché città è così " * 40).startswith("perché")
     # Our own words: an apostrophe, a slash, a hyphen, a number, a question with nothing in it
     for q in ("dell'albergo", "O0616/X0016", "sea-wall", "town OR hall", 'a "quote', "the", "X0183"):
         lib.ask(q)

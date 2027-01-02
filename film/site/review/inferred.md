@@ -102,7 +102,7 @@ The five classrooms are furnished from the ordinary Italian school of the time, 
 
 **Rests on.** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3. The bands round the windows are white after the two photographs in Martinoli and Perotti 1999, pp. 236–237, which speak of “white-rendered” solids. The ochre of today came later.
 
-**Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours. So are the cap and the half-written letter on a table in type 3. Its lines are made of real letters in a cursive hand, and say nothing.
+**Inferred.** Types 1 and 1.1 survive only as outlines, so we borrowed heights and rooms from type 1.3. Photographs give the paired window in front and the round ones by the stair. No drawing of the front of type 3 is known; one of type 3.1 turned up on 2 January 2027 (O0875) and the model doesn't follow it yet. It follows the plan and one photograph. Colours, blinds and washing lines are ours. So are the cap and the half-written letter on a table in type 3. Its lines are made of real letters in a cursive hand, and say nothing.
 
 **The six gardens at 5 to 10.** The [spots on sheet 29](survey/plots-30.md#six-falling-gardens) put the soil below the pavement. The fall between those points, the back fence lines, the buried footings, the gate thresholds and the support under the entrance paths are inferred. At 8 allow at least 15 cm on the disputed rear spot.
 

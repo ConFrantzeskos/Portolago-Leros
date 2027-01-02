@@ -82,7 +82,8 @@ Catalogue: http://arxeiomnimon.gak.gr/browse/index.html?code=GRGSA-LER . The arc
 |---|---|---|---|---|---|
 | National Printing House: ΦΕΚ Α 248/28.9.1948; Α 7/9.1.1948; Α 76/7.5.1957 | Decree setting up the municipalities; law 518; decree founding the colony | The name Lakki; union with Greece; the colony | P | et-fek-greece.el | reviewer |
 | ΦΕΚ 856/Β/25-9-1997 (ΥΑ ΥΠΠΟ/ΔΙΛΑΠ/Γ/3556/48872) | Listing of the market | Its official description | S | - | r3 |
-| No number found | Listing of the hotel and cinema, 1995; historic place Lakki and Lepida, 10 Nov 2020 | Official dates and descriptions | N | - | r3 |
+| Council decision 48/2015 (ΑΔΑ 6ΨΨ4ΩΛΓ-Θ1Ι), paid by order 650/2015 (78ΒΡΩΛΓ-ΖΙΟ) | Survey of the seafront plots of Lakki with a study from old air photographs to date the buildings, by a surveyor of Leros | **Ground control and dated air photographs of the very front we measure.** Ask the Municipality | N | - | diavgeia.gov.gr |
+| Held since (O0747, O0748, O0742) | Listing of the hotel and cinema, 1995; of the market, 1997; historic place Lakki and Lepida, D 704 of 30 October 2020 | Official dates and descriptions | N | - | r3 |
 | Ministry of Culture, Modern Monuments, and Technical Works of the Dodecanese | Hotel Leros, second study and works, 2,197,323 euro; studies for the market and the "Poseidonio" | First colours and plaster of the hotel | N | - | r3 |
 | NTUA with the University of Thessaly | Strategic plan for Lakki and Lepida, with a census of buildings | Measured record of the whole town | N | - | r3 |
 | Newspaper "η πνοή της Λέρου", nos. 111-112, pp.8-9 | Kinivezidou, "Η Λέρος και οι γερμανικές αποζημιώσεις" | The only sign found of a list of war damage | P | - | r3 |
@@ -384,7 +385,7 @@ No letter covers it. For reports, quote the MIPI number: series "Military Intell
 ### What was lost and what was saved (File 22) · 28 December follow-up
 
 [File 22](dossiers/22-what-was-lost-and-what-was-saved.md) and [register](dossiers/22-what-was-lost-and-what-was-saved.csv). Offline heritage decrees, paint-stratigraphy studies, and municipal permits needed:
-- **Exact Greek Gazette (`ΦΕΚ`) listing texts (1995, 1997, 2020):** **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** and **Ministry of Culture Modern Monuments Directorate** for full prints of the 1995 Hotel/Cinema listing, `ΦΕΚ 856/Β/25-9-1997` (Market), and 10 Nov 2020 Lakki–Lepida Historic Place designation (`culture.gov.gr nID=5367` returned `HTTP 403 refused`; Archaeological Cadastre `Monument 157438` is an unreadable JS SPA).
+- **Held since (`O0747`, `O0748`, `O0742`).** ~~Exact Greek Gazette listing texts~~ **National Printing House (`et.gr`, `letters/et-fek-greece.el.md`)** and **Ministry of Culture Modern Monuments Directorate** for full prints of the 1995 Hotel/Cinema listing, `ΦΕΚ 856/Β/25-9-1997` (Market), and 10 Nov 2020 Lakki–Lepida Historic Place designation (`culture.gov.gr nID=5367` returned `HTTP 403 refused`; Archaeological Cadastre `Monument 157438` is an unreadable JS SPA).
 - **Unpublished paint-stratigraphy & conservation dossiers:** **Ministry of Culture / Technical Works of the Dodecanese (Rhodes)**, **South Aegean Region**, and **Municipality of Leros Technical Service** (*Caserma Marinai*) for laboratory colour/plaster findings from Hotel Leros (`€2,197,323.43`), Lakki Municipal Market (`€2,014,800.00` KAAF *CICLOS*), and *Poseidonio* / Lepida Theatre.
 - **Post-war demolition & alteration permits (1948–1990):** **Leros Urban Planning Office (*Πολεοδομία*)** for the exact demolition year of *Casa del Balilla* and post-war Market colonnade enclosure permits.
 

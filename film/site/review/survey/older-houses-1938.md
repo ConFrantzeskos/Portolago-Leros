@@ -72,7 +72,8 @@ F.113 stands in the picture of about 1935, with a walled strip before it and a l
 * **The group west of the Mercato, along the lane behind the sea road.** Five or six small houses. Three measure 7.7 × 4.7 at E 2570, N −3816, 13.8 × 5.0 at E 2597, N −3825, and 5.1 × 4.6 at E 2604, N −3814, all between 2 and 3 m high. One camera only.
 * **F.108,** a house of two floors with a dark roof and a white rim, set askew, with a small house and a walled court before it. Its white wall is at the edge of the picture of 1940.
 * **F.118** was larger than it became. In 1935 a house with a row of openings and a tall wall beside it. In 1940 a low white one of 7.1 × 4.1 m, 2.4 high.
-* **F.70, F.105, F.65, F.40, F.42, F.27, F.24, F.33, F.31** and **F.36** in its walled garden all stand. Not measured yet. On the hill our ground isn't good enough to place them from one picture.
+* **F.42 is measured since:** [the tower house beside the school](tower-house-f42.md).
+* **F.70, F.105, F.65, F.40, F.27, F.24, F.33, F.31** and **F.36** in its walled garden all stand. Not measured yet. On the hill our ground isn't good enough to place them from one picture.
 * **F.43** and the building with an apse: nothing to be seen.
 
 ## What became of the shore of 1924

@@ -216,7 +216,7 @@ edge.toml,lines.town_wall.sources,E0050,E0050,Lakki 2005 02 · along the coping.
 edge.toml,lines.town_wall.sources,E0051,E0051,Lakki 2005 10 · from south of the school.,yes
 edge.toml,lines.mole_end.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
 edge.toml,lines.mole_end.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
-edge.toml,lines.mole_end.sources,"street plan, Strade, I lotto",,"Strade, I lotto. No numbered sheet securely identified. Do not substitute the general plan.",no
+edge.toml,lines.mole_end.sources,"street plan, Strade, I lotto",O0874,"Strade, I lotto: O0874. Do not substitute the general plan.",yes
 edge.toml,lines.mole_end.sources,plan of 1933,X0183,p. 263 · plan-1933.jpg. The sheet is undated. Do not transfer the date of the letter to it.,yes
 edge.toml,lines.naval_quay.sources,vertical photographs of August 1943,I0006,MEIU G 6106/D1 · Aug 1943. I0105 and X0062 are copies of the same product.,yes
 edge.toml,lines.naval_quay.sources,"Esri World Imagery, 10 August 2024",,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no

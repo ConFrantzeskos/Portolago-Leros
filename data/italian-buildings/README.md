@@ -502,7 +502,7 @@ This module also holds the parts shared by palazzine.py and workers.py.
 **Architect:** Armando Bernabiti, suggested by Martinoli and Perotti  
 **Dates:** Drawings of 1935–36  
 **Rests on:** INCIS sheet 29, which places all six blocks, and separate plans and elevations at 1:100 for types 1.2, 1.3 and 3.  
-**Inferred:** Types 1 and 1.1 survive only as outlines, so their windows, heights and rooms are borrowed from type 1.3. No drawing of the front of type 3 is known. It follows the plan and one photograph. Colours, blinds and washing lines are ours.  
+**Inferred:** Types 1 and 1.1 survive only as outlines, so their windows, heights and rooms are borrowed from type 1.3. No drawing of the front of type 3 is known; one of type 3.1 turned up on 2 January 2027 (O0875) and the model doesn't follow it yet. It follows the plan and one photograph. Colours, blinds and washing lines are ours.  
 **Published sources:** [Martinoli and Perotti 1999, pp. 236–237](https://www.byterfly.eu/islandora/object/librib%3A405510/datastream/PDF/content/librib_405510.pdf#page=262)
 
 <details><summary>Notes from the model</summary>

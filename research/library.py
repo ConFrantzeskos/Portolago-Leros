@@ -154,11 +154,19 @@ def check():
 
 # ---- the index
 
+def greek(text):
+    """Some PDFs give their Greek as accented Latin letters, one for one. Nothing else has so many of those."""
+    odd, letters = len(re.findall(r"[\xc0-\xff]", text)), len(re.findall(r"[^\W\d_]", text))
+    if odd < 200 or odd < letters * 0.3: return text
+    return re.sub(r"[\xa1-\xff]", lambda m: m[0].encode("latin-1").decode("cp1253", "replace"), text)
+
+
 def text_of(path):
     end = path.suffix.lower()
     if end == ".pdf":
         try:
-            return subprocess.run(["pdftotext", "-q", str(path), "-"], capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+            text = subprocess.run(["pdftotext", "-q", str(path), "-"], capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+            return greek(text)
         except (OSError, subprocess.TimeoutExpired):
             return ""
     text = path.read_bytes().decode("utf-8", "replace")
