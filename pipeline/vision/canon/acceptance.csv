@@ -53,7 +53,7 @@ places,cinema,yes,no,no,yes,0.95,0.50,esri-2024; kaaf-2024; oblique-1940,builder
 places,cinema · floor,yes,inferred,conceded,yes,0.25,0.15,oblique-1940; photographs-2002-2012; square-front; street-1944-49,,Inferred site level. Agreed for the drum foot. The five possible edges at the centre do not define its level.
 places,customs,yes,no,no,yes,0.84,0.50,esri-2024; microsoft; oblique-1940; photographs-of-the-customs-house,builder,
 places,customs · floor,yes,inferred,conceded,yes,0.20,0.15,oblique-1940; photographs-today,,Inferred site level. The other pavement differs by up to 0.10. Keeping the old 0.08 comparison allowance as well gives 0.18. Allow 0.20 for transfer across dates.
-places,warehouse-25,yes,no,no,yes,1.14,0.50,esri-2024; state-survey-2021,builder,
+places,warehouse-25,yes,yes,no,yes,1.14,0.50,esri-2024; state-survey-2021,builder; state surveyors,
 places,warehouse-25 · floor,search only,search only,assumed,yes,0.79,0.15,quay-photographs,,Assumed site level. The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
 places,gonia-26,yes,no,no,yes,0.99,0.50,esri-2024; microsoft,builder,
 places,gonia-26 · floor,search only,search only,assumed,yes,0.79,0.15,quay-photographs,,Assumed site level. The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
@@ -64,7 +64,7 @@ places,iceworks-28 · floor,search only,search only,assumed,yes,1.00,0.15,copern
 places,mattantou-29,yes,no,no,yes,1.18,0.50,esri-2024; microsoft,builder,
 places,mattantou-29 · floor,search only,search only,assumed,yes,1.00,0.15,copernicus,,Assumed site level. Sign the assigned yard level as an assumption. Retain the west hill limit wherever the natural slope alone supplies the surface.
 places,comandante-16,yes,no,no,yes,1.44,0.50,esri-2024; microsoft,builder,
-places,comandante-16 · floor,no,inferred,no,yes,1.00,0.15,slide-1944,codex,
+places,comandante-16 · floor,no,no,no,yes,1.00,0.15,slide-1944,,
 places,hospital,yes,no,no,yes,2.12,0.50,esri-2024; microsoft,builder,
 places,hospital · floor,search only,search only,assumed,yes,3.00,0.15,plan-1934-contours,,Assumed site level. The 10 and 15 contours predate the platform. A narrower 1.50 about 10.50 needs independent grading evidence. Use the existing hill allowance at the front.
 places,hotel,yes,yes,no,yes,0.98,0.50,esri-2024; kaaf-2024; oblique-1940; plan-1934,builder; codex,

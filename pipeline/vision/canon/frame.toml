@@ -234,6 +234,12 @@ common = 1.0
 
 [surveys.gazette]
 by = ["state surveyors"]
+read_at = [
+    "film/site/review/survey/readings-03/warehouse-gnss.csv#2",
+    "film/site/review/survey/readings-03/warehouse-gnss.csv#3",
+    "film/site/review/survey/readings-03/warehouse-gnss.csv#4",
+    "film/site/review/survey/readings-03/warehouse-gnss.csv#5",
+]
 name = "The State's ground survey of July 2021, warehouse and barracks: Government Gazette D 433, 25 May 2023, p. 4648. The step from the Greek grid is good to 1 m: the barracks come out 0.86 m east and 0.59 m north of ours and right in length and turn, so that much is taken off and the warehouse is the test"
 root = "state-survey-2021"
 reading = 0.1

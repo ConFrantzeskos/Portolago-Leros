@@ -1,0 +1,38 @@
+item,offered_m,signed_m,offered_deg,signed_deg,decision,basis,evidence,reason
+market,1.53,1.53,1.94,1.94,sign,conceded,"foot of the wall, places.csv#5",Compare only across the wall at the eastern support. The wall runs past it. No along-wall claim.
+barracks,2.30,2.30,0.73,0.73,sign,conceded,"foot of the wall, places.csv#32",The 2.297 m miss to the west angle is mostly along the front. Keep the whole miss.
+church,2.88,2.93,1.08,1.08,widen,assumed,places-review.csv#3,The church locator does not identify a wall contact.
+cinema,2.88,2.93,0.71,0.71,widen,assumed,places-review.csv#4,The arcade edges could belong to the paving.
+customs,2.88,2.93,1.18,1.18,widen,assumed,places-review.csv#5,Both small offsets are to the projecting strip. The wall identity is unresolved.
+warehouse-25,1.14,1.14,0.16,0.26,widen,conceded,warehouse-gnss.csv#2–5,State corners 1–4 after the common grid step. Retain the 0.26 degree difference from the image walls.
+gonia-26,2.88,2.93,1.33,1.33,widen,assumed,places-review.csv#19,Reject both marks from the neighbouring frontage.
+casarossa-27,2.88,2.93,1.11,1.11,widen,assumed,places-review.csv#20,The porch and tree cover the junction with the ground.
+iceworks-28,2.88,2.93,0.87,0.87,widen,assumed,places-review.csv#21,The eastern stripe merges with the apron. The western end is uncertain.
+mattantou-29,2.88,2.93,2.52,2.52,widen,assumed,places-review.csv#22,The roof is joined to the next building. No position from the direction alone.
+comandante-16,2.88,2.93,1.64,1.64,widen,assumed,places-review.csv#23,The terrace obscures the foot. The camera is a height check only.
+hospital,2.88,2.93,1.47,1.47,widen,assumed,places-review.csv#24,The wings make the roof rule ambiguous. Exclude all four roof corners.
+hotel,0.99,0.99,0.76,0.76,sign,conceded,"read before, in the canon",Retain the existing tower and street solution. Round the full net outwards.
+palazzina-05,0.96,1.15,1.22,1.22,widen,conceded,roof-sensitivity.csv#2,Whole house omitted. Allow each house equal weight as well as each corner.
+palazzina-06,1.12,1.52,1.37,1.82,widen,conceded,roof-sensitivity.csv#3,Whole house omitted. Allow each house equal weight as well as each corner. Keep the new working turn. Include the earlier setting.
+palazzina-07,2.88,2.93,0.86,1.54,widen,conceded,roof-sensitivity.csv#4,Whole house omitted. Allow each house equal weight as well as each corner. Keep the new working turn. Include the earlier setting.
+palazzina-08,2.51,2.93,0.95,1.79,widen,conceded,roof-sensitivity.csv#5,Whole house omitted. Allow each house equal weight as well as each corner. Keep the new working turn. Include the earlier setting.
+palazzina-09,1.33,2.00,1.38,2.18,widen,conceded,roof-sensitivity.csv#6,Whole house omitted. Allow each house equal weight as well as each corner. Keep the new working turn. Include the earlier setting. Keep the existing 2 m site limit.
+palazzina-10,1.15,1.25,3.32,3.32,widen,conceded,roof-sensitivity.csv#7,Whole house omitted. Allow each house equal weight as well as each corner.
+querini,2.32,2.33,0.94,0.94,widen,conceded,"foot of the wall, places.csv#15",The second end misses the short return by 2.32261 m. Keep the full difference.
+regina,2.88,2.93,0.80,0.80,widen,assumed,places-review.csv#25,Both rejected marks belong to the long range by the road.
+rifugio,5.88,5.93,5.00,5.00,widen,assumed,places-review.csv#26,The hidden mouth takes the hospital allowance plus 3.00 m. The 5 degree working turn is an assumption.
+school,1.33,1.33,1.08,1.08,sign,conceded,"read before, in the canon",Retain the three-image fit and its full corner allowance.
+townhall,1.09,1.09,0.59,0.59,sign,conceded,"read before, in the canon",Retain the square and tower comparison. The 2021 reading already enters the net.
+club,4.26,4.26,3.92,3.93,widen,conceded,"read before, in the canon",The 1943 mosaic and prewar plan provide the limit. Carry the turn outward at full precision.
+balilla,2.67,2.67,1.95,1.95,sign,conceded,"foot of the wall, places.csv#17",The solid wing gives a single contact. The net is wider than the miss.
+villa-01,2.88,2.93,1.08,1.08,widen,assumed,places-review.csv#8,Garden and roof overlap. The plan shows design intent.
+villa-02,2.88,2.93,1.65,1.65,widen,assumed,places-review.csv#9,Two possible 1940 corners. No clear eave to wall transfer.
+villa-03,2.88,2.93,2.84,2.84,widen,assumed,places-review.csv#10,Foliage and projection hide the wall.
+villa-04,2.88,2.93,3.43,3.43,widen,assumed,places-review.csv#11,Tentative 1940 marks. The wall foot is unresolved.
+workers-11,1.54,1.73,2.80,2.80,widen,conceded,roof-sensitivity.csv#8,Whole house omitted. Allow each house equal weight as well as each corner.
+workers-12,2.10,2.44,3.96,3.96,widen,conceded,roof-sensitivity.csv#9,Whole house omitted. Allow each house equal weight as well as each corner.
+workers-13,1.71,2.06,1.63,1.63,widen,conceded,roof-sensitivity.csv#10,Whole house omitted. Allow each house equal weight as well as each corner.
+workers-14,2.88,2.93,4.17,4.17,widen,assumed,places-review.csv#29,Wrong roof in 2021. The 2.6 m separation between maps falls inside this working allowance.
+workers-15,1.97,2.39,1.73,1.73,widen,conceded,roof-sensitivity.csv#11,Whole house omitted. Allow each house equal weight as well as each corner.
+regina-low,1.54,2.50,1.36,1.36,widen,conceded,"read before, in the canon",Keep the existing 2.50 m uncertainty on the outline and its unknown continuity.
+regina-long,2.12,2.50,1.13,1.25,widen,conceded,"read before, in the canon",Keep the conditional 2.50 m outline and cover the 1.25 degree difference from the 2024 reader. No credit from rejected Regina marks.

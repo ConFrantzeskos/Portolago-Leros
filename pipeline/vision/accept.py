@@ -106,11 +106,36 @@ def row_at(ref, sheet):
     return {}
 
 
+def finite_fields(record, *fields):
+    try:
+        return all(isfinite(float(record[field])) for field in fields)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def roof_witness(key, ref, record):
+    """Require the corner actually used in the comparison, including all three original picks."""
+    if key not in ROOFED or not finite_fields(record, "x1", "y1", "x2", "y2", "x3", "y3"):
+        return False
+    comparison = SEEN.with_name("lean.csv")
+    if not comparison.is_file():
+        return False
+    with comparison.open(encoding="utf8", newline="") as stream:
+        return any(r["used"] == "yes" and r["item"] == key and r["corner"] in ("NW", "NE", "SW", "SE")
+                   and record.get("name") == key + " " + r["corner"]
+                   and ref == SURVEY + "eaves21-codex.csv#" + r["eaves21_line"]
+                   and finite_fields(r, "read_e", "read_n", "model_e", "model_n") for r in csv.DictReader(stream))
+
+
 def house_witness(key, reader, ref):
     """The earlier surveys name several houses on a single sheet. Credit only the house and the reader behind the reference."""
     if not isinstance(ref, str) or not ref.startswith(SURVEY):
         return False
     relative = ref.removeprefix(SURVEY)
+    if reader == "state surveyors" and key == "warehouse-25":
+        mark = row_at(ref, "readings-03/warehouse-gnss.csv")
+        return (mark.get("item") == key and mark.get("source") == "X0127" and mark.get("page") == "4648"
+                and mark.get("corner") in ("1", "2", "3", "4") and finite_fields(mark, "gr_x", "gr_y", "local_e", "local_n"))
     if (key, relative) in (("townhall", "square.md"), ("school", "school-last-30.md")):
         return reader in ("codex", "antigravity") and bool(found([ref]))
     if reader != "codex":
@@ -123,7 +148,7 @@ def house_witness(key, reader, ref):
         labels = {"townhall": "hall round", "hotel": "hotel tower", "workers-12": "workers 12", "palazzina-09": "palazzina 09"}
         return key in labels and record.get("roof") == labels[key] and bool(record.get("aligned_E") and record.get("aligned_N"))
     if record := row_at(ref, "eaves21-codex.csv"):
-        return key in ROOFED and record.get("name", "").startswith(key + " ")
+        return roof_witness(key, ref, record)
     return ref.startswith(CURRENT + "places.csv#") and bool(found([ref], house=key))
 
 
@@ -148,6 +173,16 @@ def floor_witness(key, reader, ref, v):
     return rise is not None and magnitude(v["level"]) and abs(height - rise - v["level"]) < 1e-8
 
 
+def signed_level(check, key, v, margin, bases):
+    """The signature is for this quantity, centre, positive limit and decision together."""
+    return (check.get("item") == key and check.get("site_basis") in bases and check.get("decision") in ("sign", "widen")
+            and bool((check.get("reason") or "").strip()) and bool((check.get("quantity") or "").strip())
+            and v.get("quantity") == check["quantity"]
+            and finite_fields(check, "reference_m", "signed_m") and magnitude(v.get("level"))
+            and v["level"] == float(check["reference_m"]) and magnitude(margin) and margin > 0
+            and margin == v.get("beyond_to") == float(check["signed_m"]))
+
+
 def searched(key, house, datum, v, margin, signed):
     """Bind a signed negative search to its actual subject. Only the Codex returns below are registered."""
     refs = v.get("search_at")
@@ -166,10 +201,9 @@ def searched(key, house, datum, v, margin, signed):
                 return False
         else:
             # The five workers' rises are written. Their site zeros remain assumptions.
-            check = row_at(ref, "readings-03/floor-comparison-cloud.csv")
-            if not (check.get("item") == key and check.get("site_basis") == "assumed" and check.get("reason")
-                    and v.get("quantity", check["quantity"]) == check["quantity"] and magnitude(v.get("level"))
-                    and v["level"] == distance(check, "reference_m") and margin == v["beyond_to"] == distance(check, "signed_m")):
+            sheet = "commander-level.csv" if key == "comandante-16" else "floor-comparison-cloud.csv"
+            check = row_at(ref, "readings-03/" + sheet)
+            if len(refs) != 1 or not signed_level(check, key, v, margin, ("assumed",)):
                 return False
     return True
 
@@ -181,9 +215,7 @@ def inferred(key, v, margin):
     if not (isinstance(refs, (list, tuple)) and len(refs) == 1 and "codex" in clean(v.get("beyond_read_by", []))):
         return False
     check = row_at(refs[0], "readings-03/floor-comparison-cloud.csv")
-    return (check.get("item") == key and check.get("site_basis") in ("inferred", "site mark") and bool(check.get("reason"))
-            and v.get("quantity", check["quantity"]) == check["quantity"] and magnitude(v.get("level"))
-            and v["level"] == distance(check, "reference_m") and margin == v.get("beyond_to") == distance(check, "signed_m"))
+    return signed_level(check, key, v, margin, ("inferred", "site mark"))
 
 
 def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
@@ -222,23 +254,20 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     researched = "yes" if len(roots) > 1 else "one source" if alone else "no"
     names = clean([n for n, _ in readers])
     if layer == "places":
-        # A camera height and an estimated eye height give a possible standing surface only.
         names = sorted(set(others) | ({"builder"} & set(names)))
-        if name == "comandante-16" + FLOOR and any(
-                n == "codex" and ref == SURVEY + "readings-02/colour-reading.md" and found([ref]) for n, ref in evidence):
-            agreed, names = "inferred", ["codex"]
-            if exact == "yes":
-                exact = "no"
         if not house and "inferred_at" in v:
-            ok = (granted and inferred(key, v, margin) and agreed != "yes"
-                  and not any(f in v for f in ("assumed", "search_at", "search_by", "single", "read_by", "read_at")))
+            ok = (granted and inferred(key, v, margin) and not readers and roots
+                  and (len(roots) > 1 or v.get("grade", "B") in ("B", "C", "D", "E"))
+                  and not any(f in v for f in ("assumed", "search_at", "search_by", "single", "single_read_by", "read_by", "read_at")))
             agreed, exact, names = ("inferred", "conceded", []) if ok else ("no", "no", [])
             researched = "yes" if len(roots) > 1 else "one source" if ok and roots else "no"
             if ok:
                 beyond = "Inferred site level. " + beyond
+    if "inferred_at" in v and (layer != "places" or house):
+        agreed, exact, names = "no", "no", []
     if datum or any(field in v for field in ("assumed", "search_at", "search_by")):
         # The maker's own surveys can underlie a guess. A second reading and a search are mutually exclusive.
-        ok = ((datum or layer == "places") and v.get("assumed") is True and granted and margin > 0
+        ok = ((datum or layer == "places") and "inferred_at" not in v and v.get("assumed") is True and granted and margin > 0
               and (not house or turn > 0) and not (v.get("single") or v.get("single_read_by") or v.get("read_at") or v.get("read_by"))
               and all(house and n == "builder" for n, _ in readers) and searched(key, house, datum, v, margin, signed))
         agreed, exact, names = ("search only", "assumed", []) if ok else ("no", "no", [])
@@ -569,6 +598,7 @@ def prove_places():
             or credit("villa-02" + FLOOR, ink+"3", level=4.10) != "no"
             or credit("villa-02" + FLOOR, ink+"3", level=4.10, quantity="drawing zero") != "yes"
             or credit("villa-02" + FLOOR, ink+"3", level=4.11, quantity="drawing zero") != "no"
+            or credit("comandante-16" + FLOOR, SURVEY+"readings-02/colour-reading.md") != "no"
             or credit("villa-01", ink+"2") != "no"
             or credit("market", CURRENT+"places.csv#5", "antigravity") != "no"
             or credit("market", CURRENT+"../readings-03/places.csv#3") != "no"
@@ -612,6 +642,7 @@ def prove_places():
                                               level_may_be_out=0.90, level_beyond_to=0.90, level_search_at=[floors+"31"])):
         raise SystemExit("search for an assumed site level lost in the floor fields")
     for fault in (dict(level_assumed=False), dict(level=1.11), dict(level_quantity="finished floor"),
+                  dict(level_inferred_at=[floors+"2"]), dict(level_inferred_at=[]), dict(level_quantity=None),
                   dict(level_may_be_out=0.50), dict(level_may_be_out=0.80), dict(level_beyond_to=0.78),
                   dict(level_search_by=["antigravity"]), dict(level_search_at=[gaps+"17"]), dict(level_search_at=[floors+"7"]),
                   dict(level_read_by=["codex"], level_read_at=[ink+"3"]), dict(level_beyond_turn=1.0),
@@ -621,7 +652,6 @@ def prove_places():
         if r["agreed"] != "no" or r["exact"] != "no":
             raise SystemExit(f"bad assumed site level accepted: {fault}")
 
-
     def guess(key="market", **change):
         v = dict(level=1.93, level_roots=["a", "b"], level_inferred_at=[floors+"2"], level_quantity="floor", level_may_be_out=0.30,
                  level_beyond="signed", level_beyond_to=0.30, level_beyond_read_by=["codex"])
@@ -629,13 +659,39 @@ def prove_places():
 
     if (guess()["agreed"], guess()["exact"], guess()["readers"]) != ("inferred", "conceded", ""):
         raise SystemExit("an inferred level that Codex signed was lost")
-    for fault in (dict(level=1.94), dict(level_may_be_out=0.29), dict(level_beyond_to=0.31), dict(level_beyond_read_by=["builder"]), dict(level_beyond=" "),
+    for fault in (dict(level=1.94), dict(level_roots=[]), dict(level_roots=["a"], level_grade="A"), dict(level_quantity=None),
+                  dict(level_single_read_by=["codex"]), dict(level_may_be_out=0.29), dict(level_beyond_to=0.31), dict(level_beyond_read_by=["builder"]), dict(level_beyond=" "),
                   dict(level_inferred_at=[floors+"3"]), dict(level_inferred_at=[]), dict(level_inferred_at=[floors+"2", floors+"2"]), dict(level_quantity="pavement"),
                   dict(level_assumed=True), dict(level_read_by=["codex"], level_read_at=[ink+"2"]), dict(key="church"),
                   dict(key="barracks", level=1.10, level_inferred_at=[floors+"3"], level_may_be_out=0.79, level_beyond_to=0.79, level_quantity="waterside yard")):
         r = guess(**fault)
         if r["agreed"] != "no" or r["exact"] != "no":
             raise SystemExit(f"bad inferred site level accepted: {fault}")
+
+    for k, line, expected in (("palazzina-05", 16, "yes"), ("palazzina-05", 17, "no"), ("palazzina-06", 16, "no"),
+                              ("workers-11", 40, "yes"), ("workers-14", 54, "no"), ("hospital", 12, "no")):
+        if credit(k, SURVEY + "eaves21-codex.csv#" + str(line)) != expected:
+            raise SystemExit(f"wrong eave credit at {line}")
+    ref = SURVEY + "eaves21-codex.csv#40"
+    record = row_at(ref, "eaves21-codex.csv")
+    for fault in (dict(name="workers-11 invalid"), dict(x1=""), dict(y2="nan"), dict(x3="inf"), dict(y1="can't tell")):
+        if roof_witness("workers-11", ref, {**record, **fault}):
+            raise SystemExit(f"invalid roof corner accepted: {fault}")
+    gazette = CURRENT + "warehouse-gnss.csv#2"
+    if (credit("warehouse-25", gazette, "state surveyors") != "yes" or credit("warehouse-25", gazette) != "no"
+            or credit("barracks", gazette, "state surveyors") != "no"):
+        raise SystemExit("wrong credit for a State survey")
+    command = dict(level=7.10, level_quantity="trial terrace", level_search_at=[CURRENT+"commander-level.csv#2"],
+                   level_may_be_out=2.65, level_beyond_to=2.65)
+    if not search(level("comandante-16", **command)) or search(level("barracks", **command)):
+        raise SystemExit("the terrace assumption is specific to the commander's house")
+    record = row_at(floors+"3", "readings-03/floor-comparison-cloud.csv")
+    test = dict(level=1.10, quantity="waterside yard", beyond_to=0.79)
+    if not signed_level(record, "barracks", test, 0.79, ("assumed",)):
+        raise SystemExit("valid signed level lost")
+    for fault in (dict(decision="refuse"), dict(reason=" "), dict(signed_m="nan"), dict(reference_m=""), dict(quantity="")):
+        if signed_level({**record, **fault}, "barracks", test, 0.79, ("assumed",)):
+            raise SystemExit(f"invalid level signature accepted: {fault}")
 
 
 def refused(layer):
