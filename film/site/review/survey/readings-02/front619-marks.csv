@@ -1,0 +1,23 @@
+id,u,v,du,dv,note
+A1,56,184,3,2,separate left roof
+A2,108,182,3,2,separate left roof turn
+A3,118,190,3,3,pale return
+A4,55,206,4,4,last pale row at left
+A5,112,206,4,4,last pale row at right
+B0,162,179,2,2,upper left edge of bright face
+B1,190,177,3,2,upper turn
+B2,194,179,2,2,upper outline
+B3,200,182,2,2,upper outline
+B4,206,183,2,2,upper outline
+B5,212,184,2,2,upper outline
+B6,218,186,2,2,upper outline
+B7,221,186,4,2,possible change in direction
+B8,228,185,3,2,pale lip above dark gap
+B9,236,186,3,2,last pale lip before fall
+B10,163,207,3,4,last visible light on left face
+B11,178,208,4,4,left face fades into foreground
+B12,192,204,3,4,dark recess
+F1,199,198,4,4,nearer edge merging with right continuation
+C1,256,163,3,2,isolated light above right end
+C2,283,160,4,3,indistinct upper right corner
+C3,263,179,4,3,lower light obscured by trees

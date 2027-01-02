@@ -2403,7 +2403,10 @@ def build(names, grey=False):
                 # A walled INCIS garden also has a grade of its own. Its
                 # fence can be the outermost object in the footprint.
                 # Never carry the level of the house past that fence.
-                field.level(grow(filled, 1 if p.get("bank") or p.get("over") else 3) & ~paved, under - 0.02)
+                # The school's own plot includes the rear passage. Three extra
+                # grid cells here cut a second flat strip beyond its uphill edge.
+                apron_cells = 1 if key == "school" or p.get("bank") or p.get("over") else 3
+                field.level(grow(filled, apron_cells) & ~paved, under - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
                 plot = on(p["plot"])

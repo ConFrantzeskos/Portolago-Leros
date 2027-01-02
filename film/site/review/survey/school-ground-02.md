@@ -27,3 +27,20 @@ I rebuilt the school with the bare ground, ran [the same sections](sections_33.p
 | Largest absolute difference there | 5.704 m | 0.392 m |
 
 Repeat with `mesh_audit.survey_patches` and `canon.ground`, E 2946.25–2978.25, 1.25 m grid, ceiling 12 m to include the upper slope. Retain the old section as the failing control. A missing station, the old flat shelf or a new isolated step must fail. The reference is the same interpolated ground used by the build. This checks the cut, **not the historic level**. Even 0.392 m exceeds the town's 0.30 m level allowance. Recheck the whole town and the north end of the turn, especially the passage and the strip closest to the walls.
+
+## South of the first cut
+
+The [full town check](sections-34.md) confirmed the change at N −3943.75. A separate test of the whole bank found a second flat ledge behind the deeper wing. At E 2957.5 N −3971.25 the old mesh is 5.22 m from the footprint and at sheet y 39.87, beyond the y 37 grading limit. The build was levelling three more cells round the building independently of the yard.
+
+In the [town ground builder](../../../../pipeline/vision/town.py) give the school one extra cell, as for a bank. Keep the passage, plot and end wall. Compare the earlier school-only mesh with a second bare build including the school, barracks and Gonià. These are **local trials**. [Three transects](school-south-02.csv) give every 1.25 m station from E 2940 to 2970, including those under the building.
+
+| Check | Three cells | One cell |
+|---|---:|---:|
+| Southern group over 0.90 m | 200 | 92 |
+| Deepest cut at N −3971.25 | 3.332 m at E 2957.5 | 2.486 m at E 2955 |
+| Height at the old worst point, against 4.588 m | 1.255 m | 2.822 m |
+| Southern misses farther than 2.5 m from the footprint | 164 | 56 |
+| Outer ground within 1.25 m of all walls, 155 vertices | 1.288–1.322 m | Identical at every vertex |
+| Gaps on the four school sections | 0 of 1,444 | 0 of 1,444 |
+
+Use `mesh_audit.survey_patches` with E 2890–2986, N −4025 to −3900 and a 7 m ceiling. Both runs have 5,553 stations. A separate pair near N −3927 remains. The 26-station check above still has zero over 0.90 m and one over 0.30 m. Five southern misses lie within the footprint and twelve more within 1.25 m of it. Some difference is unavoidable if the floor and rear passage hold their grade. Repeat in the complete town and inspect the south bank from ground level before accepting. No photograph yet fixes this cut.
