@@ -8,7 +8,7 @@ The short of it:
 
 **The founding rule, [verified.md](pipeline/vision/standards/verified.md):** nothing carries weight until a second, unrelated source has confirmed it, read by somebody who didn't know the answer, and nothing is built on what is still open. Three readers of one picture are one witness. That goes for a fact, a measurement, a tool, a wall and a sentence.
 
-0. **From the ground up, layer by layer** ([layers.md](pipeline/vision/standards/layers.md)). Land, water's edge, streets, places, shells, and only then what stands inside. Each layer is measured, checked three times and locked. No finished picture while anything under it is open.
+0. **From the ground up, layer by layer** ([layers.md](pipeline/vision/standards/layers.md)). Land, water's edge, streets, places, shells, and only then what stands inside. Each layer is measured, checked three times and locked. No finished picture while anything under it is open. **A layer is locked when every single item in it is researched, agreed, exact and clean** ([the acceptance sheet](pipeline/vision/standards/layers.md#the-acceptance-sheet-every-item-no-exceptions)), and only a contradiction by a new source opens it. The ground is closed by [one list](pipeline/vision/canon/closing.md). This binds every model alike.
 1. **The highest quality at all times.** Nothing is finished until somebody other than its maker has looked at it at full size, beside a real photograph.
 2. **Evidence first.** Name the source of whatever you add. Look for what we already have before you make it again. Say "not known" where it is not known. A search starts in the shared library, [research/README.md](research/README.md).
 3. **Buildings stand as they were built, new, about 1938.** Nobody moves, invents or improves one.

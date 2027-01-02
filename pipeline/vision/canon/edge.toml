@@ -14,6 +14,7 @@
 # one another without a corner. `may_be_out` is in metres. `width` belongs to a pier or path whose middle line this is.
 
 [lines.town_wall]
+read_by = ["codex"]
 name = "The sea wall before the town, from the round head by the sailors' barracks to the end of the mole"
 grade = "A"
 state = "built"
@@ -49,6 +50,7 @@ may_be_out = 4.0
 parts = [ { to = [[2885.08, -4124.84], [2902.9, -4135.6], [2908.6, -4135.6], [2927.5, -4100.2]] } ]
 
 [lines.naval_quay]
+read_by = ["codex"]
 name = "The quay of the naval base, from the root of its pier to the round head"
 grade = "A"
 state = "built"

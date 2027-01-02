@@ -260,6 +260,7 @@ fit = [["middle", 2409.13, -3930.94]]
 microsoft = [["middle", 2409.63, -3930.58], ["one end", 2413.18, -3922.4], ["other end", 2406.08, -3938.76]]
 
 [comandante-16]
+level_job = "Job 4 of closing.md: the terrace, about 3 m down"
 name = "The commander's house"
 state = "built"
 grade = "B"
@@ -615,6 +616,7 @@ square = [["drum", 2681.32, -3896.76], ["drum", 2680.82, -3896.61], ["corner of 
 own = [["corner of the walls", 2675.5, -3892.0]]
 
 [club]
+job = "Job 5 of closing.md: its place and size, once, from every source together"
 name = "Officers' club, Villa Apostolidi"
 state = "lost"
 grade = "C"

@@ -2,6 +2,27 @@
 
 **This page replaces everything on it before.**
 
+## 2 January 2027: the whole method, and it binds you exactly as it binds me. This comes before everything below
+
+**The owner:** *"Each layer must be perfectly researched, agreed, 100% accurate, perfect, then LOCK IT IN according to best practice standards."* And: *"Ensure Codex is also in adherence with this entire process."*
+
+**Both seats, Mac and Cloud, before the next piece of work:** read [layers.md](../../../../pipeline/vision/standards/layers.md) and [verified.md](../../../../pipeline/vision/standards/verified.md) again from the first line to the last, then [closing.md](../../../../pipeline/vision/canon/closing.md). Then confirm in issue 1, each seat by itself, with these five answers in your own words: what makes an item *agreed*; what *conceded* means and what it needs; what may open a lock; what you do when you find a new old house tomorrow; what you will stop doing today. If you think a rule is wrong, say so there, with the reason. Until it is changed you keep to it.
+
+**What is new**
+1. **Every item has a row,** in `canon/acceptance.csv`, and must say yes four times: researched, agreed, exact, clean. `python pipeline/vision/accept.py` counts. `canon.py seal` refuses a layer while one row says no. Nobody edits the sheet by hand.
+2. **Your name counts only where it is written down:** `read_by = ["codex"]` on the item, or `by` on the survey, with the file and row of the reading in `note`. Only for a reading taken from the source before you saw our number. Where you knew it, say so; then it isn't one.
+3. **Each thing is read once.** Nothing is surveyed again because there is time for it.
+4. **Layer by layer, upwards, to the last:** land, water's edge, streets, places, shells, rooms, furniture, street life, surfaces, light, life, pictures. Nobody works above an open layer, except on trials that are called trials.
+
+**Your work, in this order, and nothing beside it until the ground is shut**
+1. **Credit what you have already read** (Cloud). Go through your own files under `survey/`. For every row of the sheet that says *agreed: no*, either the reading exists, and you enter it with file and row, or it doesn't, and you list it.
+2. **Read what is left, once, blind** (Mac). Only the list from 1. Hand in the numbers before you open ours. Kerbs: the line, not single points. Buildings: the foot of the wall. Floors: say what could give the level at all.
+3. **The ten departures by the base's west slope** (Mac): job 6 of the closing list.
+4. **The concessions** (both): for each item that can't come inside the table, one line: how far out, why no surviving source does better. I write the same without seeing yours, then we compare. Most of the bay's shore outside the town will be here, and the lost jetties.
+5. **Try to break `accept.py`.** Plant a fault that it lets through.
+
+**What was asked of you before and waits:** the customs house and its objects, the six figures of X0002, the keys in files 04 and 06, new readings for the avenue, the Regina street, the curved street, the Balilla's island and the sixteen held houses. Research goes on in reading and cataloguing, into the record and never into the canon.
+
 ## 1 January 2027, 15:30 UTC: the order of work has changed, and this comes before everything below
 
 **The owner: the drafts on the website aren't the point. The record is.** One set of data about the town, layer on layer, every claim with its source, its margin and its second reader, so good that a site, a walk, an Unreal town or a dataset for others can all be drawn from it. [PLAN.md](../../../../PLAN.md) is rewritten for it. Walks and pages get no more polish until their layers are locked. Mistakes on the live site are still mended the same day.
