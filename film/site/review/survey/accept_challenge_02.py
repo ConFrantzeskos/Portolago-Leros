@@ -71,6 +71,48 @@ def rectangle(shift, degrees):
     return row["exact"], east
 
 
+def comparisons():
+    """Challenge each step between a source row, its check and the resulting margin."""
+    old = dict(file="kerbs.csv", item="wall", line="2", end="1", source="1940", note="reading", offset_m="1.0")
+    small = dict(old, line="3", offset_m="0.01")
+    originals = {"kerbs.csv": [dict(item="lines.wall", east2="", source="1940")]}
+    accept.paired([old], originals)
+    results = []
+    with patch.object(accept, "confirmed", lambda: accept.evidence([old], {})):
+        if not probe() or not probe(confirmed_to=0.30):
+            results.append("manual margin concealed the measured difference")
+    with patch.object(accept, "confirmed", lambda: {"wall": 0.20}):
+        if probe() or not probe(confirmed_to=0.70) or not probe(may_be_out=-1.0):
+            results.append("the larger valid margin or the invalid input did not prevail")
+    end = {("wall", "2", "1"): dict(offset_m="1", past_end_m="0.80", across_m="0.60")}
+    if accept.evidence([old], end) != {"wall": 0.60}:
+        results.append("correct kerb components rejected")
+    end["wall", "2", "1"]["past_end_m"] = "0.1"
+    for label, test in [
+        ("duplicate", lambda: accept.evidence([old] + 20 * [small], {})),
+        ("impossible end", lambda: accept.evidence([old], end)),
+        ("empty", lambda: accept.evidence([dict(old, offset_m="")], {})),
+        ("NaN", lambda: accept.evidence([dict(old, offset_m="nan")], {})),
+        ("negative", lambda: accept.evidence([dict(old, offset_m="-0.2")], {})),
+        ("missing", lambda: accept.paired([], originals)),
+        ("other source", lambda: accept.paired([dict(old, source="2024")], originals)),
+        ("other item", lambda: accept.paired([dict(old, item="other")], originals)),
+    ]:
+        try:
+            test()
+        except ValueError:
+            continue
+        results.append(label)
+    # The header cannot support a reader. Only check the item name, never use the town's positions.
+    kerbs = "film/site/review/survey/readings-03/kerbs.csv"
+    if not accept.found([kerbs + "#2"], "north_block"):
+        results.append("correct label rejected")
+    for suffix in ("", "#1", "#2"):
+        if not probe(read_at=[kerbs + suffix]):
+            results.append("unrelated reading " + suffix)
+    return results
+
+
 def main():
     controls = [({}, None), (dict(roots=["a", "a"]), "researched"), (dict(read_by=[]), "agreed"),
                 (dict(may_be_out=1.1), "exact"), (dict(job="pending"), "clean")]
@@ -106,7 +148,11 @@ def main():
         print(name, refusal or "ADMITTED")
         if not refusal:
             missed.append(name)
-    print(f"{len(controls)} controls passed. {len(missed)} of {len(cases)} planted faults admitted.")
+    if "--extra" in sys.argv[1:]:
+        results = comparisons()
+        print("Survey comparisons:", results or "all controls and faults behaved as expected")
+        missed.extend(results)
+    print(f"{len(controls)} controls passed. {len(cases)} wall faults tried. {len(missed)} failures in all.")
     centre, low = rectangle(0.0, 0.0)
     displaced, high = rectangle(0.90, 0.0)
     if centre != "yes" or displaced != "no" or not low < 0.5 < high:

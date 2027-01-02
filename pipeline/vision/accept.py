@@ -13,7 +13,7 @@ A layer is accepted when every item in it meets all four. Nothing is averaged: o
 """
 import csv
 import sys
-from math import ceil, isfinite
+from math import ceil, hypot, isfinite
 from pathlib import Path
 
 import canon
@@ -34,15 +34,28 @@ def clean(names):
     return sorted({n.strip().lower() for n in names if isinstance(n, str) and n.strip()}) if isinstance(names, (list, tuple, set)) else []
 
 
-def found(places):
-    """The file and row of a reading, `film/site/review/survey/x.csv#8`. It counts when the file is there and the row, if one is named, is in it. What it supports, a
-    person has to look up."""
+def found(places, subject=None):
+    """Require a data row on the job 7 sheets and check the subject when named. Other sources keep their original references."""
     good = []
     for p in places if isinstance(places, (list, tuple)) else []:
         path, _, row = p.partition("#") if isinstance(p, str) else ("", "", "")
-        if path.strip() and (ROOT / path.strip()).is_file():
-            lines = (ROOT / path.strip()).read_text("utf8", "replace").splitlines()
-            if not row or (1 <= int(row) <= len(lines) if row.isdigit() else row.replace("-", " ").lower() in " ".join(lines).lower()):
+        file = ROOT / path.strip()
+        if path.strip() and file.is_file():
+            lines = file.read_text("utf8", "replace").splitlines()
+            if file.suffix == ".csv" and file.parent == SEEN.parent:
+                # The return names the item in its first column. A heading or another item's row proves nothing.
+                if not row.isdigit() or not 2 <= int(row) <= len(lines):
+                    continue
+                fields = next(csv.reader([lines[int(row) - 1]]))
+                headings = next(csv.reader([lines[0]]))
+                if not fields or len(fields) != len(headings):
+                    continue
+                if subject and "item" in headings and fields[headings.index("item")].split(".")[-1] != subject:
+                    continue
+                if subject and file.name == "wall-check.csv" and fields[0] != subject:
+                    continue
+                good.append(p)
+            elif not row or (1 <= int(row) <= len(lines) if row.isdigit() else row.replace("-", " ").lower() in " ".join(lines).lower()):
                 good.append(p)
     return good
 
@@ -51,7 +64,8 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     """One row. `readers`: (name, where the reading is written) pairs. A margin that nobody has written down fails, and so does a concession without its reason and
     a second reader who has agreed to it (`beyond_read_by`)."""
     roots, beyond = clean(roots), v["beyond"].strip() if isinstance(v.get("beyond"), str) else ""
-    others = clean([n for n, at in readers if found(at)])
+    subject = name.removeprefix("shore ") if layer in ("frame", "land", "edge", "streets") else None
+    others = clean([n for n, at in readers if found(at, subject)])
     fit = all(isinstance(m, (int, float)) and not isinstance(m, bool) and isfinite(m) and m >= 0 for m in (margin, turn))
     granted = beyond and set(clean(v.get("beyond_read_by", []))) & OTHERS
     exact = "yes" if fit and margin <= most + 1e-6 and turn <= TURN else "conceded" if fit and granted else "no"
@@ -67,21 +81,35 @@ def within(misses):
     return m[ceil(0.95 * (len(m) - 1))] if m else None
 
 
+def distance(row, field):
+    value = float(row.get(field) or "nan")
+    if not isfinite(value) or value < 0:
+        raise ValueError(f"invalid {field} in {row}")
+    return value
+
+
 def evidence(rows, ends):
     """Use the historical checks except where the entire modern set is identified as the same exposed rock.
     A kerb mark beyond the end tests the direction across the street. Its full miss stays in the source table."""
-    by = {}
+    by, seen = {}, set()
     for q in rows:
-        if not q["offset_m"] or q["note"] in ANOTHER:
+        key = q["file"], q["line"], q["end"]
+        if key in seen:
+            raise ValueError(f"duplicate comparison {key}")
+        seen.add(key)
+        if q["note"] in ANOTHER:
             continue
         k = q["item"]
         modern = q["source"].startswith("2024")
-        miss = float(q["offset_m"])
+        miss = distance(q, "offset_m")
         if q["file"] == "kerbs.csv" and (k, q["line"], q["end"]) in ends:
             end = ends[k, q["line"], q["end"]]
-            if abs(float(end["offset_m"]) - miss) > 0.006:
-                raise ValueError(f"{k} row {q['line']}: stale end comparison")
-            miss = float(end["across_m"])
+            full = distance(end, "offset_m")
+            across, past = distance(end, "across_m"), distance(end, "past_end_m")
+            # Millimetres in the decomposition, centimetres in the comparison.
+            if abs(full - miss) > 0.0055 + 1e-9 or abs(hypot(across, past) - full) > 0.0013:
+                raise ValueError(f"{k} row {q['line']}: stale or inconsistent end comparison")
+            miss = across
         by.setdefault(k, {}).setdefault(modern, []).append((q, miss))
 
     result = {}
@@ -94,17 +122,49 @@ def evidence(rows, ends):
     return result
 
 
+def paired(rows, readings):
+    """Account for each end exactly once, including the ones expressly set aside."""
+    expected = {}
+    for file, items in readings.items():
+        for line, r in enumerate(items, 2):
+            for end in ("1", "2") if r["east2"] else ("1",):
+                expected[file, str(line), end] = (r["item"].split(".")[-1], r["source"])
+    for row in rows:
+        key = row["file"], row["line"], row["end"]
+        source = row["source"]
+        if row["file"].startswith("coast-") and source.startswith("2024"):
+            source = "Esri World Imagery 2024"
+        if expected.pop(key, None) != (row["item"], source):
+            raise ValueError(f"comparison does not match a distinct source reading: {key}")
+    if expected:
+        raise ValueError(f"missing comparisons: {list(expected)}")
+
+
 def confirmed():
+    ends = {}
     with open(SEEN.with_name("kerb-ends.csv"), encoding="utf8") as f:
-        ends = {(r["item"], r["kerbs_csv_line"], {"A": "1", "B": "2"}[r["point"]]): r
-                for r in csv.DictReader(f) if r["nearest"] in ("start", "finish")}
+        for r in csv.DictReader(f):
+            if r["nearest"] in ("start", "finish"):
+                key = r["item"], r["kerbs_csv_line"], {"A": "1", "B": "2"}[r["point"]]
+                if key in ends:
+                    raise ValueError(f"duplicate kerb end {key}")
+                ends[key] = r
+    readings = {}
+    for file in ("kerbs.csv", "jetties.csv", "shore.csv", "coast-west.csv", "coast-east.csv", "coast-south.csv"):
+        with open(SEEN.with_name(file), encoding="utf8") as f:
+            readings[file] = list(csv.DictReader(f))
     with open(SEEN, encoding="utf8") as f:
-        return evidence(csv.DictReader(f), ends)
+        rows = list(csv.DictReader(f))
+    paired(rows, readings)
+    return evidence(rows, ends)
 
 
-def widest(own, seen):
-    """A margin is the larger of what its maker claims and what the second reading bears out."""
-    return own if seen is None or own is None else max(own, seen)
+def widest(own, *checks):
+    """Manual and measured limits both apply. An invalid margin must never be hidden by a valid one."""
+    values = [own, *(v for v in checks if v is not None)]
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and isfinite(v) and v >= 0 for v in values):
+        return None
+    return max(values)
 
 
 def readers(v, surveys=(), used=()):
@@ -132,7 +192,7 @@ def sheet():
     for layer, groups in (("edge", ("lines", "piers")), ("streets", ("lines",))):
         for g in groups:
             for k, v in canon.layer(layer).get(g, {}).items():
-                rows.append(item(layer, k, v.get("roots", []), readers(v), widest(v.get("may_be_out"), v.get("confirmed_to", eyes.get(k))), MOST[layer], v, about(layer, k)))
+                rows.append(item(layer, k, v.get("roots", []), readers(v), widest(v.get("may_be_out"), v.get("confirmed_to"), eyes.get(k)), MOST[layer], v, about(layer, k)))
 
     import adjust
     net = adjust.solve(adjust.table())
@@ -173,11 +233,11 @@ def prove():
     old = dict(file="shore.csv", item="test", line="2", end="1", source="O0633", offset_m="4", note="reading")
     rocks = [dict(old, file="coast-west.csv", line=str(i), source="2024", offset_m=str(i), note="same rock") for i in (2, 3, 7)]
     locator = dict(rocks[0], line="8", offset_m="90", note="neighbouring stretch")
-    for rows, want in [([old, *rocks, locator], 7), ([old, *rocks[:2]], 4), ([old, *rocks[:2], rocks[0]], 4),
+    for rows, want in [([old, *rocks, locator], 7), ([old, *rocks[:2]], 4),
                        ([old, *rocks[:2], dict(rocks[2], note="reading")], 4), ([old, dict(rocks[0], note="reading")], 4)]:
         if evidence(rows, {}) != {"test": want}:
             raise SystemExit("accept.py is broken: the edge and date must decide which checks count")
-    end = {("test", "2", "1"): dict(offset_m="4", across_m="0.8")}
+    end = {("test", "2", "1"): dict(offset_m="4", across_m="0.8", past_end_m="3.919")}
     if evidence([dict(old, file="kerbs.csv")], end) != {"test": 0.8} or evidence([old], end) != {"test": 4.0}:
         raise SystemExit("accept.py is broken: only the named kerb takes the transverse component")
     if (within([0.1] * 19 + [-9.0]), within([0.1] * 20 + [-9.0]), within([0.2, -0.4]), within([])) != (9.0, 0.1, 0.4, None) or (widest(0.2, 0.9), widest(0.9, 0.2), widest(None, 0.2)) != (0.9, 0.9, None):
