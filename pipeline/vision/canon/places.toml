@@ -617,25 +617,25 @@ square = [["drum", 2681.32, -3896.76], ["drum", 2680.82, -3896.61], ["corner of 
 own = [["corner of the walls", 2675.5, -3892.0]]
 
 [club]
-job = "Job 5 of closing.md: its place and size, once, from every source together"
 name = "Officers' club, Villa Apostolidi"
 state = "lost"
 grade = "C"
 sheet = [-6.3, 0.0]
-grid = [2477.9, -4034.8]
+grid = [2477.1, -4037.1]
 turn = 129.0
 allowed = 4.0
 level = 1.2
 level_from = "Inferred. No sheet of the house writes a height. The natural ground of land.toml reads 1.16 here"
-sources = ["Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone", "Town plan of 16 September 1933, read by Antigravity"]
-note = "Destroyed in 1943. The house stands behind the round landing with its stair towards it, front 14 to 17.5 m, depth 13 to 15. The low wing with five arches is on the elevation and on neither plan, so it came after 1935 or never"
-not_known = "Its place to better than 4 m. The house was destroyed in 1943, and only two plans show it, one of 1933 and one of a few years later, 4 to 6 m apart"
+sources = ["Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone", "Town plan of 16 September 1933, read by Antigravity", "Air photograph of August 1943, read by Codex and the builder, each alone", "Two photographs of the ruin, 1944 (O0410 and I0029), read by Codex and the builder, each alone"]
+note = "Destroyed in 1943. The house stands behind the round landing with its stair towards it, 16.3 by 14.8 m, its top eaves 14.4 m above the ground. All witnesses solved together: film/site/review/survey/club.md. The low wing with five arches is on the elevation only. Both plans and the air photograph of August 1943 have garden there, so it isn't built"
+not_known = "Its place to better than 3 to 4 m. The house was destroyed in 1943, nothing of it stands, and no source that is left is finer"
 points = { "middle of the house" = [-6.3, 0.0] }
-foot = [[-12.69, -2.96], [-12.69, 3.2], [-12.17, 5.52], [-0.69, 5.68], [-0.17, 4.68], [13.31, 4.72], [15.43, 4.32], [15.15, -5.64], [-6.09, -5.68], [-6.57, -5.32], [-6.61, -3.36], [-12.21, -3.32]]
+foot = [[-14.7, -7.44], [-14.7, 7.44], [1.72, 7.44], [1.72, -7.44]]
 
 [club.measured]
 base_plan = [["middle of the house", 2474.6, -4035.9], ["middle of the house", 2478.7, -4036.4]]
 plan33 = [["middle of the house", 2480.4, -4032.0]]
+mosaic43 = [["middle of the house", 2476.7, -4038.5], ["middle of the house", 2474.2, -4037.4]]
 
 [ginnasio]
 name = "Ginnasio, the secondary school, never built"

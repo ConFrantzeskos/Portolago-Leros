@@ -29,7 +29,7 @@ The table knows the kerbs that were measured. The streets of the base and the ou
 | 2 | The avenue into the base, moved and narrowed | both read it | in town 35 |
 | 3 | The eleven older houses that Codex voted in | builder | in town 35 |
 | 4 | The commander's terrace, down by 2.9 m to 7.1 above the sea, 6.0 above the yard, good to 1 m | both agree | in the code, built with the next town |
-| 5 | The officers' club: its place and size, once, from the slide of 1944 and the two plans together | builder solves, Codex judges | to do |
+| 5 | The officers' club: its place and size, once, from the slide of 1944 and the two plans together | builder solves, Codex judges | [solved](../../../film/site/review/survey/club.md): 2.4 m from where it stood, 1.31 times as large, no hall, and the road before it follows the quay. Good to 3 m. Codex to judge |
 | 6 | The departures from the survey by the base's west slope: one look each, keep or mend | Codex | [done](../../../film/site/review/survey/readings-02/west.md): four mended in code, two go with job 4, four kept with their reasons |
 | 7 | **The sheet filled, in one pass.** First credit the blind readings that exist (`read_by`, with file and row). Then read, once each, only what nobody but the builder has read. Solve what differs, concede what can't come nearer, with its reason | Codex reads and credits, builder solves, both sign the concessions | open |
 | 8 | The finished bare town laid over four old photographs and walked once | Codex judges | after 1 to 7 |

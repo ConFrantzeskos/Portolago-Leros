@@ -187,6 +187,13 @@ root = "plan-1933"
 reading = 2.5
 common = 2.0
 
+[surveys.mosaic43]
+name = "The vertical air photographs of August 1943, joined, in the sharp copy O0633 with its own fit: film/site/review/survey/mosaic-1943.md"
+root = "air-1943"
+by = ["codex"]
+reading = 2.0
+common = 1.5
+
 # To lay a source on the picture: add `shift`. `scatter` is what is left at the points that were tried, `allowed` the most that its use can bear.
 
 [sources.microsoft]
