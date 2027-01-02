@@ -260,7 +260,8 @@ fit = [["middle", 2409.13, -3930.94]]
 microsoft = [["middle", 2409.63, -3930.58], ["one end", 2413.18, -3922.4], ["other end", 2406.08, -3938.76]]
 
 [comandante-16]
-level_job = "Job 4 of closing.md: the terrace, about 3 m down"
+level_read_by = ["codex"]
+level_roots = ["slide-1944"]
 name = "The commander's house"
 state = "built"
 grade = "B"
@@ -268,9 +269,9 @@ sheet = [0.0, 0.0]
 grid = [2218.89, -4169.39]
 turn = 157.7
 allowed = 1.0
-level = 10.0
-level_may_be_out = 1.5
-level_from = "The photograph of 4 November 1935 puts its terrace 8.9 above the ground of the barracks; the satellite says 10.5"
+level = 7.1
+level_may_be_out = 1.0
+level_from = "The colour slide of 1944, taken over the terrace's own rail: the lens 7.4 to 7.9 above the yard of the barracks by two readers apart, so the feet about 6.0 above it, and the yard lies at 1.10. How tall the man was and which step he stood on isn't known. The photograph of 4 November 1935, on which 10.0 rested, fits any height from 6 to 12"
 sources = ["Esri picture of 10 August 2024", "Microsoft footprints"]
 points = { middle = [4.54, 6.93], "one end" = [-9.06, 6.93], "other end" = [18.14, 6.93] }
 foot = [[18.08, 2.14], [17.6, 1.78], [6.96, 1.54], [6.96, 0.3], [6.48, -0.06], [-6.72, -0.02], [-6.92, 4.74], [-9.04, 5.1], [-9.04, 13.46], [-6.64, 13.9], [4.44, 13.82], [4.92, 13.46], [4.92, 9.62], [17.8, 9.5]]

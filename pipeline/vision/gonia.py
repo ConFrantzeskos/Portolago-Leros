@@ -55,8 +55,12 @@ SITES = {
                          plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
     "gonia-26": dict(site="26", **canon.place("gonia-26"),
                      plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),
+    # Keep the approach and both runs of the garden wall level. The hill can
+    # rise past the west wing and the last pier. This is the limit of grading,
+    # not a property boundary. See survey/readings-02/west.md, groups 12 and 15.
     "casarossa-27": dict(site="27", **canon.place("casarossa-27"),
-                         plot=[(-16, -19), (18, -19), (18, 15), (-16, 15)]),
+                         plot=[(-10.5, -14), (-3, -14), (-3, -19), (18, -19), (18, 15), (-11.5, 15),
+                               (-11.5, 6.5), (-14, 6.5), (-14, -5.5), (-10.5, -5.5)]),
     "iceworks-28": dict(site="28", **canon.place("iceworks-28"),
                         plot=[(-12, -19), (12, -19), (12, 18), (-12, 18)]),
     "mattantou-29": dict(site="29", **canon.place("mattantou-29"),
@@ -94,7 +98,7 @@ VIEWS = {
     "commander": dict(site="comandante-16", at=(-17.5, -16.5, -2.35), to=(-1.2, 0.0, 0.9), lens=30, day="1939-06-04", hour=6.9, sky="clear"),
     "commander-terrace": dict(site="comandante-16", at=(9.4, -1.5, 1.62), to=(-6.0, -1.9, 1.45), lens=28, day="1939-06-04", hour=6.9, sky="clear"),
     "commander-east": dict(site="comandante-16", at=(-27.0, -3.0, -2.3), to=(-9.0, 7.6, 0.7), lens=32, day="1939-06-04", hour=6.9, sky="clear"),
-    "commander-1935": dict(site="comandante-16", at=(-111.9, -285.2, -1.95), to=(3.4, 0.0, 0.9), lens=360, day="1935-11-04", hour=9.3, sky="high"),
+    "commander-1935": dict(site="comandante-16", at=(-111.9, -285.2, 0.95), to=(3.4, 0.0, 0.9), lens=360, day="1935-11-04", hour=9.3, sky="high"),
     "tower": dict(site="mattantou-29", at=(-4.8, -16.0, 1.65), to=(0, -7.6, 3.6), lens=36, day="1939-05-21", hour=6.75, sky="clear"),
 }
 SHOTS = [

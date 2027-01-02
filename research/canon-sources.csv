@@ -320,7 +320,7 @@ places.toml,mattantou-29.sources,Microsoft footprints,,Microsoft building footpr
 places.toml,mattantou-29.level_from,"Satellite, corrected",,"Copernicus terrain estimate. No tile, release or height adjustment record in the library.",no
 places.toml,comandante-16.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
 places.toml,comandante-16.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
-places.toml,comandante-16.level_from,The photograph of 4 November 1935 puts its terrace 8.9 above the ground of the barracks; the satellite says 10.5,I0009,AIAL 10 · sailors’ barracks. Date from filename. Independent image check of the terrace only.,yes
+places.toml,comandante-16.level_from,"The colour slide of 1944, taken over the terrace's own rail: the lens 7.4 to 7.9 above the yard of the barracks by two readers apart, so the feet about 6.0 above it, and the yard lies at 1.10. How tall the man was and which step he stood on isn't known. The photograph of 4 November 1935, on which 10.0 rested, fits any height from 6 to 12",O0410,AIAL · P. Schenk slides. View over the terrace rail. Read by the builder and by Codex apart.,yes
 places.toml,hospital.sources,Esri picture of 10 August 2024,,GeoEye-1 · 10 Aug 2024. X0265 covers one tile only. Town mosaic unnumbered.,no
 places.toml,hospital.sources,Microsoft footprints,,Microsoft building footprints. No tile or release in the catalogue.,no
 places.toml,hospital.level_from,Between the 10 and 15 m contours of the town plan. The satellite's 15 is its roof,O0337,AIAL lecture p. 5 · contours. Height interpolated.,yes

@@ -12,12 +12,12 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 | 1 Land: levels, and the shore of the whole bay | 16 | 13 | 0 | 1 | 16 | **0** |
 | 2 Water's edge: wall, quays, jetties | 10 | 3 | 2 | 1 | 10 | **1** |
 | 3 Streets: measured kerbs | 13 | 13 | 0 | 9 | 13 | **0** |
-| 4 Places: 37 buildings and their floors | 74 | 33 | 8 | 20 | 72 | **3** |
+| 4 Places: 37 buildings and their floors | 74 | 33 | 9 | 10 | 73 | **0** |
 
 Counted by `accept.py` on 2 January 2027, item by item, in [acceptance.csv](acceptance.csv). **It looks worse than the town is, and it is the truth about what we can prove.** Two things explain most of it:
 
 - **Agreed** is low because the second reader was seldom written down beside the thing. Many of those readings exist, in Codex's files. Nobody can check what isn't written, so it counts as no.
-- **Exact** is stricter than what we had been saying. We had let a building pass at 0.8 or 1.0 m where our own table says 0.5. Of the 37 buildings 10 are proven to half a metre, 26 to three quarters, 30 to a metre. The rest must come nearer once, or be conceded with the reason.
+- **Exact** is now told at 19 chances in 20, offset and all. Both of us chose that level before looking at who would pass, and **no building passes it today.** Of 36, 10 lie within 0.75 m and 25 within a metre. Part of that is offset: our places aren't where all sources together put them, and job 7 sets them there once. The rest is the limit of a satellite picture with half a metre to the point, and only measuring on the spot goes below it. Those are conceded, each with its margin.
 
 The table knows the kerbs that were measured. The streets of the base and the outer town have none, and enter it as conceded items with the widths of the plans.
 
@@ -28,9 +28,9 @@ The table knows the kerbs that were measured. The streets of the base and the ou
 | 1 | The bank and the passage behind the school | Codex mended, builder tests | in town 35 |
 | 2 | The avenue into the base, moved and narrowed | both read it | in town 35 |
 | 3 | The eleven older houses that Codex voted in | builder | in town 35 |
-| 4 | The commander's terrace, down by about 3 m to a floor near 6 m | both agree | to do |
+| 4 | The commander's terrace, down by 2.9 m to 7.1 above the sea, 6.0 above the yard, good to 1 m | both agree | in the code, built with the next town |
 | 5 | The officers' club: its place and size, once, from the slide of 1944 and the two plans together | builder solves, Codex judges | to do |
-| 6 | The departures from the survey by the base's west slope: one look each, keep or mend | Codex | to do |
+| 6 | The departures from the survey by the base's west slope: one look each, keep or mend | Codex | [done](../../../film/site/review/survey/readings-02/west.md): four mended in code, two go with job 4, four kept with their reasons |
 | 7 | **The sheet filled, in one pass.** First credit the blind readings that exist (`read_by`, with file and row). Then read, once each, only what nobody but the builder has read. Solve what differs, concede what can't come nearer, with its reason | Codex reads and credits, builder solves, both sign the concessions | open |
 | 8 | The finished bare town laid over four old photographs and walked once | Codex judges | after 1 to 7 |
 | 9 | The owner sees the sheet and its concessions, then the seal: ground 1.0 | builder | after 8 |
