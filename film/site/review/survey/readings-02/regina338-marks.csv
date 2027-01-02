@@ -1,0 +1,13 @@
+type,trial_Z_m,E_m,N_m,u_px,v_px,distance_from_centre_m,kind
+Regina centre,0,2575.81,-3607.52,-113.07,622.86,0,projected outside page
+rightmost point in search circle,0,2644.88,-3657.06,337.0,619.59,85,projected in black border
+nearest edge of photographic field,0,2646.89,-3658.77,350.5,620.03,87.63,measured crop boundary
+Regina centre,10,2575.81,-3607.52,-116.04,576.66,0,projected outside page
+rightmost point in search circle,10,2644.89,-3657.05,336.55,574.71,85,projected in black border
+nearest edge of photographic field,10,2646.95,-3658.81,350.5,575.21,87.7,measured crop boundary
+Regina centre,20,2575.81,-3607.52,-119.04,529.94,0,projected outside page
+rightmost point in search circle,20,2644.89,-3657.04,336.09,529.35,85,projected in black border
+nearest edge of photographic field,20,2647.01,-3658.86,350.5,529.9,87.78,measured crop boundary
+Regina centre,30,2575.81,-3607.52,-122.07,482.7,0,projected outside page
+rightmost point in search circle,30,2644.9,-3657.04,335.62,483.5,85,projected in black border
+nearest edge of photographic field,30,2647.07,-3658.9,350.5,484.1,87.85,measured crop boundary
