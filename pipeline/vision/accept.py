@@ -87,6 +87,8 @@ def covered(value, limit):
 SURVEY = SEEN.parent.parent.relative_to(ROOT).as_posix() + "/"
 CURRENT = SURVEY + "readings-03/"
 FLOOR = " · floor"
+# The ten houses whose roof corners on the picture of 2021 were held against those of the other nine (readings-03/lean.md). Workers 14 and the hospital failed there.
+ROOFED = {f"palazzina-{n:02d}" for n in range(5, 11)} | {"workers-11", "workers-12", "workers-13", "workers-15"}
 
 
 def row_at(ref, sheet):
@@ -121,7 +123,7 @@ def house_witness(key, reader, ref):
         labels = {"townhall": "hall round", "hotel": "hotel tower", "workers-12": "workers 12", "palazzina-09": "palazzina 09"}
         return key in labels and record.get("roof") == labels[key] and bool(record.get("aligned_E") and record.get("aligned_N"))
     if record := row_at(ref, "eaves21-codex.csv"):
-        return key in ("workers-12", "palazzina-09") and record.get("name", "").startswith(key + " ")
+        return key in ROOFED and record.get("name", "").startswith(key + " ")
     return ref.startswith(CURRENT + "places.csv#") and bool(found([ref], house=key))
 
 
@@ -172,6 +174,18 @@ def searched(key, house, datum, v, margin, signed):
     return True
 
 
+def inferred(key, v, margin):
+    """A level that Codex signed from a drawing or a photograph, without having read it at the spot himself: the cited comparison names the house, says that it isn't a mere
+    assumption, and holds the very value and margin. It is no reading and never counts as one."""
+    refs = v.get("inferred_at")
+    if not (isinstance(refs, (list, tuple)) and len(refs) == 1 and "codex" in clean(v.get("beyond_read_by", []))):
+        return False
+    check = row_at(refs[0], "readings-03/floor-comparison-cloud.csv")
+    return (check.get("item") == key and check.get("site_basis") in ("inferred", "site mark") and bool(check.get("reason"))
+            and v.get("quantity", check["quantity"]) == check["quantity"] and magnitude(v.get("level"))
+            and v["level"] == distance(check, "reference_m") and margin == v.get("beyond_to") == distance(check, "signed_m"))
+
+
 def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     """One row. `readers`: (name, where the reading is written) pairs. A margin that nobody has written down fails, and so does a concession without its reason and
     a second reader who has agreed to it (`beyond_read_by`)."""
@@ -215,6 +229,13 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
             agreed, names = "inferred", ["codex"]
             if exact == "yes":
                 exact = "no"
+        if not house and "inferred_at" in v:
+            ok = (granted and inferred(key, v, margin) and agreed != "yes"
+                  and not any(f in v for f in ("assumed", "search_at", "search_by", "single", "read_by", "read_at")))
+            agreed, exact, names = ("inferred", "conceded", []) if ok else ("no", "no", [])
+            researched = "yes" if len(roots) > 1 else "one source" if ok and roots else "no"
+            if ok:
+                beyond = "Inferred site level. " + beyond
     if datum or any(field in v for field in ("assumed", "search_at", "search_by")):
         # The maker's own surveys can underlie a guess. A second reading and a search are mutually exclusive.
         ok = ((datum or layer == "places") and v.get("assumed") is True and granted and margin > 0
@@ -599,6 +620,22 @@ def prove_places():
         r = level(**fault)
         if r["agreed"] != "no" or r["exact"] != "no":
             raise SystemExit(f"bad assumed site level accepted: {fault}")
+
+
+    def guess(key="market", **change):
+        v = dict(level=1.93, level_roots=["a", "b"], level_inferred_at=[floors+"2"], level_quantity="floor", level_may_be_out=0.30,
+                 level_beyond="signed", level_beyond_to=0.30, level_beyond_read_by=["codex"])
+        return floor_item(key, {**v, **change})
+
+    if (guess()["agreed"], guess()["exact"], guess()["readers"]) != ("inferred", "conceded", ""):
+        raise SystemExit("an inferred level that Codex signed was lost")
+    for fault in (dict(level=1.94), dict(level_may_be_out=0.29), dict(level_beyond_to=0.31), dict(level_beyond_read_by=["builder"]), dict(level_beyond=" "),
+                  dict(level_inferred_at=[floors+"3"]), dict(level_inferred_at=[]), dict(level_inferred_at=[floors+"2", floors+"2"]), dict(level_quantity="pavement"),
+                  dict(level_assumed=True), dict(level_read_by=["codex"], level_read_at=[ink+"2"]), dict(key="church"),
+                  dict(key="barracks", level=1.10, level_inferred_at=[floors+"3"], level_may_be_out=0.79, level_beyond_to=0.79, level_quantity="waterside yard")):
+        r = guess(**fault)
+        if r["agreed"] != "no" or r["exact"] != "no":
+            raise SystemExit(f"bad inferred site level accepted: {fault}")
 
 
 def refused(layer):

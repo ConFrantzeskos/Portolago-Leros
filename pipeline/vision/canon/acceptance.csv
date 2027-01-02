@@ -43,77 +43,77 @@ streets,customs_sea,yes,yes,conceded,yes,1.00,0.50,esri-2024; oblique-1940,codex
 streets,planted_island,yes,yes,conceded,yes,0.40,0.50,esri-2024; oblique-1940,codex,"Under half a metre, but one photograph carries both the line and its check. Never a pass. Close marks at the street level, shared camera and later changes to the west edge. Check both road levels independently."
 streets,north_street,yes,yes,conceded,yes,0.60,0.50,esri-2024; oblique-1940,codex,The maker's larger margin governs. Ground control at the far stone could tighten it.
 streets,north_street_west,yes,yes,conceded,yes,0.80,0.50,esri-2024; oblique-1940,codex,Direction on the far side of the road. Neither date shows the end stone.
-places,market,yes,no,no,yes,1.52,0.50,esri-2024; plan-1934,builder,
-places,market · floor,yes,no,no,yes,0.20,0.15,incis-levels; photographs-today; street-prints-1930s,,
-places,barracks,yes,no,no,yes,0.89,0.50,esri-2024; microsoft,builder,
-places,barracks · floor,no,no,no,yes,0.50,0.15,quay-photographs,,
+places,market,yes,yes,no,yes,1.52,0.50,esri-2024; plan-1934,builder; codex,
+places,market · floor,yes,inferred,conceded,yes,0.30,0.15,incis-levels; photographs-today; street-prints-1930s,,Inferred site level. Keep the 1.93 trial as a floor tied by the street solution. Road and pavement vary. A single pavement label would reverse the north approach.
+places,barracks,yes,yes,no,yes,0.89,0.50,esri-2024; microsoft,builder; codex,
+places,barracks · floor,search only,search only,assumed,yes,0.79,0.15,quay-photographs,,Assumed site level. The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
 places,church,yes,no,no,yes,1.17,0.50,esri-2024; microsoft,builder,
-places,church · floor,no,no,no,yes,0.60,0.15,incis-levels,,
+places,church · floor,one source,inferred,conceded,yes,0.60,0.15,incis-levels,,Inferred site level. Written nave +0.90 from the design zero. The 1939–40 print gives a flight but no precise platform.
 places,cinema,yes,no,no,yes,0.95,0.50,esri-2024; kaaf-2024; oblique-1940,builder,
-places,cinema · floor,yes,no,no,yes,0.25,0.15,oblique-1940; photographs-2002-2012; square-front; street-1944-49,,
+places,cinema · floor,yes,inferred,conceded,yes,0.25,0.15,oblique-1940; photographs-2002-2012; square-front; street-1944-49,,Inferred site level. Agreed for the drum foot. The five possible edges at the centre do not define its level.
 places,customs,yes,no,no,yes,0.84,0.50,esri-2024; microsoft; oblique-1940; photographs-of-the-customs-house,builder,
-places,customs · floor,yes,no,yes,yes,0.08,0.15,oblique-1940; photographs-today,,
+places,customs · floor,yes,inferred,conceded,yes,0.20,0.15,oblique-1940; photographs-today,,Inferred site level. The other pavement differs by up to 0.10. Keeping the old 0.08 comparison allowance as well gives 0.18. Allow 0.20 for transfer across dates.
 places,warehouse-25,yes,no,no,yes,1.14,0.50,esri-2024; state-survey-2021,builder,
-places,warehouse-25 · floor,no,no,no,yes,0.60,0.15,quay-photographs,,
+places,warehouse-25 · floor,search only,search only,assumed,yes,0.79,0.15,quay-photographs,,Assumed site level. The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
 places,gonia-26,yes,no,no,yes,0.99,0.50,esri-2024; microsoft,builder,
-places,gonia-26 · floor,no,no,no,yes,0.60,0.15,quay-photographs,,
+places,gonia-26 · floor,search only,search only,assumed,yes,0.79,0.15,quay-photographs,,Assumed site level. The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
 places,casarossa-27,yes,no,no,yes,0.77,0.50,esri-2024; microsoft,builder,
-places,casarossa-27 · floor,no,no,no,yes,0.60,0.15,quay-photographs,,
+places,casarossa-27 · floor,search only,search only,assumed,yes,0.79,0.15,quay-photographs,,Assumed site level. The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
 places,iceworks-28,yes,no,no,yes,1.20,0.50,esri-2024; microsoft,builder,
-places,iceworks-28 · floor,no,no,no,yes,1.00,0.15,copernicus,,
+places,iceworks-28 · floor,search only,search only,assumed,yes,1.00,0.15,copernicus,,Assumed site level. Sign the assigned yard level as an assumption. Retain the west hill limit wherever the natural slope alone supplies the surface.
 places,mattantou-29,yes,no,no,yes,1.18,0.50,esri-2024; microsoft,builder,
-places,mattantou-29 · floor,no,no,no,yes,1.00,0.15,copernicus,,
+places,mattantou-29 · floor,search only,search only,assumed,yes,1.00,0.15,copernicus,,Assumed site level. Sign the assigned yard level as an assumption. Retain the west hill limit wherever the natural slope alone supplies the surface.
 places,comandante-16,yes,no,no,yes,1.44,0.50,esri-2024; microsoft,builder,
 places,comandante-16 · floor,no,inferred,no,yes,1.00,0.15,slide-1944,codex,
 places,hospital,yes,no,no,yes,2.12,0.50,esri-2024; microsoft,builder,
-places,hospital · floor,no,no,no,yes,1.50,0.15,plan-1934-contours,,
+places,hospital · floor,search only,search only,assumed,yes,3.00,0.15,plan-1934-contours,,Assumed site level. The 10 and 15 contours predate the platform. A narrower 1.50 about 10.50 needs independent grading evidence. Use the existing hill allowance at the front.
 places,hotel,yes,yes,no,yes,0.98,0.50,esri-2024; kaaf-2024; oblique-1940; plan-1934,builder; codex,
-places,hotel · floor,yes,no,no,yes,0.40,0.15,hotel-print-1938; incis-levels,,
-places,palazzina-05,yes,no,no,yes,0.70,0.50,esri-2024; incis; microsoft,builder,
-places,palazzina-05 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
-places,palazzina-06,yes,no,no,yes,1.39,0.50,esri-2024; incis; microsoft,builder,
-places,palazzina-06 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
-places,palazzina-07,yes,no,no,yes,1.26,0.50,esri-2024; incis,builder,
-places,palazzina-07 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
-places,palazzina-08,yes,no,no,yes,1.47,0.50,esri-2024; incis,builder,
-places,palazzina-08 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
+places,hotel · floor,yes,inferred,conceded,yes,0.40,0.15,hotel-print-1938; incis-levels,,Inferred site level. Covers the full range 0.90 to 1.50. Keep the door and the sea arcade distinct.
+places,palazzina-05,yes,yes,no,yes,0.70,0.50,esri-2024; incis; microsoft; wv03-2021,builder; codex,
+places,palazzina-05 · floor,one source,inferred,conceded,yes,0.60,0.15,incis-levels,,"Inferred site level. Floor 5.59 less 0.30. E84 gives 4.99 as an alternative in this plot, 0.60 below 5.59. If excluded with reason, 5.29 as an inside reading still needs 0.30."
+places,palazzina-06,yes,yes,no,yes,0.85,0.50,esri-2024; incis; microsoft; wv03-2021,builder; codex,
+places,palazzina-06 · floor,one source,inferred,conceded,yes,0.20,0.15,incis-levels,,"Inferred site level. Agreed for the translation of 5.19 by 0.30. This is the north boundary value. If used for both inner gates, allow at least 0.33 or use the individual grades."
+places,palazzina-07,yes,yes,no,yes,0.84,0.50,esri-2024; incis; wv03-2021,builder; codex,
+places,palazzina-07 · floor,one source,inferred,conceded,yes,0.40,0.15,incis-levels,,Inferred site level. E54 gives up to 5.19 against 4.79. First check whether plot 2 was repeated on plot 3 before discounting the difference.
+places,palazzina-08,yes,yes,no,yes,0.76,0.50,esri-2024; incis,builder; codex,
+places,palazzina-08 · floor,one source,inferred,conceded,yes,0.30,0.15,incis-levels,,Inferred site level. The place record itself allows 4.44 as well as 4.14 indoors. The difference propagates through the fixed plinth. Rear spot separate.
 places,palazzina-09,yes,yes,no,yes,2.00,0.50,esri-2024; wv03-2021,builder; codex,
-places,palazzina-09 · floor,no,no,no,yes,0.30,0.15,incis-levels,,
-places,palazzina-10,yes,no,no,yes,1.18,0.50,esri-2024; incis; microsoft,builder,
-places,palazzina-10 · floor,no,no,no,yes,0.20,0.15,incis-levels,,
-places,querini,yes,no,no,yes,1.87,0.50,esri-2024; microsoft; oblique-1940,builder,
-places,querini · floor,yes,no,no,yes,0.50,0.15,incis-levels; oblique-1940; photographs-today; street-prints-1930s,,
+places,palazzina-09 · floor,one source,inferred,conceded,yes,0.40,0.15,incis-levels,,Inferred site level. 5.51 less 0.30. Covers tentative 5.31 to 5.84. The side road is separate. No choice of digit.
+places,palazzina-10,yes,yes,no,yes,1.14,0.50,esri-2024; incis; microsoft; wv03-2021,builder; codex,
+places,palazzina-10 · floor,one source,inferred,conceded,yes,0.30,0.15,incis-levels,,Inferred site level. 4.64 less 0.30. Covers high alternative 4.86. South corner 3.88 is 0.46 below zero. Carry the slope explicitly.
+places,querini,yes,yes,no,yes,1.87,0.50,esri-2024; microsoft; oblique-1940,builder; codex,
+places,querini · floor,yes,inferred,conceded,yes,0.50,0.15,incis-levels; oblique-1940; photographs-today; street-prints-1930s,,Inferred site level. The 1.40 reference must move with the grade of the street. Do not carry it flat to the northern shops.
 places,regina,yes,no,no,yes,1.23,0.50,esri-2024; microsoft,builder,
-places,regina · floor,no,no,no,yes,0.60,0.15,incis-levels,,
+places,regina · floor,one source,inferred,conceded,yes,0.60,0.15,incis-levels,,Inferred site level. A rising walk cuts across a low flight. No independent street tie to improve this.
 places,rifugio,no,no,no,yes,,0.50,,,
-places,rifugio · floor,no,no,no,yes,1.50,0.15,,,
+places,rifugio · floor,search only,search only,assumed,yes,3.00,0.15,,,Assumed site level. Inherits the hospital allowance even if the 0.10 drop is known exactly. Do not add another independent hill error.
 places,school,yes,yes,no,yes,1.33,0.50,esri-2024; photographs-of-the-school,antigravity; builder; codex,
-places,school · floor,yes,no,no,yes,0.70,0.15,incis-levels; quay-photographs,,
+places,school · floor,yes,inferred,conceded,yes,0.70,0.15,incis-levels; quay-photographs,,Inferred site level. Portico and atrium tie to separate chains. Keep the written rises distinct.
 places,townhall,yes,yes,no,yes,1.08,0.50,esri-2024; kaaf-2024; photographs-of-the-square; plan-1934,antigravity; builder; codex,
-places,townhall · floor,yes,no,yes,yes,0.10,0.15,quay-print-1935; square-front,,
+places,townhall · floor,yes,inferred,conceded,yes,0.45,0.15,quay-print-1935; square-front,,"Inferred site level. Retain the 1.30 ±0.40 comparison. At 1.25 this needs 0.45. If the quay front also shares this bound, 1.00 ±0.35 needs 0.60. Keep it separate."
 places,club,yes,yes,no,yes,4.26,0.50,air-1943; base-plan-1936,codex,
-places,club · floor,no,no,no,yes,,0.15,,,
-places,balilla,yes,no,no,yes,2.66,0.50,oblique-1940; plan-1934,,
-places,balilla · floor,no,no,no,yes,,0.15,,,
-places,villa-01,yes,no,no,yes,0.82,0.50,esri-2024; incis; microsoft,builder,
-places,villa-01 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
-places,villa-02,yes,no,no,yes,1.16,0.50,esri-2024; incis,builder,
-places,villa-02 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
+places,club · floor,search only,search only,assumed,yes,0.80,0.15,,,Assumed site level. Carry the proposed 0.80 as an assumption. Covers the 0.79 town allowance. No measured doorstep.
+places,balilla,yes,yes,no,yes,2.66,0.50,oblique-1940; plan-1934,codex,
+places,balilla · floor,search only,search only,assumed,yes,0.80,0.15,,,Assumed site level. Carry the proposed 0.80 as an assumption. Covers the 0.79 town allowance. No measured doorstep.
+places,villa-01,yes,no,no,yes,0.81,0.50,esri-2024; incis; microsoft,builder,
+places,villa-01 · floor,one source,yes,conceded,yes,0.20,0.15,incis-levels,codex,5.38 less 0.60. Covers the earlier reading allowance. The street bends away.; Sheet 28 of the I.N.C.I.S. alone writes it
+places,villa-02,yes,no,no,yes,1.18,0.50,esri-2024; incis,builder,
+places,villa-02 · floor,one source,yes,conceded,yes,0.50,0.15,incis-levels,codex,4.70 less 0.60. Covers the two outside spots at 4.00 and 3.60. Keep each approach.; Sheet 28 of the I.N.C.I.S. alone writes it
 places,villa-03,yes,no,no,yes,1.84,0.50,esri-2024; incis; microsoft,builder,
-places,villa-03 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
-places,villa-04,yes,no,no,yes,1.64,0.50,esri-2024; incis; microsoft,builder,
-places,villa-04 · floor,no,no,yes,yes,0.10,0.15,incis-levels,,
-places,workers-11,yes,no,no,yes,1.44,0.50,esri-2024; microsoft,builder,
-places,workers-11 · floor,no,no,no,yes,0.90,0.15,incis-levels,,
+places,villa-03 · floor,one source,inferred,conceded,yes,0.30,0.15,incis-levels,,Inferred site level. 4.29 less 0.60. Covers the 4.59 high alternative. Retain the uncertain digit.
+places,villa-04,yes,no,no,yes,1.65,0.50,esri-2024; incis; microsoft,builder,
+places,villa-04 · floor,one source,inferred,conceded,yes,0.20,0.15,incis-levels,,Inferred site level. 3.29 less 0.60. Covers the 3.19 alternative. The 2.22 east frontage is another station.
+places,workers-11,yes,yes,no,yes,1.46,0.50,esri-2024; microsoft; wv03-2021,builder; codex,
+places,workers-11 · floor,search only,search only,assumed,yes,0.90,0.15,incis-levels,,Assumed site level. Assumed site tie. Retain the 0.90 rise separately.
 places,workers-12,yes,yes,no,yes,2.00,0.50,esri-2024; wv03-2021,builder; codex,
-places,workers-12 · floor,no,no,no,yes,0.90,0.15,incis-levels,,
-places,workers-13,yes,no,no,yes,1.03,0.50,esri-2024; microsoft,builder,
-places,workers-13 · floor,no,no,no,yes,0.90,0.15,incis-levels,,
+places,workers-12 · floor,search only,search only,assumed,yes,0.90,0.15,incis-levels,,Assumed site level. Assumed site tie. Retain the 0.90 rise separately. The extra 0.15 starts below zero. Allow 1.05 only if the lower line is substituted.
+places,workers-13,yes,yes,no,yes,1.09,0.50,esri-2024; microsoft,builder; codex,
+places,workers-13 · floor,search only,search only,assumed,yes,0.90,0.15,incis-levels,,Assumed site level. Assumed site tie. Retain the 0.90 rise separately.
 places,workers-14,no,no,no,yes,2.08,0.50,esri-2024,builder,
-places,workers-14 · floor,no,no,no,yes,0.90,0.15,incis-levels,,
-places,workers-15,yes,no,no,yes,0.95,0.50,esri-2024; microsoft,builder,
-places,workers-15 · floor,no,no,no,yes,0.90,0.15,incis-levels,,
+places,workers-14 · floor,search only,search only,assumed,yes,0.90,0.15,incis-levels,,Assumed site level. Assumed site tie. Retain the 0.90 rise separately.
+places,workers-15,yes,yes,no,yes,0.91,0.50,esri-2024; microsoft; wv03-2021,builder; codex,
+places,workers-15 · floor,search only,search only,assumed,yes,0.90,0.15,incis-levels,,Assumed site level. Assumed site tie. Retain the 0.90 rise separately. The extra 0.15 starts below zero. Allow 1.05 only if the lower line is substituted.
 places,regina-low,yes,yes,no,yes,2.50,0.50,esri-2024; microsoft,builder; codex,
-places,regina-low · floor,no,no,no,yes,1.20,0.15,,,
+places,regina-low · floor,search only,search only,assumed,yes,1.20,0.15,,,Assumed site level. Conditional on presence. No level measured from a roof. No date assigned.
 places,regina-long,no,yes,no,yes,2.50,0.50,esri-2024,builder; codex,
-places,regina-long · floor,no,no,no,yes,1.20,0.15,,,
+places,regina-long · floor,search only,search only,assumed,yes,1.20,0.15,,,Assumed site level. Conditional on presence. No level measured from a roof. No date assigned.

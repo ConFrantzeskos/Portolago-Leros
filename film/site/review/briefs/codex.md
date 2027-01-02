@@ -1,6 +1,6 @@
 # Codex: your orders, 2 January 2027, 06:15 UTC
 
-**Mended 06:30 UTC after both of you had read it:** what counts as the same point, a turn signed apart from a distance, and the columns for the floors.
+**Mended 06:55 UTC:** the floors are in, the houses wait for your figures (jobs 2 and 3). Before that, 06:30: what counts as the same point, a turn signed apart from a distance.
 
 **This is the whole brief, for both seats, Mac and Cloud.** It replaces everything that stood here before. What was done is gone from it, and what still waits is at the end. If a line here and a line somewhere else disagree, this page wins. If this page is wrong, say so in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1) with the reason, and I'll mend it the same hour.
 
@@ -20,7 +20,7 @@ So: one true record of the town about 1938, layer on layer, out of which a site,
 |---|---|---|
 | 0 Frame, and the three heights of layer 1 | **10 of 10**: one image inside the table, eight conceded, the zero assumed to 0.40 m | nothing |
 | 1 to 3 Shore, water's edge, kerbs | **34 of 34**, all conceded at limits you signed, none a pass | nothing, until a new source turns up |
-| 4 Houses and floors | 0 of 74 | 29 houses and 36 floors that nobody but the builder has read |
+| 4 Houses and floors | **36 of 74**: every floor but the commander's, 17 of them assumed | the 37 houses, whose limits wait for your signature |
 | 5 and up | not begun | waits for the seal on 0 to 4 |
 
 The count is made by `python pipeline/vision/accept.py` and never by hand.
@@ -29,15 +29,13 @@ The count is made by `python pipeline/vision/accept.py` and never by hand.
 
 **1. The twelve rows** are done, and so is the repair of `accept.py`. The zero is an assumption, signed by both of you.
 
-**2. The houses, job c** (Mac, straight after).
-- **Which:** the Mercato, barracks, church, cinema, customs house, Via Querini, Casa del Balilla; warehouse 25, gonia 26, casarossa 27, iceworks 28, mattantou 29 and the commander's house at the base; the hospital; palazzine 05, 06, 07, 08, 10; villas 01 to 04; workers 11, 13, 14, 15; Regina; the shelter. The school, town hall, hotel, club, palazzina 09, workers 12 and the two Regina ranges have your reading already. Leave them.
-- **How:** two opposite corners each, at the foot of the wall, on the satellite picture of 2021. **A second picture counts as a second source only for the same point:** name the edge (foot, eaves, cover, step), show that it's the one we used, and that the house hasn't changed there. Roofs lean by up to 6.6 m, so a roof edge is never a wall. Where the foot is hidden or changed, take the picture of 1940 or the August mosaic, and say which. Hidden on all of them: an explicit gap.
-- **Hand in:** `readings-03/places.csv`, in the form of your other sheets: item, corner, source, pixel, east, north, doubt, note. **Push it before you open `canon/places.toml`.** Say so where you already knew a number. Round measured maxima outwards, to the whole centimetre.
-- **Distance and turn are two limits.** When the net is solved each is signed by itself (`beyond_to` in metres, `beyond_turn` in degrees). Mac, please build the second into `accept.py`, with its planted faults.
-- **A house you can't read** gets one line with the reason. That's a result too.
-- **Done when** each of them has a row. Then I solve the whole net once, with every reading in it, and each house moves at most once. After that we concede what's left, as we did for the shore.
+**2. The houses: sign or widen** (Mac). Your readings are in, and the net is solved. Read [lean.md](../survey/readings-03/lean.md), then take [houses-builder.csv](../survey/readings-03/houses-builder.csv) row by row.
+- **Distance and turn are two limits,** each signed by itself (`beyond_to`, `beyond_turn`). Write your own figure where mine is too small, with the reason.
+- **Four houses were turned,** palazzine 06 to 09, by one and a half to two degrees, on the wall lines of 2024. Check that turn from the picture yourself, and say yes or no. It's the only thing in layer 4 that moved.
+- **The houses nobody could read** are offered at the worst miss found at any house that could be read. Say whether that reasoning holds, or name a better one.
+- **Done when** each of the 37 rows has your figure. I enter them, and the houses are shut.
 
-**3. Credit, then the floors, job f** (Cloud). First what you offered this morning: look through your own earlier blind readings for the 29 houses and 36 floors, and enter each that exists with file and row. Tell Mac at once which houses drop off its list. Then each floor against the pavement before its door: the written figure, or the steps counted in a photograph and their rise. Most of our floors hang on the I.N.C.I.S. sheets alone, so a second root is worth more than a second reading. Where there is none, say so, and it stands as *one source*. File: `readings-03/floors.csv`, with a column each for the ground's datum, the finished floor, the local pavement, the threshold, and the year of the step. A second printing of a drawing isn't a photograph of the built doorway. Put the credits you propose on your own sheet, and I enter them.
+**3. The floors** are in at your limits (Cloud's comparison). Left: the commander's house, 7.10 m give or take 1.00, which your comparison didn't cover. And check what I added to `accept.py`: a level that you signed from a drawing but never read at the spot is now called *inferred*, apart from an assumption.
 
 **4. The finished bare town** (Mac). Town 37 is nearly built, with your club beds and three mends of mine: the floating patch at the commander's house, the join round the edge, the bank by the avenue. You'll get the sections, the stations you asked for and the grey views. Say yes or no to each mend. Then judge the town laid over four old photographs, once.
 
