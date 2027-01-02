@@ -1,5 +1,9 @@
 # Shared archive handover · 2 January 2027
 
+## The three remaining pieces at Gonia
+
+X0359–X0361 complete the [modern sections](../film/site/review/survey/readings-03/gonia.md) alongside X0305. All four belong to one GE01 coverage, X0340. The three new files total 31,628 bytes. The private copies, 319 receipts and 448-entry inventory matched in size and SHA-256. The 319 originals and 87 comparison files total 1,295,762,307 bytes, plus 34 links and eight blocked entries. The catalogue records the original addresses and checksums. The private inventory links to the individual files.
+
 ## The bay and the town seen from above
 
 X0290–X0339 and X0341–X0357 hold 67 more zoom 18 tiles used to check the [bay](../film/site/review/survey/readings-03/coast.md), [walls](../film/site/review/survey/readings-03/confirmation.md), [streets](../film/site/review/survey/readings-03/kerb-ends.md) and [frame](../film/site/review/survey/readings-03/grid-check.md). X0265 was already held. Four of the sea wall tiles were retrieved again from the current service for the recorded positions. For the new coastal observations the original JPEGs agree pixel for pixel with all 34 measurement windows. The [catalogue](catalogue/codex.csv) gives coordinates, marks, service addresses and hashes.

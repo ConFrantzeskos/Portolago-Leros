@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TURN = 0.5                                                             # degrees, each way, at 19 in 20
 OTHERS = {"codex", "antigravity", "state surveyors"}                   # who counts as a second reader. Anybody new is written in here first
 SEEN = ROOT / "film/site/review/survey/readings-03/comparison.csv"      # maker against second reader, mark by mark
-ANOTHER = {"hotel boundary uncertain", "neighbouring stretch"}         # the reader had another edge before him: no reading of this one
+ANOTHER = {"hotel boundary uncertain", "neighbouring stretch", "arcade apron"}         # the reader had another edge before him: no reading of this one
 ASKS = ("researched", "agreed", "exact", "clean")
 
 

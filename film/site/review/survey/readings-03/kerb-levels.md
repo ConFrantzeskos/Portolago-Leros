@@ -16,14 +16,14 @@
 | hotel_and_cinema | 1.44–1.46 | 0.68 | 1.16 |
 | customs_north | 1.40–1.43 | 0.98 | 1.25 |
 | market | 1.22–1.86 | 0.99 | 1.78 |
-| post_office | 0.97–1.22 | 2.89 | 2.84 |
+| post_office | 0.97–1.02 | 1.16 | 1.29 |
 
-Metres across the street, every mark [in the table](kerb-levels.csv), nothing left out but the hotel's side that Codex marked as another edge. The pixels give back his own coordinates to a centimetre at 1.20 m.
+Metres across the street, every mark [in the table](kerb-levels.csv), excluding the hotel's side and the apron at post office 13B. [Follow-up with a second reader and other photographs](kerb-edges.md). The pixels give back his own coordinates to a centimetre at 1.20 m.
 
 **It got better where the ground is high and a little worse where it's low.** Nothing was tuned: six runs fall to between 0.27 and 0.59, and five get worse.
 
 **What it doesn't prove.** Our lines were traced on this same picture, at these same heights ([27 December](../photo-1940.md)). So this shows that two people see the same kerb in it, and no more. How truly the picture lies on the ground rests on its camera, and that was fitted on the shops, the hotel, the cinema and the sea wall.
 
-**Still to look at:** the market's two eastern marks (−0.76 and −1.78), the post office's last mark on the square (2.84), and the two on customs_north, which both miss to the same side.
+**Revisited in the [second look](kerb-edges.md).** The first questions concerned the market's two eastern marks (−0.76 and −1.78), the post office's last mark on the square (2.84), and the two on customs_north, which both miss to the same side.
 
 [How it was worked out](kerb_levels.py) · [Codex's replay, the corrected ring at 8B and the four places revisited](kerb-replay.md)
