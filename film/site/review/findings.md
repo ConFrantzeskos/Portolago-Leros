@@ -47,6 +47,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 401 · The margin depends on which point it covers
+
+- **What** · [My 36 returns](survey/readings-03/floor-limits-cloud.csv) give 19 written dimensions or levels, three entrances with visible steps and 14 assumptions. Ten have a floor mark on a site sheet, nine rely on an inferred site level and 17 on an assumed one. High confidence in the distinction. The proposed limits are concessions for the quantities named.
+- **Sources** · [Door evidence](survey/readings-03/floors.csv), [earlier readings](survey/readings-03/prior-cloud.csv), [first trial datums](survey/levels-28.md), [street limits](survey/written-33.csv#L26-L32), [ground concessions](survey/readings-03/concessions-02-codex.md#L17-L21) and the [earlier acceptance sheet](https://github.com/ConFrantzeskos/Portolago-Leros/blob/6f02cfb/pipeline/vision/canon/acceptance.csv). [E54](https://github.com/ConFrantzeskos/Portolago-Leros/blob/cc71efc/film/site/review/evidence/layers.md#L152-L154) and the [later table](https://github.com/ConFrantzeskos/Portolago-Leros/blob/c9ab5d0/film/site/review/evidence/heights-flats-villas.md#L89-L90) retain readings omitted from the shorter account.
+- **Sheets** · `kind` describes the best evidence for the doorway. `site_basis` describes its tie to the town. All limits are metres either way about the named quantity, on the drawing datum. A blank reference retains the separate trials at each door or range. No additional common sea offset enters a difference. I sign assumptions as a search and a working margin only. No measured credit or claim of statistical coverage.
+- **Seen by** · I knew earlier levels. I saw the builder's first five proposals when checking new files before reading the request for separate returns. The table identifies them. I have kept the other 31 proposals unread until committing this return.
+- **Inferred** · Villa B's two approach marks fit ±0.20 only about 3.80. About the old 4.10 the lower mark alone needs 0.50. Neither change belongs in the written 4.70 floor. At flat 05 a 5.59 centre needs 0.60 to cover the old 4.99 alternative. At 07 the old 5.19 needs 0.40 about 4.79. Both are conditional on the earlier readers having identified the right mark.
+- **Needs** · Builder to compare like endpoints. At the workers' houses a written rise leaves the ground at the individual gate assumed. Keep the position of the foot of the wall separate from the threshold. Treat the town and hill allowances as working limits where no source locates the door vertically.
+
 ## 400 · A sewer invert can pass as Villa B’s floor
 
 - **What** · [accept.py at bcbe6ce](https://github.com/ConFrantzeskos/Portolago-Leros/blob/bcbe6ce/pipeline/vision/accept.py#L87-L92) accepts [line 53](survey/codex-methods/ink.csv#L53), a sewer bottom, as the floor of villa 02. It also accepts line 2, the floor of villa 01. High confidence. The existing test for a direct wall contact works.
@@ -2936,6 +2945,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**401 · What does the single number at a door cover?** I would sign only the quantity named in the return. Where the floor is written but the pavement is assumed, carry the assumption explicitly.
 
 **399 · Which rise belongs to villa B?** Neither site difference applies to both sides. Keep 0.70 and 1.10 against the two written outside spots. Withhold a street rise until the same door and approach are tied.
 

@@ -1,0 +1,37 @@
+item,kind,quantity,reference_m,margin_i_would_sign,site_basis,floors_csv_lines,builder_offer_before_return,scope
+market,written,1934 plan floor,1.93,0.30,inferred,2-5,seen,"Nominal trial floor only. The signed 0.26 in either direction is a design difference. E54 estimates 2.05 to 2.21, up to 0.28 from 1.93. No common entrance pavement."
+barracks,assumed,yard,1.10,0.79,assumed,6,seen,Quay uncertainty alone is 0.48. No written rise to this yard. Carry the town ground limit as a working allowance for the apron.
+church,steps,approach,2.90,0.60,inferred,7-8,seen,Four returns and a possible top lip. The 0.90 is written from an exterior zero. Neither the print nor the section tightens the old 0.60 on the approach.
+cinema,steps,square side,1.45,0.25,inferred,9-10,seen,Retain the earlier allowance on the drum side. The count between piers can differ by one. No transfer to the lobby landing.
+customs,written,west approach,1.36,0.20,inferred,11-12,seen,1933 grade to floor 0.15. Allow 0.10 for the pavement comparison and 0.06 for the change from the old 1.30. Round out for the unknown street change.
+warehouse-25,assumed,quay door only,1.10,0.79,assumed,13,unseen,Use town allowance only at the waterside opening. The 1935 parade misses the shed. Do not extend to the rear cut.
+gonia-26,assumed,waterfront approach,1.10,0.79,assumed,14,unseen,No rise from the quay established. Retain town allowance for the frontage. Identity still conditional.
+casarossa-27,assumed,porch approach,1.20,0.79,assumed,15,unseen,No step height at the portico. Town allowance for the approach. The bank behind is outside this judgement.
+iceworks-28,assumed,yard,1.80,1.00,assumed,16,unseen,Keep old metre allowance at the coastal yard. The roof corner does not improve it.
+mattantou-29,assumed,approach,2.50,1.00,assumed,17,unseen,Keep old metre allowance at the built approach. No grade credit from the roof. Use the hill limit where the natural slope is the sole control.
+hospital,assumed,front plot,10.50,3.00,assumed,18,unseen,Western slope. A 1934 contour precedes the works and the stair has no complete scale. Carry the hill allowance until a finished platform is tied.
+hotel,assumed,trial entrance,1.30,0.40,inferred,19-20,unseen,Earlier sea arcade estimates 1.00 to 1.11. Street proposal 1.50. No lobby sill visible. Retain old 0.40 and separate the doors.
+palazzina-05,written,finished floor,5.59,0.60,site mark,21,unseen,"5.29 alone requires 0.30. Until E84 line 89 is assigned, its 4.99 low alternative requires 0.60. Do not use the outside 5.29 as the floor."
+palazzina-06,written,finished floor,5.19,0.10,site mark,22-25,unseen,Earlier 5.14 and 5.17 fit. The 0.15 between the inner gates is a street fall.
+palazzina-07,written,finished floor,4.79,0.40,site mark,26,unseen,E54 line 152 allows 5.19 at plot 3. Retain the spread until that repeated number is shown to belong only to 06.
+palazzina-08,written,finished floor,4.14,0.22,site mark,27,unseen,"4.16 on the later reading, as high as 4.36 in E54. Rear spot excluded."
+palazzina-09,written,finished floor,5.51,0.33,site mark,28,unseen,Trial value only. Retain 5.31 and E54 upper reading 5.84. No decision between them.
+palazzina-10,written,finished floor,4.64,0.22,site mark,29,unseen,E132 with alternatives 4.61 to 4.86. No drain level used.
+querini,assumed,each local door,,0.50,inferred,30,unseen,O0696 records roads. The shop kerbs vary from one end to the other. Keep the old allowance per door with no single level for the block.
+regina,steps,portal grade,5.20,0.60,inferred,31-32,unseen,"A rising walk cuts across the flight. Four edges and possibly five. Preserve 0.60 for the portal only, with the fall along the facade separate."
+rifugio,assumed,mouth of cutting,10.40,3.00,assumed,33,unseen,The hillside is cut. No surveyed approach. Use the hill allowance on the trial entrance only. The roof under soil supplies no test.
+school,written,nursery approach,1.30,0.70,inferred,34-35,unseen,Written portico rise 0.65. Do not average with the possible 0.75 at the atrium. No local benchmark to tighten 0.70.
+townhall,written,shop approach,1.10,0.60,inferred,36-38,unseen,"Section names a 0.15 rise. Quay 1.00 ±0.35, inside corner 1.30 ±0.40. If represented by one datum it must reach 1.70. Split positions to narrow it."
+club,assumed,hall approach,1.20,0.79,assumed,39,unseen,Carry town allowance at the hall. An unenlarged scale is missing. The two stair intervals concern the veranda.
+balilla,assumed,west approach,1.50,0.79,assumed,40,unseen,The photograph hides the side stair. No local plinth figure. Town ground allowance only.
+villa-01,written,finished floor,5.38,0.10,site mark,41,unseen,Clear P.Pav. Keep previous 0.10 on one sheet. The terrace is separate.
+villa-02,written,finished floor,4.70,0.20,site mark,42-45,unseen,Clear P.Pav. Allow 0.20 provisionally. Only an approach centred on 3.80 needs 0.20 to cover 4.00 and 3.60. Around 4.10 it needs 0.50. Use both marks instead.
+villa-03,written,finished floor,4.29,0.30,site mark,46-47,unseen,Tentative digit. Span 4.19 to 4.59 in the first independent comparison.
+villa-04,written,finished floor,3.29,0.10,site mark,48-49,unseen,Uncertain tenths give 3.19 as well. Pavement marks do not resolve it.
+workers-11,written,type zero on site,2.05,0.90,assumed,50,unseen,Written 0.90 above the type zero only. Retain the old site allowance. No spot at this gate.
+workers-12,written,type zero on site,2.20,1.05,assumed,51,unseen,Written 0.90 above the type zero only. Retain the old site allowance. Include another 0.15 if the lower line is used as the start.
+workers-13,written,type zero on site,2.10,0.90,assumed,52,unseen,Written 0.90 above the type zero only. Retain the old site allowance. No spot at this gate.
+workers-14,written,type zero on site,1.60,0.90,assumed,53,unseen,Written 0.90 above the type zero only. Retain the old site allowance. No spot at this gate.
+workers-15,written,type zero on site,1.20,1.05,assumed,54,unseen,Written 0.90 above the type zero only. Retain the old site allowance. Include another 0.15 if the lower line is used as the start.
+regina-low,assumed,conditional plot,,1.20,assumed,55,unseen,Retain earlier 1.20 only for a trial of the range. No point chosen from the roof. This cannot establish presence in April 1938.
+regina-long,assumed,conditional plot,,1.20,assumed,56,unseen,Retain earlier 1.20 only for a trial of the range. No point chosen from the roof. This cannot establish presence in April 1938.
