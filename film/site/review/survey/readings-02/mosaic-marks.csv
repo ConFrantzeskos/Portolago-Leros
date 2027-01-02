@@ -1,0 +1,41 @@
+feature,x,y,description
+hospital,912,190,centre of main courtyard block
+hospital NW,899,186,outer corner
+hospital NE,915,177,outer corner
+hospital SW,910,205,outer corner
+hospital SE,925,195,outer corner
+Regina,1028,150,bright narrow upright roof
+Regina near,1031,160,south end of upright
+Regina far,1025,139,north end of upright
+Regina low,1034,146,pale smaller upright
+Regina long,1012,172,centre of long bright range
+warehouse,940.5,279,middle of narrow white blade
+warehouse south,942.5,292,south end
+warehouse north,938.5,266,north end
+barracks,961,291.5,centre of bright low bar
+barracks west,951,293,west end
+barracks east,971.5,290,east end
+gonia,925.5,293.5,small bright roof
+casarossa,908.5,307,weak bright mass
+club,988,280,bright diamond against dark ground
+school,1148,263,oblong white building with dark middle
+school north,1149.5,256,top end
+school south,1146,270,bottom end
+market,1078.5,224,hole in ring
+hotel,1079,238,long white roof south of market
+hotel west,1071,241,west end of main range
+hotel east,1087.5,238,east end of main range
+cinema,1088,243,bar east of deep shadow
+cinema south,1090,248.5,round tip
+town hall,1059,243,pale mass around dark stripe
+town hall drum,1061.5,242,beside dark stripe
+customs,1126.5,251,pale roof against vertical dark patch
+church,1120,202,large pale spot just below fork
+flats 05,1144,159,first upper upright
+flats 06,1142,169,second upper upright
+flats 07,1140,178,third upper upright
+flats 08,1140,191,bottom close to fork
+flats 09,1130,159,bright bar opposite first upright
+flats 10,1129,180,bright bar opposite third upright
+scale left,915,1216,zero
+scale right,1230,1216,1000 yards

@@ -1,0 +1,25 @@
+id,threshold,u_min,v_min,u_max,v_max,centre_u,centre_v,pick_margin_px,long_px,short_px,span_margin_px,turn_deg,turn_margin_deg,observation
+T1,185,983,272,992,283,987.7,277.4,1,13,7,2,54,12,Within trees. Oblique connected patch
+T2,185,996,288,999,293,997.6,290.5,1.5,6,4,2,90,35,Within trees. Small near-vertical oval
+T3,185,983,284,986,285,984.8,284.7,1.5,4,2,2,,,Short fleck below left of T1
+T4,185,994,270,998,273,996.0,271.9,2,6,2,2,36,25,Short pale stroke on diagonal boundary
+T5,185,992,266,993,268,992.5,267.0,2,3,2,2,,,Fainter continuation of same boundary
+T6,205,973,261,978,270,975.2,265.4,2,10,6,3,-84,20,Upper strip at left margin
+T7,205,975,275,977,280,975.5,277.6,2,6,3,2,90,30,Lower strip at left margin
+T8,215,980,292,981,295,980.6,293.4,2,4,2,2,,,Turn into bright lower border
+T9,205,999,263,1004,268,1001.1,265.9,2,8,3,3,45,25,Elbow beyond diagonal boundary
+H1,215,901,177,930,205,915.1,191.0,2,,,,,,Main bright mass around dark slots
+H2,215,924,166,939,180,930.4,173.5,3,,,,,,Hook above right of H1. Thin outer strip
+H3,205,916,160,925,165,920.4,162.1,2,11,5,3,-34,25,Far side of dark upper boundary. Two peaks
+H4,215,887,200,895,208,890.9,204.4,2,11,8,3,-45,20,Separate wedge below left of H1
+H5,215,899,199,904,202,902.0,200.6,2,6,4,3,,,Short shoulder right of H4
+H6,215,907,214,915,223,910.4,218.7,2,,,,,,Two-lobed mark below H1 at dark edge
+H6a,225,907,214,910,216,908.4,215.3,1.5,4,3,2,,,Upper lobe of H6
+H6b,225,909,218,914,222,911.4,220.1,1.5,7,4,2,-31,20,Lower lobe of H6
+H7,215,894,158,899,166,896.0,161.9,3,,,,,,Diffuse light on upper left strip
+H8,215,882,220,885,223,883.2,221.5,2,5,2,3,,,Faint stroke at lower left
+H9,215,904,224,905,229,904.5,226.8,2,6,2,2,,,Thin line below left of H6
+H10,215,935,235,945,238,939.2,236.3,2,11,3,3,-14,15,Thin lower right edge continuing beyond x940
+H11,205,929,154,935,158,932.4,156.9,2,7,5,3,,,Thin upper right bend
+H12,215,886,182,889,185,888.0,183.1,2,4,4,2,,,Small mark on pale left track
+H13,215,880,183,883,185,881.3,184.2,2,5,2,2,,,Second mark on same track
