@@ -24,3 +24,4 @@ end.lights,The number of lights in the long end windows,5,built,built,what shape
 roof,The roof behind the parapets,5,built,built,what shape,flat,,,as built,D4,inferred,,,
 trees,The kinds and places of the trees,8,built,built,where,along the square,,,as built,D4,inferred,,,
 rooms.colour,The rooms,6,built,built,what surface,painted green to shoulder height with a dark line on top,,,as built,D3,inferred,,,
+ranges,The ranges round the yard,4,built,built,was it there,"three, on two sides of the yard: the front range, and the low and the long one along the south. Nothing stands on the west and north sides, only trees and paths",,,August 1943,A,source,"O0633, G 6106/D1; film/site/review/survey/mosaic-1943.md",,mosaic-1943

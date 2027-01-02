@@ -16,6 +16,8 @@ One plain straight-line fit, found on twenty-five of our roofs outside the squar
 4. **House 38** still shows as a small pale shape at E 2436, N −4018.
 5. **The square stays where it is.** The builder's shadow edges put it 1.6 to 3.2 m west of roofs elsewhere, four older cameras had leaned east, and Codex's two fits change sign between them.
 
+6. **The Caserma Regina never closed its yard.** The coloured plan gives it ranges on four sides, and [an air picture of the same month](town-plan-g0033.md) (O0365) had already shown two of them missing. It is plainer here. In August 1943 three stand, on two sides: the front range, and the low and the long one along the south. West and north are trees and paths. Their places fit ours to 1.1, 1.3 and 2.4 m. One reader so far, the builder.
+
 ## What stays open
 
 * **The stores and the petty officers' quarters.** The builder sees a pale roof filling today's outline at both, the second with a shadow. Codex finds light areas 4 to 8 m from there and can't close either outline. Probably standing in August 1943, not proved.
