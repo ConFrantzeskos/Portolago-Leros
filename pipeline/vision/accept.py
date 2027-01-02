@@ -7,7 +7,7 @@ A layer is accepted when every item in it meets all four. Nothing is averaged: o
 
   researched   two sources or more that don't share a root, both named
   agreed       a second reader who isn't its maker measured it from the source, and it is written down who and where (`read_by` and `read_at`, or the survey's own `by` and `read_at`)
-               For the assumed sea datum only, "search only" records a check for a missing benchmark. Nobody measured the offset.
+               For an assumed datum, building position or site level, "search only" records a signed search. Nobody measured that value.
   exact        its margin at 19 chances in 20 lies inside the table of layers.md, and is never smaller than what the second reading bears out (`within`): for a building every corner of it, offset and turn and all, in one solution of every source. What no surviving source can place so well is locked at the margin reached, with the reason
                (`beyond`), a second reader (`beyond_read_by`) and signed metres (`beyond_to`). A building also needs signed degrees (`beyond_turn`). Count these apart,
                even where its margin lies inside the table. What one source alone ever showed stands as `single`, on the same terms, one grade lower
@@ -41,6 +41,8 @@ def found(places, subject=None, *, house=None):
     good = []
     for p in places if isinstance(places, (list, tuple)) else []:
         path, _, row = p.partition("#") if isinstance(p, str) else ("", "", "")
+        if ".." in Path(path).parts or Path(path).is_absolute():
+            continue
         file = ROOT / path.strip()
         if path.strip() and file.is_file():
             lines = file.read_text("utf8", "replace").splitlines()
@@ -82,13 +84,109 @@ def covered(value, limit):
     return magnitude(value) and magnitude(limit) and value <= limit
 
 
+SURVEY = SEEN.parent.parent.relative_to(ROOT).as_posix() + "/"
+CURRENT = SURVEY + "readings-03/"
+FLOOR = " · floor"
+
+
+def row_at(ref, sheet):
+    """Read the cited physical line of one named return. A title, short record or continuation is no observation."""
+    if not isinstance(ref, str):
+        return {}
+    path, _, line = ref.partition("#")
+    if path != SURVEY + sheet or not line.isdecimal() or len(line) > 8 or not (ROOT / path).is_file():
+        return {}
+    with (ROOT / path).open(encoding="utf8", newline="") as stream:
+        rows = csv.DictReader(stream)
+        for row in rows:
+            if rows.line_num == int(line) and None not in row and None not in row.values():
+                return row
+    return {}
+
+
+def house_witness(key, reader, ref):
+    """The earlier surveys name several houses on a single sheet. Credit only the house and the reader behind the reference."""
+    if not isinstance(ref, str) or not ref.startswith(SURVEY):
+        return False
+    relative = ref.removeprefix(SURVEY)
+    if (key, relative) in (("townhall", "square.md"), ("school", "school-last-30.md")):
+        return reader in ("codex", "antigravity") and bool(found([ref]))
+    if reader != "codex":
+        return False
+    if relative in ("older-01.md", "older-01.md#49"):
+        return key in ("regina-low", "regina-long") and bool(found([ref]))
+    if record := row_at(ref, "mosaic-1943.csv"):
+        return key == "club" and record.get("what") == "officers' club" and bool(record.get("codex"))
+    if record := row_at(ref, "codex-methods/roofs21.csv"):
+        labels = {"townhall": "hall round", "hotel": "hotel tower", "workers-12": "workers 12", "palazzina-09": "palazzina 09"}
+        return key in labels and record.get("roof") == labels[key] and bool(record.get("aligned_E") and record.get("aligned_N"))
+    if record := row_at(ref, "eaves21-codex.csv"):
+        return key in ("workers-12", "palazzina-09") and record.get("name", "").startswith(key + " ")
+    return ref.startswith(CURRENT + "places.csv#") and bool(found([ref], house=key))
+
+
+def floor_witness(key, reader, ref, v):
+    """Only the two legible finished-floor readings on sheet 28. Its drawing zero is 0.60 m lower."""
+    if reader != "codex":
+        return False
+    mark = row_at(ref, "codex-methods/ink.csv")
+    group = {"villa-01": "A1", "villa-02": "B"}.get(key)
+    if not (group and mark.get("group") == group and mark.get("source") == "R51" and mark.get("state") == "found"
+            and mark.get("kind") == "floor" and mark.get("legibility") == "clear"):
+        return False
+    try:
+        height = float(mark["reading"])
+    except (KeyError, ValueError):
+        return False
+    if not isfinite(height):
+        return False
+    if "level" not in v:
+        return v.get("quantity", "finished floor") == "finished floor"
+    rise = {"finished floor": 0.0, "drawing zero": 0.60}.get(v.get("quantity", "finished floor"))
+    return rise is not None and magnitude(v["level"]) and abs(height - rise - v["level"]) < 1e-8
+
+
+def searched(key, house, datum, v, margin, signed):
+    """Bind a signed negative search to its actual subject. Only the Codex returns below are registered."""
+    refs = v.get("search_at")
+    if not (clean(v.get("search_by")) == ["codex"] and "codex" in signed
+            and isinstance(refs, (list, tuple)) and refs and all(isinstance(ref, str) for ref in refs)):
+        return False
+    if datum:
+        allowed = {CURRENT + "datum.md#3", SURVEY + "codex-methods/ink.md#3", SURVEY + "codex-methods/ink.md#28"}
+        return (magnitude(v.get("above_mean_sea")) and v["above_mean_sea"] == 0
+                and CURRENT + "datum.md#3" in refs and set(refs) <= allowed and found(refs, key) == list(refs))
+    for ref in refs:
+        if house:
+            check = row_at(ref, "readings-03/places-review.csv")
+            if not (check.get("item") == key and check.get("test") == "place" and check.get("result") == "gap"
+                    and not check.get("direct") and check.get("note")):
+                return False
+        else:
+            # The five workers' rises are written. Their site zeros remain assumptions.
+            check = row_at(ref, "readings-03/floor-comparison-cloud.csv")
+            if not (check.get("item") == key and check.get("site_basis") == "assumed" and check.get("reason")
+                    and v.get("quantity", check["quantity"]) == check["quantity"] and magnitude(v.get("level"))
+                    and v["level"] == distance(check, "reference_m") and margin == v["beyond_to"] == distance(check, "signed_m")):
+                return False
+    return True
+
+
 def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     """One row. `readers`: (name, where the reading is written) pairs. A margin that nobody has written down fails, and so does a concession without its reason and
     a second reader who has agreed to it (`beyond_read_by`)."""
     roots, beyond = clean(roots), v["beyond"].strip() if isinstance(v.get("beyond"), str) else ""
     subject = name.removeprefix("shore ") if layer in ("frame", "land", "edge", "streets") else None
-    house = layer == "places" and not name.endswith(" · floor")
-    others = clean([n for n, at in readers if found(at, subject, house=name if house else None)])
+    key = name.removesuffix(FLOOR)
+    house = layer == "places" and key == name
+    if layer == "places":
+        evidence = [(n, ref) for n, at in readers if isinstance(at, (tuple, list)) for ref in at]
+        if house:
+            others = clean([n for n, ref in evidence if house_witness(key, n, ref)])
+        else:
+            others = clean([n for n, ref in evidence if floor_witness(key, n, ref, v)])
+    else:
+        others = clean([n for n, at in readers if found(at, subject)])
     fit = magnitude(margin) and magnitude(turn)
     limit = v.get("beyond_to")
     signed = set(clean(v.get("beyond_read_by", []))) & OTHERS
@@ -107,18 +205,29 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
           or limit is not None or "beyond_turn" in v or ground or datum)):
         exact = "yes"
     agreed = "yes" if set(others) & OTHERS else "no"
-    if datum:
-        # Never turn a negative search into a reading, even if somebody later supplies read_by.
-        search = set(clean(v.get("search_by", []))) & signed
-        refs = v.get("search_at", [])
-        ok = (v.get("assumed") is True and magnitude(v.get("above_mean_sea")) and v["above_mean_sea"] == 0
-              and granted and search and refs and found(refs, name) == refs and not readers
-              and all("#" in p for p in refs))
-        agreed = "search only" if ok else "no"
-        beyond = "Assumed sea datum. " + beyond
-    return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "one source" if alone else "no", agreed=agreed, exact=exact,
+    researched = "yes" if len(roots) > 1 else "one source" if alone else "no"
+    names = clean([n for n, _ in readers])
+    if layer == "places":
+        # A camera height and an estimated eye height give a possible standing surface only.
+        names = sorted(set(others) | ({"builder"} & set(names)))
+        if name == "comandante-16" + FLOOR and any(
+                n == "codex" and ref == SURVEY + "readings-02/colour-reading.md" and found([ref]) for n, ref in evidence):
+            agreed, names = "inferred", ["codex"]
+            if exact == "yes":
+                exact = "no"
+    if datum or any(field in v for field in ("assumed", "search_at", "search_by")):
+        # The maker's own surveys can underlie a guess. A second reading and a search are mutually exclusive.
+        ok = ((datum or layer == "places") and v.get("assumed") is True and granted and margin > 0
+              and (not house or turn > 0) and not (v.get("single") or v.get("single_read_by") or v.get("read_at") or v.get("read_by"))
+              and all(house and n == "builder" for n, _ in readers) and searched(key, house, datum, v, margin, signed))
+        agreed, exact, names = ("search only", "assumed", []) if ok else ("no", "no", [])
+        if len(roots) < 2:
+            researched = agreed
+        if ok:
+            beyond = ("Assumed sea datum. " if datum else "Assumed position. " if house else "Assumed site level. ") + beyond
+    return dict(layer=layer, item=name, researched=researched, agreed=agreed, exact=exact,
                 clean="no" if wrong or v.get("job") else "yes", margin=f"{margin:.2f}" if fit else "", most=f"{most:.2f}",
-                roots="; ".join(roots), readers="; ".join(clean([n for n, _ in readers])), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else []), *([v["single"].strip()] if alone else [])]))
+                roots="; ".join(roots), readers="; ".join(names), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else []), *([v["single"].strip()] if alone else [])]))
 
 
 def within(misses):
@@ -243,6 +352,23 @@ def readers(v, surveys=(), used=()):
     return [(n, v.get("read_at", [])) for n in clean(v.get("read_by", []))] + [(n, surveys.get(s, {}).get("read_at", [])) for s in used for n in clean(surveys.get(s, {}).get("by", []))]
 
 
+def place_bounds(v, region, turn):
+    """Where there is no fit an assumption needs its own two estimates. A signature is never itself an estimate."""
+    if v.get("assumed") is True:
+        def larger(measured, field):
+            estimate = v.get(field, measured)
+            return widest(estimate, measured)
+        region, turn = larger(region, "may_be_out"), larger(turn, "turn_may_be_out")
+    return region, turn
+
+
+def floor_item(key, record):
+    """Keep the two sets of signatures and references on a building separate."""
+    v = {field.removeprefix("level_"): value for field, value in record.items() if field.startswith("level_")}
+    v["level"] = record.get("level")
+    return item("places", key + FLOOR, v.get("roots", []), readers(v), v.get("may_be_out"), HEIGHT["places"], v, [])
+
+
 def sheet():
     rows = []
     frame, land, edge, streets = (canon.layer(n) for n in ("frame", "land", "edge", "streets"))
@@ -280,13 +406,12 @@ def sheet():
         if region and v.get("not_known"):
             region = max(region, v["allowed"])
         also = canon.against(k, v, ours[k])[2] if k in ours else set()
+        report = adjust.report(k, net) if k in far else None
+        turn = abs(report[2]) + 1.96 * report[5] if report is not None else None
+        region, turn = place_bounds(v, region, turn)
         rows.append(item("places", k, also, readers(v, surveys, v.get("measured", {})), region, MOST["places"], v,
-                         about("places", k) + [f for f in faults["streets"] if f.startswith(k + " ")], abs(adjust.report(k, net)[2]) + 1.96 * adjust.report(k, net)[5] if k in far else None))
-        high = v.get("level_may_be_out")
-        rows.append(item("places", k + " · floor", v.get("level_roots", []), [(n, v.get("level_read_at", [])) for n in clean(v.get("level_read_by", []))], high, HEIGHT["places"],
-                         dict(beyond=v.get("level_beyond", ""), beyond_to=v.get("level_beyond_to"), beyond_read_by=v.get("level_beyond_read_by", []),
-                              single=v.get("level_single", ""), single_read_by=v.get("level_single_read_by", []),
-                              grade=v.get("level_grade"), job=v.get("level_job", "")), []))
+                         about("places", k) + [f for f in faults["streets"] if f.startswith(k + " ")], turn))
+        rows.append(floor_item(k, v))
     return rows
 
 
@@ -306,7 +431,7 @@ def prove():
                ("exact", dict(margin=2.0, v={**lost, "beyond_read_by": ["builder"]})), ("clean", dict(wrong=["out"])), ("clean", dict(v=dict(job="open")))]
     for asks, fault in planted:
         g = {**good, **fault}
-        r = item("places", "planted", g["roots"], g["readers"], g["margin"], 0.5, g["v"], g["wrong"], g.get("turn", 0.0))
+        r = item("streets", "planted", g["roots"], g["readers"], g["margin"], 0.5, g["v"], g["wrong"], g.get("turn", 0.0))
         if [a for a in ASKS if r[a] == "no"] != ([asks] if asks else []):
             raise SystemExit(f"accept.py is broken: {fault} planted in '{asks}' came out as {r}")
     old = dict(file="shore.csv", item="test", line="2", end="1", source="O0633", offset_m="4", note="reading")
@@ -377,13 +502,13 @@ def prove():
                 or terrain(dict(hill, may_be_out_west_hill=bad)) != "no" or terrain(dict(hill, beyond_to_west_hill=bad)) != "no"):
             raise SystemExit(f"accept.py accepted an invalid angle or west hill limit {bad}")
 
-    zero = dict(lost, assumed=True, above_mean_sea=0.0, search_by=["codex"], search_at=here, beyond_to=0.4)
+    zero = dict(lost, assumed=True, above_mean_sea=0.0, search_by=["codex"], search_at=[CURRENT + "datum.md#3"], beyond_to=0.4)
 
     def datum(record):
         return item("land", "zero", ["a", "b"], readers(record), 0.40, 0.30, record, [])
 
     z = datum(zero)
-    if z["agreed"] != "search only" or z["readers"] or z["exact"] != "conceded":
+    if z["agreed"] != "search only" or z["readers"] or z["exact"] != "assumed":
         raise SystemExit("accept.py must distinguish a search from a measured datum")
     for fault in (dict(assumed=False), dict(above_mean_sea=0.1), dict(above_mean_sea=False), dict(search_by=["builder"]),
                   dict(search_at=[]), dict(search_at=[*here, "missing.csv#2"]), dict(read_by=["codex"], read_at=here),
@@ -394,11 +519,86 @@ def prove():
     # A traceable building reference must be a contact on this wall, never a locator or a floor.
     path = SEEN.with_name("places.csv").relative_to(ROOT)
     for k, row, credit in (("market", 5, "yes"), ("market", 3, "no"), ("church", 6, "no"),
+                           ("querini", 14, "yes"), ("querini", 15, "yes"), ("barracks", 32, "yes"), ("balilla", 17, "yes"),
                            ("barracks", 5, "no"), ("market · floor", 5, "no"), ("regina", 45, "no"),
                            ("gonia-26", 35, "no"), ("iceworks-28", 39, "no"), ("hospital", 42, "no")):
         trial = item("places", k, ["a", "b"], [("codex", [f"{path}#{row}"])], 0.4, 0.5, {}, [])
         if trial["agreed"] != credit:
             raise SystemExit(f"accept.py gave the wrong credit on {k} at {path}#{row}")
+
+
+    prove_places()
+
+
+def prove_places():
+    """Try wrong subjects, quantities, readers and result types on the actual returns."""
+    ink = SURVEY + "codex-methods/ink.csv#"
+    gaps = CURRENT + "places-review.csv#"
+    floors = CURRENT + "floor-comparison-cloud.csv#"
+
+    def credit(key, ref, who="codex", **v):
+        return item("places", key, ["a", "b"], [(who, [ref])], 0.10, 0.15, v, [])["agreed"]
+
+    for key, line, grade in (("villa-01", 2, "yes"), ("villa-02", 3, "yes"), ("villa-02", 2, "no"),
+                             ("villa-02", 53, "no"), ("villa-02", 24, "no"), ("villa-04", 4, "no"),
+                             ("villa-03", 5, "no"), ("palazzina-05", 63, "no")):
+        if credit(key + FLOOR, ink + str(line)) != grade:
+            raise SystemExit(f"wrong floor credit for {key} at ink.csv#{line}")
+    if (credit("villa-01" + FLOOR, ink+"2", "antigravity") != "no"
+            or credit("villa-02" + FLOOR, ink+"3", level=4.10) != "no"
+            or credit("villa-02" + FLOOR, ink+"3", level=4.10, quantity="drawing zero") != "yes"
+            or credit("villa-02" + FLOOR, ink+"3", level=4.11, quantity="drawing zero") != "no"
+            or credit("villa-01", ink+"2") != "no"
+            or credit("market", CURRENT+"places.csv#5", "antigravity") != "no"
+            or credit("market", CURRENT+"../readings-03/places.csv#3") != "no"
+            or credit("hotel", SURVEY+"codex-methods/roofs21.csv#10") != "no"
+            or credit("palazzina-09", SURVEY+"eaves21-codex.csv#16") != "no"):
+        raise SystemExit("wrong reader, height, source or roof received credit")
+    for ref in (CURRENT+"floors.csv#6", CURRENT+"floors.csv#44", CURRENT+"prior-cloud.csv#2", floors+"3",
+                CURRENT+"floor-limits-cloud.csv#3", CURRENT+"places-pixels.csv#32", gaps+"17", gaps+"19"):
+        if any(credit(k, ref) != "no" for k in ("barracks", "barracks"+FLOOR, "villa-02"+FLOOR)):
+            raise SystemExit(f"summary or search credited as measurement at {ref}")
+
+    base = dict(assumed=True, search_by=["codex"], beyond_read_by=["codex"], beyond="No visible tie")
+    position = dict(base, search_at=[gaps+"26"], beyond_to=3.0, beyond_turn=2.0, may_be_out=3.0, turn_may_be_out=2.0)
+
+    def trial(key="rifugio", fit=(None, None), by=(), **change):
+        v = {**position, **change}
+        region, turn = place_bounds(v, *fit)
+        return item("places", key, [], by, region, 0.5, v, [], turn)
+
+    def search(row):
+        return (row["agreed"], row["exact"], row["readers"]) == ("search only", "assumed", "") and row["researched"] == "search only"
+
+    if not search(trial()) or not search(trial(by=[("builder", [])])):
+        raise SystemExit("no recorded search for a site concealed in all views")
+    for fault in (dict(assumed=1), dict(assumed=False), dict(search_at=[]), dict(search_at=[gaps+"19"]),
+                  dict(search_at=[gaps+"26", gaps+"19"]), dict(key="market", search_at=[gaps+"2"]),
+                  dict(search_by="codex"), dict(search_by=["builder"]), dict(beyond_read_by=["antigravity"]),
+                  dict(beyond=" "), dict(beyond_to=2.99), dict(beyond_turn=1.99), dict(turn_may_be_out=None),
+                  dict(may_be_out=float("nan")), dict(turn_may_be_out=False), dict(fit=(3.001, 2)),
+                  dict(fit=(1, 2.001)), dict(by=[("codex", [])]), dict(single="one"), dict(read_at=[gaps+"26"])):
+        r = trial(**fault)
+        if r["agreed"] != "no" or r["exact"] != "no":
+            raise SystemExit(f"bad assumed position accepted: {fault}")
+
+    def level(key="barracks", **change):
+        v = dict(base, search_at=[floors+"3"], beyond_to=0.79, may_be_out=0.79, quantity="waterside yard")
+        data = {"level_" + k: val for k, val in v.items()}
+        return floor_item(key, {**data, "level": 1.10, **change})
+
+    if not search(level()) or not search(level("workers-11", level=2.05, level_quantity="type zero",
+                                              level_may_be_out=0.90, level_beyond_to=0.90, level_search_at=[floors+"31"])):
+        raise SystemExit("search for an assumed site level lost in the floor fields")
+    for fault in (dict(level_assumed=False), dict(level=1.11), dict(level_quantity="finished floor"),
+                  dict(level_may_be_out=0.50), dict(level_may_be_out=0.80), dict(level_beyond_to=0.78),
+                  dict(level_search_by=["antigravity"]), dict(level_search_at=[gaps+"17"]), dict(level_search_at=[floors+"7"]),
+                  dict(level_read_by=["codex"], level_read_at=[ink+"3"]), dict(level_beyond_turn=1.0),
+                  dict(key="market", level=1.93, level_search_at=[floors+"2"], level_quantity="floor",
+                       level_may_be_out=0.30, level_beyond_to=0.30)):
+        r = level(**fault)
+        if r["agreed"] != "no" or r["exact"] != "no":
+            raise SystemExit(f"bad assumed site level accepted: {fault}")
 
 
 def refused(layer):
@@ -417,7 +617,8 @@ def main(args):
         done = sum(all(r[a] != "no" for a in ASKS) for r in mine)
         print(f"{layer:8s} {len(mine):3d} items   " + "   ".join(f"{a} {yes[a]}" for a in ASKS)
               + f"   one source {sum(r['researched'] == 'one source' for r in mine)}   search only {sum(r['agreed'] == 'search only' for r in mine)}"
-              + f"   conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
+              + f"   inferred {sum(r['agreed'] == 'inferred' for r in mine)}   conceded {sum(r['exact'] == 'conceded' for r in mine)}"
+              + f"   assumed {sum(r['exact'] == 'assumed' for r in mine)}   ACCEPTED {done}")
     if "write" in args:
         with open(OUT, "w", newline="", encoding="utf8") as f:
             w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
