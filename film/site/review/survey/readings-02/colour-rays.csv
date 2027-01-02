@@ -1,0 +1,22 @@
+mark,u_px,v_px,bearing_deg,rise_m_per_100m
+pale left upper,388,162,52.51436,0.37756
+pale left break,388,196,52.46824,-1.09818
+pale centre upper,426,160.5,53.45959,0.3887
+pale centre break,426,194.5,53.41523,-1.09057
+pale right upper,465,159,54.43412,0.39836
+pale right break,465,192,54.39284,-1.04046
+pale return,516,189,55.67677,-0.98596
+pale distant upright,551,115,56.64204,2.19254
+dark left edge,709,162,60.5883,-0.08642
+dark high fragment,724,128,60.99843,1.3809
+dark top left,746,137,61.54836,0.95527
+dark centre upper,764,136,62.00546,0.97275
+dark centre break,764,168,61.97979,-0.43022
+dark lower contrast line,764,176,61.97336,-0.78182
+dark upper right,797,136,62.84178,0.92444
+overlap upper,811,135,63.19716,0.94764
+overlap break,811,168,63.17312,-0.49869
+overlap upper far,821,134,63.45111,0.97667
+unassigned high light left,758,124,61.86309,1.50622
+unassigned high light centre,792,114,62.73172,1.89301
+unassigned high light right,817,104,63.37131,2.29206

@@ -1,0 +1,446 @@
+{
+  "camera": {
+    "east": 2224.7331969984084,
+    "north": -4172.943672731683,
+    "height": 9.028994201181408,
+    "azimuth": 61.305082967190046,
+    "down": 7.938936788666937,
+    "roll": -1.9057116840583361,
+    "focal": 2234.2672081820992,
+    "centre": [
+      747.5,
+      470.5
+    ],
+    "k1": 0.0,
+    "k2": 0.0,
+    "size": [
+      1496,
+      1123
+    ]
+  },
+  "sigma": {
+    "east": 3.7989,
+    "north": 3.5432,
+    "height": 0.7188,
+    "azimuth": 0.4393,
+    "down": 0.3077,
+    "roll": 0.3004,
+    "focal": 68.0531
+  },
+  "costs": [
+    11.44,
+    11.44,
+    11.44,
+    11.44,
+    11.44
+  ],
+  "fit_rms_px": 1.08,
+  "held_rms_px": 2.121,
+  "ransac": {
+    "available": true,
+    "inliers": [
+      0,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34,
+      35,
+      36,
+      38
+    ],
+    "outliers": []
+  },
+  "ties": [
+    {
+      "index": 0,
+      "what": "ground -17.97",
+      "held": false,
+      "dx_px": 2.18,
+      "dy_px": -0.12,
+      "loo_cam_shift_m": 4.59,
+      "high_leverage": true
+    },
+    {
+      "index": 1,
+      "what": "ground -13.08",
+      "held": true,
+      "dx_px": 0.25,
+      "dy_px": 1.94
+    },
+    {
+      "index": 2,
+      "what": "ground -10",
+      "held": true,
+      "dx_px": -0.78,
+      "dy_px": 0.03
+    },
+    {
+      "index": 3,
+      "what": "ground -6.92",
+      "held": false,
+      "dx_px": -0.64,
+      "dy_px": -0.83,
+      "loo_cam_shift_m": 0.42,
+      "high_leverage": false
+    },
+    {
+      "index": 4,
+      "what": "ground -3.8",
+      "held": false,
+      "dx_px": 0.01,
+      "dy_px": -0.64,
+      "loo_cam_shift_m": 0.17,
+      "high_leverage": false
+    },
+    {
+      "index": 5,
+      "what": "ground 3.8",
+      "held": false,
+      "dx_px": -0.12,
+      "dy_px": -1.83,
+      "loo_cam_shift_m": 0.35,
+      "high_leverage": false
+    },
+    {
+      "index": 6,
+      "what": "ground 6.92",
+      "held": true,
+      "dx_px": 1.01,
+      "dy_px": -0.47
+    },
+    {
+      "index": 7,
+      "what": "ground 10",
+      "held": false,
+      "dx_px": 0.21,
+      "dy_px": -2.03,
+      "loo_cam_shift_m": 0.89,
+      "high_leverage": false
+    },
+    {
+      "index": 8,
+      "what": "ground 13.08",
+      "held": false,
+      "dx_px": -0.21,
+      "dy_px": -0.54,
+      "loo_cam_shift_m": 0.23,
+      "high_leverage": false
+    },
+    {
+      "index": 9,
+      "what": "ground 17.97",
+      "held": false,
+      "dx_px": -0.19,
+      "dy_px": -1.1,
+      "loo_cam_shift_m": 0.59,
+      "high_leverage": false
+    },
+    {
+      "index": 10,
+      "what": "ground 21.76",
+      "held": true,
+      "dx_px": -0.88,
+      "dy_px": 1.37
+    },
+    {
+      "index": 11,
+      "what": "ground 23.05",
+      "held": true,
+      "dx_px": -1.14,
+      "dy_px": 0.8
+    },
+    {
+      "index": 12,
+      "what": "ground 24.34",
+      "held": true,
+      "dx_px": -0.48,
+      "dy_px": 0.23
+    },
+    {
+      "index": 13,
+      "what": "ground 28.13",
+      "held": false,
+      "dx_px": -0.5,
+      "dy_px": -0.6,
+      "loo_cam_shift_m": 1.93,
+      "high_leverage": true
+    },
+    {
+      "index": 14,
+      "what": "first -17.97",
+      "held": false,
+      "dx_px": 1.99,
+      "dy_px": 2.08,
+      "loo_cam_shift_m": 4.82,
+      "high_leverage": true
+    },
+    {
+      "index": 15,
+      "what": "first -13.08",
+      "held": false,
+      "dx_px": -0.14,
+      "dy_px": 1.26,
+      "loo_cam_shift_m": 0.02,
+      "high_leverage": false
+    },
+    {
+      "index": 16,
+      "what": "first -10",
+      "held": true,
+      "dx_px": -0.47,
+      "dy_px": 2.02
+    },
+    {
+      "index": 17,
+      "what": "first -6.92",
+      "held": false,
+      "dx_px": -1.14,
+      "dy_px": 2.79,
+      "loo_cam_shift_m": 0.13,
+      "high_leverage": false
+    },
+    {
+      "index": 18,
+      "what": "first -3.8",
+      "held": false,
+      "dx_px": -0.8,
+      "dy_px": 2.08,
+      "loo_cam_shift_m": 0.41,
+      "high_leverage": false
+    },
+    {
+      "index": 19,
+      "what": "first -0.67",
+      "held": false,
+      "dx_px": -0.66,
+      "dy_px": 0.62,
+      "loo_cam_shift_m": 0.5,
+      "high_leverage": false
+    },
+    {
+      "index": 20,
+      "what": "first 0.67",
+      "held": false,
+      "dx_px": -0.57,
+      "dy_px": 0.33,
+      "loo_cam_shift_m": 0.48,
+      "high_leverage": false
+    },
+    {
+      "index": 21,
+      "what": "first 3.8",
+      "held": false,
+      "dx_px": 0.48,
+      "dy_px": 0.45,
+      "loo_cam_shift_m": 0.53,
+      "high_leverage": false
+    },
+    {
+      "index": 22,
+      "what": "first 6.92",
+      "held": true,
+      "dx_px": 0.77,
+      "dy_px": 0.31
+    },
+    {
+      "index": 23,
+      "what": "first 10",
+      "held": false,
+      "dx_px": 0.61,
+      "dy_px": 0.71,
+      "loo_cam_shift_m": 0.69,
+      "high_leverage": false
+    },
+    {
+      "index": 24,
+      "what": "first 13.08",
+      "held": false,
+      "dx_px": 0.83,
+      "dy_px": 0.11,
+      "loo_cam_shift_m": 0.57,
+      "high_leverage": false
+    },
+    {
+      "index": 25,
+      "what": "first 17.97",
+      "held": false,
+      "dx_px": 1.09,
+      "dy_px": 0.84,
+      "loo_cam_shift_m": 0.52,
+      "high_leverage": false
+    },
+    {
+      "index": 26,
+      "what": "first 21.76",
+      "held": false,
+      "dx_px": 0.55,
+      "dy_px": 2.38,
+      "loo_cam_shift_m": 0.56,
+      "high_leverage": false
+    },
+    {
+      "index": 27,
+      "what": "first 23.05",
+      "held": true,
+      "dx_px": 0.34,
+      "dy_px": 2.16
+    },
+    {
+      "index": 28,
+      "what": "first 24.34",
+      "held": false,
+      "dx_px": -0.45,
+      "dy_px": 1.93,
+      "loo_cam_shift_m": 1.45,
+      "high_leverage": true
+    },
+    {
+      "index": 29,
+      "what": "first 28.13",
+      "held": false,
+      "dx_px": 0.17,
+      "dy_px": 1.1,
+      "loo_cam_shift_m": 0.53,
+      "high_leverage": false
+    },
+    {
+      "index": 30,
+      "what": "second -13.08",
+      "held": false,
+      "dx_px": -0.29,
+      "dy_px": -1.17,
+      "loo_cam_shift_m": 2.48,
+      "high_leverage": true
+    },
+    {
+      "index": 31,
+      "what": "second -10",
+      "held": true,
+      "dx_px": -0.42,
+      "dy_px": -0.29
+    },
+    {
+      "index": 32,
+      "what": "second -6.92",
+      "held": false,
+      "dx_px": -0.91,
+      "dy_px": 0.08,
+      "loo_cam_shift_m": 0.25,
+      "high_leverage": false
+    },
+    {
+      "index": 33,
+      "what": "second -3.8",
+      "held": false,
+      "dx_px": -0.4,
+      "dy_px": -1.07,
+      "loo_cam_shift_m": 0.38,
+      "high_leverage": false
+    },
+    {
+      "index": 34,
+      "what": "second -0.67",
+      "held": false,
+      "dx_px": -0.09,
+      "dy_px": -0.99,
+      "loo_cam_shift_m": 0.23,
+      "high_leverage": false
+    },
+    {
+      "index": 35,
+      "what": "second 0.67",
+      "held": false,
+      "dx_px": -0.42,
+      "dy_px": -1.35,
+      "loo_cam_shift_m": 0.41,
+      "high_leverage": false
+    },
+    {
+      "index": 36,
+      "what": "second 3.8",
+      "held": false,
+      "dx_px": 0.78,
+      "dy_px": -0.74,
+      "loo_cam_shift_m": 0.58,
+      "high_leverage": false
+    },
+    {
+      "index": 37,
+      "what": "second 6.92",
+      "held": true,
+      "dx_px": 0.71,
+      "dy_px": -1.42
+    },
+    {
+      "index": 38,
+      "what": "second 10",
+      "held": false,
+      "dx_px": 0.2,
+      "dy_px": -1.11,
+      "loo_cam_shift_m": 0.54,
+      "high_leverage": false
+    },
+    {
+      "index": 39,
+      "what": "east roof",
+      "held": true,
+      "dx_px": -1.11,
+      "dy_px": -3.55
+    },
+    {
+      "index": 40,
+      "what": "east foot",
+      "held": true,
+      "dx_px": -1.58,
+      "dy_px": 0.2
+    },
+    {
+      "index": 41,
+      "what": "east string",
+      "held": true,
+      "dx_px": -1.33,
+      "dy_px": 0.15
+    },
+    {
+      "index": 42,
+      "what": "portal apex",
+      "held": true,
+      "dx_px": -3.03,
+      "dy_px": 1.07
+    },
+    {
+      "index": 43,
+      "what": "portal foot",
+      "held": true,
+      "dx_px": -2.02,
+      "dy_px": 2.18
+    },
+    {
+      "index": 44,
+      "what": "west crown",
+      "held": true,
+      "dx_px": 9.24,
+      "dy_px": 2.68
+    }
+  ]
+}
