@@ -6,13 +6,20 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 
 ## How sure we are today
 
-| Layer | What holds | How sure | What nobody can know from what we have |
-|---|---|---|---|
-| 0 Frame | One grid for everything, held against the State's survey of 2021 | Certain for our purpose | The last centimetres |
-| 1 Land | Measured at 212,311 points. About nine in ten lie within 0.9 m of the survey | Sure in the town | The hills, to about 3 m. Garden levels, to 0.9 m |
-| 2 Water's edge | The sea wall, within 0.5 m on eight views along 400 m | Sure before the town | The base's quay beyond its plan. The jetties, as their margins say |
-| 3 Streets | 31 streets where they should be. Kerbs of the centre measured on the photograph of 1940 | Sure in the centre | Kerbs of the base and the outer streets: no picture shows both. The paving of the curved street's western half. The street before the Regina, to 2 m |
-| 4 Places | 29 of 37 buildings within 1 m | Sure for those | Eight more: four within 2 m, three within 3, the officers' club 4 and more |
+| Layer | Items | Researched | Agreed | Exact | Clean | **All four** |
+|---|---|---|---|---|---|---|
+| 0 Frame: pictures and plans on the grid | 9 | 0 | 0 | 7 | 9 | **0** |
+| 1 Land: levels, and the shore of the whole bay | 16 | 13 | 0 | 1 | 16 | **0** |
+| 2 Water's edge: wall, quays, jetties | 10 | 3 | 2 | 1 | 10 | **1** |
+| 3 Streets: measured kerbs | 13 | 13 | 0 | 9 | 13 | **0** |
+| 4 Places: 37 buildings and their floors | 74 | 33 | 8 | 20 | 72 | **3** |
+
+Counted by `accept.py` on 2 January 2027, item by item, in [acceptance.csv](acceptance.csv). **It looks worse than the town is, and it is the truth about what we can prove.** Two things explain most of it:
+
+- **Agreed** is low because the second reader was seldom written down beside the thing. Many of those readings exist, in Codex's files. Nobody can check what isn't written, so it counts as no.
+- **Exact** is stricter than what we had been saying. We had let a building pass at 0.8 or 1.0 m where our own table says 0.5. Of the 37 buildings 10 are proven to half a metre, 26 to three quarters, 30 to a metre. The rest must come nearer once, or be conceded with the reason.
+
+The table knows the kerbs that were measured. The streets of the base and the outer town have none, and enter it as conceded items with the widths of the plans.
 
 ## What is left to do, all of it
 
@@ -24,8 +31,9 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 | 4 | The commander's terrace, down by about 3 m to a floor near 6 m | both agree | to do |
 | 5 | The officers' club: its place and size, once, from the slide of 1944 and the two plans together | builder solves, Codex judges | to do |
 | 6 | The departures from the survey by the base's west slope: one look each, keep or mend | Codex | to do |
-| 7 | The finished bare town laid over four old photographs and walked once | Codex judges | after 1 to 6 |
-| 8 | Seals 0 to 4, and the owner sees it | builder | after 7 |
+| 7 | **The sheet filled, in one pass.** First credit the blind readings that exist (`read_by`, with file and row). Then read, once each, only what nobody but the builder has read. Solve what differs, concede what can't come nearer, with its reason | Codex reads and credits, builder solves, both sign the concessions | open |
+| 8 | The finished bare town laid over four old photographs and walked once | Codex judges | after 1 to 7 |
+| 9 | The owner sees the sheet and its concessions, then the seal: ground 1.0 | builder | after 8 |
 
 ## Closed as not known
 

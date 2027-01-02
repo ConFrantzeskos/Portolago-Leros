@@ -17,7 +17,10 @@
 | 8 | **Street life** | lamps, rails, trees, gardens, cars, boats | photographs, the sheets for streets and nature | |
 | 9 | **Surfaces** | materials and colours | the sheet for materials | |
 | 10 | **Light** | sun and sky, and the design of the lighting | the sheets for light and lighting | |
-| 11 | **Pictures** | cameras, stills, films, the page | everything above | |
+| 11 | **Life** | everything that moves: water, flags, doors, clocks, shadows through a day, bicycles, cars, boats, aircraft. People stand here too, last of all | films and photographs of the time for how a thing moves, the sheets for speed and weight | see below |
+| 12 | **Pictures** | cameras, stills, films, the page | everything above | |
+
+**People.** The layer is there and stays empty. The owner's word is no people in the pictures, because they looked false. It opens only when the owner says so, by a test shown to the owner first.
 
 **What has gone cannot be placed as well as what still stands.** A lost building is locked at the accuracy that has been reached, and says so (`allowed = 2.0`). Nothing that needs better may rest on it.
 
@@ -42,6 +45,40 @@
 7. **One outside test.** A few points that everybody agreed on are held against something that none of them used. **For every building, and for the town as a whole, that test is a photograph of the time:** see the next heading.
 8. **It is locked.** The file is sealed with its three readers, its two roots, the outside test and a list of what isn't known, even if that list is empty. The machine refuses a seal while anything is wrong or undecided, and the build refuses a file that no longer matches its seal. A seal proves that a file hasn't changed, and nothing else.
 
+## The acceptance sheet: every item, no exceptions
+
+**The owner's order of 2 January 2027: each layer perfectly researched, agreed, accurate, then locked by the best practice there is. It binds the builder, Codex, Antigravity and every helper alike.**
+
+A lock used to be given to a layer as a whole, and a layer as a whole can look better than it is. Now every single thing in it has a row in [canon/acceptance.csv](../canon/acceptance.csv), written by [accept.py](../accept.py) and never by hand. A layer is locked when every row says yes four times:
+
+| | Asks | Yes means |
+|---|---|---|
+| **Researched** | Has it been seen from two places? | two sources or more that don't share a root, both named |
+| **Agreed** | Did somebody else find the same? | a second reader, not its maker, measured it from the source without seeing our number, and their name stands beside it. The builder's own surveyors count as the builder |
+| **Exact** | Is it as near as the table asks? | its whole margin, miss and doubt together, lies inside the table |
+| **Clean** | Is anything wrong with it? | the machine finds nothing, and no open job touches it |
+
+**100 % means every row, not no margin.** No survey on earth has no margin, and whoever claims one hasn't measured it. Where no source that survives can come inside the table, the item is locked at what has been reached, and called **conceded**: with its margin, its reason, and the second reader's word that nothing better is to be had. Concessions are counted apart and shown to the owner before the lock. None is ever called exact.
+
+**The steps, in this order, each once:** the builder fills the sheet · whoever isn't the maker reads what nobody else has read, blind, once · the two are compared · what differs by more than the margin is solved with every source together · what can't be solved is conceded · the machine runs · the owner sees the sheet · the seal.
+
+**Above the ground the same four questions are asked, of these things:**
+
+| Layer | One row for each | Exact means | Second reader |
+|---|---|---|---|
+| 5 Shells | wall, opening, roof of every building | 0.1 m on plan, 0.2 m in height, and the overlay falls on two photographs | whoever didn't build it |
+| 6 Rooms | room, stair, door | 0.1 m, and every door leads to where the drawing says | the same |
+| 7 Fittings and furniture | kind of thing, and each that stands alone | the right form, size and number, by a sheet or a photograph; else its grade says D | the same |
+| 8 Street life | lamp, tree, rail, garden, car, boat | stands where a photograph shows it, or is labelled inferred | the same |
+| 9 Surfaces | material | beside a real photograph at full size, in two lights | the same |
+| 10 Light | scene | sun by date and hour, lamps by kind and number, a written design | the same |
+| 11 Life | thing that moves | speed, weight and path by a film or by physics; no wheel, flag or wave stands still that should turn | the same |
+| 12 Pictures | picture, film, page | nothing in it from an open layer; somebody who didn't make it has looked at it at full size beside a real photograph | a second person, then the owner |
+
+**The lock itself.** The sealed files get a number that people can read (ground 1.0), a fingerprint of every file, the acceptance sheet of that day, the list of concessions, and a mark in the history of the repository. A sealed number is never written over. What comes later is 1.1, with a line that says what changed, why, by which new source and who agreed.
+
+*Where this comes from:* accuracy by points that had no part in the fit and blunders at three times the limit, as surveyors do (ASPRS 2024); the doubt taken off the limit and never added (JCGM 106); work in progress, shared and published kept apart, as in building (ISO 19650); the reasoning published and open to be refuted (London Charter, Seville Principles). Read in [how-others-verify.md](../../../film/site/review/evidence/how-others-verify.md), but for ISO 19650, which we know by its name only and have not opened.
+
 ## The photograph as surveyor
 
 **The owner's order of 27 December. No building is locked until our model has been laid over at least one real photograph of it, seen from the place where the photographer stood.**
@@ -64,7 +101,7 @@ Which picture tests which building is listed in [canon/photographs.md](../canon/
 
 **No finished picture, clip or page picture is drawn while anything under it is open.** A quick picture made to test a layer is welcome, and is named a test.
 
-**The grey town is shown before it is dressed.** When layer 5 is done, people who don't know the town walk through it, and an architectural historian and a surveyor are asked to look at it, before layers 7 to 11 are finished.
+**The grey town is shown before it is dressed.** When layer 5 is done, people who don't know the town walk through it, and an architectural historian and a surveyor are asked to look at it, before layers 7 to 12 are finished.
 
 ## Before a wall is drawn
 
@@ -122,7 +159,7 @@ The owner's question on 27 December was: there are hundreds of photographs, plan
 ```
  what people see     stills · films · flights · the free walk · the page · maps and drawings · a printed model
  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
- light and camera    layers 10 and 11, chosen anew for each
+ light, life, camera  layers 10 to 12, chosen anew for each
  time and change     1933 · 1938 · 1943 · after 1949 · today · the future: thin sheets laid over the base
  the base            layers 0 to 9 as they stood in 1938, locked
 ```

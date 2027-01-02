@@ -587,6 +587,9 @@ def seal(number, names):
         bad.append("no list of what isn't known (`not_known` in about.toml), and it may only be empty if somebody says so")
     if not about(name).get("outside"):
         bad.append("no test of an agreed point against something that none of the readers used (`outside` in about.toml)")
+    if name in ("frame", "land", "edge", "streets", "places"):               # every single item, by the acceptance sheet
+        import accept
+        bad += accept.refused(name)
     if bad:
         raise SystemExit("not sealed:\n  " + "\n  ".join(bad))
     known = seals()
