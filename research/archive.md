@@ -1,5 +1,9 @@
 # Shared archive handover · 2 January 2027
 
+## AIAL editions
+
+[The edition check](../film/site/review/survey/readings-03/aial-editions.md) accounts for the 83 links without an exact URL match. The table, notes and 29 search records (ED03-01 to ED03-29) have private copies, 35,427 bytes in all, each checked by size and SHA-256. These are finding aids. The 508-entry inventory and the 40 supporting files below are unchanged. The 83 Issuu files still await inspection.
+
 ## Four long edges
 
 X0410 and X0411 are adjacent tiles on the 2024 image used for [the second direction check](../film/site/review/survey/readings-03/long-edges.md). They total 31,925 bytes and both private copies matched by size and SHA-256. The updated 508-entry inventory holds 369 originals and 97 comparisons totalling 1,357,165,623 bytes, plus 34 links and eight blocked entries. The separate set of 40 supporting files below is unchanged.
