@@ -1,5 +1,11 @@
 # Shared archive handover · 2 January 2027
 
+## Ten more comparisons for the survey
+
+The [2 January register](source-checks-02.csv) adds ten comparison files, 2,517,378 bytes. Eight agree with the builder’s recorded SHA-256. The colour slide O0410 and church plan W0128 have no digest on the builder’s rows. The register records the copies actually used. Each file, the register and the updated inventory were checked against the private archive. The originals and the separate working copies keep their own identifiers.
+
+The inventory now covers 373 identifiers, with 246 originals and 85 comparisons totalling 1,273,430,060 bytes, 34 links and eight blocked downloads. The [old waterfront](../film/site/review/survey/readings-02/bay.md) links O0640, O0621 and X0003 p. 42 to one exposure. Only the tight print is new to the comparison shelf. The full-page source for O0567 was already present as X0120.
+
 ## Lepida and the housing scheme
 
 X0288 is the Hellenic Parliament Foundation’s 2020 proceedings, ISBN 978-618-5154-46-2. The study on Leros occupies printed pp. 163–170, PDF 165–172. See [the dates on the naval plan](../film/site/review/survey/readings-02/naval-date.md). For later use at Lepida see the four illustrations and their original credits. Trace each building separately.

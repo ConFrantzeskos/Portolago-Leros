@@ -1,0 +1,123 @@
+id,u,v,du,dv,note
+A01,349,402,2,2,Arcaded house upper wall top left
+A02,449,403,2,2,Upper wall top right
+A03,349,419,3,3,Upper left edge cut by terrace. Foot hidden
+A04,449,447,2,3,Upper right edge meets low wall. Foot hidden
+A05,329,420,3,3,Left outer corner of terrace rail
+A06,329,430,2,2,Outer left edge at arcade band
+A07,330,455,2,2,Visible bottom of left end pier
+A08,346,455,2,2,Visible bottom of next support
+A09,359,456,2,2,Visible bottom of support
+A10,371,456,2,2,Visible bottom of support
+A11,384,456,2,2,Visible bottom of support
+A12,399,458,3,2,Visible bottom of wide support before broad arch
+A13,411,435,3,2,Crown of broad dark opening
+A14,430,458,3,3,Last bright support at right return
+A15,330,458,3,3,Water estimate below first pier
+A16,428,462,4,4,Water estimate below last pier
+L01,256,363,2,2,Left lantern house main roof left
+L02,312,363,2,2,Left house main roof right
+L03,284,355,3,2,Left house lantern cap left
+L04,305,355,3,2,Left house lantern cap right
+L05,295,355,3,2,Left house cap centre
+L06,256,399,3,3,Left edge cut by foliage. Foot hidden
+L07,312,390,3,3,Right edge joins extension. Foot hidden
+L08,319,390,3,3,Right upper corner of low extension
+L09,303,409,5,3,Lowest bright patch behind trees. Foot hidden
+R01,323,367,2,2,Right lantern house main roof left
+R02,376,368,2,2,Right house main roof right
+R03,334,357,2,2,Right house lantern cap left
+R04,355,357,2,2,Right house lantern cap right
+R05,344,357,2,2,Right house cap centre
+R06,323,400,3,3,Left edge cut by lower wall. Foot hidden
+R07,376,399,3,3,Right edge behind arcade roof. Foot hidden
+V01,937,425,3,2,Villa tiled roof left eave tip
+V02,1032,428,3,2,Villa right eave tip
+V03,970,412,5,3,Left slope reaches pale crest
+V04,994,412,5,3,Right slope reaches pale crest
+V05,982,410,7,4,Approximate crest centre against white background
+V06,916,435,3,2,Projecting left section top corner
+V07,917,479,4,5,Left upright lost in foliage. Foot hidden
+V08,1028,434,3,3,Right wall below eave
+V09,1028,465,3,3,Right wall meets lower wing. Foot hidden
+V10,1054,466,3,2,Outer right corner of wing
+V11,1054,498,4,5,Wing cut by foreground roof. Foot hidden
+V12,986,506,5,5,Lower facade cut by pavilion. Foot hidden
+J01,624,546,2,2,Jetty outer end at deck
+J02,624,559,2,2,Visible outer pile foot at water
+J03,641,559,2,2,Second visible pile foot
+J04,660,560,2,2,Third visible pile foot
+J05,811,549,4,2,Last clear deck over bright water before shadow
+J06,882,549,8,3,Inner end near white platform. Exact seam and foot hidden
+J07,886,551,4,3,Left tip of white platform
+J08,921,561,5,2,Near left bend in platform rim
+J09,994,556,3,3,Right end of white platform
+J10,959,553,2,2,Visible pavilion upright meets deck
+J11,925,553,2,2,Visible central upright meets deck
+J12,905,552,2,2,Visible left upright meets deck
+J13,903,497,5,3,Pavilion upper roof left shoulder
+J14,921,498,5,3,Pavilion upper roof right shoulder
+J15,917,523,5,3,Pavilion front eave bend
+S01,16,447,2,2,Far left square waterfront post foot above reflection
+S02,43,449,3,3,Water contact by right corner of post
+S03,112,451,4,3,Water beneath low wall
+S04,195,454,5,4,Water estimate below long wall
+S05,274,455,5,4,Water estimate below long wall
+S06,450,461,4,4,Dark return at right of arcade
+S07,487,466,4,4,Water estimate beneath near vertical post
+S08,544,473,4,4,Water estimate before dark projection
+S09,548,483,3,2,Top of short projecting dark shape. May be a boat
+S10,548,493,3,3,Lower edge of same projection
+S11,703,506,5,4,Bend in low edge below railing
+S12,751,520,5,4,Water estimate below sloping edge
+S13,802,534,6,5,Low edge merges with jetty shadow
+S14,1053,576,5,5,Shore emerges at end of reflections
+S15,1079,587,4,4,Upper corner of dark projection
+S16,1080,609,4,4,Bottom corner of dark projection
+S17,1129,629,5,5,Water contact before isolated reflection
+S18,1174,636,6,5,Light break along shore
+S19,1203,646,6,6,Rounding into near beach
+S20,1222,670,4,10,Rightmost reach of water
+S21,1204,700,5,3,Water at fixed row
+S22,1183,740,6,3,Water at fixed row
+S23,1147,780,6,3,Water at fixed row
+S24,1109,820,6,3,Water at fixed row
+S25,1063,860,6,3,Water at fixed row
+S26,1030,900,7,3,Water at fixed row
+S27,986,960,10,3,Water at fixed row. Ripples
+S28,964,1000,9,3,Water at fixed row. Ripples
+C01,16,406,2,2,Left waterfront post top left
+C02,490,425,2,2,Low white range right of arcade top left
+C03,569,425,2,2,Low white range top right
+C04,490,462,3,3,Low range left edge at wall. Foot partly hidden
+C05,620,419,2,2,Square house at centre roof left
+C06,694,420,2,2,Square house at centre roof right
+C07,620,470,3,4,Square house left edge cut by quay. Foot hidden
+C08,694,448,3,3,Square house right edge meets extension. Foot hidden
+C09,605,376,3,2,Block above square house top left
+C10,648,363,2,2,Top left of raised white part of block
+C11,691,363,2,2,Top right of raised white part of block
+C12,1143,537,2,2,First detached white block on near bank left top
+C13,1143,583,2,2,Visible left foot of same block
+C14,1174,590,3,3,Bright foot at shade boundary. Corner uncertain
+C15,1220,545,3,3,Next block above beach left roof corner
+C16,1220,592,3,3,Visible left foot of next block
+C17,1258,616,3,2,Visible near foot at change of wall direction
+C18,1341,555,3,3,Next block right roof corner
+C19,471,270,3,3,Small isolated bright square on left slope centre
+C20,859,349,3,3,Isolated bright rectangle above shore centre
+C21,1224,239,4,3,Bright mark just below right ridge centre
+K01,241,228,8,2,Left flat ridge breaks downwards
+K02,304,243,22,2,Broad flat saddle. Weak horizontal position
+K03,466,222,7,2,Small hump
+K04,515,218,6,2,Low shoulder
+K05,538,224,5,2,Notch before long ascent
+K06,666,188,7,2,Left break onto flat summit
+K07,700,189,8,2,Right end of same flat summit
+K08,770,198,7,2,Saddle before highest crest
+K09,875,178,6,2,Highest rounded crest
+K10,1104,220,5,2,Shallow saddle
+K11,1172,220,4,2,Notch before sharp step up
+K12,1183,214,4,2,Left shoulder of short flat top
+K13,1246,224,5,2,Next saddle
+K14,1356,228,6,2,Right saddle before long rise
