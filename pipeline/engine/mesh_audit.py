@@ -41,6 +41,17 @@ GROUND_RE = re.compile(
 ALOFT_M = 1.0  # a piece whose lowest point is higher than this is an upper part, or a fault: it is listed, not judged
 
 
+def section_vegetation(name: str) -> bool:
+    """Mesh names to omit from a bare town section. Retain the hard surfaces below them."""
+    # "Street" contains "tree". Crown, canopy and leaves can also be
+    # architectural parts. Match plant names, including the whole Phoenix
+    # palm assembly, instead of guessing from the names of its parts.
+    words = set(re.findall(r"[a-z]+", name.lower()))
+    return bool(words & {"tree", "trees", "palm", "palms", "phoenix", "pine", "pines",
+                         "olive", "olives", "tamarisk", "tamarisks", "eucalyptus",
+                         "trunk", "trunks", "broadleaf", "foliage", "frond", "fronds"})
+
+
 def audit_trimesh(
     mesh_or_path: Any,
     ground_fn: Any = None,

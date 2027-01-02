@@ -1,7 +1,18 @@
 """The survey screen keeps even isolated and opposite-sign differences."""
 import numpy as np
 
-from pipeline.engine.mesh_audit import survey_patches
+from pipeline.engine.mesh_audit import section_vegetation, survey_patches
+
+
+def test_bare_sections_keep_the_street_and_the_buildings():
+    for part in ("carriageway", "gutter", "footpath", "mortar", "edge", "kerb", "joints"):
+        assert not section_vegetation("Street • " + part)
+    for name in ("Town streets 00001", "16 • South • street  /  shaft core",
+                 "03 • Central south porch canopy", "F1 • Paired leaves", "A3 • Crown"):
+        assert not section_vegetation(name)
+    for name in ("tree_small_02_LOD1", "Tamarisk.002", "Palm 2 of the court",
+                 "16 • Phoenix  /  Hanging sprays.004", "16 • Context • broadleaf understory.001"):
+        assert section_vegetation(name)
 
 
 def test_grid_station_identity():
