@@ -24,7 +24,7 @@ Two lists, each written without the other: [Codex's](concessions-codex.md), 36 i
 | naval quay, the long face | 1.33 | the same |
 | main jetty | 10.2 | a drawing of the docks |
 | the sea at the customs house | 1.00 | a view of the return with a date |
-| upper and lower shops | 0.80 | a survey. 0.80 is Codex's own test with the height half a metre off |
+| upper shops, lower shops | 1.01, 0.93 | a survey. Codex's own test, with the street half a metre higher or lower than we have it |
 
 ## One check each, and then closed
 
@@ -41,4 +41,4 @@ Two lists, each written without the other: [Codex's](concessions-codex.md), 36 i
 What only one picture ever showed isn't thrown away and isn't called certain. **Its date decides:**
 
 - **short** (1940) and **thin** (before the war, O0338): they stood within two years of April 1938. They stay, marked *one source*, one grade lower.
-- **stub** and **north** (the mosaic of 1943 only): nothing says that they stood before the war, and the navy was building until 1943. **Out of the town of 1938,** and kept in the record under 1943. An earlier picture brings them back.
+- **stub** and **north** (the mosaic of 1943 only): nothing says that they stood before the war, and the navy was building until 1943. Codex looked for an earlier trace and found none. **Out of the town of 1938,** and kept in the record under 1943. An earlier picture brings them back.
