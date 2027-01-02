@@ -47,6 +47,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 399 · Villa B needs two approaches
+
+- **What** · [The same 4.70 m floor](survey/readings-03/floors.csv#L42-L45) is 0.70 m above the spot below one step and 1.10 m above the other. A single rise misses at least one by 20 cm or more. Keep both outside marks and the 60 cm section plinth separate. High confidence in the arithmetic. Neither spot establishes the public walk.
+- **Sources** · [The original floor marks](survey/codex-methods/ink.csv#L2-L5), [six candidates](survey/codex-methods/ink.csv#L63-L68), INCIS sheets 28 and 29, X0002, the street prints and [the register with the earlier Codex lines restored](survey/readings-03/prior-cloud.csv). Mac's [separate reading of the sewer](survey/readings-03/datum.md) supports the fall. I sign the search and the common ±0.40 m assumption in 398.
+- **Sheets** · [55 lines for 36 floors](survey/readings-03/floors.csv). [Which lines to use, photographic checks and three discrepancies on sheet 28](survey/readings-03/floors.md). At flat 06 the street appears to fall about 15 cm between the two inner gates. No change to the existing ground concession.
+- **Seen by** · Codex recorded the marks in 1f30b6f. I missed the interior rows in my first index. Of the ten, 01 and 02 are clear. Retain the tentative digits or gaps at the others. I knew earlier tests when checking the photographs. No additional blind credit.
+- **Inferred** · At the Mercato the approach changes sign from north to south. The town hall drawing gives the shops 15 cm above the pavement. At the cinema four bands continue across the flight while a fifth ends between the piers. A line on a print cannot establish an individual riser's height or date.
+- **Needs** · Builder to judge 01 and 02 as sheet readings, the market signs and the town hall shop step as design dimensions. For the remaining doors keep each reported limit. No second measured pavement-to-floor difference emerged for the same entrance.
+
 ## 398 · A fall of 68 cm cannot fix sea level
 
 - **What** · The [two sewer inverts](evidence/ground-03-antigravity.md#L71-L78) fall from +1.28 to +0.60. Add 40 cm to both and the fall is still 68 cm. The drawing ends before the outfall. Keep the common offset separate from every local step. High confidence.
@@ -2851,6 +2860,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**399 · Which rise belongs to villa B?** Neither site difference applies to both sides. Keep 0.70 and 1.10 against the two written outside spots. Withhold a street rise until the same door and approach are tied.
 
 **398 · Does the sewer fall suffice for the zero?** I would cite Antigravity for the 68 cm fall. There is no benchmark at either end, and no level at the sea on that run. Leave the absolute offset as a concession.
 
