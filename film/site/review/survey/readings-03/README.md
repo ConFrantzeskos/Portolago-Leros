@@ -34,11 +34,12 @@ Settled on 2 January, after [Codex's comparison](comparison.md) and [his check o
 2. **Nothing is taken off for the reader's own unsteadiness.** The builder had proposed to divide by √2. Codex showed why not: nobody knows how the noise is shared, and a shift that both have in common doesn't show at all.
 3. **Where a run was read on pictures of two dates, the one nearer to 1938 speaks.** The date decides that and never the size of a miss.
 4. **A check is left out only if the reader had a different edge before him,** and that is written beside it. A big miss alone is no reason.
-5. Small differences can't prove what both readings share. So what this gives is the smallest margin we may write, not the truth.
+5. **Natural rock that nobody has built on is where it was.** For such a stretch a blind reading on today's picture speaks, if the same points and inlets can be told apart on both. The mosaic of 1943 then says how well that print was laid on the grid out there. Where anything was built since, the mosaic keeps the word. This was settled before either of us had seen the new figures.
+6. Small differences can't prove what both readings share. So what this gives is the smallest margin we may write, not the truth.
 
 `accept.py` works it out from [comparison.csv](comparison.csv) each time. For the two walls it's written in `canon/edge.toml` as `confirmed_to`.
 
-**What it did:** the sea wall goes from 0.50 to 0.78 m and loses its pass, the naval quay from 1.00 to 1.07, and seven of nine kerbs fall back. Two are left, before the upper and the lower shops of Via Querini. The camera of 1940 was fitted on corners of those very shops, so that pass waits for Codex too.
+**What it did:** the sea wall goes from 0.50 to 1.38 m and loses its pass, the naval quay from 1.00 to 1.33, and seven of nine kerbs fall back. Both walls go by the picture of 2021, because rule 3 holds even where it hurts: the builder had taken 2024 at first, and Codex put it right. Two kerbs are left, before the upper and the lower shops of Via Querini. Codex holds both: the camera of 1940 was fitted on corners of those very shops, so marks picked through it can't vouch for half a metre.
 
 ## Two questions of rule, not yet decided
 

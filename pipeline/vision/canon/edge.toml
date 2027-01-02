@@ -14,7 +14,7 @@
 # one another without a corner. `may_be_out` is in metres. `width` belongs to a pier or path whose middle line this is.
 
 [lines.town_wall]
-confirmed_to = 0.78       # nineteen in twenty of Codex's sections lie within this: the 63 that the school bend did not touch, on the picture of 2024 (readings-03/wall-check.csv). In the bend itself 0.49
+confirmed_to = 1.38       # nineteen in twenty of Codex's sections lie within this: the 63 that the school bend did not touch, on the earlier of the two pictures, 2021 (readings-03/wall-check.csv). On that of 2024 it is 0.78, in the bend 0.49
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/codex.csv#113",
@@ -60,7 +60,7 @@ may_be_out = 4.0
 parts = [ { to = [[2885.08, -4124.84], [2902.9, -4135.6], [2908.6, -4135.6], [2927.5, -4100.2]] } ]
 
 [lines.naval_quay]
-confirmed_to = 1.07       # the same over the 38 sections of the long quay
+confirmed_to = 1.33       # the same over the 38 sections of the long quay, 2021. On 2024 it is 1.07
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/codex.csv#50",
