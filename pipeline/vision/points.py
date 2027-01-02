@@ -84,6 +84,12 @@ def points():
     quay = LineString(canon.line(canon.layer("edge")["lines"]["naval_quay"]))
     q = max((quay.interpolate(5), quay.interpolate(quay.length - 5)), key=lambda q: min(hypot(q.x - float(r["east"]), q.y - float(r["north"])) for r in rows if r["role"] == "check"))
     row(rows, "sea wall", "Outer edge of the coping (naval quay, its far end), any sound spot within ten metres", q.x, q.y, "check", "top of the coping, and the water with its hour")
+    # The two kerbs that closed with a question: every edge across them, in one line from the wall to the middle of the road. readings-03/concessions.md
+    lines = canon.layer("streets")["lines"]
+    q = LineString(canon.line(lines["customs_north"])).interpolate(0.5, normalized=True)
+    row(rows, "kerb", "Footpath north of the customs house, a cut from the foot of the wall into the road: every edge there is, old or new (customs north)", q.x, q.y, "check", "each edge, and the gutter")
+    q = min((Point(p) for p in canon.line(lines["market"])), key=lambda p: p.distance(Point(2752, -3856)))
+    row(rows, "kerb", "Mercato, south-east turn, a cut from the foot of the step into the road: both edges of the old gutter (market)", q.x, q.y, "check", "each edge, and the gutter")
     for r in rows:
         if r["point"] == "S03":
             assert "(cinema)" in r["what"]
