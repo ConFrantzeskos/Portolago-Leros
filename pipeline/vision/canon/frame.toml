@@ -253,6 +253,13 @@ common = 1.5
 # To lay a source on the picture: add `shift`. `scatter` is what is left at the points that were tried, `allowed` the most that its use can bear.
 
 [sources.microsoft]
+confirmed_to = 1.41
+beyond = "The centres come inside the table, and the picture they were drawn from isn't named"
+beyond_to = 1.41
+beyond_read_by = ["codex"]            # readings-03/concessions-02-codex.md
+single = "The tracing picture isn't named, so it counts as no second witness beside the satellites"
+single_read_by = ["codex"]
+grade = "B"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/grid-check.csv#8",
@@ -270,6 +277,8 @@ allowed = 1.5
 use = "places, to about 1 m. It squares off round corners and draws shadow as wall: never for a shape"
 
 [sources.esri_2021]
+confirmed_to = 1.38                  # V12, on the ground. Roofs lean by up to 6.6 m and are no part of this. readings-03/concessions-02-codex.md
+roots = ["esri-2024"]                # held against it: another satellite, another day
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/grid-check.csv#14",
@@ -291,6 +300,13 @@ allowed = 1.5
 use = "a second look at shape, turn and length. Its maker allows 5 m for the place, and so does the maker of the other: neither says where on earth the town lies to better than that"
 
 [sources.openstreetmap]
+confirmed_to = 2.89
+beyond = "Junctions test the network of streets. The middle of a broad crossing and a mapped node can differ. Never place a building by it alone"
+beyond_to = 2.89
+beyond_read_by = ["codex"]            # readings-03/concessions-02-codex.md
+single = "Its own controls and the pictures it was traced from aren't clear"
+single_read_by = ["codex"]
+grade = "B"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/grid-check.csv#2",
@@ -308,6 +324,13 @@ allowed = 1.5
 use = "today's streets and shore, to about 1 m"
 
 [sources.plan_1934]
+confirmed_to = 9.83
+beyond = "The corner of villa B disagrees with the house that stands. Transfer, corner and change of design can't be told apart"
+beyond_to = 9.83
+beyond_read_by = ["codex"]            # readings-03/concessions-02-codex.md
+single = "A plan shows intent. What it was held against is the map of today, whose own source isn't named"
+single_read_by = ["codex"]
+grade = "B"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/plan-transfer.csv#2",
@@ -327,6 +350,11 @@ allowed = 2.0
 use = "what was meant. Hotel, customs house, barracks and sea wall stand as drawn. The cinema was built 5 to 6 m further east, the west ends of the curved shops 3 to 6 m off, and the plan shows no round market"
 
 [sources.oblique_1940]
+confirmed_to = 3.69
+beyond = "For a roof of uncertain height. At a kerb or the foot of a wall the local pavement gives its own check"
+beyond_to = 3.69
+beyond_read_by = ["codex"]            # readings-03/concessions-02-codex.md
+roots = ["kaaf-2024"]                # held against it
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/air40-check.csv#2",
@@ -346,6 +374,11 @@ allowed = 1.0
 use = "what stood in 1940, its shape, and its place on the ground: north and south to 0.6 m; east and west to 0.6 m at the foot of a wall; on a roof only as well as its height is known, for it looks along that line. Solved again on 28 December 2026 with the walls of the hotel, the cinema and the Mercato, the sea wall, and eleven corners of the shops that still stand; the heights of the copings in 1940 were left free. The first camera stood 18 m further back. Method and test: film/site/review/survey/photo-1940.md"
 
 [sources.oblique_1933]
+confirmed_to = 3.01
+beyond = "The rim of F.66 against the later view, which helped to find four of the roofs. At assumed heights"
+beyond_to = 3.01
+beyond_read_by = ["codex"]            # readings-03/concessions-02-codex.md
+roots = ["oblique-1940"]             # held against it
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/air33-check.csv#2",
@@ -365,6 +398,7 @@ use = "what stood when it was taken: a caption says 1933, but the finished Merca
 absent = ["townhall", "hotel", "cinema"]     # foundation trenches, and older houses where the hotel and the cinema stand today
 
 [sources.square_front]
+layer = 5                            # it places windows and cornices, not ground. Agreed with Codex, 2 January 2027
 name = "The square from the sea front, late 1930s, cinema on the right, hotel and town hall behind (832 x 412; Raspollini 2020, p. 27: https://webthesis.biblio.polito.it/16504/)"
 picture = "film/site/archive/square.jpg"
 sun = 210
@@ -373,6 +407,7 @@ scatter = 0.6
 use = "trial: how hotel and cinema stand to one another. Its camera was solved on 29 December on a larger, uncropped scan of the same print (lerosisland.gr, E0024), from 69 points read in the print on hotel, cinema and town hall, whose places come from other pictures. Two parts of the print don't keep their shape: the town hall's drum sits 4 pixels low, and the hotel's belt course 3 high, where closer photographs have both as we do. It says nothing about where the square lies on the island"
 
 [sources.hotel_front]
+layer = 5                            # it places windows and cornices, not ground. Agreed with Codex, 2 January 2027
 name = "The hotel's tower from the square, the market's tower behind it (2054 x 1054; L'Italia a Rodi, Rome 1946, p. 93, in Martinoli and Perotti 1999, p. 226)"
 picture = "film/site/archive/albergo-roma.jpg"
 sun = 200
@@ -381,14 +416,23 @@ scatter = 0.6
 use = "trial: the hotel, wall by wall. Its camera was solved together with the hotel's lengths and heights and eight more pictures. The print is squeezed by 2.1 per cent from top to bottom, which is allowed for. It says nothing about where the hotel stands on the island"
 
 [sources.mosaic_1943]
-name = "The vertical air photographs of August 1943, joined"
-pixel = 4.817
-turn = 0.24
-corner = [-618.1, -3196.9]
-readings = { a = { points = 15 } }
-scatter = 16.9
+read_by = ["codex"]
+read_at = ["film/site/review/survey/readings-02/mosaic-transforms.csv#2"]
+name = "The vertical air photographs of August 1943, joined: O0633, G 6106/D1, 1500 x 1229"
+at_1000_200 = [2488.510, -3760.543]    # E, N of that pixel
+pixel = 3.06227
+matrix = [[3.061314, -0.076583], [-0.076583, -3.061314]]       # dE and dN for a pixel to the right, and for one down
+readings = { a = { points = 12 } }
+scatter = 3.4
 allowed = 20.0
-use = "what existed and how the streets ran. Never for a place or a length. That holds for this blurred copy, O0091. The sharp copy O0633 has its own fit, good to 2 m: film/site/review/survey/mosaic-1943.md"
+confirmed_to = 12.0
+beyond = "For a roof in the town that can be told apart. One edge at the town mole takes 51 m, far shores up to 187: each has its own figure where it is used"
+beyond_to = 12.0
+beyond_read_by = ["codex"]            # readings-03/concessions-02-codex.md
+single = "One negative, whatever the print"
+single_read_by = ["codex"]
+grade = "B"
+use = "what existed and how the streets ran, and a roof to 12 m. Never for a length. The blurred copy O0091, which stood here before, was good to 17 m. film/site/review/survey/readings-02/mosaic.md"
 
 # Where a picture lies off by a step, and only there. Measured on houses whose place comes from photographs, with one program that slides each roof over the picture until
 # it lies on the edges. On seventeen houses that were placed from the picture itself the program reads 0.2 m, so the step is the picture's and not the program's.

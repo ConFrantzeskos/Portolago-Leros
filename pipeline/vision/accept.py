@@ -68,11 +68,20 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     subject = name.removeprefix("shore ") if layer in ("frame", "land", "edge", "streets") else None
     others = clean([n for n, at in readers if found(at, subject)])
     fit = all(isinstance(m, (int, float)) and not isinstance(m, bool) and isfinite(m) and m >= 0 for m in (margin, turn))
-    limit = v.get("beyond_to")    # the metres that the second reader put a name to. A margin that grows past them takes the concession with it
-    granted = fit and beyond and set(clean(v.get("beyond_read_by", []))) & OTHERS and isinstance(limit, (int, float)) and not isinstance(limit, bool) and margin <= limit + 0.006
-    exact = "conceded" if granted else "yes" if fit and margin <= most + 1e-6 and turn <= TURN and not beyond and not v.get("beyond_read_by") else "no"
-    alone = isinstance(v.get("single"), str) and v["single"].strip() and set(clean(v.get("single_read_by", []))) & OTHERS    # one source, and a second reader who looked for another
-    return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "one source" if len(roots) == 1 and alone else "no", agreed="yes" if set(others) & OTHERS else "no", exact=exact,
+    limit = v.get("beyond_to")
+    signed = set(clean(v.get("beyond_read_by", []))) & OTHERS
+    granted = (beyond and signed and isinstance(limit, (int, float)) and not isinstance(limit, bool)
+               and isfinite(limit) and limit >= 0 and fit and margin <= limit)
+    alone = (len(roots) == 1 and isinstance(v.get("single"), str) and v["single"].strip()
+             and set(clean(v.get("single_read_by", []))) & OTHERS and v.get("grade") in ("B", "C", "D", "E"))
+    # A signature in metres cannot waive an angular check. Never round before comparing.
+    exact = "no"
+    if fit and turn <= TURN:
+        if granted:
+            exact = "conceded"
+        elif not (alone or beyond or v.get("beyond_read_by") or limit is not None) and margin <= most + 1e-6:
+            exact = "yes"
+    return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "one source" if alone else "no", agreed="yes" if set(others) & OTHERS else "no", exact=exact,
                 clean="no" if wrong or v.get("job") else "yes", margin=f"{margin:.2f}" if fit else "", most=f"{most:.2f}",
                 roots="; ".join(roots), readers="; ".join(clean([n for n, _ in readers])), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else []), *([v["single"].strip()] if alone else [])]))
 
@@ -208,7 +217,9 @@ def sheet():
     about = lambda layer, key: [f for f in faults[layer] if f.startswith(key + ":") or f.startswith(key + " ") or f" and {key} stand" in f]
 
     for k, v in frame.get("sources", {}).items():
-        rows.append(item("frame", k, [k, *v.get("roots", [])], readers(v), v.get("scatter"), v.get("allowed", MOST["frame"]), v, about("frame", k)))
+        if v.get("layer", 0) != 0:    # a front that places windows and no ground waits for its own layer
+            continue
+        rows.append(item("frame", k, [k, *v.get("roots", [])], readers(v), widest(v.get("scatter"), v.get("confirmed_to")), v.get("allowed", MOST["frame"]), v, about("frame", k)))
 
     for k in ("zero", "ground", "quay"):
         v = land.get(k, {})
@@ -238,7 +249,9 @@ def sheet():
                          about("places", k) + [f for f in faults["streets"] if f.startswith(k + " ")], abs(adjust.report(k, net)[2]) + 1.96 * adjust.report(k, net)[5] if k in far else None))
         high = v.get("level_may_be_out")
         rows.append(item("places", k + " · floor", v.get("level_roots", []), [(n, v.get("level_read_at", [])) for n in clean(v.get("level_read_by", []))], high, HEIGHT["places"],
-                         dict(beyond=v.get("level_beyond", ""), beyond_to=v.get("level_beyond_to"), beyond_read_by=v.get("level_beyond_read_by", []), job=v.get("level_job", "")), []))
+                         dict(beyond=v.get("level_beyond", ""), beyond_to=v.get("level_beyond_to"), beyond_read_by=v.get("level_beyond_read_by", []),
+                              single=v.get("level_single", ""), single_read_by=v.get("level_single_read_by", []),
+                              grade=v.get("level_grade"), job=v.get("level_job", "")), []))
     return rows
 
 
@@ -247,7 +260,7 @@ def prove():
     here = ["pipeline/vision/accept.py#1"]
     good = dict(roots=["a", "b"], readers=[("builder", here), ("codex", here)], margin=0.4, v={}, wrong=[])
     lost = dict(beyond="lost", beyond_to=2.0, beyond_read_by=["codex"])
-    alone = dict(single="only the print of 1940", single_read_by=["codex"])
+    alone = dict(single="only the print of 1940", single_read_by=["codex"], grade="B")
     planted = [(None, {}), ("researched", dict(roots=["a", "a"])), ("researched", dict(roots=["a", " "])), ("researched", dict(roots=["a", "a "])),
                ("agreed", dict(readers=[("builder", here)])), ("agreed", dict(readers=[("Builder ", here)])), ("agreed", dict(readers=[("", here)])), ("agreed", dict(readers=[("codex", [])])),
                ("agreed", dict(readers=[("codex", ["no/such/file.csv#4"])])), ("exact", dict(margin=0.6)), ("exact", dict(margin=-0.1)), ("exact", dict(margin=float("nan"))),
@@ -285,16 +298,26 @@ def prove():
         raise SystemExit(f"accept.py took an invalid street level: {bad}")
     if (within([0.1] * 19 + [-9.0]), within([0.1] * 20 + [-9.0]), within([0.2, -0.4]), within([])) != (9.0, 0.1, 0.4, None) or (widest(0.2, 0.9), widest(0.9, 0.2), widest(None, 0.2)) != (0.9, 0.9, None):
         raise SystemExit("accept.py is broken: a margin may not be smaller than what the second reading bears out")
-    if item("places", "planted", ["a", "b"], [("codex", here)], 2.0, 0.5, lost, [])["exact"] != "conceded":
-        raise SystemExit("accept.py is broken: a concession with its margin, its reason and its second reader must stand")
-    if item("places", "planted", ["a", "b"], [("codex", here)], 0.4, 0.5, lost, [])["exact"] != "conceded" or item("places", "planted", ["a"], [("codex", here)], 0.4, 0.5, alone, [])["researched"] != "one source":
-        raise SystemExit("accept.py is broken: what was conceded may never be counted as passed, nor one source as two")
-    for limit in (0.40, 0.43, 0.50, 2.0):
-        for record, expected in ((lost, "conceded"), (dict(beyond="shared picture"), "no"), (dict(beyond_read_by=["codex"]), "no"), (dict(lost, beyond_read_by=["builder"]), "no"),
-                                 ({}, "yes" if limit <= 0.50 else "no")):
-            actual = item("streets", "planted", ["a", "b"], [("codex", here)], limit, 0.5, record, [])["exact"]
-            if actual != expected:
-                raise SystemExit(f"accept.py lost a limitation at {limit}: {record} gave {actual}, expected {expected}")
+
+    def check(m, record, roots=("a", "b"), turn=0):
+        trial = item("streets", "planted", list(roots), [("codex", here)], m, 0.5, record, [], turn)
+        return trial["researched"], trial["exact"]
+
+    for m in (0.40, 0.43, 0.50, 2.0):
+        signed = dict(lost, beyond_to=m)
+        if (check(m, signed) != ("yes", "conceded") or check(m + 0.0001, signed)[1] != "no"
+                or check(m, signed, turn=1.0)[1] != "no" or check(m, {})[1] != ("yes" if m <= 0.50 else "no")):
+            raise SystemExit(f"accept.py ignored a signed limit at {m}")
+        if check(m, dict(beyond_read_by=["codex"]))[1] != "no" or check(m, dict(beyond="shared picture"))[1] != "no":
+            raise SystemExit(f"accept.py took a partial concession at {m}")
+        for fault in (dict(beyond=" "), dict(beyond_read_by=["builder"]), dict(beyond_to=None), dict(beyond_to=True),
+                      dict(beyond_to=float("inf")), dict(beyond_to=float("nan")), dict(beyond_to=-0.001)):
+            if check(m, {**signed, **fault})[1] != "no":
+                raise SystemExit(f"accept.py took a broken concession: {fault}")
+    if (check(0, dict(lost, beyond_to=-0.001))[1] != "no" or check(0.4, alone, ("a",)) != ("one source", "no")
+            or check(0.4, dict(lost, **alone), ("a", "A ")) != ("one source", "conceded")
+            or any(check(0.4, {**lost, **alone, "grade": g}, ("a",))[0] != "no" for g in ("A", None, ""))):
+        raise SystemExit("accept.py is broken: one source needs its own signed limit and a lower grade")
 
 
 def refused(layer):
@@ -311,7 +334,8 @@ def main(args):
         mine = [r for r in rows if r["layer"] == layer]
         yes = {a: sum(r[a] == "yes" for r in mine) for a in ASKS}
         done = sum(all(r[a] != "no" for a in ASKS) for r in mine)
-        print(f"{layer:8s} {len(mine):3d} items   " + "   ".join(f"{a} {yes[a]}" for a in ASKS) + f"   conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
+        print(f"{layer:8s} {len(mine):3d} items   " + "   ".join(f"{a} {yes[a]}" for a in ASKS)
+              + f"   one source {sum(r['researched'] == 'one source' for r in mine)}   conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
     if "write" in args:
         with open(OUT, "w", newline="", encoding="utf8") as f:
             w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")

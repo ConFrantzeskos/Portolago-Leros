@@ -1,0 +1,8 @@
+item,use,sheet,first_row,last_row,worst_row,max_from_printed_coordinates_m,outer_centimetre_m
+frame.openstreetmap,as read,grid-check.csv,2,7,2,2.886454,2.89
+frame.microsoft,as read,grid-check.csv,8,13,11,1.400084,1.41
+frame.esri_2021,roof only,grid-check.csv,14,19,19,6.594561,6.60
+frame.esri_2021,ground only,grid-check.csv,20,25,25,1.371349,1.38
+frame.plan_1934,as read,plan-transfer.csv,2,7,3,9.820770,9.83
+frame.oblique_1940,as read,air40-check.csv,2,7,4,3.683111,3.69
+frame.oblique_1933,as read,air33-check.csv,2,7,3,3.004563,3.01
