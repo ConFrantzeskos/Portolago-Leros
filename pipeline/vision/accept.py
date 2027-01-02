@@ -217,7 +217,9 @@ def sheet():
     about = lambda layer, key: [f for f in faults[layer] if f.startswith(key + ":") or f.startswith(key + " ") or f" and {key} stand" in f]
 
     for k, v in frame.get("sources", {}).items():
-        rows.append(item("frame", k, [k, *v.get("roots", [])], readers(v), v.get("scatter"), v.get("allowed", MOST["frame"]), v, about("frame", k)))
+        if v.get("layer", 0) != 0:    # a front that places windows and no ground waits for its own layer
+            continue
+        rows.append(item("frame", k, [k, *v.get("roots", [])], readers(v), widest(v.get("scatter"), v.get("confirmed_to")), v.get("allowed", MOST["frame"]), v, about("frame", k)))
 
     for k in ("zero", "ground", "quay"):
         v = land.get(k, {})
