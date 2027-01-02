@@ -10,6 +10,8 @@ For a **dated view of the town before the raids**, start with the 95 annotated p
 
 ## Known
 
+- **2 January 2027** · [X0417](../../film/site/review/survey/readings-03/gd15.md#which-views-can-guide-the-model) doubles the pixel dimensions of X0117. All 48 checked areas align after reduction. It repeats the Querini oblique. The project's own aerial has a different crop. Count the exposure once.
+
 - **Checked** · X0118 p. 62 fig. 86 and X0119 leaf 6 repeat the pier, craft and foundations. The 1933 date comes from a caption.
 - **Checked** · X0038 p. 351 fig. 200, X0117 and the project aerial share the dark vehicle at the junction, paired cars and shadows. Fig. 200 adds top and bottom. The project copy adds eastern detail. The filename supplies 1940.
 - **Checked** · X0057–59 lower strips, 27 November 1942, 13:30. C2, C1 and M1 are mounted 401, 400 and 402. C1 and C2 overlap on the southern jetty and slope. Cloud and framing defeat a town reading. At 18,500 feet and 14 inches, a level negative over sea would be about 1:15,857. The first focal entry is clipped. Scan scale unknown.
