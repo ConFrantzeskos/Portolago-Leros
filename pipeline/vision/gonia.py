@@ -55,8 +55,12 @@ SITES = {
                          plot=[(-12, -12), (12, -12), (12, 78), (-12, 78)], street=[(-12, -18), (12, -18), (12, -12), (-12, -12)]),
     "gonia-26": dict(site="26", **canon.place("gonia-26"),
                      plot=[(-9, -11), (9, -11), (9, 9), (-9, 9)]),
+    # Keep the approach and both runs of the garden wall level. The hill can
+    # rise past the west wing and the last pier. This is the limit of grading,
+    # not a property boundary. See survey/readings-02/west.md, groups 12 and 15.
     "casarossa-27": dict(site="27", **canon.place("casarossa-27"),
-                         plot=[(-16, -19), (18, -19), (18, 15), (-16, 15)]),
+                         plot=[(-10.5, -14), (-3, -14), (-3, -19), (18, -19), (18, 15), (-11.5, 15),
+                               (-11.5, 6.5), (-14, 6.5), (-14, -5.5), (-10.5, -5.5)]),
     "iceworks-28": dict(site="28", **canon.place("iceworks-28"),
                         plot=[(-12, -19), (12, -19), (12, 18), (-12, 18)]),
     "mattantou-29": dict(site="29", **canon.place("mattantou-29"),

@@ -158,6 +158,29 @@ def grow(mask, times=1):
 TRUE = [(0.0, 0.0), (1.5, 1.5), (2.0, 1.70), (3.9, 1.77), (5.04, 1.80), (5.5, 2.25), (6.4, 3.6), (8.0, 6.3), (10.0, 9.2), (12.5, 12.5), (900.0, 900.0)]
 
 
+def west_slope(hills):
+    """Tie the island to the same survey as the town on the wooded slope above the base."""
+    # The survey reaches E 2160, one island vertex west of the town. Fit both
+    # sides of the join before sampling the fine grid. Otherwise the 45 m
+    # blend below brings the canopy back up to 4.41 m above the ground.
+    # Stop at the old cut south of Casa Rossa. See survey/readings-02/west.md.
+    for o in hills:
+        w, m = shore.points(o)
+        e, n, z = w.T
+        at = np.flatnonzero((e >= X0 - 10) & (e < X0 + 50) & (n > -4160) & (n < -3920) & (z > 0))
+        if not len(at):
+            continue
+        ground = canon.ground(e[at], n[at])
+        # Ease over one 20 m island cell at the ends and on the inside.
+        reach = np.minimum.reduce([n[at] + 4160, -3920 - n[at], X0 + 50 - e[at]])
+        shift = shore.smooth(reach / 20) * (ground - z[at])
+        up = np.linalg.inv(m[:3, :3])[:, 2]
+        for i, dz in zip(at, shift):
+            if np.isfinite(dz):
+                o.data.vertices[int(i)].co += Vector(up * dz)
+        o.data.update()
+
+
 def bare(z, dry, x, y):
     """The ground without the buildings and trees that the satellite's surface includes."""
     k, r = 4, 12
@@ -2242,6 +2265,7 @@ def build(names, grey=False):
     market()
     hills = [o for n in ("04 Terrain display", "03 Southern terrain", "02 Shoreline") for o in bpy.data.collections[n].all_objects]
     shore.restore(hills)
+    west_slope(hills)
     isle = shore.land()
     field = Field(hills)
     close_gap(group, hills, 2180, -4200, 2240, -4160)   # south of the Casa Rossa
@@ -2403,9 +2427,9 @@ def build(names, grey=False):
                 # A walled INCIS garden also has a grade of its own. Its
                 # fence can be the outermost object in the footprint.
                 # Never carry the level of the house past that fence.
-                # The school's own plot includes the rear passage. Three extra
-                # grid cells here cut a second flat strip beyond its uphill edge.
-                apron_cells = 1 if key == "school" or p.get("bank") or p.get("over") else 3
+                # At the school and Casa Rossa the plot already includes the
+                # passage. Three more flat cells cut into the uphill bank.
+                apron_cells = 1 if key in ("school", "casarossa-27") or p.get("bank") or p.get("over") else 3
                 field.level(grow(filled, apron_cells) & ~paved, under - 0.02)
             on = lambda pts: Polygon([(m @ Vector(survey.true(key, (x, y, 0)))).to_2d() for x, y in pts])
             if p.get("plot"):
