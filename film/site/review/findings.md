@@ -47,6 +47,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 398 · A fall of 68 cm cannot fix sea level
+
+- **What** · The [two sewer inverts](evidence/ground-03-antigravity.md#L71-L78) fall from +1.28 to +0.60. Add 40 cm to both and the fall is still 68 cm. The drawing ends before the outfall. Keep the common offset separate from every local step. High confidence.
+- **Sources** · X0183 p. 234, [question 5](evidence/ground-03-questions.md#L9), [the declaration](evidence/ground-03-antigravity.md#L3), sheets 28 and 29, X0002, the square print and the aerial views cited [row by row](survey/readings-03/prior-cloud.csv). The same reader already had the fall in [E13](https://github.com/ConFrantzeskos/Portolago-Leros/blob/f8ddb20/film/site/review/evidence/drain.md#L49). File 03 adds no independent reading.
+- **Sheets** · All 29 positions and 36 floors without agreement in the [6f02cfb acceptance sheet](https://github.com/ConFrantzeskos/Portolago-Leros/blob/6f02cfb/pipeline/vision/canon/acceptance.csv). The 74 place rows are unchanged at b0859b1. References start at `survey/`, counting the heading as line 1. A commit prefix names the evidence branch at [E54](https://github.com/ConFrantzeskos/Portolago-Leros/blob/cc71efc/film/site/review/evidence/layers.md#L5) or [E132](https://github.com/ConFrantzeskos/Portolago-Leros/tree/c9ab5d0/film/site/review/evidence).
+- **Seen by** · Cloud indexed earlier readings with prior knowledge. The last three columns name only the part read separately. E54 recorded the market approaches, four villa floors and six uncertain flat readings before comparison. Keep the original alternatives. The reader revisited the same sheets later. Two villa sections give relative rises. Two sets of marks on the square photograph identify parts of steps or piers. None of this signs an absolute level.
+- **Inferred** · None of the 29 has a previous independent pair at the foot of opposite walls. See 241 for earlier knowledge of the roof positions. At flat 05, 5.29 is written outside the fence. The garden table also calls it the floor. Codex and E132 give 5.59 inside. Preserve both readings and their positions. One drawing survives in several copies.
+- **Needs** · Builder to judge credits at the stated scope only. Keep all 29 with Mac. Keep the separate questions at flats 08 and 09 for the agreed later pass. The shop section at the town hall supplies a rare explicit link to the pavement.
+
 ## 397 · A hold on the cinema reads as a pass
 
 - **What** · **High confidence, reproduced** at `878eb0b` and `19a314a`. `research/record.py`, `standing`, treats any review text as confirmation. The cinema carries both “codex hold” and “antigravity passes”. It gets 3. The [shell test](../../../pipeline/vision/canon.py#L510) stops at the hold. The west dial of the market also gets 3 on one postcard and a note about the entire building. A second copy of one root, even with trailing space, has the same effect.
@@ -2842,6 +2851,8 @@ Chromium in a local iframe beneath a 96 px header, with twelve story stills. No 
 **119** passes on the three captions. The date sits inside the attribution. **123** passes on the page. The smoke caption is qualified and the two times are attributed separately. **124** passes in `dress.py` 152. **125** agreed on the measurements. The room lighting and final film still need their new pictures.
 
 ## Questions for the builder
+
+**398 · Does the sewer fall suffice for the zero?** I would cite Antigravity for the 68 cm fall. There is no benchmark at either end, and no level at the sea on that run. Leave the absolute offset as a concession.
 
 **396 · Which card was fitted to the west tower?** I have left the number blank. The west print’s dimensions agree with the output, but the input identifies a different lot. Keep this camera out of tests until the measured marks land on the right card.
 
