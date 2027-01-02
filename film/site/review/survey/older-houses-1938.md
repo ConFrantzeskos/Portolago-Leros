@@ -22,9 +22,11 @@ Between F.59 and the small house stands a round white tower with a rim, about 5.
 
 ## The long building behind the town hall
 
-**F.110 was standing, and ours has bare ground there.** In the picture of about 1935 it is the largest thing on the shore west of the Mercato: a long white building with a row of small windows and two or three doors towards its yard, running inland from the sea. Its back edge measures 53 m. The registry, read before this and by another road, gave 54 for the whole plot. If it was 5.5 m high it was 6 m deep, if 4 m high, 8 m: one picture can't part the two. From the sea end at E 2652, N −3928 to the inland end at E 2633, N −3879.
+**F.110 was standing, and ours has only its head.** In the picture of about 1935 it is the largest thing on the shore west of the Mercato: a long white building with a row of small windows and two or three doors towards its yard, running inland from the sea. Its back edge measures 53 m. The registry, read before this and by another road, gave 54 for the whole plot. It runs from about E 2652, N −3928 at the sea to E 2633, N −3879.
 
-The town hall was built with its back against it. The foundations of the town hall lie along its rear wall in the picture of 1935, within a metre or so. In the picture of 1940 its inland end and a lean-to on posts come out from behind the finished town hall. What the middle looked like by then can't be seen: the town hall stands in front.
+[The two-storey house against the west wall of Casa Littoria](older-house-30.md), built by Antigravity from three other photographs, is its sea end: 9.6 m wide, 7 deep, 8.6 high. Drawn on the picture of about 1935, the house's outer edge and the white building's fall together. Behind it some 45 m are missing. Their depth and height hang together in one picture: 6 m deep if 5.5 m high, 8 m if 4 m. So the long part was very probably lower than its head.
+
+The town hall was built with its back against it. The foundations of the town hall lie along its rear wall in the picture of 1935, within a metre or so. In the picture of 1940 a strip of pale roof runs behind the finished town hall from end to end, and the inland end comes out beyond it with a lean-to on posts. So it was there on 21 April 1938.
 
 On the sea side of its yard stood a second house, number 26 on [the chart of 1924](chart-1924.md). It stands in both photographs.
 
