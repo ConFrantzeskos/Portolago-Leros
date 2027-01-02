@@ -1,0 +1,56 @@
+item,entrance,source,datum,finished_floor,local_pavement,threshold,step_year,count,rise,evidence,prior_line,observation
+market,north,July 1934 market-plan.jpg,floor zero,0.00,+0.26,,,,−0.26,drawing,3,Axis x810 near y185. Road +0.11. Floor lower than pavement. Plan intent alone.
+market,south,July 1934 market-plan.jpg,floor zero,0.00,−0.26,,,,+0.26,drawing,3,"Axis x820 near y1080. Road −0.41. Same floor, opposite sign. No transfer of north kerb to south door."
+market,gate beside hedge,market-1936.jpg,,,,,,,,image,3,x222–350 y710–733. Sill line above hedge. Contact with walk hidden. The far kerb in this view belongs to a different line.
+market,southeast turn,1940 aerial.jpg,,,,,,,,gap,3,Ground and steps merge. No independent metric rise against the built pavement. Keep K51.
+barracks,quay,Quay prints,,,,,,,,gap,5,No complete calibrated entrance chain. The March 1929 proposal differs from the built barracks. The drawing called barracks-later is for other quarters.
+church,nave,X0002 figs 40 and 43,outside zero,+0.90,,,,,,drawing,7,One design. Ground outside the front flight. Sanctuary +1.35 and rectory +0.30 are distinct floors.
+church,nave,church-1939.jpg,apron at foot,,,possible top lip,,4 plus possible lip,about 66 px including lip,image,7,"1939–40 view. Base near y1780. Right returns near y1765, 1751, 1738, 1724. Sill near 1713. No proof that the apron is the zero of the section."
+cinema,centre,square.jpg,square walk,,,possible fifth edge,,4 plus 1 possible,17–18 px between outer dark bands,image,9,Four bands continue across the piers. Another appears only towards the inner doors. See the profile table. The upper band could be a sill.
+cinema,centre,cinema-door.jpg,,,,,,,,drawing,9,Undated design. The lower edge of the print clips the approach near y750. Detail B is keyed to the curved plan. Do not treat it as a stair section.
+customs,west,customs-front.jpg,exterior grade,+0.15,,,,,,drawing,11,February 1933. First segment in the vertical chain. The small 015 in detail C runs across the plan. No transfer to the loading door.
+customs,street edge,K50 / 1940 and modern views,,,,,,,,gap,11,"Pavement comparison gives no sill measurement. Keep street, quay and loading platform apart."
+warehouse-25,main opening,Prior register,,,,,,,,gap,13,The 1935 parade ground does not locate the sill. No written plinth in the warehouse search.
+gonia-26,front,Prior register,,,,,,,,gap,15,No secure link from the earlier mansion to this door. Do not import the adjacent quay level.
+casarossa-27,portico,Prior register,,,,,,,,gap,17,A wall with finials marks the porch. The side yard has no measured connection to it.
+iceworks-28,street,Prior register,,,,,,,,gap,19,A surface cell and roof pick do not fix the pavement.
+mattantou-29,street,Prior register,,,,,,,,gap,21,There is no doorstep on the plan point or the two roof lines.
+hospital,signed front,Prior register,,,,,,,,gap,24,A broad stair in 1936. Tree across it. The clearer side stair in 1948 goes to another door.
+hotel,sea arcade,albergo-roma.jpg,,,,,,,,image,25,"1938 attribution. At x1110–1280 and x1390–1540 the pier bases reach the walk. The recessed floor is in shadow. The lobby, arcade and street require separate checks."
+hotel,passage,square.jpg,,,,,,,,gap,25,Vehicles cover the foot. Reject the two candidate feet in the lost town hall wing.
+palazzina-05,P.Pav.,INCIS 29,sheet 29,5.59 / 5.29 / unclear,,,,,,conflict,27,5.29 to 4.89 on the street. E132 and Codex give 5.59 indoors. Other readings at register line 27. Same number on a kerb cannot resolve it.
+palazzina-06,P.Pav.,INCIS 29,sheet 29,5.19?,,,,,,drawing,29,Earlier tentative 5.19 or 5.17. Later garden readings converge on 5.19. Four breaks in fence. Only inner pair align with doors.
+palazzina-06,rear,X0002 fig.60,rear grade,+0.30,,,,,,drawing,29,Rear of type 3. No transfer to the front street or to 08.
+palazzina-06,gate x649,INCIS 29 / X0183 p.236,sheet 29,5.19?,about 4.77,,,,about +0.42,derived,29,At fence only. Straight interpolation along the street between x556 and 854. Allow at least 0.05 m plus any bend or floor misreading.
+palazzina-06,gate x760,INCIS 29 / X0183 p.236,sheet 29,5.19?,about 4.62,,,,about +0.57,derived,29,At fence only. Straight interpolation along the street between x556 and 854. Allow at least 0.05 m plus any bend or floor misreading.
+palazzina-07,P.Pav.,INCIS 29,sheet 29,4.79?,,,,,,conflict,31,4.49 to 4.07 along the street. 4.72 or 4.74 also reported inside. E54 repeats the figures at 06. No exact reading.
+palazzina-08,P.Pav.,INCIS 29,sheet 29,4.14 / 4.16 / unclear,,,,,,conflict,33,3.84 is at a corner. The 3.15 or 3.28 behind the house is a separate deferred question.
+palazzina-09,P.Pav.,INCIS 29,sheet 29,unresolved,,,,,,conflict,34,Keep 5.31 or 5.51 for later comparison. The earlier alternative digits in the register stand. A road corner and a garden spot can both read 4.84.
+palazzina-10,P.Pav.,INCIS 29,sheet 29,unresolved,,,,,,conflict,36,"4.64 in E132, 4.81 or 4.84 in the earlier garden table. The adjacent road values also differ. Do not use the pipe invert."
+querini,sunlit shops,querini.jpg,,,,,,,,image,38,Along x1190–1600 the dark bases meet a continuous light strip. A low riser blends into the shadow. No count for a particular doorway or common sill.
+regina,main portal,June 1934 elevation,,,,,,,,gap,40,P.T. reading obscured. The design also lacks the round tower of the built front.
+regina,main portal,regina-card.jpg,sloping walk,,,,,4 edges and possible fifth,13 px over three intervals at x605,image,40,1936–40 view. E132 branch height study calls five. The low band merges into the walk on the right. The dark street kerb continues independently.
+rifugio,mouth,Prior register,,,,,,,,gap,42,No section with the outside approach identified. The other end is buried.
+school,nursery portico,X0002 fig.26 / school-front.jpg,exterior grade,+0.65,,,,,,drawing,43,November 1934. Written portico level at the drum. The oratory chain is on the same sheet.
+school,atrium candidate,X0002 fig.42,bottom of chain,+0.75?,,,,,,drawing,43,Attribution tentative. A different endpoint from the nursery portico. No evidence here that the adjacent street is the drawn baseline.
+townhall,shops,X0002 fig.35,pavement zero,+0.15,0.00,,,,+0.15,drawing,44,Piano negozi. The drawing names the pavement. Do not extend the dimension to the lost wing without a junction.
+townhall,shutters,casa-littoria.jpg,walk,,,raised band visible,,,,image,44,"At x460 the lower shutter, pale strip and darker face change near y655, 680 and 698. A raised edge is visible. The interior stays hidden."
+townhall,pier feet,square.jpg,,,,,,,,image,44,Blind marks at x19 and 80 end on piers. They do not define the shop floor. A second image supports the external edge only.
+club,left stair,O0353 = I0007,drawn ground,,,,,first 2 only,10 ±1 px each,drawing,45,Earlier reading from y1497 to 1487 and 1477. The enlargement was partly estimated from these steps. Converting back with it would be circular.
+balilla,west porch,X0038 fig.202 / X0015,,,,,,,,gap,47,The approach beyond the third arch is hidden. The 1933 perspective alone cannot show which steps were built.
+villa-01,P.Pav.,INCIS 28 / X0002 fig.51,sheet 28,5.38,,,,,,drawing,49,"A1. P.Pav. clear. The spot immediately below the inner step reads 4.7[8], giving about 0.60 to the floor from that spot. The 4.78 on the bend is separate."
+villa-02,P.Pav.,INCIS 28 / X0002 fig.51,sheet 28,4.70,,,,,,drawing,51,B. See left and right approaches separately. The 4.10 or 4.40 at the shared boundary supplies neither.
+villa-02,section or elevation,X0002 fig.55,local exterior,+0.60,,,,,,drawing,51,Separate design sheet. No site level on this dimension. A street approach may include more than the plinth.
+villa-02,left approach,INCIS 28,sheet 28,4.70,,,,,,derived,51,"Exterior 4.00 below the left step, ink.csv line 24. Difference 0.70 m. Neither the street pavement nor the face of a riser is identified at this spot."
+villa-02,right approach,INCIS 28,sheet 28,4.70,,,,,,derived,51,"Exterior 3.60 below the right step, ink.csv line 25. Difference 1.10 m. Neither the street pavement nor the face of a riser is identified at this spot."
+villa-03,P.Pav.,INCIS 28 / X0002 fig.51,sheet 28,4.[2]9,,,,,,conflict,53,"A. First Codex reading allows 4.39. Antigravity first had 4.59 or 4.19, later preferred 4.29. Keep alternatives. Strip spot 4.14 is uphill."
+villa-03,section or elevation,X0002 fig.52,local exterior,+0.60,,,,,,drawing,53,Separate design sheet. No site level on this dimension. A street approach may include more than the plinth.
+villa-04,P.Pav.,INCIS 28 / X0002 fig.51,sheet 28,3.[2]9,,,,,,drawing,55,B1. Codex allows 3.19. The middle strip reads 2.69. A difference of 0.60 or 0.50 there need not apply at a gate.
+villa-04,section or elevation,X0002 fig.56,local exterior,+0.60,,,,,,drawing,55,Separate design sheet. No site level on this dimension. A street approach may include more than the plinth.
+workers-11,type 1,X0002 fig.57,type zero,+0.90,,,,,,drawing,57,0.90 appears on the plan and in the section. One design. No street spot at the door.
+workers-12,type A,X0002 fig.48,type zero,+0.90,,,,,,drawing,58,An extra 0.15 lies below drawn zero on the exterior. Section A–A gives 0.90. A 1.05 rise requires a start on the lower line. No evidence placing that line on the footpath here.
+workers-13,type 2,X0002 fig.47,type zero,+0.90,,,,,,drawing,60,0.90 appears on the plan and in the section. One design. No street spot at the door.
+workers-14,type 2,X0002 fig.47,type zero,+0.90,,,,,,drawing,62,0.90 appears on the plan and in the section. One design. No street spot at the door.
+workers-15,type A,X0002 fig.48,type zero,+0.90,,,,,,drawing,64,An extra 0.15 lies below drawn zero on the exterior. Section A–A gives 0.90. A 1.05 rise requires a start on the lower line. No evidence placing that line on the footpath here.
+regina-low,range,Prior register,,,,,,,,gap,65,Roof shape alone. April 1938 presence unproved.
+regina-long,range,Prior register,,,,,,,,gap,66,Roof shape alone. April 1938 presence unproved.

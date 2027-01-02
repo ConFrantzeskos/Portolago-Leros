@@ -36,7 +36,7 @@ def clean(names):
     return sorted({n.strip().lower() for n in names if isinstance(n, str) and n.strip()}) if isinstance(names, (list, tuple, set)) else []
 
 
-def found(places, subject=None):
+def found(places, subject=None, *, house=None):
     """Require a data row on the job 7 sheets and check the subject when named. Other sources keep their original references."""
     good = []
     for p in places if isinstance(places, (list, tuple)) else []:
@@ -56,6 +56,18 @@ def found(places, subject=None):
                     continue
                 if subject and file.name == "wall-check.csv" and fields[0] != subject:
                     continue
+                if file.name == "places-pixels.csv":
+                    continue  # This is the raw return, including locators, before identification.
+                if file.name == "places.csv":
+                    mark = dict(zip(headings, fields))
+                    if not house or mark.get("item") != house or mark.get("status") != "direct":
+                        continue
+                    try:
+                        e, n, doubt = (float(mark[key]) for key in ("east", "north", "doubt"))
+                    except (ValueError, KeyError):
+                        continue
+                    if not all(map(isfinite, (e, n, doubt))) or doubt <= 0:
+                        continue
                 good.append(p)
             elif not row or (1 <= int(row) <= len(lines) if row.isdigit() else row.replace("-", " ").lower() in " ".join(lines).lower()):
                 good.append(p)
@@ -75,11 +87,11 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     a second reader who has agreed to it (`beyond_read_by`)."""
     roots, beyond = clean(roots), v["beyond"].strip() if isinstance(v.get("beyond"), str) else ""
     subject = name.removeprefix("shore ") if layer in ("frame", "land", "edge", "streets") else None
-    others = clean([n for n, at in readers if found(at, subject)])
+    house = layer == "places" and not name.endswith(" · floor")
+    others = clean([n for n, at in readers if found(at, subject, house=name if house else None)])
     fit = magnitude(margin) and magnitude(turn)
     limit = v.get("beyond_to")
     signed = set(clean(v.get("beyond_read_by", []))) & OTHERS
-    house = layer == "places" and not name.endswith(" · floor")
     ground = (layer, name) == ("land", "ground")
     datum = (layer, name) == ("land", "zero")
     angle_ok = covered(turn, v.get("beyond_turn")) if house else turn == 0 and "beyond_turn" not in v
@@ -378,6 +390,14 @@ def prove():
                   dict(beyond=""), dict(beyond_to=0.39), dict(beyond_read_by=[])):
         if datum({**zero, **fault})["agreed"] != "no":
             raise SystemExit(f"accept.py gave credit for a missing datum: {fault}")
+
+    # A traceable building reference must be a contact on this wall, never a locator or a floor.
+    path = SEEN.with_name("places.csv").relative_to(ROOT)
+    for k, row, credit in (("market", 5, "yes"), ("market", 3, "no"), ("church", 6, "no"),
+                           ("barracks", 5, "no"), ("market · floor", 5, "no")):
+        trial = item("places", k, ["a", "b"], [("codex", [f"{path}#{row}"])], 0.4, 0.5, {}, [])
+        if trial["agreed"] != credit:
+            raise SystemExit(f"accept.py gave the wrong credit on {k} at {path}#{row}")
 
 
 def refused(layer):
