@@ -1,0 +1,52 @@
+set,line,item,corner,source,tile_x,tile_y,u,v,doubt_px,status,note
+centre,2,mercato,south arcade west end,wayback_2021_12457,150625,101913,230.5,221.5,5,candidate,Pale end pier by three dark openings meets bright paving with little tonal separation
+centre,3,mercato,south arcade east end,wayback_2021_12457,150625,101913,248.5,219.5,5,candidate,Possible foot at other end of short row where light pier and paving merge
+centre,4,mercato,south arcade west end,oblique_1940,,,782,191,5,candidate,Left rear upright of three arches descends into mottled paving at the corner
+centre,5,mercato,south arcade east end,oblique_1940,,,801.5,214.5,4,direct,Outside angle of solid end pier before the larger arch beside palm
+centre,6,church,avenue fork locator,wayback_2021_12457,150627,101913,8.5,28.5,,hidden,Possible tower detail in white compound off angled road. Trees and merged pale surfaces hide contact and identity remains tentative
+centre,7,cinema,hall locator,wayback_2021_12457,150626,101914,77.5,49.5,,hidden,Long hall with rounded sea end. Roof covers arcade and the dark strips alongside do not resolve a wall base
+centre,8,cinema,east arcade southern visible pier,oblique_1940,,,506,378,5,candidate,North edge of first partly exposed support above pale apron behind roof in front
+centre,9,cinema,east arcade northern visible pier,oblique_1940,,,558.5,369,5,candidate,South edge of broad support after three dark bays. Narrow pale band may hide base
+centre,10,customs,cut corner block locator,wayback_2021_12457,150627,101914,52.5,115.5,,hidden,Block east of avenue with chamfer near quay. Smaller adjoining roofs and pavement blend with base
+centre,11,customs,east end wall south corner,oblique_1940,,,49,1042,8,candidate,Outer wall beyond left vertical pipe where wall reaches pale return. Projecting base obscures exact contact
+centre,12,customs,east end wall north corner,oblique_1940,,,265.5,1045,8,candidate,Right edge beyond pipe against darker side. Lower edge merges into broad pale return
+centre,13,querini,inland range locator,wayback_2021_12457,150626,101914,104.5,5.5,,hidden,Inland range near cinema. Shadow hides the end of the short return
+centre,14,querini,inland range west end of short south wall,oblique_1940,,,579.5,408.5,5,direct,Outside foot beside first dark opening below small projecting balcony facing short street
+centre,15,querini,inland range east end of short south wall,oblique_1940,,,610.5,440.5,5,direct,Angle just beyond second opening where low wall continues towards camera
+centre,16,balilla,inland site locator,wayback_2021_12457,150627,101914,71.5,42.5,,hidden,Inland side of Customs. No matching hall and curved head can be followed
+centre,17,balilla,low east wing south corner,oblique_1940,,,440.5,986.5,5,direct,Outer left corner of low closed wing at ground below recessed opening
+centre,18,balilla,low east wing north junction,oblique_1940,,,572.5,988,6,candidate,End of solid wing beyond three small lower openings at junction with portico. Base partly lost in glare
+north,2,villa_01,locator only,Wayback 12457 2021 z18,150625,101912,149.5,126.5,,hidden,A.1 at bend. Pale angular area and neighbouring slab merge. Trees cover the street side. No separate wall bottom.
+north,3,villa_02,locator only,Wayback 12457 2021 z18,150625,101912,158.5,206.5,,hidden,B just north of cross street. Dark fixtures on pale top. Curved light bands on west merge with shade. No lower seam.
+north,4,villa_02,near wing left end?,1940 aerial.jpg,,,1459.5,69.5,10,candidate,Possible B beyond long round-ended villa. Left return at pale wall and low vegetation. Plant cover may hide true contact and identity is tentative.
+north,5,villa_02,near wing right end?,1940 aerial.jpg,,,1504.5,70.5,12,candidate,Same short wing past paired openings. Dark recess meets greenery. Corner and depth of foot uncertain. Tentative identity.
+north,6,villa_03,locator only,Wayback 12457 2021 z18,150625,101912,81.5,237.5,,hidden,A across the main street from B. Pale angular top blends into adjacent patches. Curved outer band might be a path or boundary.
+north,7,villa_04,locator only,Wayback 12457 2021 z18,150625,101913,191.5,85.5,,hidden,B.1 south of crossing. West side tree cover and washed-out edges on east. Neither rounded end resolves at ground level.
+north,8,villa_04,left break of long face?,1940 aerial.jpg,,,1135.5,135.5,9,candidate,Likely B.1 above market. Return where recessed round end meets longer white face at grass. A low planting strip may hide the base.
+north,9,villa_04,last visible part of same straight?,1940 aerial.jpg,,,1188.5,127.5,10,candidate,Lower wall to grass under wide opening before foliage covers seam. End of legible segment only. No physical corner identified here.
+north,10,palazzina_05,locator only,Wayback 12457 2021 z18,150627,101912,181.5,18.5,,hidden,Sheet 29 upper left. North of three. Grey strip at south end blends into yard. Western edge runs into canopy shade.
+north,11,palazzina_06,locator only,Wayback 12457 2021 z18,150627,101912,172.5,76.5,,hidden,Sheet 29 upper middle. White and tan surfaces meet internally. Dark west and tree-covered east edges do not separate a wall base.
+north,12,palazzina_07,locator only,Wayback 12457 2021 z18,150627,101912,159.5,130.5,,hidden,Sheet 29 upper right of three. Brown top with dark spot. East light strip lacks a distinct contact underneath. West side in shade.
+north,13,palazzina_08,locator only,Wayback 12457 2021 z18,150627,101912,155.5,222.5,,hidden,Sheet 29 detached angled block beyond lane. Bright angled top. Bordering dark bands merge with trees and path at south end.
+north,14,palazzina_10,locator only,Wayback 12457 2021 z18,150627,101912,90.5,141.5,,hidden,Sheet 29 lower right. West of main road opposite end of row. Pale rectangle amid vegetation. Nearby straight strip is separated from house.
+west,2,barracks,quay front west return,W,150622,101915,202.5,100.5,4,direct,Outer angle at bottom of blue side just below the lowest course of openings. The shadow extends farther west.
+west,3,barracks,quay front east return,W,150623,101915,75.5,88,6,candidate,Trees run into the last pale upright. Lower line comes to the dark side below the final windows.
+west,4,warehouse-25,south gable locator,W,150622,101915,151.5,76.5,,hidden,Earlier 2021 dark patch in feet21.md reused as locator only. The open and covered bays meet farther north. No distinct return at ground.
+west,5,gonia-26,corner facing the quay SE,W,150622,101915,58,177.5,6,candidate,At end of long light band just below the dark side of the block closest to the street corner. Apron blends with face.
+west,6,gonia-26,quay edge SW,W,150622,101915,25,200,7,candidate,Left end of same low pale band at trees and two dark breaks. Front steps could be the lower edge.
+west,7,casarossa-27,mainland SW return locator,W,150621,101915,209,242,,hidden,White divided top over heavy tree shade and lower porch. End wall lost in vegetation and projecting terrace. No contact at the far end either.
+west,8,iceworks-28,south face west corner,W,150623,101914,94,205.5,4,candidate,Lower limit of shadowed flank below the broad white top with dark fixtures. A lip projects below the south windows. Later upper storeys.
+west,9,iceworks-28,south face east corner,W,150623,101914,137,199,5,candidate,Lower stripe beside narrow tree shadow. Hard to isolate lower edge from apron. No claim the altered building retains that face.
+west,10,mattantou-29,angled north neighbour locator,W,150623,101914,118,104,,hidden,The canted white mass with indented south edge meets the trees and an adjoining roof. No ground angle identified.
+west,11,comandante-16,south terrace locator,W,150621,101916,214,124,,hidden,Pale and grey roofs above red projection. Terrace and vegetation swallow the wall foot at both ends. Previous eave known.
+west,12,hospital,north end of west flank,W,150621,101912,130.5,161,5,candidate,Dark flank reaches the light verge below its northern roof tip. Road and paving run together.
+west,13,hospital,east wing south return,W,150622,101912,38.5,221,5,candidate,At dark edge just below the end face beside pale paving. A stair or plinth can project towards the drive.
+west,14,hospital,west wing south return,W,150621,101913,213,16.5,5,candidate,Base of light end at a break in dense planting. Western extremity lost behind the tree.
+west,15,regina,south front west angle,W,150624,101912,34.5,116.5,4,direct,Bottom of the dark west flank where the last pale upright meets the pavement below the windows. A tree covers the next bay.
+west,16,regina,south front east angle,W,150624,101912,169,71.5,6,candidate,End of broad pale upright below and right of the last dark opening. Verge and light paving merge with the wall.
+west,17,rifugio,hill above hospital locator,W,150621,101912,102,71,,hidden,The wooded cut towards the hill gives no distinct portal. A tunnel under earth cannot supply a footprint on this view.
+west,18,workers-11,street block south face west end,W,150624,101914,45,42,6,candidate,Type 1 east of the pair on straight road. Edge below grey cap meets dark return. Hedge likely in front.
+west,19,workers-11,street block south face east end,W,150624,101914,92,25,5,candidate,Lower edge of cream strip beside side shade and the close white roof. Hedge and outer stair uncertain.
+west,20,workers-13,first type 2 at bend locator,W,150623,101914,232,114,,hidden,NW to SE block with light strip disappearing into the trees along the lane. Additions at southern end merge with pale band.
+west,21,workers-14,second type 2 at bend locator,W,150624,101914,26,169,,hidden,An oblique brown top with dark spots. The thin pale run on the verge could be a balcony or wall. Both ends touch planting.
+west,22,workers-15,south end near road locator,W,150624,101914,110,205,,hidden,Type A at south edge. The pale block has a lower strip interrupted by four dark marks. Both corners merge with the trees or projecting steps.
