@@ -39,6 +39,6 @@ if __name__=="__main__":
         m0,_=miss(L[k],p0[0],p0[1]); m1,past=miss(L[k],e,n); rows.append((k,r['kerbs_csv_line'],r['point'],z,m0,m1,past,note,abs(p0[0]-float(r['east']))+abs(p0[1]-float(r['north'])))); out.setdefault(k,[]).append((m0,m1,z,note))
     print("replay error max",max(q[-1] for q in rows))
     for k,v in out.items():
-        g=[q for q in v if q[3] not in("hotel boundary uncertain",)]; print(f"{k:20s} n{len(g):2d} level {min(q[2] for q in g):.2f}-{max(q[2] for q in g):.2f}  at 1.20: worst {max(abs(q[0]) for q in g):.2f} mean {np.mean([q[0] for q in g]):+.2f}   at the street's level: worst {max(abs(q[1]) for q in g):.2f} mean {np.mean([q[1] for q in g]):+.2f}  ",[round(q[1],2) for q in g])
+        g=[q for q in v if q[3] not in ("hotel boundary uncertain", "arcade apron")]; print(f"{k:20s} n{len(g):2d} level {min(q[2] for q in g):.2f}-{max(q[2] for q in g):.2f}  at 1.20: worst {max(abs(q[0]) for q in g):.2f} mean {np.mean([q[0] for q in g]):+.2f}   at the street's level: worst {max(abs(q[1]) for q in g):.2f} mean {np.mean([q[1] for q in g]):+.2f}  ",[round(q[1],2) for q in g])
     w=csv.writer(open(D+'kerb-levels.csv','w'),lineterminator='\n'); w.writerow(['item','kerbs_csv_line','point','street_level_m','across_at_1.20_m','across_at_the_street_m','past_the_end','note'])
     for k,l,p,z,a,b,past,note,_ in rows: w.writerow([k,l,p,f'{z:.2f}',f'{a:+.2f}',f'{b:+.2f}','yes' if past else '',note])

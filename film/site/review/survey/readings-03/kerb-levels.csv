@@ -13,8 +13,8 @@ lower_shops,7,A,1.42,+0.28,+0.45,,reading
 lower_shops,7,B,1.41,+0.47,+0.49,,reading
 market,8,A,1.31,+0.32,+0.30,,reading
 market,8,B,1.22,-0.28,-0.30,,reading
-market,9,A,1.61,-0.85,-1.78,,reading
-market,9,B,1.86,-0.99,-0.76,,reading
+market,9,A,1.61,-0.85,-1.78,,outer band
+market,9,B,1.86,-0.99,-0.76,,outer band
 hotel_and_cinema,10,A,0.98,-0.69,-0.15,,hotel boundary uncertain
 hotel_and_cinema,10,B,1.01,-16.69,-16.27,,hotel boundary uncertain
 hotel_and_cinema,11,A,1.44,+0.68,+1.16,,reading
@@ -22,9 +22,9 @@ hotel_and_cinema,11,B,1.46,+0.55,+1.08,,reading
 post_office,12,A,0.97,+1.16,+1.29,yes,reading
 post_office,12,B,1.00,-0.14,+0.13,,reading
 post_office,13,A,1.02,-0.30,+0.19,,reading
-post_office,13,B,1.22,+2.89,+2.84,yes,reading
-customs_north,14,A,1.40,-0.98,-1.25,,reading
-customs_north,14,B,1.43,-0.85,-1.17,,reading
+post_office,13,B,1.22,+2.89,+2.84,yes,arcade apron
+customs_north,14,A,1.40,-0.98,-1.25,,customs strip uncertain
+customs_north,14,B,1.43,-0.85,-1.17,,customs strip uncertain
 side_street_south,15,A,1.62,+1.10,+0.54,,reading
 side_street_south,15,B,1.65,+0.89,+0.43,,reading
 side_street_south,16,A,1.72,+0.49,+0.52,,reading

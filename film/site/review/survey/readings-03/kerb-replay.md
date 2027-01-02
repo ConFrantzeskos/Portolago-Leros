@@ -1,6 +1,8 @@
 # The street heights checked against the print · Codex · 2 January 2027
 
-**Use the local heights for all 48 marks. Keep the four hotel marks separate.** The [original plane comparison](comparison.csv) remains available beside the [street comparison](kerb-levels.csv). No one shifted a mark, fitted a height to a kerb or moved the street. The apparent passes at the island and the north side street still need independent control.
+**Update after a fresh reading.** [The edge check](kerb-edges.md) identifies 13B with the arcade apron. Keep its original value below for audit and exclude it from the kerb maximum alongside the four separate hotel marks.
+
+**First replay.** Use the local heights for all 48 marks. The [original plane comparison](comparison.csv) remains available beside the [street comparison](kerb-levels.csv). No one shifted a mark, fitted a height to a kerb or moved the street. The apparent passes at the island and the north side street still need independent control.
 
 ## Repeating the measurement
 

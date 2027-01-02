@@ -39,7 +39,7 @@ streets,upper_shops,yes,yes,no,no,1.01,0.50,esri-2024; oblique-1940; postcard-19
 streets,lower_shops,yes,yes,no,no,0.93,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
 streets,market,yes,yes,no,yes,1.78,0.50,esri-2024; kaaf-survey; oblique-1940,codex,
 streets,hotel_and_cinema,yes,yes,no,yes,1.50,0.50,esri-2024; oblique-1940,codex,
-streets,post_office,yes,yes,no,yes,2.84,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,
+streets,post_office,yes,yes,no,yes,1.29,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,
 streets,customs_north,yes,yes,no,yes,1.25,0.50,oblique-1933; oblique-1940,codex,
 streets,side_street_south,yes,yes,no,yes,0.54,0.50,esri-2024; oblique-1940,codex,
 streets,side_street_north,yes,yes,yes,no,0.43,0.50,esri-2024; oblique-1940,codex,Distinguish gutter from kerb across the hidden stretch and check the local height independently before a half-metre pass. See readings-03/kerb-replay.md
