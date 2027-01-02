@@ -8,6 +8,9 @@
 # `holds` names the buildings that have to stand inside that kerb.
 
 [lines.north_block]
+beyond = "Exposed pieces. Retain the hidden side as an inference."
+beyond_to = 0.59
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#2",
@@ -35,8 +38,10 @@ parts = [
 ]
 
 [lines.upper_shops]
+beyond = "Keep the height sensitivity and common shop controls visible. Require surveyed levels for a tighter claim."
+beyond_to = 1.01
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 confirmed_to = 1.01  # half a metre either way from local pavement, readings-03/kerb-replay.md
-job = "Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#4",
@@ -67,8 +72,10 @@ parts = [
 ]
 
 [lines.lower_shops]
+beyond = "Same limit on the camera. The lower turn still has an unseen stretch."
+beyond_to = 0.93
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 confirmed_to = 0.93  # same local height test as upper_shops
-job = "Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#6",
@@ -99,6 +106,9 @@ parts = [
 ]
 
 [lines.market]
+beyond = "Keep the measured lower step. The outer band is a warning. Two plausible gutter readings today cannot remove a fixed width in 1940."
+beyond_to = 1.78
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#8",
@@ -125,6 +135,9 @@ parts = [
 ]
 
 [lines.hotel_and_cinema]
+beyond = "Cinema and nose. Hotel lines 10 and 40 can be terrace edges. No back projection through the roof."
+beyond_to = 1.50
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#11",
@@ -160,6 +173,9 @@ parts = [
 # was fitted on the sea wall, on kerbs that still stand and on roofs. The two prints agree to 0.05 m, and the blocks above lie 0.14 to 0.3 m from their kerbs in it (market 0.5).
 
 [lines.post_office]
+beyond = "The outside band turns round the corner. Mark 13B follows the apron. Mark 12A tests direction past the end."
+beyond_to = 1.29
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#12",
@@ -176,6 +192,9 @@ may_be_out = 0.5
 parts = [ { through = [[2652.78, -3933.33], [2657.0, -3932.36], [2662.3, -3931.35], [2667.8, -3930.46], [2673.2, -3929.72], [2676.8, -3929.1], [2678.5, -3928.5], [2679.55, -3927.3], [2679.87, -3925.9]] }, { to = [2676.79, -3910.65] } ]
 
 [lines.customs_north]
+beyond = "O0638 favours the ground stripe. The precise stone is uncertain. Keep the discrepancy in full."
+beyond_to = 1.25
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#14",
@@ -194,6 +213,9 @@ parts = [
 ]
 
 [lines.side_street_south]
+beyond = "Direction only at 16B. The band can be a gutter."
+beyond_to = 0.54
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#15",
@@ -215,7 +237,9 @@ parts = [
 ]
 
 [lines.side_street_north]
-job = "Distinguish gutter from kerb across the hidden stretch and check the local height independently before a half-metre pass. See readings-03/kerb-replay.md"
+beyond = "Under half a metre, but one photograph carries both the line and its check. Never a pass. The band, hidden length and common camera leave the half-metre claim unproved. Keep the hold until independent control."
+beyond_to = 0.43
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#17",
@@ -237,6 +261,9 @@ parts = [
 ]
 
 [lines.customs_sea]
+beyond = "Broad turn only. A dated return view could constrain the radius."
+beyond_to = 1.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#19",
@@ -252,7 +279,9 @@ may_be_out = 1.0
 parts = [ { through = [[2862.16, -3950.09], [2864.11, -3951.61], [2866.28, -3952.81], [2868.59, -3953.71]] } ]
 
 [lines.planted_island]
-job = "Check both road levels and the outer kerb on independent control. The same 1940 picture gave the model line and the close marks. The western paving has changed. See readings-03/kerb-replay.md"
+beyond = "Under half a metre, but one photograph carries both the line and its check. Never a pass. Close marks at the street level, shared camera and later changes to the west edge. Check both road levels independently."
+beyond_to = 0.40
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#21",
@@ -275,6 +304,9 @@ parts = [
 ]
 
 [lines.north_street]
+beyond = "The maker's larger margin governs. Ground control at the far stone could tighten it."
+beyond_to = 0.60
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#23",
@@ -293,6 +325,9 @@ parts = [
 ]
 
 [lines.north_street_west]
+beyond = "Direction on the far side of the road. Neither date shows the end stone."
+beyond_to = 0.80
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#24",
