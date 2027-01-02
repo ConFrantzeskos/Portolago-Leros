@@ -1,0 +1,29 @@
+item,corner,eaves21_line,read_e,read_n,model_e,model_n,roof_above_floor,soft,used,why
+hospital,NW,12,2180.73,-3708.81,2191.27,-3715.52,7.77,,no,several wings: no rule says which corner is meant
+hospital,NE,13,2229.46,-3677.10,2231.37,-3691.04,7.77,,no,several wings: no rule says which corner is meant
+hospital,SE,14,2264.31,-3730.92,2251.34,-3733.88,7.77,,no,several wings: no rule says which corner is meant
+hospital,SW,15,2215.90,-3761.60,2220.94,-3752.37,7.77,yes,no,several wings: no rule says which corner is meant
+palazzina-05,NW,16,2929.77,-3636.36,2928.46,-3640.55,7.26,,yes,
+palazzina-05,SW,19,2926.09,-3652.49,2925.01,-3657.37,7.26,,yes,
+palazzina-06,NW,20,2925.44,-3662.13,2925.18,-3667.21,7.31,yes,yes,
+palazzina-07,SE,26,2927.28,-3708.79,2923.90,-3711.79,7.51,,yes,
+palazzina-07,SW,27,2916.32,-3705.77,2915.89,-3710.27,7.51,yes,yes,
+palazzina-08,NW,28,2912.47,-3733.28,2913.02,-3738.16,7.27,,yes,
+palazzina-08,SW,31,2916.57,-3752.26,2917.39,-3754.47,7.27,yes,yes,
+palazzina-09,NW,32,2883.95,-3637.32,2883.60,-3641.57,7.50,,yes,
+palazzina-09,NE,33,2892.61,-3633.14,2891.01,-3638.22,7.50,,yes,
+palazzina-10,NW,36,2882.83,-3695.75,2881.32,-3699.81,7.25,,yes,
+palazzina-10,NE,37,2890.77,-3696.55,2890.01,-3701.54,7.25,yes,yes,
+workers-11,NW,40,2498.81,-3886.36,2497.66,-3890.28,8.61,yes,yes,
+workers-11,NE,41,2521.85,-3878.17,2521.15,-3882.25,8.61,,yes,
+workers-11,SE,42,2523.90,-3886.87,2523.76,-3889.88,8.61,,yes,
+workers-11,SW,43,2501.81,-3894.74,2500.26,-3897.91,8.61,yes,yes,
+workers-12,NW,44,2466.55,-3897.85,2466.73,-3900.18,8.78,,yes,
+workers-12,NE,45,2488.00,-3889.66,2485.75,-3893.41,8.78,,yes,
+workers-13,NW,48,2458.25,-3921.09,2457.88,-3923.65,8.62,,yes,
+workers-13,NE,49,2465.89,-3915.88,2465.92,-3918.86,8.62,,yes,
+workers-14,SE,54,2494.71,-3968.27,2500.13,-3968.18,8.62,,no,another roof: 21 m off at one corner
+workers-14,SW,55,2478.06,-3953.86,2493.43,-3974.71,8.62,,no,another roof: 21 m off at one corner
+workers-15,NW,56,2519.33,-3965.62,2518.50,-3970.60,8.78,,yes,
+workers-15,NE,57,2538.08,-3961.86,2538.46,-3967.57,8.78,yes,yes,
+workers-15,SE,58,2541.24,-3973.88,2540.24,-3979.32,8.78,yes,yes,

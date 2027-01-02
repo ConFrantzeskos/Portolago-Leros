@@ -1,0 +1,38 @@
+item,net_m,second_reader_miss_m,second_reading,margin_i_would_sign_m,turn_i_would_sign_deg
+market,1.52,0.88,"foot of the wall, places.csv#5",1.53,1.94
+barracks,0.89,2.3,"foot of the wall, places.csv#32",2.30,0.73
+church,1.17,,nobody could read it,2.88,1.08
+cinema,0.95,,nobody could read it,2.88,0.71
+customs,0.84,,nobody could read it,2.88,1.18
+warehouse-25,1.14,,the State survey of 2021,1.14,0.16
+gonia-26,0.99,,nobody could read it,2.88,1.33
+casarossa-27,0.77,,nobody could read it,2.88,1.11
+iceworks-28,1.20,,nobody could read it,2.88,0.87
+mattantou-29,1.18,,nobody could read it,2.88,2.52
+comandante-16,1.44,,nobody could read it,2.88,1.64
+hospital,2.12,,nobody could read it,2.88,1.47
+hotel,0.98,,"read before, in the canon",0.99,0.76
+palazzina-05,0.70,0.96,"roof corners, lean.csv",0.96,1.22
+palazzina-06,0.85,1.12,"roof corners, lean.csv",1.12,1.37
+palazzina-07,0.84,2.88,"roof corners, lean.csv",2.88,0.86
+palazzina-08,0.76,2.51,"roof corners, lean.csv",2.51,0.95
+palazzina-09,0.92,1.33,"roof corners, lean.csv",1.33,1.38
+palazzina-10,1.14,0.95,"roof corners, lean.csv",1.15,3.32
+querini,1.87,2.32,"foot of the wall, places.csv#15",2.32,0.94
+regina,1.23,,nobody could read it,2.88,0.80
+rifugio,,,"a tunnel under earth, assumed: the hospital (2.88) and the 3.00 that its drawing leaves open",5.88,5.00
+school,1.33,,"read before, in the canon",1.33,1.08
+townhall,1.08,,"read before, in the canon",1.09,0.59
+club,4.26,,"read before, in the canon",4.26,3.92
+balilla,2.66,0.59,"foot of the wall, places.csv#17",2.67,1.95
+villa-01,0.81,,nobody could read it,2.88,1.08
+villa-02,1.18,,nobody could read it,2.88,1.65
+villa-03,1.84,,nobody could read it,2.88,2.84
+villa-04,1.65,,nobody could read it,2.88,3.43
+workers-11,1.46,1.54,"roof corners, lean.csv",1.54,2.80
+workers-12,1.69,2.1,"roof corners, lean.csv",2.10,3.96
+workers-13,1.09,1.71,"roof corners, lean.csv",1.71,1.63
+workers-14,2.08,,nobody could read it,2.88,4.17
+workers-15,0.91,1.97,"roof corners, lean.csv",1.97,1.73
+regina-low,1.53,,"read before, in the canon",1.54,1.36
+regina-long,2.11,,"read before, in the canon",2.12,1.13

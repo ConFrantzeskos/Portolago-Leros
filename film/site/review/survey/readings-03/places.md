@@ -1,10 +1,10 @@
 # Where the walls meet the ground · 2 January 2027
 
-**No complete diagonal pair in the 29 buildings.** Five buildings have six visible contacts. Only Via Querini supplies two on one wall. Eight buildings give uncertain candidates alone. Sixteen give a location for looking and no contact. I recommend no move on this evidence alone.
+**No complete diagonal pair in the 29 buildings.** Five visible contacts remain on four buildings. Only Via Querini supplies two on one wall. Seven other buildings give uncertain candidates alone. Eighteen have no usable contact, including two I misidentified. I recommend no move on this evidence alone.
 
-[51 marks and gaps](places.csv) · [Original image coordinates](places-pixels.csv) · [Earlier readings checked by Cloud](prior-cloud.csv) · [The 2021 ground and roof test](grid-check.md)
+[51 marks and gaps](places.csv) · [Decision by building](places-review.csv) · [Original image coordinates](places-pixels.csv) · [Earlier readings checked by Cloud](prior-cloud.csv) · [The 2021 ground and roof test](grid-check.md)
 
-## Six points for the builder to identify
+## Five points for the builder to identify
 
 | Row | Building | Physical feature | Limit of the reading |
 |---:|---|---|---|
@@ -12,11 +12,20 @@
 | 14–15 | Via Querini | Two ends of the short south-facing return of the **inland** range nearest the cinema, 1940 | The lower wall continues past the second corner. Do not extend this short stretch around the curve. |
 | 17 | Casa del Balilla | South end of the low solid wing facing the camera, 1940 | Distinguish the solid wing from the open portico. The hall has gone. |
 | 32 | Barracks | Western angle of the quay front at the base of the dark flank, 2021 | The line of windows stops above the reading. There is little separation between the lowest masonry and the yard. |
-| 45 | Regina | West return at the bottom of the south façade, 2021 | The tree breaks up the next bay. Use only the main range. |
 
-**Direct** means the reader could follow a visible face down to a change of surface at a corner. I inspected the six contacts at four times the source pixels. Tonal change alone cannot prove continuity from 1938. Rows 32 and 45 in particular need a match to the old wall rather than a later pavement or plinth. The builder must check each identity and the survival of that part before using it. The two readers of one print still have one print.
+**Direct** means the reader could follow a visible face down to a change of surface at a corner. I inspected the original six at four times the source pixels. One belonged to another building. A change of tone cannot prove continuity from 1938. Row 32 in particular could be a later pavement or plinth. The builder must check each identity and the survival of that part before using it. The two readers of one print still have one print.
 
 The two Mercato ends in 2021 are tentative. After conversion they lie 1.19 and 1.35 m from the old picks. The old endpoints and the newer ones use different views of the arcade. This agreement is too weak to establish which face the maker measured.
+
+## Corrections after the comparison
+
+The [builder flagged two mismatches](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1#issuecomment-8300885154). I projected the outlines back onto the 2021 image and confirmed both. The [pixel sheet](places-pixels.csv) keeps my initial labels. Rows here count the header as line 1 in [places.csv](places.csv).
+
+- **Regina, 45–46.** I followed the long range by the road, 1.49 and 3.46 m from the outline of regina-long. The main range runs beside the sports court. Neither point counts for Regina. No transfer of credit to the long range.
+- **Gonia 26, 35–36.** Both marks fall on the pale frontage southwest of the officers’ quarters, towards Casa Rossa. They miss the intended outline by 7.98 and 26.99 m. The strip may be an apron. Row 37 is a separate Casa Rossa locator.
+- **Iceworks east, 39, and hospital north, 42.** The edges were uncertain before comparison. The apron at one and the merge of road and paving at the other prevent a secure identification. Keep both excluded regardless of the offsets of 4.63 and 3.88 m.
+
+The [review](places-review.csv) records five direct contacts, 20 candidates, 22 locators and four rejections. A gap means this search found no direct contact. It says nothing about the strength of a separate roof solution.
 
 ## What the other marks mean
 

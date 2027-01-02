@@ -135,6 +135,23 @@ root = "wv03-2021"
 reading = 0.5
 common = 1.0
 
+[surveys.roofs21_ring]
+by = ["codex"]
+read_at = [
+    "film/site/review/survey/eaves21-codex.csv#16",
+    "film/site/review/survey/eaves21-codex.csv#20",
+    "film/site/review/survey/eaves21-codex.csv#26",
+    "film/site/review/survey/eaves21-codex.csv#28",
+    "film/site/review/survey/eaves21-codex.csv#36",
+    "film/site/review/survey/eaves21-codex.csv#40",
+    "film/site/review/survey/eaves21-codex.csv#48",
+    "film/site/review/survey/eaves21-codex.csv#56",
+]
+name = "Roof corners of ten houses on the picture of 2021, read by Codex before he saw ours, each house against the corners of the nine others, so that the picture's shift and lean drop out (film/site/review/survey/readings-03/lean.md)"
+root = "wv03-2021"
+reading = 0.9
+common = 0.5
+
 [surveys.walls24]
 name = "The commonest direction of the wall lines on the picture of 2024, house by house, found with no outline laid on it. Its margin comes from drawing the lines again 200 times. The State's survey of the warehouse finds the same turn to 0.3 degrees"
 root = "esri-2024"
