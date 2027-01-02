@@ -281,9 +281,6 @@ read_at = [
     "film/site/review/survey/readings-03/grid-check.csv#20",
     "film/site/review/survey/readings-03/grid-check.csv#21",
     "film/site/review/survey/readings-03/grid-check.csv#22",
-    "film/site/review/survey/readings-03/grid-check.csv#23",
-    "film/site/review/survey/readings-03/grid-check.csv#24",
-    "film/site/review/survey/readings-03/grid-check.csv#25",
 ]
 name = "Esri World Imagery, release 12457: WorldView-3, 2 July 2021. Read by Codex, blind, at 192 places along the wall"
 shift = [0.36, 1.84]               # to be added to a place read on it
@@ -313,12 +310,12 @@ use = "today's streets and shore, to about 1 m"
 [sources.plan_1934]
 read_by = ["codex"]
 read_at = [
-    "film/site/review/survey/readings-03/plan-check.csv#2",
-    "film/site/review/survey/readings-03/plan-check.csv#3",
-    "film/site/review/survey/readings-03/plan-check.csv#4",
-    "film/site/review/survey/readings-03/plan-check.csv#5",
-    "film/site/review/survey/readings-03/plan-check.csv#6",
-    "film/site/review/survey/readings-03/plan-check.csv#7",
+    "film/site/review/survey/readings-03/plan-transfer.csv#2",
+    "film/site/review/survey/readings-03/plan-transfer.csv#3",
+    "film/site/review/survey/readings-03/plan-transfer.csv#4",
+    "film/site/review/survey/readings-03/plan-transfer.csv#5",
+    "film/site/review/survey/readings-03/plan-transfer.csv#6",
+    "film/site/review/survey/readings-03/plan-transfer.csv#7",
 ]
 name = "The town plan at 1:1000, about 1934, from the Rhodes archive, as shown in the AIAL lecture of June 2023, p. 5"
 pixel = 0.4178

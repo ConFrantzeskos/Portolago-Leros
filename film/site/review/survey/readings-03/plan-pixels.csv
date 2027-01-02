@@ -1,0 +1,7 @@
+code,house,corner,plate_u,plate_v,pick_px,mark
+P1,officers west single A,NW,1080.5,800.5,3,upper end of long west stroke
+P2,officers middle east B,NE,1189,768,3,upper end of first east return
+P3,flats upper west,NW,1650,561,3,oblique end meeting short west wall
+P4,flats lower west,SW,1643,738.5,3,south end of west stair wing
+P5,flats upper east,NE,1771.5,575,3,upper end of long outer east wall
+P6,flats third east,SE,1738,733,3,lower end of long outer east wall

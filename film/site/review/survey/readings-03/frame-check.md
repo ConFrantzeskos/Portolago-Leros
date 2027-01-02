@@ -6,13 +6,13 @@
 |---|---:|---:|---:|---|
 | [South-west aerial, mid-1930s](air33-check.md) | [6](air33-check.csv) | 2.18 | 3.00 | Five roofs outside the fit. The later aerial guided four earlier identifications. |
 | [1940 aerial](air40-check.md) | [6](air40-check.csv) | 2.41 | 3.68 | Two buildings outside the fit. The assumed coping heights are modern. See the separate local correction below. |
-| [Plan attributed to 1934](plan-check.md) | [6](plan-check.csv) | 4.90 | 9.90 | Six houses. The old controls are unnamed. The intended building can differ from the one built. |
+| [Plan attributed to 1934](plan-check.md) | [6](plan-transfer.csv) | 5.11 | 9.82 | Six houses. Image-only transfer of the first marks. The old controls are unnamed. The intended building can differ from the one built. |
 | [OpenStreetMap](grid-check.md#road-crossings) | [6](grid-check.csv#L2) | 1.55 | 2.89 | The fit used nine unidentified marks. The two readers might have used some of the same nodes. |
 | [Microsoft](grid-check.md#building-outlines) | [6](grid-check.csv#L8) | 0.72 | 1.40 | Overlap with the original controls is unknown. The unnamed source image could be related. |
 | [Wayback 12457, roofs](grid-check.md#the-two-dates) | [6](grid-check.csv#L14) | 4.56 | 6.59 | The sea wall alone set the shift. Height moves the apparent roofs north in the older picture. |
 | [Wayback 12457, ground](grid-check.md#the-two-dates) | [6](grid-check.csv#L20) | 0.83 | 1.37 | Three were marked after comparison. Three use the same 2024 marks as the road check. |
 
-**How to read the sheet.** These are the distances between the two horizontal positions, with both readings and their assumptions contributing. Each group uses all its named marks. The numbers are neither the fitted scatter nor a 95% limit. I saved references to individual rows for the reader check. I left the existing scatter, allowed errors, source counts, geometry and agreements on exceptions unchanged. A reader credit alone must never promote one of these to an independent control.
+**How to read the sheet.** These are the distances between the two horizontal positions, with both readings and their assumptions contributing. Each group uses all its named marks. The numbers are neither the fitted scatter nor a 95% limit. I saved references to the first measurements for the reader check. The plan uses the [transfer of the original six corners](plan-check.md#transferring-the-original-six-marks-without-a-second-choice). The three late Wayback ground marks V10–12 stay available for diagnosis only. I left the existing scatter, allowed errors, source counts, geometry and agreements on exceptions unchanged. A reader credit alone must never promote one of these to an independent control.
 
 ## One local correction matters at Customs
 
@@ -39,4 +39,4 @@ For C1–4 subtract the two signed outputs of [`canon.step("customs", "esri-2024
 
 ## Recheck
 
-I recalculated the six plan coordinates and polygon vertices from the two named sources. I also replayed both aerial tables with the [shared camera library](../../../../../pipeline/engine/photogrammetry.py), including the paired modern cameras, the native and cropped aerial coordinates and the four separately intersected corners of each older roof. The coordinates agree within 0.02 m after rounding. This checks calculation and transcription. See the individual reports for the limitations of the identifications and the rejected features.
+I recalculated the six plan coordinates and polygon vertices from the two named sources. I also replayed both aerial tables with the [shared camera library](../../../../../pipeline/engine/photogrammetry.py), including the paired modern cameras, the native and cropped aerial coordinates and the four separately intersected corners of each older roof. For each calculation the replay agrees with its own recorded coordinates within 0.02 m after rounding. This checks calculation and transcription. See the individual reports for the limitations of the identifications and the rejected features.
