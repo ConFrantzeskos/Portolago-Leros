@@ -35,6 +35,7 @@ parts = [
 ]
 
 [lines.upper_shops]
+confirmed_to = 1.01  # half a metre either way from local pavement, readings-03/kerb-replay.md
 job = "Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md"
 read_by = ["codex"]
 read_at = [
@@ -66,6 +67,7 @@ parts = [
 ]
 
 [lines.lower_shops]
+confirmed_to = 0.93  # same local height test as upper_shops
 job = "Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md"
 read_by = ["codex"]
 read_at = [
@@ -213,6 +215,7 @@ parts = [
 ]
 
 [lines.side_street_north]
+job = "Distinguish gutter from kerb across the hidden stretch and check the local height independently before a half-metre pass. See readings-03/kerb-replay.md"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#17",
@@ -249,6 +252,7 @@ may_be_out = 1.0
 parts = [ { through = [[2862.16, -3950.09], [2864.11, -3951.61], [2866.28, -3952.81], [2868.59, -3953.71]] } ]
 
 [lines.planted_island]
+job = "Check both road levels and the outer kerb on independent control. The same 1940 picture gave the model line and the close marks. The western paving has changed. See readings-03/kerb-replay.md"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/kerbs.csv#21",
