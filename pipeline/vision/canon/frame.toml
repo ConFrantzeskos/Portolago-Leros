@@ -136,6 +136,7 @@ root = "wv03-2021"
 
 [surveys.square]
 by = ["codex", "antigravity"]
+read_at = ["film/site/review/survey/square.md"]
 name = "Seven photographs of the square, 1935 to 1949, in one solution. Two programs, three readers, each photograph left out in turn (film/site/review/survey/square.md)"
 root = "photographs-of-the-square"
 reading = 0.4
@@ -149,6 +150,7 @@ common = 0.2
 
 [surveys.school]
 by = ["codex", "antigravity"]
+read_at = ["film/site/review/survey/school-last-30.md"]
 name = "O0693, E0051 and O0626 read by three of us, without the satellite picture. The uncertainty belongs to the whole fit (film/site/review/survey/school-last-30.md)"
 root = "photographs-of-the-school"
 reading = 0.0
@@ -191,6 +193,7 @@ common = 2.0
 name = "The vertical air photographs of August 1943, joined, in the sharp copy O0633 with its own fit: film/site/review/survey/mosaic-1943.md"
 root = "air-1943"
 by = ["codex"]
+read_at = ["film/site/review/survey/mosaic-1943.csv#8"]
 reading = 2.0
 common = 1.5
 
@@ -296,6 +299,7 @@ read = [["customs", 2873.64, -3937.55, -1.72, -0.18], ["querini, the curved bloc
 
 [surveys.regina24]
 by = ["codex"]
+read_at = ["film/site/review/survey/older-01.md"]
 name = "Codex roof edges at the two Regina ranges on GeoEye-1 of 10 August 2024, with the roof lean removed. See older-01.md"
 root = "esri-2024"
 reading = 1.0

@@ -1,8 +1,8 @@
 # Are we as good as the people who do this for a living?
 
-*2 January 2027. The owner asked how an engineer, a surveyor or a data scientist would do this, and whether we meet or beat their best practice. This is the answer, held against their own texts. Read by the builder; Codex is asked to object.*
+*2 January 2027. The owner asked how an engineer, a surveyor or a data scientist would do this, and whether we meet or beat their best practice. This is the answer, held against their own texts. Codex has objected, and its objections are in.*
 
-**In short: our handling of evidence is at the level of the best or above it. Our measuring isn't yet, for one reason: nobody has measured the town on the ground.**
+**In short: we have the rules of a good office, and programs that enforce most of them. That isn't the same as a result somebody outside has confirmed, and our measuring falls short for one reason: nobody has measured the town on the ground.**
 
 ## How they would go about it
 
@@ -22,9 +22,9 @@
 | Mistakes | anything over three times the limit is explained and never dropped ([ASPRS 2024](https://cnig.gouv.fr/IMG/pdf/251007_gt_cnig_quadogeo_251007_2024_asprs_positional_accuracy_standards_edition2_version2.pdf), section 7) | the same rule | **meets** |
 | Independent check points | **30 at least,** spread over the ground, twice as good as the product (the same, 7.14 and C.2). With fewer, one must say so | eight corners of two buildings, from the State's survey of 2021 | **falls short** |
 | Ground control | points measured on the spot | none. Everything hangs on one satellite picture | **falls short, and it is the one that matters** |
-| Margins that mean something | with a level: root mean square, or 19 chances in 20 | they had no level. Now each building has one at 19 in 20: **half of them within 0.68 m, 31 of 36 within 0.87 m,** one within 0.50 | **mended today** |
+| Margins that mean something | with a level: root mean square, or 19 chances in 20 | they had no level. Now each building has one at 19 in 20, from the model of the errors, for every corner at once, offset and turn and all: **of 36, 9 within a metre, 17 within 1.25 m, 24 within 1.5 m, none within half a metre.** A first version looked at the middle of each house only and came out too kind; Codex [found it](../../../film/site/review/evidence/acceptance-02.md) | **mended today** |
 | Heights | a bench mark, and a levelled line | written levels for ten houses. No bench mark known | **falls short** |
-| Blind second reading | wished for more often than done | a rule, with names, and a machine that refuses without it. 10 of 122 have it in writing | **above practice as a rule, below it as done** |
+| Blind second reading | wished for more often than done | a rule, and a machine that refuses without the reader's name and the file of the reading. 6 of 122 have that in writing | **above practice as a rule, below it as done** |
 | How far two readers agree | the mean difference and its spread, as numbers ([Bland and Altman 1986](https://jhanley.biostat.mcgill.ca/bios601/Surveys/BlandAltman1986.pdf)) | told building by building, never as one figure for each pair of readers | **falls short, easily mended** |
 | States and release | work in progress, shared, published, archive, with a check before each step ([UK guidance to ISO 19650-2](https://ukbimframework.org/wp-content/uploads/2020/02/ISO_19650_Guidance_Part_2_Processes_for_Project_Delivery_ThirdEdition.pdf), 2.2) | found, checked, read alike, verified, locked; fingerprints; numbered bases | **meets** |
 | Where each thing comes from | the reasons, documented | over 2,000 claims, each with its source, grade, margin and second reader; the Mercato's 300 pieces tied to theirs | **above what we have found published** |
@@ -40,6 +40,6 @@
 1. **Every margin carries its level: 19 chances in 20.** The harder of the two, chosen by the builder and Codex before either had looked at who would pass. What can't reach it is conceded, with the reason.
 2. **Two readers, one figure:** for each pair, over all things both have read: mean difference east and north, spread, number. Comes out of the crediting that Codex does now.
 3. **`adjust.py tests`** runs with `check_repo.py --canon`.
-4. **A day on the ground.** A surveyor with a satellite receiver and a level, 40 points that still stand as they were: corners of plinths, kerbs, coping of the sea wall, thresholds. It gives control, check points and heights at once, and nothing we can do from here replaces it. The list of points is made ready; who goes, and when, is the owner's.
+4. **A day on the ground.** A surveyor with a satellite receiver and a level, 60 points that still stand as they were: corners of plinths, kerbs, coping of the sea wall, thresholds. **30 of them are named beforehand as check points and kept out of every sum.** The rest gives control and heights at once, and nothing we can do from here replaces it. The list of points is made ready; who goes, and when, is the owner's.
 5. **Two people from outside,** a surveyor and an architectural historian, before the shells are locked. The owner's.
 6. **A lasting address and a deposit** with the first edition. The owner's yes first.

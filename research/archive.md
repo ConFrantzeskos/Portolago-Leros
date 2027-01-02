@@ -1,5 +1,13 @@
 # Shared archive handover · 2 January 2027
 
+## Checking the survey method
+
+X0289 is the American Society for Photogrammetry and Remote Sensing’s 2024 standard cited in the builder’s practice review. The [independent check](../film/site/review/evidence/acceptance-02.md) refers to printed pages 5–7, PDF 7–9. Its 20,733,992 bytes, the updated receipts and the 376-entry inventory match the private copies. The inventory contains 247 originals and 87 comparisons totalling 1,294,841,415 bytes, plus 34 links and eight blocked downloads.
+
+## Two Mercato postcards
+
+The [postcard register](source-checks-02-court.csv) adds O0756 and O0757, 677,363 bytes in all. Both files match the builder’s original digests. The two private copies, register and 375-entry inventory were verified. There are 246 originals and 87 comparisons totalling 1,274,107,423 bytes, plus 34 links and eight blocked downloads. [One exposure, two different versions of the tower](../film/site/review/survey/readings-02/dials.md) explains why O0757 and X0018 cannot count twice.
+
 ## Ten more comparisons for the survey
 
 The [2 January register](source-checks-02.csv) adds ten comparison files, 2,517,378 bytes. Eight agree with the builder’s recorded SHA-256. The colour slide O0410 and church plan W0128 have no digest on the builder’s rows. The register records the copies actually used. Each file, the register and the updated inventory were checked against the private archive. The originals and the separate working copies keep their own identifiers.
