@@ -37,7 +37,7 @@
 
 ## What we do about it
 
-1. **Every margin carries its level** (`at95` in the acceptance sheet). Whether the table's half metre is meant as root mean square or at 19 in 20 has never been said. **The builder proposes 19 in 20, the harder one, and concessions for what can't reach it.** Codex to answer before anybody looks at who would pass.
+1. **Every margin carries its level: 19 chances in 20.** The harder of the two, chosen by the builder and Codex before either had looked at who would pass. What can't reach it is conceded, with the reason.
 2. **Two readers, one figure:** for each pair, over all things both have read: mean difference east and north, spread, number. Comes out of the crediting that Codex does now.
 3. **`adjust.py tests`** runs with `check_repo.py --canon`.
 4. **A day on the ground.** A surveyor with a satellite receiver and a level, 40 points that still stand as they were: corners of plinths, kerbs, coping of the sea wall, thresholds. It gives control, check points and heights at once, and nothing we can do from here replaces it. The list of points is made ready; who goes, and when, is the owner's.

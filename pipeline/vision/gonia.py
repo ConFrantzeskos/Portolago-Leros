@@ -98,7 +98,7 @@ VIEWS = {
     "commander": dict(site="comandante-16", at=(-17.5, -16.5, -2.35), to=(-1.2, 0.0, 0.9), lens=30, day="1939-06-04", hour=6.9, sky="clear"),
     "commander-terrace": dict(site="comandante-16", at=(9.4, -1.5, 1.62), to=(-6.0, -1.9, 1.45), lens=28, day="1939-06-04", hour=6.9, sky="clear"),
     "commander-east": dict(site="comandante-16", at=(-27.0, -3.0, -2.3), to=(-9.0, 7.6, 0.7), lens=32, day="1939-06-04", hour=6.9, sky="clear"),
-    "commander-1935": dict(site="comandante-16", at=(-111.9, -285.2, -1.95), to=(3.4, 0.0, 0.9), lens=360, day="1935-11-04", hour=9.3, sky="high"),
+    "commander-1935": dict(site="comandante-16", at=(-111.9, -285.2, 0.95), to=(3.4, 0.0, 0.9), lens=360, day="1935-11-04", hour=9.3, sky="high"),
     "tower": dict(site="mattantou-29", at=(-4.8, -16.0, 1.65), to=(0, -7.6, 3.6), lens=36, day="1939-05-21", hour=6.75, sky="clear"),
 }
 SHOTS = [
