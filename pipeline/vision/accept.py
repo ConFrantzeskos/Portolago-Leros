@@ -7,8 +7,9 @@ A layer is accepted when every item in it meets all four. Nothing is averaged: o
 
   researched   two sources or more that don't share a root, both named
   agreed       a second reader who isn't its maker measured it from the source, and it is written down who and where (`read_by` and `read_at`, or the survey's own `by` and `read_at`)
+               For the assumed sea datum only, "search only" records a check for a missing benchmark. Nobody measured the offset.
   exact        its margin at 19 chances in 20 lies inside the table of layers.md, and is never smaller than what the second reading bears out (`within`): for a building every corner of it, offset and turn and all, in one solution of every source. What no surviving source can place so well is locked at the margin reached, with the reason
-               (`beyond`), a second reader who agrees to it (`beyond_read_by`) and the metres agreed to (`beyond_to`): that is a concession, counted apart and never called exact,
+               (`beyond`), a second reader (`beyond_read_by`) and signed metres (`beyond_to`). A building also needs signed degrees (`beyond_turn`). Count these apart,
                even where its margin lies inside the table. What one source alone ever showed stands as `single`, on the same terms, one grade lower
   clean        the machine finds nothing wrong with it, and no open job of canon/closing.md touches it (`job`)
 """
@@ -61,27 +62,49 @@ def found(places, subject=None):
     return good
 
 
+def magnitude(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and isfinite(x) and x >= 0
+
+
+def covered(value, limit):
+    return magnitude(value) and magnitude(limit) and value <= limit
+
+
 def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     """One row. `readers`: (name, where the reading is written) pairs. A margin that nobody has written down fails, and so does a concession without its reason and
     a second reader who has agreed to it (`beyond_read_by`)."""
     roots, beyond = clean(roots), v["beyond"].strip() if isinstance(v.get("beyond"), str) else ""
     subject = name.removeprefix("shore ") if layer in ("frame", "land", "edge", "streets") else None
     others = clean([n for n, at in readers if found(at, subject)])
-    fit = all(isinstance(m, (int, float)) and not isinstance(m, bool) and isfinite(m) and m >= 0 for m in (margin, turn))
+    fit = magnitude(margin) and magnitude(turn)
     limit = v.get("beyond_to")
     signed = set(clean(v.get("beyond_read_by", []))) & OTHERS
-    granted = (beyond and signed and isinstance(limit, (int, float)) and not isinstance(limit, bool)
-               and isfinite(limit) and limit >= 0 and fit and margin <= limit)
+    house = layer == "places" and not name.endswith(" · floor")
+    ground = (layer, name) == ("land", "ground")
+    datum = (layer, name) == ("land", "zero")
+    angle_ok = covered(turn, v.get("beyond_turn")) if house else turn == 0 and "beyond_turn" not in v
+    hill_ok = not ground or covered(v.get("may_be_out_west_hill"), v.get("beyond_to_west_hill"))
+    granted = beyond and signed and fit and covered(margin, limit) and angle_ok and hill_ok
     alone = (len(roots) == 1 and isinstance(v.get("single"), str) and v["single"].strip()
              and set(clean(v.get("single_read_by", []))) & OTHERS and v.get("grade") in ("B", "C", "D", "E"))
-    # A signature in metres cannot waive an angular check. Never round before comparing.
+    # Compare independently at full precision. A signed turn can be smaller than the general tolerance.
     exact = "no"
-    if fit and turn <= TURN:
-        if granted:
-            exact = "conceded"
-        elif not (alone or beyond or v.get("beyond_read_by") or limit is not None) and margin <= most + 1e-6:
-            exact = "yes"
-    return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "one source" if alone else "no", agreed="yes" if set(others) & OTHERS else "no", exact=exact,
+    if granted:
+        exact = "conceded"
+    elif (fit and turn <= TURN and margin <= most and not (alone or beyond or v.get("beyond_read_by")
+          or limit is not None or "beyond_turn" in v or ground or datum)):
+        exact = "yes"
+    agreed = "yes" if set(others) & OTHERS else "no"
+    if datum:
+        # Never turn a negative search into a reading, even if somebody later supplies read_by.
+        search = set(clean(v.get("search_by", []))) & signed
+        refs = v.get("search_at", [])
+        ok = (v.get("assumed") is True and magnitude(v.get("above_mean_sea")) and v["above_mean_sea"] == 0
+              and granted and search and refs and found(refs, name) == refs and not readers
+              and all("#" in p for p in refs))
+        agreed = "search only" if ok else "no"
+        beyond = "Assumed sea datum. " + beyond
+    return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "one source" if alone else "no", agreed=agreed, exact=exact,
                 clean="no" if wrong or v.get("job") else "yes", margin=f"{margin:.2f}" if fit else "", most=f"{most:.2f}",
                 roots="; ".join(roots), readers="; ".join(clean([n for n, _ in readers])), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else []), *([v["single"].strip()] if alone else [])]))
 
@@ -198,7 +221,7 @@ def confirmed():
 def widest(own, *checks):
     """Manual and measured limits both apply. An invalid margin must never be hidden by a valid one."""
     values = [own, *(v for v in checks if v is not None)]
-    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and isfinite(v) and v >= 0 for v in values):
+    if not all(map(magnitude, values)):
         return None
     return max(values)
 
@@ -319,6 +342,43 @@ def prove():
             or any(check(0.4, {**lost, **alone, "grade": g}, ("a",))[0] != "no" for g in ("A", None, ""))):
         raise SystemExit("accept.py is broken: one source needs its own signed limit and a lower grade")
 
+    def pose(turn, record, distance=0.75):
+        return item("places", "example", ["a", "b"], [("codex", here)], distance, 0.5, record, [], turn)["exact"]
+
+    for a in (0.35, TURN, 1.25):
+        pair = dict(lost, beyond_to=0.75, beyond_turn=a)
+        if (pose(a, pair) != "conceded" or pose(a + 0.0001, pair) != "no" or pose(a, pair, 0.7501) != "no"
+                or pose(a, lost) != "no" or pose(0.1, dict(beyond_turn=a), 0.1) != "no"
+                or pose(a, dict(pair, beyond_read_by=["builder"])) != "no"):
+            raise SystemExit("accept.py must enforce both signed limits on a building")
+    if pose(TURN, {}, 0.5) != "yes" or pose(TURN + 0.0001, {}, 0.5) != "no":
+        raise SystemExit("accept.py lost the ordinary turn limit")
+    hill = dict(lost, may_be_out_west_hill=3.0, beyond_to_west_hill=3.0)
+
+    def terrain(record):
+        return item("land", "ground", ["a", "b"], [("codex", here)], 0.79, 0.3, record, [])["exact"]
+
+    if terrain(hill) != "conceded" or terrain(dict(hill, may_be_out_west_hill=3.001)) != "no" or terrain(lost) != "no":
+        raise SystemExit("accept.py must check the west hill separately")
+    for bad in (None, True, -0.01, "1.0", float("inf"), float("nan")):
+        if (pose(0, dict(pair, beyond_turn=bad)) != "no" or pose(bad, pair) != "no"
+                or terrain(dict(hill, may_be_out_west_hill=bad)) != "no" or terrain(dict(hill, beyond_to_west_hill=bad)) != "no"):
+            raise SystemExit(f"accept.py accepted an invalid angle or west hill limit {bad}")
+
+    zero = dict(lost, assumed=True, above_mean_sea=0.0, search_by=["codex"], search_at=here, beyond_to=0.4)
+
+    def datum(record):
+        return item("land", "zero", ["a", "b"], readers(record), 0.40, 0.30, record, [])
+
+    z = datum(zero)
+    if z["agreed"] != "search only" or z["readers"] or z["exact"] != "conceded":
+        raise SystemExit("accept.py must distinguish a search from a measured datum")
+    for fault in (dict(assumed=False), dict(above_mean_sea=0.1), dict(above_mean_sea=False), dict(search_by=["builder"]),
+                  dict(search_at=[]), dict(search_at=[*here, "missing.csv#2"]), dict(read_by=["codex"], read_at=here),
+                  dict(beyond=""), dict(beyond_to=0.39), dict(beyond_read_by=[])):
+        if datum({**zero, **fault})["agreed"] != "no":
+            raise SystemExit(f"accept.py gave credit for a missing datum: {fault}")
+
 
 def refused(layer):
     """What keeps this layer from its seal, item by item. canon.py asks."""
@@ -335,7 +395,8 @@ def main(args):
         yes = {a: sum(r[a] == "yes" for r in mine) for a in ASKS}
         done = sum(all(r[a] != "no" for a in ASKS) for r in mine)
         print(f"{layer:8s} {len(mine):3d} items   " + "   ".join(f"{a} {yes[a]}" for a in ASKS)
-              + f"   one source {sum(r['researched'] == 'one source' for r in mine)}   conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
+              + f"   one source {sum(r['researched'] == 'one source' for r in mine)}   search only {sum(r['agreed'] == 'search only' for r in mine)}"
+              + f"   conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
     if "write" in args:
         with open(OUT, "w", newline="", encoding="utf8") as f:
             w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
