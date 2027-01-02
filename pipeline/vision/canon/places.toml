@@ -1052,10 +1052,12 @@ not_known = "The roof gives an approximate outline. The feet of the walls, chang
 points = { middle = [0, 0] }
 
 [regina-low.turned]
+builder24 = [20.2, 0.5]
 regina24 = [20.47, 5.0]
 roofs21 = [19.38, 5.0]
 
 [regina-low.measured]
+builder24 = [["middle", 2581.8, -3655.55]]
 regina24 = [["middle", 2582.12, -3655.39, 6.0]]
 microsoft = [["middle", 2582.83, -3655.8]]
 
@@ -1083,9 +1085,11 @@ not_known = "The roof gives an approximate outline. The feet of the walls, chang
 points = { middle = [0, 0] }
 
 [regina-long.turned]
+builder24 = [19.6, 0.35]
 regina24 = [20.75, 3.0]
 roofs21 = [20.25, 3.0]
 
 [regina-long.measured]
+builder24 = [["middle", 2523.8, -3672.9]]
 regina24 = [["middle", 2523.69, -3672.89, 11.5]]
 microsoft = [["middle", 2525.03, -3671.48]]

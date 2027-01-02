@@ -350,6 +350,17 @@ roots = ["esri-2024", "microsoft"]
 holds = ["school"]
 read = [["customs", 2873.64, -3937.55, -1.72, -0.18], ["querini, the curved block to the north", 2812.0, -3874.0, -1.0, -0.6], ["querini, the curved block to the sea", 2814.0, -3922.0, -1.4, -0.3], ["querini, the middle", 2817.0, -3904.0, -1.6, 1.0], ["querini, the house to the north-east", 2843.0, -3842.0, -1.2, -1.2]]
 
+[surveys.builder24]
+name = "The two south ranges of the Caserma Regina on the picture of 2024, edge by edge, by the builder after Codex had placed them. He had seen the numbers, so a program chose the lines"
+root = "esri-2024"
+by = ["builder"]
+read_at = [
+    "film/site/review/survey/readings-03/builder.csv#2",
+    "film/site/review/survey/readings-03/builder.csv#6",
+]
+reading = 0.5
+common = 0.4
+
 [surveys.regina24]
 by = ["codex"]
 read_at = ["film/site/review/survey/older-01.md"]
