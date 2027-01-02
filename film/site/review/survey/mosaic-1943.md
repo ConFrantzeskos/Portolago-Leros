@@ -24,16 +24,17 @@ Two readings, neither knowing the other's. The places are those that the photogr
 
 | House | Builder | Codex | So |
 |---|---|---|---|
-| F.110, behind the town hall | Its shadow runs some 50 m inland in one line, on the west edge of its place | The dark strip runs from 5.4 to 51.5 m inland, 6 m wide at the far end, 11 to 12 nearer the sea. F.110 is the best candidate for the narrow part | **Stands to its full length**, unless Codex keeps the hold. It stood about 1935 too, so then it stood in April 1938 |
-| F.104, F.66, F.47, F.36 | stand | likely | stand |
-| F.108 | gone, a path crosses it | a white diagonal, no closed roof | gone |
-| F.118 | gone, bare square | leans gone | probably gone |
-| F.113 | something small at its sea end | something stands, length open | open |
+| F.110, behind the town hall | Its shadow runs some 50 m inland in one line, on the west edge of its place | The dark strip runs from 5.4 to 51.5 m inland. A low range at F.110 explains the inland 20 m, the two-storey house the tip at the sea. In between it is broader than either | **Probably standing at both ends.** The middle, its height and its continuity are open |
+| F.47, F.36 | stand | stand, no rival among 72 trials nearby | **stand** |
+| F.104, F.66 | stand | likely | probably stand |
+| F.108 | gone, a path crosses it | a pale diagonal, no closed rim | open |
+| F.118 | gone, bare square | leans gone | open, leans gone |
+| F.113, on the sea front | something small at its sea end | a block of 19 × 10 m fits better than 72 trials nearby | probably standing |
 | F.45, west group c | gone | weak signs of something | open |
 | West group a, d | gone | a's bright patch lies 12 m south, d undecided | open |
 | F.24, F.40, F.59, F.65 south, F.70 | can't be told | | open |
 
-What is gone by 1943 stays open for April 1938.
+The builder had written that F.110 stood to its full length. [Codex's test of what can throw such a shadow](readings-02/august.md) shows that this goes too far. What is gone by 1943 stays open for April 1938.
 
 ## What stays open
 
