@@ -47,6 +47,82 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 400 · A sewer invert can pass as Villa B’s floor
+
+- **What** · [accept.py at bcbe6ce](https://github.com/ConFrantzeskos/Portolago-Leros/blob/bcbe6ce/pipeline/vision/accept.py#L87-L92) accepts [line 53](survey/codex-methods/ink.csv#L53), a sewer bottom, as the floor of villa 02. It also accepts line 2, the floor of villa 01. High confidence. The existing test for a direct wall contact works.
+- **Sources** · [The ink sheet](survey/codex-methods/ink.csv), the [summary](survey/readings-03/floors.csv), the [register](survey/readings-03/prior-cloud.csv) and the [1944 camera estimate](survey/readings-02/colour-reading.md#L46).
+- **Sheets** · A floor supplies no house key to the row check. Outside readings-03, a line in range suffices. With two test roots and a 10 cm margin, even the explicit barracks gap at floors.csv line 6 passes all four tests.
+- **Seen by** · Reproduced against 0f9692a and the code shared by c35b533 and bcbe6ce, with the delivered sheets present. The guard below passed the checker’s existing `prove()` and the floor tests in memory. I could not run the full geometry check here because Shapely was absent. No production file changed.
+- **Inferred** · This is a fault in what the checker permits. I found no evidence that anyone had actually used the sewer line. The commander’s existing evidence estimates a standing surface. The photograph does not reveal what the photographer stood on.
+- **Needs** · Mac to integrate the guard, builder to judge. Test the reference against the item, quantity, reader and state. Let later sources declare their own fields. Keep a search for absent evidence separate.
+
+<details>
+<summary>Failing cases and suggested change for bcbe6ce</summary>
+
+From the repository root, start Python with `PYTHONPATH=pipeline/vision`. The first two cases are positive controls. The third fails before the change.
+
+```python
+import accept
+
+def floor_case(key, ref, by="codex"):
+    row = accept.item("places", key + " · floor", ["a", "b"],
+                      [(by, ["film/site/review/survey/" + ref])],
+                      0.10, 0.15, {}, [])
+    return row["agreed"]
+
+assert floor_case("villa-01", "codex-methods/ink.csv#2") == "yes"
+assert floor_case("villa-02", "codex-methods/ink.csv#3") == "yes"
+assert floor_case("villa-02", "codex-methods/ink.csv#2") == "no"
+assert floor_case("villa-02", "codex-methods/ink.csv#53") == "no"
+assert floor_case("villa-01", "codex-methods/ink.csv#2", "antigravity") == "no"
+assert floor_case("barracks", "readings-03/floors.csv#6") == "no"
+assert floor_case("villa-02", "readings-03/floors.csv#44") == "no"
+assert floor_case("workers-12", "readings-03/prior-cloud.csv#2") == "no"
+```
+
+This narrow patch handles the current camera reference and the proposed clear written readings. It deliberately leaves the faint digits, image contacts, derived differences and assumptions for their separate judgements. The original ink file receives credit, so a later copy of the value cannot supply another vote. Put this function above `item`.
+
+```python
+def floor_witness(key, reader, refs):
+    # Only the sources proposed so far. Register each further sheet by its fields.
+    if reader != "codex" or not isinstance(refs, (list, tuple)):
+        return False
+    survey = SEEN.parent.parent
+    for ref in refs:
+        if not isinstance(ref, str):
+            continue
+        name, _, row = ref.partition("#")
+        path = ROOT / name
+        if not path.is_file():
+            continue
+        if key == "comandante-16" and path == survey / "readings-02/colour-reading.md":
+            if not row and path.stat().st_size:
+                return True  # existing camera estimate only
+        if path != survey / "codex-methods/ink.csv" or not row.isdecimal():
+            continue
+        with path.open(encoding="utf8", newline="") as stream:
+            records = csv.DictReader(stream)
+            mark = next((r for r in records if records.line_num == int(row)), {})
+        group = {"villa-01": "A1", "villa-02": "B", "villa-03": "A", "villa-04": "B1"}.get(key)
+        if (group and mark.get("group") == group and mark.get("source") == "R51"
+                and mark.get("kind") == "floor" and mark.get("legibility") == "clear"
+                and (mark.get("reading") or "").strip()):
+            return True
+    return False
+```
+
+Replace the assignment to `others` in `item`. Retain the assignment to `house` just above it.
+
+```python
+    if layer == "places" and name.endswith(" · floor"):
+        key = name.removesuffix(" · floor")
+        others = clean([n for n, at in readers if floor_witness(key, n, at)])
+    else:
+        others = clean([n for n, at in readers if found(at, subject, house=name if house else None)])
+```
+
+</details>
+
 ## 399 · Villa B needs two approaches
 
 - **What** · [The same 4.70 m floor](survey/readings-03/floors.csv#L42-L45) is 0.70 m above the spot below one step and 1.10 m above the other. A single rise misses at least one by 20 cm or more. Keep both outside marks and the 60 cm section plinth separate. High confidence in the arithmetic. Neither spot establishes the public walk.
