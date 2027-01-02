@@ -1,0 +1,232 @@
+{
+  "camera": {
+    "east": 4337.762157624308,
+    "north": -6209.199408401966,
+    "height": 532.9781202734144,
+    "azimuth": -57.39612741981664,
+    "down": 15.719304616094579,
+    "roll": -4.670174566015011,
+    "focal": 1512.5457223566875,
+    "centre": [
+      505.5,
+      416.0
+    ],
+    "k1": -0.1180505601415451,
+    "k2": -0.08504216151300373,
+    "size": [
+      1022,
+      1486
+    ]
+  },
+  "sigma": {
+    "east": 24.0661,
+    "north": 21.01,
+    "height": 13.051,
+    "azimuth": 0.1912,
+    "down": 0.1847,
+    "roll": 0.4371,
+    "focal": 24.4758,
+    "k1": 0.2184,
+    "k2": 0.9467
+  },
+  "costs": [
+    38.7,
+    38.7,
+    38.7,
+    38.7,
+    38.7
+  ],
+  "fit_rms_px": 5.192,
+  "held_rms_px": 4.225,
+  "ransac": {
+    "available": true,
+    "inliers": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "outliers": [
+      2,
+      3,
+      7
+    ]
+  },
+  "ties": [
+    {
+      "index": 0,
+      "what": "shore 723",
+      "held": false,
+      "dx_px": -0.43,
+      "dy_px": -0.62,
+      "loo_cam_shift_m": 4.58,
+      "high_leverage": true
+    },
+    {
+      "index": 1,
+      "what": "shore 735",
+      "held": false,
+      "dx_px": 0.16,
+      "dy_px": -0.97,
+      "loo_cam_shift_m": 1.0,
+      "high_leverage": false
+    },
+    {
+      "index": 2,
+      "what": "shore 743",
+      "held": false,
+      "dx_px": 21.47,
+      "dy_px": -1.6,
+      "loo_cam_shift_m": 1.74,
+      "high_leverage": true
+    },
+    {
+      "index": 3,
+      "what": "shore 756",
+      "held": false,
+      "dx_px": 8.86,
+      "dy_px": 0.5,
+      "loo_cam_shift_m": 10.12,
+      "high_leverage": true
+    },
+    {
+      "index": 4,
+      "what": "shore 761",
+      "held": false,
+      "dx_px": 6.31,
+      "dy_px": -1.78,
+      "loo_cam_shift_m": 1.55,
+      "high_leverage": true
+    },
+    {
+      "index": 5,
+      "what": "shore 767",
+      "held": false,
+      "dx_px": 0.58,
+      "dy_px": -0.98,
+      "loo_cam_shift_m": 3.16,
+      "high_leverage": true
+    },
+    {
+      "index": 6,
+      "what": "shore 771",
+      "held": false,
+      "dx_px": 1.16,
+      "dy_px": -1.19,
+      "loo_cam_shift_m": 4.18,
+      "high_leverage": true
+    },
+    {
+      "index": 7,
+      "what": "ridge -263",
+      "held": false,
+      "dx_px": -8.77,
+      "dy_px": 6.65,
+      "loo_cam_shift_m": 4.89,
+      "high_leverage": true
+    },
+    {
+      "index": 8,
+      "what": "ridge -384",
+      "held": false,
+      "dx_px": -2.52,
+      "dy_px": 1.31,
+      "loo_cam_shift_m": 10.8,
+      "high_leverage": true
+    },
+    {
+      "index": 9,
+      "what": "ridge 578",
+      "held": false,
+      "dx_px": -3.94,
+      "dy_px": 1.74,
+      "loo_cam_shift_m": 30.22,
+      "high_leverage": true
+    },
+    {
+      "index": 10,
+      "what": "root",
+      "held": false,
+      "dx_px": -1.66,
+      "dy_px": 0.92,
+      "loo_cam_shift_m": 8.85,
+      "high_leverage": true
+    },
+    {
+      "index": 11,
+      "what": "end",
+      "held": false,
+      "dx_px": 0.5,
+      "dy_px": 0.92,
+      "loo_cam_shift_m": 2.65,
+      "high_leverage": true
+    },
+    {
+      "index": 12,
+      "what": "bend",
+      "held": false,
+      "dx_px": -0.9,
+      "dy_px": -2.93,
+      "loo_cam_shift_m": 7.69,
+      "high_leverage": true
+    },
+    {
+      "index": 13,
+      "what": "garden",
+      "held": false,
+      "dx_px": -0.05,
+      "dy_px": 1.6,
+      "loo_cam_shift_m": 23.6,
+      "high_leverage": true
+    },
+    {
+      "index": 14,
+      "what": "spur",
+      "held": true,
+      "dx_px": 8.81,
+      "dy_px": 0.51
+    },
+    {
+      "index": 15,
+      "what": "stroke1a",
+      "held": true,
+      "dx_px": 7.96,
+      "dy_px": -1.18
+    },
+    {
+      "index": 16,
+      "what": "stroke1b",
+      "held": true,
+      "dx_px": 3.51,
+      "dy_px": -1.42
+    },
+    {
+      "index": 17,
+      "what": "stroke2a",
+      "held": true,
+      "dx_px": 6.26,
+      "dy_px": -1.27
+    },
+    {
+      "index": 18,
+      "what": "stroke2b",
+      "held": true,
+      "dx_px": 0.12,
+      "dy_px": -1.74
+    },
+    {
+      "index": 19,
+      "what": "Orologio",
+      "held": true,
+      "dx_px": 2.28,
+      "dy_px": 2.86
+    }
+  ]
+}
