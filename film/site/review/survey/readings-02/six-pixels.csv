@@ -1,0 +1,29 @@
+site,corner,u,v,du,dv,foot_u,foot_v,foot_du,foot_dv,foot_kind,note
+1,A,984,458,2,2,982,484,3,4,cut,Left eave. Front building crosses vertical
+1,B,1017,446,2,2,,,,,hidden,Far rim
+1,C,1034,454,2,2,1032,478,4,6,cut,Right vertical enters shadow
+1,D,1000,468,3,2,997,494,4,6,possible,Near upright blends into lower roof
+2,A,1214,400,2,2,1211,424,4,5,possible,Left bright wall at crossing
+2,B,1235,386,2,2,,,,,hidden,Far rim
+2,C,1263,397,2,2,1261,420,4,6,cut,Side edge in dark cover
+2,D,1243,411,2,2,1240,433,3,5,possible,Near dark boundary with bright face ending low at centre
+3,A,1975,468,4,3,1967,512,5,5,possible,Roof merges with crossing line. Foot amid clutter
+3,B,2006,458,3,2,,,,,hidden,Far rim
+3,C,2021,466,3,3,2014,504,4,6,cut,Wall or terrace cuts across right edge
+3,D,1993,476,3,3,1985,520,4,5,possible,Near end at bottom of bright face
+4,A,2351,432,2,2,2343,454,5,5,cut,Left bright face lost at enclosure
+4,B,2364,426,3,2,,,,,hidden,Far left
+4,C,2408,447,4,3,2405,464,5,6,cut,Right edge partly in trees
+4,D,2397,454,3,3,2392,474,5,6,possible,Near edge fades at low contrast line
+5,A,1756,242,3,3,,,,,hidden,Back left joins nearby bright fleck
+5,B,1777,245,2,2,,,,,hidden,Back right
+5,C,1777,260,2,2,1774,278,3,4,possible,Right edge against dark gap above further roof
+5,D,1756,257,3,2,1753,273,3,4,cut,Left edge beside possible arch
+6,A,857,913,4,4,,,,,hidden,Top left of dark enclosure
+6,B,943,912,3,3,,,,,hidden,Top right
+6,C,945,942,2,2,945,956,4,5,cut,Right bright wall fades over dark diagonal
+6,D,857,942,3,2,856,962,4,5,possible,Left wall disappears into shadow
+6,E,890,942,3,2,,,,,hidden,Left break of bright front
+6,F,918,942,4,3,,,,,hidden,Right break of bright front
+6,G,890,951,3,2,889,965,4,5,cut,Forward step at left
+6,H,917,951,2,2,916,970,4,7,cut,Forward step at right. Other structures overlap

@@ -58,3 +58,7 @@ Distances below compare my later-print result with the [first five boxes](../old
 - **F.104** has a short rim 0.74 m wider than the first reading, just outside its 0.70 m allowance. The 0.37 m sensitivity to pixel selection is larger than the excess. Keep the width open.
 - **F.66** has a long rim of 11.05 m here and 9.41 m in the paired trial, against the first 12.3 m. Even the smaller discrepancy exceeds the 0.8 m survey allowance. Find the western return before setting that wall.
 - **F.45** has an excellent later centre match. The earlier roof edge is still uncertain. The [third view reported by the builder](../older-houses-1938.md) supports a house before the raids. It cannot on its own settle April 1938.
+
+### F.66 after checking the registry
+
+The [builder’s revised account](../older-houses-1938.md) reads 11.4 ± 1 m on O0746 and adopts **11.5 ± 1 m**. The later-print reading of 11.05 m above is consistent with that. The joint 9.41 m trial falls short. Retain it as a failed trial. The 12.3 m in the comparison table remains the original measurement on one print.
