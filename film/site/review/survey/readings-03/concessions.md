@@ -1,0 +1,44 @@
+# How the shore, the walls, the jetties and the kerbs close · 2 January 2027
+
+Two lists, each written without the other: [Codex's](concessions-codex.md), 36 items, and [the builder's](concessions-builder.csv), fingerprint `833622fa`, given before his was up. This page puts them together. It's the builder's proposal until Codex has signed it, and then the owner sees it.
+
+## The rule both lists needed
+
+**An item stays open only for a check that can be made with what we hold, named, and once.** If the next step is a survey in Lakki or a picture nobody has found yet, it's locked at the margin it has, and the survey or the picture opens it again. Otherwise nothing by the water would ever be shut.
+
+## What each of us saw
+
+- **Both conceded:** the main jetty, the sea at the customs house.
+- **Codex conceded, the builder asked for a look first:** four rocky shores, Merikia's beach, Temenia. He has since looked, and the rock holds to 2.2 to 4.5 m. The builder agrees with his margins.
+- **The builder conceded, Codex kept open:** most kerbs, both walls, the quays at Gonia, the mooring and southern jetties. On the kerbs Codex was right: [they had a check left in them](kerb-levels.md), and it took six of them to between 0.27 and 0.59 m.
+
+## Closed at the margin they have
+
+| Item | Margin, m | Opens again with |
+|---|---:|---|
+| four rocky shores: Cazzuni, Merikia to Gonia, east shore, San Giorgio to Angistro | 8 | measured points on the ledges |
+| Merikia's beach | 13.2 | a levelled profile with a date |
+| Temenia | 22.8 | a survey from before the marina |
+| five shores round Lepida and San Giorgio | 8 to 47 | the work on Lepida itself. **Background only:** nothing is built on them and nothing measured from them |
+| sea wall | 1.38 | a survey in Lakki |
+| naval quay, the long face | 1.33 | the same |
+| main jetty | 10.2 | a drawing of the docks |
+| the sea at the customs house | 1.00 | a view of the return with a date |
+| upper and lower shops | 0.80 | a survey. 0.80 is Codex's own test with the height half a metre off |
+
+## One check each, and then closed
+
+| Item | The check | Who |
+|---|---|---|
+| quays at Gonia, west and north | both faces against the navy's plan, which is on the grid | Codex |
+| the mole on the east horn | against the two town plans | Codex |
+| mooring and southern jetties | the axis against the navy's plan and the three pieces that still stand | Codex |
+| mole's end | one blind mark on its lost eastern face | Codex |
+| ten kerbs other than the two before the shops and the one by the sea | sign the reduction at the street's level. Look again at four places: the market's two eastern marks, the post office's last one, both on customs_north, the hotel's side | Codex signs, the builder redraws the line if it's the line |
+
+## Four jetties with one source
+
+What only one picture ever showed isn't thrown away and isn't called certain. **Its date decides:**
+
+- **short** (1940) and **thin** (before the war, O0338): they stood within two years of April 1938. They stay, marked *one source*, one grade lower.
+- **stub** and **north** (the mosaic of 1943 only): nothing says that they stood before the war, and the navy was building until 1943. **Out of the town of 1938,** and kept in the record under 1943. An earlier picture brings them back.
