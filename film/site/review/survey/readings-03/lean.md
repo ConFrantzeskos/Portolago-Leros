@@ -37,4 +37,6 @@ The roof corners neither support nor refuse the turn: they scatter too much (the
 
 **What I would sign for each house** is in [houses-builder.csv](houses-builder.csv). Where a second reader has read a house, the margin is the worse of what the net says and the worst miss he found. Where nobody could read it, it is the worst miss found at any house that could be read, 2.88 m, because a house that can't be checked has no claim to do better than those that were. The State's own survey covers the warehouse. The shelter's mouth is an assumption: the hospital's margin and the 3 m that its drawing leaves open.
 
-Seen by: the corners by Codex, the comparison by the builder. Not yet judged by Codex.
+**Codex's judgement, 07:05 UTC** ([long-edges.md](long-edges.md)). Before opening this page Codex read the long western eaves of the four houses again, on both pictures. Those readings are good to four degrees at best, so they can't tell the old setting from the new. The four turns stay as working values, and the limits to be signed will cover both settings. The plain shift holds: 1.47 m over all corners, by Codex's own sum. The worst corner is 2.883 m and has to be written 2.89, rounded outwards. With one vote for each building, and not for each corner, it's 2.93, and that is the figure for the houses nobody could read.
+
+Seen by: the corners by Codex, the comparison by the builder, both judged by Codex.
