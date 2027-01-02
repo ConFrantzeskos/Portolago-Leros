@@ -59,3 +59,9 @@ Nothing found on Sketchfab, 3D Warehouse, Behance, Minecraft or the flight simul
 - **Not about the town:** 14 parallels and props, such as film posters, statues and uniforms.
 
 His church interior rests on the article in *Missioni* of 1941 that we read as well (O0752). The statues and tiles are stand-ins from Austria, Spain and Munich, and he says so.
+
+## His call to the public, 1 January 2027
+
+*Read on 2 January.* [Dimokratiki](https://www.dimokratiki.gr/01-01-2027/leros-ena-psifiako-taxidi-sto-lakki-tou-1939-tin-idieteri-poli-pou-echtisan-i-itali-sto-egeo/) and [Proto Thema](https://www.protothema.gr/greece/article/1935928/leros-ena-psifiako-taxidi-sto-lakki-tou-1939-tin-idiaiteri-poli-pou-ehtisan-oi-italoi-sto-aigaio/) print nearly the same text about the site. Both name Manolis Makris alone as its maker and say that **he asks the public for old photographs, postcards, drawings and documents**. Proto Thema adds that the work goes on. Neither names an archive, or says what is known and what is guessed. They add nothing to the history.
+
+Why it matters to us: pictures from family drawers may now come to light there first. His site should be looked at again every month, and whether to offer him what we have is for the owner to say.

@@ -2,7 +2,7 @@
 
 The owner, 2 January 2027: *"It feels like you keep marking out territory / surveying over and over. Can you ensure you are 100% confident on the various layers."*
 
-Town 35 tested the first three changes. Town 38 brings the changes together for review. The [rule for reopening a decision](../standards/layers.md#opening-it-again) applies when new evidence contradicts it beyond its margin.
+Town 35 tested the first three changes. Town 39 brings the changes together for review. The [rule for reopening a decision](../standards/layers.md#opening-it-again) applies when new evidence contradicts it beyond its margin.
 
 ## How sure we are today
 
