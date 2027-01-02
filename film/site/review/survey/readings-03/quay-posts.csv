@@ -1,0 +1,20 @@
+id,u,v,du_px,dv_px,role,observation
+Ptop,49.5,345.5,4,3.5,candidate,Pale upright crown blending with stone behind
+Pfoot,49,366.5,4,2.5,candidate,Upright runs into pale coping band
+Qlip,49,367.5,4,1.5,direct,End of pale horizontal top at dark front face
+Qwest,33,367,3,2,direct,Lip to left of upright
+Qeast,79,368,3,2,direct,Lip to right of upright
+Wwest,32,383.5,5,2.5,direct,Bottom of block texture to left
+Weast,68,384,5,2.5,direct,Bottom of bright mottled patch to right
+Wfar,91,384.5,5,3,direct,Detail gives way to smooth water
+Wlocal,49,384,4,3.5,inferred,Contact across dark stretch below upright
+Walt,49,375.5,5,2,alternative,Dark band above the last mottled course
+Rstart,47,392,4,4,reflection,First strong brightening of vertical streak
+Rpeak,46.5,397.5,4,2,reflection,Brightest patch of streak
+Rfade,47,425,5,8,reflection,Loss of strong lateral contrast
+Rail,55,352.5,3,2,alternative,Thin horizontal stripe at right shoulder of upright
+Pother,277.5,345.5,5,4,candidate,Second pale upright partly behind large boat
+BoatL,107.5,354.5,2,2,ambiguous,Thin dark upright aligned with left end of hull
+BoatR,475,359,2,2,ambiguous,Thin dark upright aligned with right end of hull
+CentreLip,489,368.5,4,2,direct,Top in gap beside landing
+CentreLow,489,388.5,5,4,ambiguous,Change to smoother lighter patch in gap

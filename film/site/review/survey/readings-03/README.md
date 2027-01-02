@@ -1,6 +1,6 @@
 # Job 7: every item of the ground, read once by somebody who didn't make it
 
-[Codex's decision on all 36 shore, wall, pier and street limits](concessions-signed-codex.md) · [Gonia](gonia.md) · [Eastern mole](horn.md) · [Street identifications](kerb-edges.md)
+[The quay, heights and nine images](concessions-02-codex.md) · [Codex's decision on all 36 shore, wall, pier and street limits](concessions-signed-codex.md) · [Gonia](gonia.md) · [Eastern mole](horn.md) · [Street identifications](kerb-edges.md)
 
 One pass, and then it's done. For each row the reader opens the raw source, measures, writes it down, and only then lets the machine compare. Our numbers aren't given here, and whoever reads doesn't look them up in `canon/` first.
 
