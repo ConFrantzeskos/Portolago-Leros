@@ -58,3 +58,11 @@ For the sea wall and naval quay the references start at the relevant runs in bot
 ## Retest on 93a18ee9
 
 Five controls pass and all 15 planted wall faults are refused. The centred house at a 0.70° turn fails the separate angle test even though the positional margin is still 0.30 m. The extended test now requires that refusal. The untwisted, displaced and combined cases keep their earlier results.
+
+## Comparison tables · 2 January 2027
+
+On df95b20c a synthetic 1 m miss with a 0.30 m manual confirmation passed as 0.30 m. A blank, NaN, twenty copies of one good mark and an impossible pair of end components could also conceal a failure. A reference to the CSV header, the whole return or an unrelated kerb gave reader credit in the trial. An invalid maker's margin could be masked by a valid second value.
+
+The [extended challenge](../survey/accept_challenge_02.py) with `--extra` exercises these cases. The [checker](../../../../pipeline/vision/accept.py) takes the largest valid limit, rejects malformed comparisons and accounts for both ends of each recorded pair, including explicit exclusions. Each current survey reference needs a data row. On a named frame, shore, wall or street return its label must match. The kerb components must recover the full distance within 0.0013 m, allowing for three millimetre-rounded values.
+
+All controls and faults behaved as expected. The 170 real comparisons accounted for every end on the six source tables. Regenerating the 122-row sheet on acde2f90 gave identical bytes. These checks cannot establish whether a reader had seen a position or had identified the correct feature in the photograph.
