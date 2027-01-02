@@ -8,6 +8,7 @@
 - [The two ruins on the 1944 colour slide](colour-reading.md). Ten distant controls test the barracks camera. The main cornice favours a larger club. The terrace is likely lower.
 - [The ruined house beyond the cart](cart.md). The bearings agree. Distance and height depend on the hidden foot.
 - [Five old houses near the market](houses.md). Four roofs correspond. Keep the fifth and two dimensions open.
+- [Six more rims on the earlier aerial](six.md). F.40 gives 6.85 m at its modern centre. F.108 could be an enclosure.
 - [Regina and the seafront](shore.md). About 44 m behind the raised end of F.110. One possible strip on the later aerial.
 - [The cemetery sheets and officers’ club](dates-scale.md). One date still ambiguous. Only a rough scale on the club elevation.
 - [The electricity plan](power.md). The line reaches the market by a fork and several turns. The street island is about 62 m on the drawing.
