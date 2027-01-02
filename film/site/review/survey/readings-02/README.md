@@ -9,5 +9,8 @@
 - [Regina and the seafront](shore.md). About 44 m behind the raised end of F.110. One possible strip on the later aerial.
 - [The cemetery sheets and officers’ club](dates-scale.md). One date still ambiguous. Only a rough scale on the club elevation.
 - [The electricity plan](power.md). The line reaches the market by a fork and several turns. The street island is about 62 m on the drawing.
+- [The Balilla compared with three views](balilla.md). The 1933 south line excludes the landing. The main body accounts for most of the possible difference.
+- [School and market ground plans](plans.md) and [Mercato upper plans and section](market.md). Written sums, faint digits and the floor lines they refer to.
+- [Two shop houses, Regina and the church drain](drawings.md). Conflicting dimensions retained.
 
 The readings distinguish original marks from measurements made after comparison. Subsequent checks are identified separately. Reprints share one root. No change to any building or seal follows from these sheets.

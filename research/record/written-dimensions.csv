@@ -379,11 +379,11 @@ querini,"Fiorillo's corner house, roof slab",how high,0.30,m,right margin,part,"
 querini,"Fiorillo's corner house, parapet",how high,0.50,m,right margin,part,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",
 querini,"Fiorillo's studio, length",what shape,8.60,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",
 querini,"Fiorillo's waiting room, length",what shape,4.60,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",
-querini,"Fiorillo's waiting room, depth",what shape,3.80,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",The second figure is blurred. 3.00 is possible
-querini,"Fiorillo's darkroom, depth",what shape,2.60,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",
+querini,"Fiorillo's waiting room, depth",what shape,3.80,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",Unclear. The independent reader favours 3.00. The ticks span about 55 px at roughly 18 px/m. film/site/review/survey/readings-02/drawings.md
+querini,"Fiorillo's darkroom, depth",what shape,2.60,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",Unclear. The independent reader favours 2.40. The ticks span about 43 px at roughly 18 px/m. film/site/review/survey/readings-02/drawings.md
 querini,"Fiorillo's bedroom by the stair, depth",what shape,3.90,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",
 querini,"Fiorillo's corner house, outer wall",what shape,0.40,m,,,"not dated, about 1934-35",C,source,"O0704, unrolled front and plan, 1:100",
-querini,"Papafingo's house, ground to the top",how high,8.80,m,section,total,"not dated, about 1934-35",C,source,"O0703, front to the sea and section, 1:100",As drawn. The total can also be read 8.60. Only 8.80 agrees with the sum. Built about 8.55
+querini,"Papafingo's house, ground to the top",how high,8.80,m,section,total,"not dated, about 1934-35",C,source,"O0703, front to the sea and section, 1:100",8.80 includes the 0.15 step. Inner terms alone give 8.65. Independent reader sees 8.60 on the outer line. Hold the written total. film/site/review/survey/readings-02/drawings.md
 querini,"Papafingo's house, step",how high,0.15,m,section,part,"not dated, about 1934-35",C,source,"O0703, front to the sea and section, 1:100",
 querini,"Papafingo's house, shops, clear",how high,3.80,m,section,part,"not dated, about 1934-35",C,source,"O0703, front to the sea and section, 1:100",
 querini,"Papafingo's house, first-floor slab",how high,0.25,m,section,part,"not dated, about 1934-35",C,source,"O0703, front to the sea and section, 1:100",
@@ -394,7 +394,7 @@ balilla,Length on the siting plan,what shape,23.65,m,,,February 1933,C,source,"O
 balilla,From the west line of the plot,what shape,3.00,m,,,February 1933,C,source,"O0697, siting plan, 1:200",As set out. We built 22.8 long from photographs
 balilla,From the north line of the plot,what shape,4.40,m,,,February 1933,C,source,"O0697, siting plan, 1:200",As set out. We built 22.8 long from photographs
 balilla,From the south wall to the next line,what shape,7.00,m,,,February 1933,C,source,"O0697, siting plan, 1:200",As set out. We built 22.8 long from photographs
-market,"Section, office side: ground line to the coping",how high,9.50,m,"section, office side",total,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The 6 of 4.60 is under a blot and follows from the total
+market,"Section, office side: floor to the coping",how high,9.50,m,"section, office side",total,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",As drawn. What was built has its own row in market.csv. The 6 of 4.60 is under a blot and follows from the total. The separate 0.30 to the street lies below this total. film/site/review/survey/readings-02/market.md
 market,"Section, office side: ground floor, clear",how high,4.60,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
 market,"Section, office side: floor between",how high,0.30,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
 market,"Section, office side: upper floor, clear",how high,3.90,m,"section, office side",part,July 1934,C,source,"X0002 fig. 5, PDF 22: Mercato, section, 1:100",
