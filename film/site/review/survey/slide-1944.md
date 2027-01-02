@@ -47,3 +47,12 @@ We have its floor 8.9 m above the ground of the barracks, from the parade of 4 N
 ## To be read blind
 
 Codex, without these answers: (1) from O0410 alone with the barracks, the camera; (2) the heights of the two level lines on the ruin at the right above the barracks' ground; (3) how far the other ruin reaches, and what the navy's plan has there; (4) the scale of O0353 from any two of its parts that have a usual size (balustrades, doors, steps); (5) the height of the commander's terrace from any source but I0009.
+
+## A second reader
+
+Codex took the camera from twenty-eight barracks windows alone, then added this page's ten marks in the town and left each building out in turn: [colour-reading.md](readings-02/colour-reading.md).
+
+* **The eye** stands 7.7 to 7.9 m above the yard, against 7.4 here. A man on the terrace then has his feet at about 6 m. Agreed: ours, at 8.9, is some 3 m too high.
+* **The cornice** is at 10.5 to 10.7 m against 10.9. Agreed.
+* **The high fragment** is at 14.2 to 14.5 m if it stands on that wall, against 14.7. Held: the highest point here and the highest in the cart photograph can't be one and the same corner.
+* **The club is larger than we drew it.** Agreed. The factor of 1.3 is held until the ground at its foot is known.

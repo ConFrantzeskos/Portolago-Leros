@@ -36,3 +36,12 @@ At 335 m one pixel is 21 cm. The foot of the club lies 7 px lower than our groun
 ## To be read blind
 
 Codex, from I0008 and without this page: (1) the camera, by your own ties, the skyline among them; (2) where the white house of three floors stands, its height to each cornice, its width; (3) which house has three arches below and a turret on the roof, and how high it is; (4) the water's edge from the pier to the point, against the chart; (5) the height of the house just beyond the headquarters, with the dark window and shutters.
+
+## A second reader
+
+Codex solved the card again without this page: [card.md](readings-02/card.md). His camera stands 1.3 m from this one. That agreement is partly circular, because both hang on the same ridge and on the Casa Rossa.
+
+* **The white house** at the club's place: his heights are 8.4 and 11.4 m where this page has 9 and 12. Agreed.
+* **The house at the unmarried officers' place:** 5.1 to 6.2 m against 6. Agreed. This card is no longer a source for the 9.70 m of 1935.
+* **The Mattantou house: held.** The bearing is right and the height is near (11.3 against 11.5). But the wall's foot lies 13 to 17 pixels below the ground at the mapped spot, so the arches may belong to a house nearer the camera. A side view would settle it.
+* **The beach:** his 38 marks lie within 13 m of the chart, which is the chart's own margin.
