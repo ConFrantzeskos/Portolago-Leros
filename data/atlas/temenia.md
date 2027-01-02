@@ -18,3 +18,12 @@ Both local models look inward along +Y. Rotate them −19.086° about Z in the a
 The site and axis have strong support. The gate is a plausible fit to the centred approach. The road ends about 3 m east of the proposed centreline. The 4.5 m chapel depth at this station leaves about 3.6 m to the rear wall. Tree cover obscures the chapel and its precise distance from the gate remains unknown. No Microsoft footprint in the plot establishes an individual building position. Coordinates reproduce the placement assumptions. Each study has its own level base.
 
 Boundary and road geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Esri World Imagery Wayback](https://livingatlas.arcgis.com/wayback/) supplied the visual cross-check.
+
+## What two more sheets say, 2 January 2027
+
+Petracco's order of the graves (O0110, 1:200, April 1936) is the plan of the whole enclosure, which the book of 1999 doesn't print. It comes out at 47.2 by 60.7 m against the 46 by 60 mapped today, so the plot was laid out as drawn. Claims, part by part: [research/record/cemetery.csv](../../research/record/cemetery.csv). Two things in our studies are off:
+
+* **The chapel stands against the far wall.** Its back wall is the enclosure's. The head of the stair is then about 54.5 m from the gate's front, where the table above has 50.5 and the picture 51.8.
+* **There are two walks, not one.** Each runs between two rows of trees, 3.9 and 7.0 m from the axis, with an open middle between them: 72 trees, 2.5 m apart. We planted one pair of rows, 24 trees.
+
+To be mended when the places outside the town come up (step 7 and after).

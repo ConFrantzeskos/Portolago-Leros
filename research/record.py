@@ -195,6 +195,14 @@ def guide(rec):
                 rec.claim(p["key"], asks, p[field], words, kept_in="film/site/places.json")
 
 
+def outside(rec):
+    """Places that the ground of the canon doesn't reach and the guide doesn't have."""
+    for r in rows(HERE / "record" / "things.csv"):
+        if r["key"] in rec.things:
+            raise ValueError(f"things.csv: {r['key']} is there already")
+        rec.thing(r["key"], r["name"], r["kind"], int(r["layer"]), r["state"])
+
+
 def dossiers(rec):
     """The files of the mission: number 1 and 2 by building, and every other row that record/links.csv ties to a thing."""
     def key(words):
@@ -228,7 +236,7 @@ def dossiers(rec):
 def parts(rec):
     """Parts of a building, one file each: record/market.csv and so on."""
     for path in sorted((HERE / "record").glob("*.csv")):
-        for n, r in enumerate(rows(path) if path.stem != "links" else []):
+        for n, r in enumerate(rows(path) if path.stem not in ("links", "things") else []):
             if "about" in r:                                                 # claims about whole buildings, several to a file
                 for about in r["about"].split("; "):
                     rec.claim(about, r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"{path.stem}-{n + 1}", roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()],
@@ -243,7 +251,7 @@ def parts(rec):
 
 def gather():
     rec = Record()
-    for step in (library, places, lines, levels, facts, guide, dossiers, parts):
+    for step in (library, places, lines, levels, facts, guide, outside, dossiers, parts):
         step(rec)
     for group, heads in GROUPS.items():
         for t in rec.things.values():
