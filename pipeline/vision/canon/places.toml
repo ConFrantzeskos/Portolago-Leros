@@ -173,7 +173,7 @@ gazette = [["front, west corner", 2300.6, -4038.49], ["front, east corner", 2316
 own = [["middle of the front", 2307.75, -4036.43]]
 
 [gonia-26]
-name = "Headquarters building on the corner"
+name = "Quarters of the single officers, on the corner"
 state = "built"
 grade = "B"
 sheet = [0.0, 0.0]
