@@ -124,7 +124,7 @@ read_at = [
     "film/site/review/survey/readings-03/jetties.csv#3",
 ]
 name = "The short jetty before the shops"
-grade = "A"
+grade = "B"  # one exposure, one grade below a photographed detail
 state = "lost"
 sources = ["air photograph of 1940"]
 roots = ["oblique-1940"]
@@ -143,7 +143,7 @@ read_at = [
     "film/site/review/survey/readings-03/jetties.csv#4",
 ]
 name = "The thin jetty of 1933"
-grade = "A"
+grade = "B"  # one exposure, one grade below a photographed detail
 state = "lost"
 until = "gone by 1940"
 sources = ["air photograph from the south-west, mid-1930s"]
