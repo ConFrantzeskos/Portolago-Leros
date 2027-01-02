@@ -1,4 +1,11 @@
-# Shared archive handover · 1 January 2027
+# Shared archive handover · 2 January 2027
+
+## Lepida and the housing scheme
+
+X0288 is the Hellenic Parliament Foundation’s 2020 proceedings, ISBN 978-618-5154-46-2. The study on Leros occupies printed pp. 163–170, PDF 165–172. See [the dates on the naval plan](../film/site/review/survey/readings-02/naval-date.md). For later use at Lepida see the four illustrations and their original credits. Trace each building separately.
+
+The private inventory now covers 363 identifiers. The 246 originals and 75 comparisons total 1,270,912,682 bytes. There are 34 links and eight blocked downloads. The new original, receipts and updated inventory match in size and SHA-256. O0567 and X0120 are the same 304,663-byte print. I checked the private copy again.
+
 ## The two maps of properties in Lakki
 
 O0754, Nikiforos’s 166-page thesis, matched the builder’s digest. The [university catalogue](http://ir.lib.uth.gr/xmlui/handle/11615/46547) also offers X0287, the 48-slide presentation in the original supplement. Slides 27 and 28 repeat A2 and A3. Count them once. The survey describes parcels and cannot settle the state of the barracks in 1938. See [the comparison](../film/site/review/survey/older-01.md).
