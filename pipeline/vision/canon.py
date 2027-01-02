@@ -33,6 +33,7 @@ KERB = 0.6            # what a kerb and a wall may miss each other by before it 
 ENDS = 0.6                                 # a house is turned wrong when its ends stand further out than this
 LINES = 0.4                                # degrees that a reading of a wall's direction may be out over and above its own margin
 STREET = 0.9                               # further over the kerb than this and the whole house is in the wrong place, not a wall of it
+RUN_OVER = 1.5      # a street far from the centre is known by its width alone: what a house may stand in it before one of the two is wrong
 NEIGHBOURS = 120.0                         # how far from a house, in metres, a neighbour may stand and still tell how a picture lies there
 CLOSE, WIDER = 90.0, 180.0                 # at the edge of town: one house this close, middle to middle, and three more this far that say the same
 BLUNDER = 3                                # a reading this many times over what is allowed is a mistake to be explained, never averaged away
@@ -299,6 +300,18 @@ def stands(d):
     return d.get("stands", True)
 
 
+def run_over(ours, ways=None):
+    """Streets away from the measured centre have no kerbs, only a width from wall to wall. A house may stand a little in such a strip, by the margin of both. One that
+    stands further in says that the street is too wide or the house wrong: on 2 January 2027 the avenue into the base ran 4 m over two houses that stand today, unseen."""
+    from shapely.geometry import box
+    if ways is None:
+        import streets
+        kerbed = {k for v in layer("streets").get("lines", {}).values() for k in v.get("holds", [])}        # their kerbs are measured and tested with the places
+        ours, ways = {k: g for k, g in ours.items() if k not in kerbed}, streets.lines(box(2120, -4250, 3080, -3520))
+    return [f"{a} stands {wide / 2 - g.distance(line_):.1f} m in the street {way}, {wide} m wide from wall to wall"
+            for a, g in ours.items() for way, wide, line_ in ways if wide / 2 - g.distance(line_) > RUN_OVER]
+
+
 def outlines(only=None):
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
@@ -521,7 +534,7 @@ def test_shells():
     return [b for k, v in cards.items() for b in card(k, v)] + ([f"not solved from all their sources yet: {', '.join(missing)}"] if missing else []) + (test_places(True) if layer("places") else [])
 
 
-TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), streets=lambda: test_lines("streets"), places=test_places,
+TESTS = dict(frame=test_frame, land=test_land, edge=lambda: test_lines("edge"), streets=lambda: test_lines("streets") + run_over(outlines()), places=test_places,
              shells=test_shells)
 
 
@@ -632,6 +645,10 @@ def prove():
             _read = {n: {} for n, _ in LAYERS}
             plant(town())
             turned[name] = bool(test_places()) == bool(want)
+        from shapely.geometry import LineString, box as block
+        road = [("x", 10.0, LineString([(0, 0), (100, 0)]))]
+        for name, south, want in (("a house 1 m in a street without kerbs", 4.0, 0), ("a house 4 m in it", 1.0, 1), ("a house clear of it", 9.0, 0)):
+            turned[name] = bool(run_over({"h": block(40, south, 52, south + 8)}, road)) == bool(want)
         # What a source can't know it may not say, and what it can it must
         for name, spec, east, high, want in (("a plan from before the building, 2.5 m off", dict(reads="meant", common=1.2), 2.5, 0, 0), ("the same plan 6 m off", dict(reads="meant", common=1.2), 6.0, 0, 1),
                                              ("a roof 12 m up in a picture that leans", dict(lean=0.17), 2.0, 12, 0), ("the same roof 4 m out", dict(lean=0.17), 4.0, 12, 1),
