@@ -1,0 +1,7 @@
+item,source,what,east,north,east2,north2,height,doubt,how,when
+frame.oblique_1940,1940 aerial.jpg vs K02 + K04,H3 Town hall north wing outer front coping,2678.172,-3876.298,2679.849,-3877.226,10.385,5.7,ray_to_z / 1.92 m / 6.35 px / weak / air40-pixels.csv:2,2027-01-02
+frame.oblique_1940,1940 aerial.jpg vs K02 + K04,H4 Town hall north wing outer rear coping,2659.309,-3879.420,2660.088,-3880.315,10.899,5.5,ray_to_z / 1.19 m / 5.64 px / weak / air40-pixels.csv:3,2027-01-02
+frame.oblique_1940,1940 aerial.jpg vs K02 + GE01,C1 Customs front corner on sea side outer lip,2884.124,-3948.050,2880.521,-3948.814,10.210,6.4,ray_to_z / 3.68 m / 27.70 px / weak / air40-pixels.csv:4,2027-01-02
+frame.oblique_1940,1940 aerial.jpg vs K02 + GE01,C2 Customs front corner on shaded side outer lip,2887.738,-3931.224,2885.233,-3932.512,10.032,6.5,ray_to_z / 2.82 m / 24.42 px / weak / air40-pixels.csv:5,2027-01-02
+frame.oblique_1940,1940 aerial.jpg vs K02 + GE01,C3 Customs rear corner on shaded side outer lip,2865.373,-3926.175,2863.691,-3927.233,9.751,6.9,ray_to_z / 1.99 m / 16.18 px / weak / air40-pixels.csv:6,2027-01-02
+frame.oblique_1940,1940 aerial.jpg vs K02 + GE01,C4 Customs seaward shoulder of long side,2868.082,-3944.583,2866.039,-3945.056,9.854,7.2,ray_to_z / 2.10 m / 14.06 px / weak / air40-pixels.csv:7,2027-01-02

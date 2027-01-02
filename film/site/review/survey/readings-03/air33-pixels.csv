@@ -1,0 +1,27 @@
+mark,near_roof_x,near_roof_y,left_roof_x,left_roof_y,far_roof_x,far_roof_y,right_roof_x,right_roof_y,pick_px,possible_near_foot_x,possible_near_foot_y,foot_pick_px,description
+A,999,364,969,355,994,342,1021,354,4,996,399,7,High square roof between trees north of the joined pair
+B,1242,410,1213,400,1235,385,1264,398,4,1238,436,7,High white house at right near tree-lined road
+C,679,461,639,452,661,441,690,452,6,678,497,7,Tall bright house in angle between two long light roofs
+D,1000,467,982,459,1016,445,1035,454,5,,,,Thin rectangular upper roof behind lower white range
+E,398,101,375,98,398,83,418,88,4,396,132,6,Isolated left tall house above long bright wall
+F,558,110,539,107,548,95,564,97,5,557,122,7,Small white house towards right end of same wall
+G,550,491,518,479,628,413,650,426,6,548,505,6,Long narrow roof along diagonal road
+H,831,490,725,434,744,421,849,477,6,832,500,6,Long narrow roof crosswise beyond C
+I,1955,272,1935,252,1981,250,1999,270,5,1948,308,8,Tall block on right with dark vertical slits
+J,1747,202,1712,191,1730,176,1779,181,8,1744,218,8,Upper bright low range behind smaller houses in trees
+K,2289,313,2268,305,2276,296,2302,311,6,2288,330,6,Leftmost small house on rising lane at right
+L,2393,451,2351,431,2365,424,2410,440,6,2389,489,9,Tall house under row of small houses to right
+M,2201,718,,,,,,,6,2201,750,9,Inland end of long low range where bright wall meets dark foliage
+N,2213,695,,,,,,,6,,,,Inland end of opposite long eave against dark hedge
+O,2323,766,,,,,,,5,,,,Dark elbow between long roof and higher cross range
+P,2396,731,,,,,,,5,,,,Upper rear corner of the bright cross range
+Q,2433,748,,,,,,,4,2429,769,5,Right square end of cross range
+R,2360,806,,,,,,,6,2349,842,7,Near corner at start of tall dark bays
+S,2477,807,,,,,,,4,2468,841,6,Extreme right of curved drum
+T,2411,795,,,,,,,4,2400,825,5,Last dark high bay at right edge of long strip
+U,1965,711,,,,,,,4,,,,Upper left of bright high coping behind dark bays
+V,2016,746,,,,,,,4,2014,767,7,Upper right of bright high coping above recessed dark side
+W,1975,754,,,,,,,6,1969,786,7,Near end of dark upright band at pale corner
+X,1917,722,,,,,,,6,1913,748,7,Far left of curved bright shoulder against dark diagonal
+Y,2028,755,,,,,,,5,2026,780,7,Rightmost lower edge by dark ground at right
+Z,1933,723,,,,,,,6,1927,758,8,Left upper edge of first dark bay at light shoulder

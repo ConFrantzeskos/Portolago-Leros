@@ -26,6 +26,20 @@ The officers' club has been solved by both. The sea wall, the naval quay, the tw
 
 The builder solves the net once with everything in it and sets every building to the answer once. Then each of us writes the concessions alone: what can't be had, and why. Where the two lists agree, the item closes.
 
+## How far a second reading confirms
+
+Settled on 2 January, after [Codex's comparison](comparison.md) and [his check of the sea wall](confirmation.md):
+
+1. **A margin is never smaller than what the second reading bears out:** the distance within which nineteen of twenty of its checks lie. With fewer than twenty checks it's the worst of them.
+2. **Nothing is taken off for the reader's own unsteadiness.** The builder had proposed to divide by √2. Codex showed why not: nobody knows how the noise is shared, and a shift that both have in common doesn't show at all.
+3. **Where a run was read on pictures of two dates, the one nearer to 1938 speaks.** The date decides that and never the size of a miss.
+4. **A check is left out only if the reader had a different edge before him,** and that is written beside it. A big miss alone is no reason.
+5. Small differences can't prove what both readings share. So what this gives is the smallest margin we may write, not the truth.
+
+`accept.py` works it out from [comparison.csv](comparison.csv) each time. For the two walls it's written in `canon/edge.toml` as `confirmed_to`.
+
+**What it did:** the sea wall goes from 0.50 to 0.78 m and loses its pass, the naval quay from 1.00 to 1.07, and seven of nine kerbs fall back. Two are left, before the upper and the lower shops of Via Querini. The camera of 1940 was fitted on corners of those very shops, so that pass waits for Codex too.
+
 ## Two questions of rule, not yet decided
 
 1. **A thing that only one source ever showed.** The floors of ten houses are written on one sheet by their architects, and three lost jetties are in one picture each. By the letter they can never pass, however well they're read. The builder's answer: a concession here too, called *single source*, one grade lower, with the reason and a second reader who has looked for another and found none.

@@ -253,6 +253,15 @@ common = 1.5
 # To lay a source on the picture: add `shift`. `scatter` is what is left at the points that were tried, `allowed` the most that its use can bear.
 
 [sources.microsoft]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/grid-check.csv#8",
+    "film/site/review/survey/readings-03/grid-check.csv#9",
+    "film/site/review/survey/readings-03/grid-check.csv#10",
+    "film/site/review/survey/readings-03/grid-check.csv#11",
+    "film/site/review/survey/readings-03/grid-check.csv#12",
+    "film/site/review/survey/readings-03/grid-check.csv#13",
+]
 name = "Building footprints drawn by Microsoft's machine, data/island/microsoft"
 shift = [-0.2, 0.05]
 readings = { a = { shift = [-0.1, 0.1], points = 211 }, c = { shift = [-0.35, 0.0], points = 305 } }
@@ -261,6 +270,21 @@ allowed = 1.5
 use = "places, to about 1 m. It squares off round corners and draws shadow as wall: never for a shape"
 
 [sources.esri_2021]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/grid-check.csv#14",
+    "film/site/review/survey/readings-03/grid-check.csv#15",
+    "film/site/review/survey/readings-03/grid-check.csv#16",
+    "film/site/review/survey/readings-03/grid-check.csv#17",
+    "film/site/review/survey/readings-03/grid-check.csv#18",
+    "film/site/review/survey/readings-03/grid-check.csv#19",
+    "film/site/review/survey/readings-03/grid-check.csv#20",
+    "film/site/review/survey/readings-03/grid-check.csv#21",
+    "film/site/review/survey/readings-03/grid-check.csv#22",
+    "film/site/review/survey/readings-03/grid-check.csv#23",
+    "film/site/review/survey/readings-03/grid-check.csv#24",
+    "film/site/review/survey/readings-03/grid-check.csv#25",
+]
 name = "Esri World Imagery, release 12457: WorldView-3, 2 July 2021. Read by Codex, blind, at 192 places along the wall"
 shift = [0.36, 1.84]               # to be added to a place read on it
 scatter = 0.6
@@ -270,6 +294,15 @@ allowed = 1.5
 use = "a second look at shape, turn and length. Its maker allows 5 m for the place, and so does the maker of the other: neither says where on earth the town lies to better than that"
 
 [sources.openstreetmap]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/grid-check.csv#2",
+    "film/site/review/survey/readings-03/grid-check.csv#3",
+    "film/site/review/survey/readings-03/grid-check.csv#4",
+    "film/site/review/survey/readings-03/grid-check.csv#5",
+    "film/site/review/survey/readings-03/grid-check.csv#6",
+    "film/site/review/survey/readings-03/grid-check.csv#7",
+]
 name = "OpenStreetMap, data/island/osm"
 shift = [-0.9, 0.0]
 readings = { a = { shift = [-0.9, 0.0], points = 9 } }
@@ -278,6 +311,15 @@ allowed = 1.5
 use = "today's streets and shore, to about 1 m"
 
 [sources.plan_1934]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/plan-check.csv#2",
+    "film/site/review/survey/readings-03/plan-check.csv#3",
+    "film/site/review/survey/readings-03/plan-check.csv#4",
+    "film/site/review/survey/readings-03/plan-check.csv#5",
+    "film/site/review/survey/readings-03/plan-check.csv#6",
+    "film/site/review/survey/readings-03/plan-check.csv#7",
+]
 name = "The town plan at 1:1000, about 1934, from the Rhodes archive, as shown in the AIAL lecture of June 2023, p. 5"
 pixel = 0.4178
 turn = -0.27
@@ -288,6 +330,15 @@ allowed = 2.0
 use = "what was meant. Hotel, customs house, barracks and sea wall stand as drawn. The cinema was built 5 to 6 m further east, the west ends of the curved shops 3 to 6 m off, and the plan shows no round market"
 
 [sources.oblique_1940]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/air40-check.csv#2",
+    "film/site/review/survey/readings-03/air40-check.csv#3",
+    "film/site/review/survey/readings-03/air40-check.csv#4",
+    "film/site/review/survey/readings-03/air40-check.csv#5",
+    "film/site/review/survey/readings-03/air40-check.csv#6",
+    "film/site/review/survey/readings-03/air40-check.csv#7",
+]
 name = "The air photograph of 1940 looking west (film/site/archive/aerial.jpg, 1610 x 1064)"
 picture = "film/site/archive/aerial.jpg"
 sun = 250
@@ -298,6 +349,15 @@ allowed = 1.0
 use = "what stood in 1940, its shape, and its place on the ground: north and south to 0.6 m; east and west to 0.6 m at the foot of a wall; on a roof only as well as its height is known, for it looks along that line. Solved again on 28 December 2026 with the walls of the hotel, the cinema and the Mercato, the sea wall, and eleven corners of the shops that still stand; the heights of the copings in 1940 were left free. The first camera stood 18 m further back. Method and test: film/site/review/survey/photo-1940.md"
 
 [sources.oblique_1933]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/air33-check.csv#2",
+    "film/site/review/survey/readings-03/air33-check.csv#3",
+    "film/site/review/survey/readings-03/air33-check.csv#4",
+    "film/site/review/survey/readings-03/air33-check.csv#5",
+    "film/site/review/survey/readings-03/air33-check.csv#6",
+    "film/site/review/survey/readings-03/air33-check.csv#7",
+]
 name = "The air photograph from the south-west, of the mid-1930s (3000 x 1687, page 6 of AIAL's talk of 21 June 2023: https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23)"
 sun = 240
 camera = { east = 2184.97, north = -4304.97, height = 436.76, azimuth = 55.27, down = 27.58, roll = 8.91, focal = 4236.32, centre = [1677.8, 625.3], stretch = 1.0394 }
