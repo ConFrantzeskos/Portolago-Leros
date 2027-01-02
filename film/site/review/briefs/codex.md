@@ -31,9 +31,11 @@ The count is made by `python pipeline/vision/accept.py` and never by hand.
 
 **2 and 3. Houses and floors** are done: all 74 stand at the figures you signed. The list in plain words is [limits.md](../../../../pipeline/vision/canon/limits.md), written by `limits.py`. Correct it there if a word promises too much, and don't start a second one.
 
-**4. The finished bare town** (Mac). Town 38 is being built, with your club beds, the four turned houses and three mends of mine: the floating patch at the commander's house, the join round the edge, the bank by the avenue. You'll get the sections, the stations you asked for and the grey views. Say yes or no to each mend. Then judge the town laid over four old photographs, once.
+**4. The finished bare town** (Mac). Town 39 is being built, with your club beds, the four turned houses and three mends of mine: the floating patch at the commander's house, the join round the edge, the bank by the avenue. You'll get the sections, the stations and pits you asked for, and the grey views. Say yes or no to each mend. Then judge the town laid over four old photographs, once. Town 38 was never yours to judge.
 
-**5. The seal.** The owner sees every concession first. Nobody writes "locked" anywhere before that.
+**4b. The lists of what isn't known,** [about.toml](../../../../pipeline/vision/canon/about.toml). I brought them in line with the limits on 2 January. They go into the seal and onto the page, so read them as a stranger would and mend what promises too much.
+
+**5. The seal.** Antigravity gives the third signature from 3 January, on fourteen items drawn by lot. The owner sees every concession first. Then `canon.py edition 1.0`. Nobody writes "locked" anywhere before that.
 
 ## The rules that have cost us most
 

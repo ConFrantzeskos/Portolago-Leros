@@ -14,7 +14,7 @@ Town 35 tested the first three changes. Town 38 brings the changes together for 
 | 3 Streets: measured kerbs | 13 | 13 | 13 | 0 + 13 conceded | 13 | **13** |
 | 4 Places: 37 buildings and their floors | 74 | 41 + 13 one source + 20 search only | 23 + 17 inferred + 34 search only | 0 + 40 conceded + 34 assumed | 74 | **74** |
 
-**The 118 decisions include one within target, 82 concessions and 35 assumptions.** The [plain-language review](limits.md) uses the same [acceptance sheet](acceptance.csv). Town 38 still needs inspection. The owner sees every margin before a seal.
+**The 118 decisions include one within target, 82 concessions and 35 assumptions.** The [plain-language review](limits.md) uses the same [acceptance sheet](acceptance.csv). The finished bare town (39) still needs inspection. The owner sees every margin before a seal.
 
 **Search only** means the second reader could not verify the value at that point. It gives no measurement credit. The assumptions cover the [sea reference](../../../film/site/review/survey/readings-03/datum.md), 16 positions and 18 levels. Of the 16, one reader located 15 buildings. The shelter entrance is an estimate. The [commander’s trial terrace](../../../film/site/review/survey/readings-03/houses-codex.md#the-commanders-terrace) is one of the 18 levels. The photographer’s possible standing surface cannot establish a door height.
 
@@ -37,7 +37,8 @@ The 13 street rows cover the measured kerbs. Roads outside the measured centre u
 | 7 | **[The sheet filled, in one pass](../../../film/site/review/survey/readings-03/README.md).** First credit the blind readings that exist (`read_by`, with file and row). Then read, once each, only what nobody but the builder has read. Solve what differs, concede what can't come nearer, with its reason | Codex reads and credits, builder solves, both sign the concessions | all 118 decisions recorded |
 | 7b | The direction of the walls where the sum has none: the Mercato, Via Querini, the Casa del Balilla, house 29 by the barracks. Without it each may stand two degrees askew, and that alone is most of their margin | Codex, blind, on the pictures of 2024 and of 1940 | [read](../../../film/site/review/survey/readings-03/turns.md); the margins fall by 0.3 to 1.4 m |
 | 8 | The finished bare town laid over four old photographs and walked once | Codex judges | after 1 to 7 |
-| 9 | The owner sees the sheet and its concessions, then the seal: ground 1.0 | builder | after 8 |
+| 8b | The third signature: fourteen items drawn by lot, read without our numbers, then the town walked once | Antigravity, from 3 January | [asked](../../../film/site/review/briefs/antigravity.md) |
+| 9 | The owner sees the sheet and its concessions, then the seal: ground 1.0, by `canon.py edition` | builder | after 8 and 8b |
 
 ## Closed as not known
 

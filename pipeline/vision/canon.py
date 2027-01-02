@@ -1,6 +1,7 @@
 """The canon: where everything stands, in one place, tested and sealed layer by layer.
 
     python canon.py              prove these tests on planted faults, then test every layer and say which are locked
+    python canon.py edition 1.0 NAME,NAME,NAME ["what changed" "by which source"]     seal the ground as a whole, once all five layers are locked
     python canon.py seal 0 NAME NAME NAME     lock a layer: the three who measured it. Refused while anything is wrong or undecided, or the layer below is open
     python canon.py version      the number of the base, for every picture, clip and export made from it
     python canon.py strays       list grid coordinates that still stand in the code instead of here
@@ -599,6 +600,113 @@ def seal(number, names):
     print("LOCKED", name, "by", ", ".join(names))
 
 
+BOUND = ("about.toml", "ground.npz", "acceptance.csv", "limits.md")          # what an edition of the ground holds beside the files of its layers
+EDITIONS = CANON / "editions"
+
+
+def prints(folder):
+    """The fingerprint of every file of the ground."""
+    return {f: hashlib.sha256((folder / f).read_bytes()).hexdigest() for f in [f"{n}.toml" for n, _ in LAYERS[:5]] + list(BOUND)}
+
+
+def editions(folder=None):
+    """Every sealed edition of the ground, oldest first."""
+    found = [f.parent for f in (folder or EDITIONS).glob("ground-*/edition.toml")]
+    return sorted(found, key=lambda f: [int(x) for x in f.name.split("-")[1].split(".")])
+
+
+def issue(number, by, line="", source="", home=None, folder=None):
+    """Write one edition: a copy of every file, its fingerprint, and who signed. A number is never written over, and everything after 1.0 says what changed and by which source."""
+    import re
+    import shutil
+    from datetime import date
+    home, folder = home or CANON, folder or EDITIONS
+    if not re.fullmatch(r"\d+\.\d+", number):
+        raise SystemExit("an edition has a number like 1.0")
+    if len({n.lower() for n in by}) < 3:
+        raise SystemExit("three different readers are needed")
+    old = editions(folder)
+    if old:
+        last = tuple(int(x) for x in old[-1].name.split("-")[1].split("."))
+        if tuple(int(x) for x in number.split(".")) <= last:
+            raise SystemExit(f"ground {number} isn't later than {old[-1].name}, and a sealed number is never written over")
+        if not line or not source:
+            raise SystemExit("say what changed and by which new source")
+    marks = prints(home)
+    if old and marks == tomllib.loads((old[-1] / "edition.toml").read_text(encoding="utf8"))["files"]:
+        raise SystemExit(f"nothing has changed since {old[-1].name}")
+    place = folder / f"ground-{number}"
+    place.mkdir(parents=True)
+    for f in marks:
+        shutil.copyfile(home / f, place / f)
+    head = dict(number=number, on=str(date.today()), by=list(by), changed=line or "the first edition", source=source or "every source in the acceptance sheet")
+    (place / "edition.toml").write_text("# Written by canon.py. Never by hand.\n" + "".join(f"{k} = {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items())
+                                        + "\n[files]\n" + "".join(f"{json.dumps(k)} = {json.dumps(v)}\n" for k, v in marks.items()), encoding="utf8")
+    return place
+
+
+def spoiled(home=None, folder=None):
+    """What is wrong with the sealed editions: a copy that was touched, or a ground that has moved on since the last one without a new number."""
+    bad, old = [], editions(folder)
+    for e in old:
+        held = tomllib.loads((e / "edition.toml").read_text(encoding="utf8"))["files"]
+        now = prints(e)
+        bad += [f"{e.name}: {f} was changed after it was sealed" for f in held if now.get(f) != held[f]]
+    if old:
+        held, now = tomllib.loads((old[-1] / "edition.toml").read_text(encoding="utf8"))["files"], prints(home or CANON)
+        bad += [f"{f} is no longer the one in {old[-1].name}: take the change back, or seal a new number" for f in held if now.get(f) != held[f]]
+    return bad
+
+
+def edition(number, by, line="", source=""):
+    """Seal the ground as a whole. Refused while a layer is open or the sheet isn't the one that the sources give today."""
+    import accept
+    import limits
+    if not locked("places"):
+        raise SystemExit("layers 0 to 4 aren't all locked")
+    import csv
+    import io
+    rows, out = accept.sheet(), io.StringIO()
+    w = csv.DictWriter(out, list(rows[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    if out.getvalue() != (CANON / "acceptance.csv").read_text(encoding="utf8"):
+        raise SystemExit("acceptance.csv isn't what the sources give today: run accept.py write, then limits.py")
+    if limits.page(list(csv.DictReader(io.StringIO(out.getvalue())))) != (CANON / "limits.md").read_text(encoding="utf8"):
+        raise SystemExit("limits.md isn't the list that belongs to this sheet: run limits.py")
+    print("SEALED", issue(number, by, line, source).name, "by", ", ".join(by))
+
+
+def prove_editions():
+    """The seal of the whole, tried in an empty folder with one fault at a time."""
+    import tempfile
+    def stops(*a, **k):
+        try:
+            issue(*a, **k)
+        except SystemExit:
+            return True
+        return False
+    three = ("a", "b", "c")
+    with tempfile.TemporaryDirectory() as t:
+        home, folder = Path(t) / "canon", Path(t) / "editions"
+        home.mkdir()
+        for f in [f"{n}.toml" for n, _ in LAYERS[:5]] + list(BOUND):
+            (home / f).write_text(f, encoding="utf8")
+        at = dict(home=home, folder=folder)
+        right = [spoiled(**at) == [], stops("1.0", ("a", "b", "A"), **at), stops("one", three, **at)]
+        first = issue("1.0", three, **at)
+        right += [spoiled(**at) == [], stops("1.0", three, "x", "y", **at), stops("1.1", three, "x", "y", **at)]       # written over; nothing new
+        (home / "acceptance.csv").write_text("moved", encoding="utf8")
+        right += [len(spoiled(**at)) == 1, stops("1.1", three, **at), stops("0.9", three, "x", "y", **at)]             # moved on; no reason; going back
+        issue("1.1", three, "x", "y", **at)
+        right += [spoiled(**at) == [], [e.name for e in editions(folder)] == ["ground-1.0", "ground-1.1"]]
+        (first / "ground.npz").write_text("touched", encoding="utf8")
+        right += [len(spoiled(**at)) == 1]
+    if not all(right):
+        raise SystemExit(f"the seal let a fault through: {[i for i, r in enumerate(right) if not r]}")
+    return len(right)
+
+
 def prove():
     """The tests themselves, tried on a town of six houses with one fault planted at a time. A test that lets a planted fault through stops everything."""
     global _read
@@ -795,14 +903,21 @@ def strays():
 if __name__ == "__main__":
     if sys.argv[1:2] == ["seal"]:
         seal(int(sys.argv[2]), sys.argv[3:])
+    elif sys.argv[1:2] == ["edition"]:                                     # edition 1.0 NAME,NAME,NAME ["what changed" "by which source"]
+        edition(sys.argv[2], sys.argv[3].split(","), *sys.argv[4:6])
     elif sys.argv[1:2] == ["strays"]:
         strays()
     elif sys.argv[1:2] == ["version"]:
         print(version())
     else:
         print(f"the tests were tried on {prove()} cases with a known answer, and every one came out right")
+        print(f"the seal of the whole was tried on {prove_editions()} more")
+        broken = spoiled()
+        print(f"{len(editions())} editions of the ground" + (", none sealed yet" if not editions() else ""), *broken, sep="\n       ")
         for i, (name, title) in enumerate(LAYERS):
             faults = TESTS[name]()
             print(f"{i} {title:14s}", "LOCKED" if locked(name) else "open  ", "" if not faults else f"{len(faults)} to settle")
             for x in faults[:40]:
                 print("      ", x)
+        if broken:
+            raise SystemExit("a sealed edition and the ground don't agree")
