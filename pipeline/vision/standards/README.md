@@ -6,6 +6,8 @@ For everybody who works on Portolago, person or program: the builder, the render
 >
 > **Everything we know and where it came from** is in the shared library, [research/README.md](../../../research/README.md). Every search starts there.
 >
+> **How we stand against surveyors, engineers and data scientists: [practice.md](practice.md).**
+>
 > **Then [layers.md](layers.md).** The town is built from the ground up in layers, each measured, checked three times and locked before the next. No finished picture is drawn while anything under it is open. The owner's order of 27 December.
 
 ## What we are making

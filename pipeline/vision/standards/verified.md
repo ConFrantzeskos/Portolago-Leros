@@ -47,7 +47,7 @@ One goes up a step when the one below is verified. Running ahead to try somethin
 - **Able to fail.** Before testing, say what result would prove it wrong. A test that can't go wrong tells us nothing.
 - **Fine enough to tell.** The doubt of a reading is taken off what is allowed, never added to it. There are three answers, not two: yes, no, and *this reading can't say*.
 - **Disagreement is the most valuable result there is.** It is settled by a new source, never by an average, a vote or rank. Where there is no new source both readings stay, with the one we build and what would decide it.
-- **Agreement is tested too.** Whatever we all share, we don't notice. Before a layer is locked, a few points that everybody agreed on are held against something that none of us used. Once a week one locked thing, drawn by lot, is checked again from the raw source.
+- **Agreement is tested too.** Whatever we all share, we don't notice. Before a layer is locked, a few points that everybody agreed on are held against something that none of us used. Once a week one locked thing, drawn by lot, is audited: does the row name its source, its reader and its margin, and does the source say that? One look, by somebody who had no part in it. It opens nothing unless [the rule for opening](layers.md#opening-it-again) does.
 
 ## Tools come first
 

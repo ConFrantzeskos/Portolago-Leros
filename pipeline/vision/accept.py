@@ -29,7 +29,7 @@ def item(layer, name, roots, readers, margin, most, v, wrong):
     beyond = v.get("beyond", "")
     exact = "yes" if margin is not None and margin <= most + 1e-6 else "conceded" if margin is not None and beyond else "no"
     return dict(layer=layer, item=name, researched="yes" if len(set(roots)) > 1 else "no", agreed="yes" if set(readers) - {"builder"} else "no", exact=exact,
-                clean="no" if wrong or v.get("job") else "yes", margin="" if margin is None else f"{margin:.2f}", most=f"{most:.2f}",
+                clean="no" if wrong or v.get("job") else "yes", margin="" if margin is None else f"{margin:.2f}", at95="", most=f"{most:.2f}",
                 roots="; ".join(sorted(set(roots))), readers="; ".join(sorted(set(readers))), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else [])]))
 
 
@@ -75,7 +75,8 @@ def sheet():
             for k, v in canon.layer(layer).get(g, {}).items():
                 rows.append(item(layer, k, v.get("roots", []), readers(v), v.get("may_be_out"), MOST[layer], v, about(layer, k)))
 
-    ours = canon.outlines()
+    import adjust
+    ours, far = canon.outlines(), adjust.margins(adjust.solve(adjust.table()))
     for k in canon.layer("places"):
         v = canon.settled(k)
         if not canon.stands(v):
@@ -83,6 +84,7 @@ def sheet():
         also = canon.against(k, v, ours[k])[2] if k in ours else set()
         rows.append(item("places", k, also, readers(v, surveys, v.get("measured", {})), reach(k, v, ours[k], surveys), MOST["places"], v,
                          about("places", k) + [f for f in faults["streets"] if f.startswith(k + " ")]))
+        rows[-1]["at95"] = f"{far[k]:.2f}" if k in far else ""                   # every source in one solution, at 19 chances in 20. Told beside the margin, and not yet what decides
         high = v.get("level_may_be_out")
         rows.append(item("places", k + " · floor", v.get("level_roots", []), list(v.get("level_read_by", [])), high, HEIGHT["places"],
                          dict(beyond=v.get("level_beyond", ""), job=v.get("level_job", "")), []))
