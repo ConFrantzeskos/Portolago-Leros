@@ -1,6 +1,6 @@
 # Sea wall and naval quay · 2 January 2027
 
-**Hold the half-metre claim. Keep the corrected bend.** The two decisions concern different things. The school photographs support the inward move. The two complete satellite traces still fail to establish the position of the whole wall to half a metre. The current acceptance sheet reads the maker's tolerance directly. Treat that tick and the nine [street ticks](comparison.md) as provisional.
+**Hold the half-metre claim. Keep the corrected bend.** The two decisions concern different things. The school photographs support the inward move. The two complete satellite traces still fail to establish the position of the whole wall to half a metre. The initial acceptance sheet took the maker’s tolerance directly. The [revised rule](README.md#how-far-a-second-reading-confirms) has since withdrawn the wall pass and seven of the nine [street ticks](comparison.md).
 
 ## Which line was measured
 

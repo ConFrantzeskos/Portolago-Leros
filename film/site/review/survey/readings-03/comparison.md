@@ -22,4 +22,6 @@ For kerbs I measured to the nearest point of the line laid out by [canon.line](.
 
 ## Earlier warning at the club
 
+**Follow-up.** The [built garden check](club-beds.md) found paving in bed one. The repair cleared the bed interiors.
+
 After the builder removed the extra landing and clipped the garden, I repeated the isolated street test on 6587e664. Road and kerb overlap fell to zero for the garden and both beds. The reservation clears the garden by 0.35 m and the house by 4.23 m. The underlying pavement still intersects 68.56 m² of garden in plan, including 4.73 m² and 0.06 m² of the first two beds. Check actual levels in the joined town before accepting the surface. [First test and locations](../readings-02/landing.md).
