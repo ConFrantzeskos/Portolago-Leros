@@ -29,11 +29,9 @@ church,what room,How many steps stand before the altar,?,not known,,,1938
 customs,what surface,Brick panels between the openings,A,source,X0183 p. 253; postcard of 1936,"The drawing shows shutters, the photographs brick",1938
 customs,what surface,The colours of the walls,D4,inferred,,,1938
 customs,what surface,"The colours of the maiolica panel, from its twin at Agia Marina out of the same stencil",D1,inferred,X0183 p. 253,,1938
-customs,what room,"All the rooms behind the plan, and the scale in the hall",D4,inferred,,,1938
-barracks,what surface,"The colours, taken from the building today",D2,inferred,,,1938
+customs,what room,"How the stair turns, the floor of the store, the upper floor and the scale in the hall. The ground plan (O0717) gives the rest",D3,inferred,,,1938
 barracks,what room,"The sick bay on the second floor: seven beds in each room of twenty-two, three in two more, rooms for doctors, dressings, orderlies and petty officers",C,source,X0183 p. 243,The legend of the plan. What was furnished is not shown,1938
 barracks,what room,"The ground-floor rooms, the floors and all the furniture",D3,inferred,,,1938
-barracks,what shape,The openings at the back,D4,inferred,,,1938
 hospital,what surface,Every colour. Those indoors follow paint of a later date,D2,inferred,,,1938
 hospital,what surface,"A Greek key and a framed square with scrolls in the floor, black on cream, one turn to a tile",B,source,photographs of the floor as it survives,"They don't say which passage. The size of the tile, a third of a metre, is taken",1938
 hospital,what room,The wards and their furniture,D3,inferred,,,1938
@@ -42,7 +40,7 @@ hospital,what shape,The north and east sides,D4,inferred,,,1938
 regina,what surface,The colours,D4,inferred,,,1938
 regina,what shape,The back of the barracks,D4,inferred,,,1938
 regina,what room,"The entrance and the corridor, from photographs of them as they are now",B,source,photographs of today,"The present state, not that of 1938",1938
-regina,what room,The rooms behind the front,D4,inferred,,,1938
+regina,what room,"The rooms behind the front as modelled, drawn before the plan of August 1934 (O0716) was found. They have to be drawn again from it",D4,inferred,,,1938
 regina,what room,"The orderly's desk: no picture of one is known. The machine is an Olivetti M40, the sheet follows the army's rules of 1935",D3,inferred,,,1938
 warehouse-25,what shape,All heights but the front's,D4,inferred,,,1938
 warehouse-25,what room,"Steel trusses, ribbed sheets, a cement floor and crates",D3,inferred,,,1938
@@ -92,3 +90,77 @@ airmen,what shape,The backs and the roofs,D4,inferred,,,1938
 airmen,what room,The rooms of the plans at 1:100,C,source,X0183,Never built,1938
 rifugio,what surface,The walls and the floor of the galleries,?,not known,,,1938
 town,what surface,"The colour of the ironwork on the sea front, the glass and the strength of the bulb",D4,inferred,,,1938
+hotel,what surface,"Floors of cement tiles, 20 by 20 cm, in several patterns and colours",C,source,"X0002 p. 57, after lerosisland.gr",The patterns themselves aren't given,1938
+hotel,what surface,Plaster cornices of several profiles are the only ornament inside,C,source,"X0002 p. 57, after lerosisland.gr",,1938
+hotel,what shape,Openings closed with glass blocks let daylight through the ceilings of the corridors and the shared bathrooms on the first floor,C,source,"X0002 p. 57, after lerosisland.gr",,1938
+cinema,what shape,Emergency exits: five on the east side and three on the west,C,source,X0002 p. 50,"Our shell has five on each side, the western five from the frames in the survey of 1994. Open",1938
+school,what surface,"Classrooms and headmaster's office: windows with roller blinds, letter A on the plan",C,source,X0002 p. 60 and figs. 24 and 25; O0711,What the author read on the sheets in 2020. The words on the sheets are to be read again,1938
+school,what surface,"Chapel: windows with shutters on the inside, letter S on the plan",C,source,X0002 p. 60 and fig. 25,What the author read on the sheets in 2020. The words on the sheets are to be read again,1938
+school,what surface,"Oratory upstairs: windows without shutters, glazed in yellow cathedral glass",C,source,X0002 p. 60 and fig. 25: S.S.V.C.G.,What the author read on the sheets in 2020. The words on the sheets are to be read again,1938
+school,what surface,"Lavatories and the side entrance: no shutters, the upper light tilting, the lower panes moulded or opaque",C,source,X0002 p. 60 and figs. 24 and 25: S.S.A.P.V.,What the author read on the sheets in 2020. The words on the sheets are to be read again,1938
+school,what surface,Glazed doors with ornamental ironwork in the main hall and the refectory,C,source,"X0002 p. 60 and figs. 24, 25 and 29",What the author read on the sheets in 2020. The words on the sheets are to be read again,1938
+church,what surface,The ceiling is drawn with coffers,C,source,X0002 p. 75 and fig. 41,As drawn,1938
+palazzine,what surface,"White render, flat roofs, tubular metal railings",C,source,X0002 p. 89,,1938
+school,what shape,"The open ground behind the classroom wing ended five to eight metres from its back wall, where scrub and big trees began",C,source,O0338; film/site/review/survey/school-yard.md,"In the year of the flight, 1935 or 1936. Whether more was cleared by 1938 isn't known",1938
+church,what happened,Built by the firm De Martis & Sardelli,C,source,X0039 p. 354,"X0002 writes Sardelli on pages 32 to 33 and Sandrelli on page 74, after Kostopoulos p. 281. The second is a slip",1938
+villa-01,what surface,"Inside, limewash. Stucco, tiles and varnish were left out to save money",C,source,X0002 p. 85,,1938
+villa-02,what surface,"Inside, limewash. Stucco, tiles and varnish were left out to save money",C,source,X0002 p. 85,,1938
+villa-03,what surface,"Inside, limewash. Stucco, tiles and varnish were left out to save money",C,source,X0002 p. 85,,1938
+villa-04,what surface,"Inside, limewash. Stucco, tiles and varnish were left out to save money",C,source,X0002 p. 85,,1938
+villas,what shape,"A frame of reinforced concrete against earthquakes, filled in with rubble and cement mortar",C,source,X0183 p. 234,What was ordered,1938
+palazzine,what shape,"A frame of reinforced concrete against earthquakes, filled in with rubble and cement mortar",C,source,X0183 p. 234,What was ordered,1938
+workers,what shape,"Heavy solid parapets in place of tubular railings, to save material",C,source,X0183 p. 233,,1938
+hotel,what surface,The ground-floor openings have moulded surrounds of artificial stone,C,source,X0183 p. 226,"In the tower front, by the sentence",1938
+hotel,what surface,"Tubular metal railings on the balconies, replaced by timber parapets in 1954 and 1955",C,source,X0183 p. 227,O0755 p. 309 has the change in 1955,1938
+cinema,what shape,"Side exits on the west, more than one",C,source,X0183 p. 250,Their number isn't said,1938
+balilla,what surface,A fasces in cement and marble chips of two colours on the corner,C,source,X0183 p. 232,On the building of 1933,1938
+customs,what surface,Two stout columns under a small tiled roof at the corner entrance,C,source,X0183 p. 253,,1938
+church,what surface,The front was of stone left bare,C,source,X0183 p. 246,Plastered since,1938
+church,what surface,"The altar was drawn in cement and marble chips, stone of Kallithea, metal, timber and onyx",C,source,X0183 p. 246,As drawn,1938
+barracks,what surface,"Cut blocks set into the plain wall round the windows, which come singly, in twos and in threes. A frieze of small pointed arches at the top",C,source,X0183 p. 241,,1938
+regina,what surface,The great doorway has three openings framed in dark stone,C,source,X0183 p. 244,,1938
+market,what surface,The clock tower and the edges of the corner arcade are of brick,C,source,X0183 p. 259,,1938
+market,what shape,The roof round the court falls in rings of steps,C,source,X0183 p. 259,,1938
+hospital,what shape,"Four ranges round a square court, with a garden in the court and another round the house, and the chapel with its bell tower a little to the west",C,source,X0183 p. 262,,1938
+querini,what shape,"The shops of the curved street have one floor, most of them a single room with a small yard behind, and one strongly projecting canopy",C,source,X0183 p. 272,,1938
+villas,what shape,Gardens and fences decent and plain,C,source,X0183 p. 235,What was ordered,1938
+cinema,what shape,The hall was covered by a sliding metal roof,C,source,O0755 p. 277,"He names no source. The air photograph of 1940 shows the roof bare and without a seam as far as it can be seen, and our model has it so. Open",1938
+cinema,what surface,Walls of stone,C,source,O0755 p. 277,,1938
+hotel,what surface,"Walls of stone, with carved artificial poros at the entrance and the balconies",C,source,O0755 p. 276,,1938
+market,what surface,The clock tower is faced with small bricks,C,source,O0755 p. 274,,1938
+villas,what surface,"Walls of stone, and partly of cement blocks made on the spot",C,source,O0755 p. 282,X0183 p. 234 has rubble and cement mortar,1938
+palazzine,what surface,"Walls of stone, and partly of cement blocks made on the spot",C,source,O0755 p. 282,X0183 p. 234 has rubble and cement mortar,1938
+balilla,what surface,The two very large corner windows are framed in stone,C,source,O0755 p. 272,,1938
+town,what surface,The sea front is edged with round-headed posts joined by metal tubes,C,source,O0755 p. 264,,1938
+church,what shape,"The bell tower stands on a raft of its own, and the two bodies beside the entrance on footings",C,source,"X0002 fig. 40; W0128, the same sheet: Platea del campanile",As drawn. The level of the raft reads -1.20 or -1.30,1938
+church,what shape,"Rainwater pipes at the corners and drains round the whole building. The priests' house has a tank in three or four chambers, and from there a pipe of 30 cm runs to the street sewer",C,source,"X0002 fig. 40; W0128, the same sheet: fino alla fognatura stradale, ø 30",As drawn. The length of the pipe seems to be 18.00 m and isn't certain,1938
+town,what shape,"There was a sewer in the street by the church, or one was planned",C,source,W0128: fino alla fognatura stradale,Which of the three streets isn't said,1938
+church,what room,Two stoups by the entrance and a font in the round room beside it,C,source,"X0002 fig. 43; W0127, the same sheet: Sezione verso l'entrata","O0311 has a sheet of a font and a stoup, in a round niche, that doesn't name its building. It may be this one",1938
+querini,what surface,"The T.E.M.I. house: windows and doors with raised frames, a balcony with four tubes and a canopy over it, a round window, and the four letters over a wide doorway",C,source,"G0043, W0130: Prospetto su strada",As drawn. Stamped and signed by the firm,1938
+town,what shape,Viale Impero: the main sewer is a round pipe of 1.00 m. It lies near the south-western kerb and runs to the sea,C,source,"O0712, G0048, O0079: I.N.C.I.S. sheet 29, Recinzione, Fognatura",As drawn. In the two blocks that the sheet shows,1938
+town,what shape,Viale del Re: the main sewer is a round pipe of 0.50 m under the middle of the avenue and runs to the sea,C,source,"O0713: I.N.C.I.S. sheet 28, Recinzione e Fognatura",As drawn. Beside the officers' houses,1938
+town,what shape,The side streets have pipes of 0.30 m that meet the mains in round shafts at the crossings. One branch north-east of Viale Impero is written 0.50,C,source,O0712 and O0713: I.N.C.I.S. sheets 29 and 28,As drawn. The 0.50 is small on every print,1938
+town,what shape,"The sewer under Viale del Re falls by 0.68 m between two crossings about 64 m apart, 1 in 95. Under Viale Impero it falls by 1.14 m in about 73 m, 1 in 64",C,source,"O0712 and O0713: fondo fognatura +1.28 and +0.60, +3.04 and +1.90",Reckoned by us from the levels written and the places in land.toml. The last figures on sheet 29 are poor,1938
+villas,what shape,"Each house has closed cesspits marked P.N. outside its walls, joined through inspection pits to the street sewer by pipes of 0.15 to 0.20 m",C,source,O0713: Pozzetti d'ispezione,"As drawn. P.N. stands for pozzo nero, by our reading",1938
+palazzine,what shape,"Each house has closed cesspits marked P.N. outside its walls, joined through inspection pits to the street sewer. The one behind three of the houses grows from 0.15 to 0.30 m",C,source,O0712: Pozzetti d'ispezione,"As drawn. P.N. stands for pozzo nero, by our reading",1938
+town,what shape,"Overhead power lines: one comes in from the north-west past the north end of the Caserma Regina, turns south to a transformer cabin north of the shops, and from there feeds the shops, hotel, market, town hall and officers' houses",C,source,O0370: Elettrodotto; film/site/review/survey/power-plan.csv,The sheet is undated. Good to about 5 m,about 1936 to 1939
+town,what shape,A transformer cabin stood in the block north of Via Querini,C,source,O0370: Cabina trasf.,What it looked like isn't drawn,about 1936 to 1939
+town,what shape,"Fifteen older houses stood among the new streets, each on two separate plans",C,source,O0370 and O0746; film/site/review/survey/power-plan.csv,Places good to about 5 m. Which of them still stood in April 1938 isn't said,about 1936 to 1939
+town,what shape,"A long island, round at both ends, was drawn in the street east of the Casa del Balilla",C,source,"O0370, O0746 and G0033","Only G0033 marks planting, with dots. Not yet there about 1936, on O0338. No photograph before the war shows it",undated plans
+town,what shape,The western half of the curved street round the centre was only planned when the power lines were drawn,C,inferred,"O0370: dashes, without a key; formed by August 1943 on O0365","The sheet is undated, about 1936 to 1939",about 1936 to 1939
+balilla,what shape,"About 16 to 17.5 m wide at its south end, with a step in the north-east corner",C,source,"O0370, measured beside the customs house","Small print, a pixel is about a metre",about 1936 to 1939
+regina,what shape,A power line reached its north end from the north-west,C,source,O0370: lines 9 and 6,The sheet is undated,about 1936 to 1939
+regina,what shape,"The barracks was meant to close round a yard, with two more ranges: about 66 by 17 m on the north and 64 by 16 m on the west",C,source,"G0033: Portolago, Piano Regolatore; film/site/review/survey/town-plan-g0033.md",The author and date can't be read. Lengths good to about 3 m,undated plan
+regina,what happened,The northern and western ranges of the plan weren't standing in August 1943,C,source,"O0365, the air photograph: no roof and no shadow where they should be",One reader. 1.9 m to a pixel,August 1943
+town,what shape,"The plan has a sports ground north-east of the centre, with an oval track and a stand",C,source,"G0033: Portolago, Piano Regolatore",Nothing says whether it was laid out,undated plan
+town,what shape,"A long, low, white building about 20 m long stood on the sea front west of the town hall, with a lower wing behind and a walled yard towards the water",A,source,"O0338, the air photograph; G0033 and O0746, F.113","The two sheets differ on its width, 5 or 10 m. What it was for isn't known",about 1936
+barracks,what shape,"The front as built is on a sheet of the navy's engineers on Lero: three storeys in the middle with seven openings each, two storeys at the sides with three, a banded ground floor, a plinth of dark rough stone, a pointed door",C,source,"I0001: Progetto per la costruzione di una Caserma Marinai, Facciata, 1:100, stamp Sezione Genio M.re per la R. Marina in Lero, Anno VII",The sheet has no architect's name. Anno VII ran from October 1928 to October 1929,1928-29
+barracks,what shape,"Petracco drew two fronts for it in March 1929, one with gables and one with a round arch. Both have a large anchor and a crown over the door, and a scalloped edge to the roof. Neither was built",C,source,"O0350: Progetto per la costruzione di una Caserma Marinai, Rodi, III 1929, signed",Why they were refused: O0755 says excessive,"March 1929, never built"
+club,what shape,"Drawn with a low tiled roof over the top floor, a small arcade up there, a two-storey veranda, and a wing of one floor with five tall arched doors under a flat terrace",C,source,"I0007: Palazzina Circolo Ufficiali R. Marina, Prospetto laterale, 1:100",Undated. Whether the wing was built isn't said,undated project
+balilla,what shape,"Drawn with a porch of three round vaults of rising height, a tall window on each side of the corner, a flagpole on the corner itself and a low plinth",C,source,O0349 and G0032: La Casa del Balilla a Lero (Egeo),"The architect's own view, not the building","1933, project"
+hotel,what room,"First floor: a hall where the wings meet, a large salon in the tower with a round balcony on each street, and bedrooms on both sides of a corridor to the cinema",C,source,G0045: plan of the upper floor of hotel and cinema,"Redrawn by hand, undated. Two kitchens on this floor speak for flats, or for a later use",undated plan
+hotel,what room,"The tower has one more floor of two rooms with its own bathroom, up a curved stair",C,source,G0045: Piano della torre,"Redrawn by hand, undated",undated plan
+hotel,what shape,The kitchen rises through the mezzanine: the plan marks a void over it,C,source,"G0045: Pianta dell'ammezzato, vuoto cucina","Redrawn by hand, undated",undated plan
+cinema,what room,"Gallery: fifteen rows of seats in three blocks between two stepped gangways, a balcony curving round behind them, and the projection room in the nose with a winding stair",C,source,"G0045: plan of the upper floor, Cabina proiezione, Balconata","Redrawn by hand, undated. Rows counted once",undated plan
+cinema,what shape,"Gallery level: three openings in the west wall, two of them with small rounded balconies, and one in the east wall",C,source,G0045: plan of the upper floor,"Redrawn by hand, undated. It says nothing of the exits on the ground floor",undated plan
+townhall,what surface,"A panel of glazed tiles, three by four, with the arms of the kingdom and the words Municipio di Portolago, in a blue moulded frame",C,source,"I0144, a photograph in the booklet of 2023",Where it hung isn't said,1938

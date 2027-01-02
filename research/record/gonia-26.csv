@@ -1,0 +1,8 @@
+part,name,layer,state,n,asks,says,unit,out_by,period,grade,basis,words,judged,roots
+height,The quarters for unmarried officers,5,built,built,how high,9.70,"m above the ground before its front, to the top of the parapet",0.15,as built,A,source,"I0009, the parade behind the barracks, 4 November 1935; I0008 and G0036, the postcard of the base, 1920s",,
+parapet,Its parapet,5,built,built,what shape,"plain, darker than the wall, 0.85 high over a cornice",m,0.10,as built,A,source,"I0009, the parade behind the barracks, 4 November 1935; I0008 and G0036, the postcard of the base, 1920s",,
+roof,Its roof,5,built,built,what shape,flat; no tiles on either picture,,,as built,A,source,"I0009, the parade behind the barracks, 4 November 1935; I0008 and G0036, the postcard of the base, 1920s",,
+side,Its east side,5,built,built,what shape,three upper windows under the cornice,,,as built,A,source,"I0009, the parade behind the barracks, 4 November 1935",,
+front,Its front,5,built,built,what shape,three bays and a balcony over the door,,,as built,B,source,"the navy's plan and bird's-eye view, X0183 p. 230; photographs of recent years",,
+use,Its use,5,built,built,what for,"number 3, Alloggi Ufficiali scapoli; a customs office after the war",,,as built,C,source,"the navy's plan and bird's-eye view, X0183 p. 230",,
+sides,"The sides, the back and the ground-floor heights",5,built,built,what shape,after the front,,,as built,D4,inferred,,,

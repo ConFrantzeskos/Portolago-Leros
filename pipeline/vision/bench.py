@@ -126,7 +126,7 @@ def build(key, out, fault=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if key == "market":
         sys.exit("The Mercato is built by town.py alone.")
-    for name in ("querini", "hotel", "cinema", "townhall", "customs", "church", "school", "hospital", "regina", "barracks", "villas", "palazzine", "workers", "gonia", "unbuilt"):
+    for name in ("querini", "hotel", "cinema", "townhall", "customs", "church", "school", "hospital", "regina", "ranges", "barracks", "villas", "palazzine", "workers", "gonia", "unbuilt"):
         if f'"{key}"' in (HERE / f"{name}.py").read_text() or key.startswith({"palazzine": "palazzina", "workers": "workers", "villas": "villa"}.get(name, "\0")):
             model = importlib.import_module(name)
             if key in model.SITES:

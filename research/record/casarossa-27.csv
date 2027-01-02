@@ -1,0 +1,9 @@
+part,name,layer,state,n,asks,says,unit,out_by,period,grade,basis,words,judged,roots
+use,Casa Rossa,5,built,built,what for,"number 1, Comando Base Navale: an older mansion taken over by the navy",,,as built,C,source,"the navy's plan and bird's-eye view, X0183 p. 230",,
+roof,Its roof,5,built,built,what shape,"flat behind a band over two white mouldings, with eight short white stacks",,0.15,as built,A,source,"I0008 and G0036, the postcard of the base, 1920s; photographs of recent years, from the water",,
+windows,Its windows,5,built,built,what shape,"square-headed, with flat white frames, hoods and louvred shutters; on the south-west end three close together upstairs and one below",,0.15,as built,A,source,"I0008 and G0036, the postcard of the base, 1920s; photographs of recent years, from the water",,
+porch,Its porch,5,built,built,what shape,"four arches, the end ones with a sill; a terrace over it with balusters in groups between posts",,0.15,as built,A,source,"I0008 and G0036, the postcard of the base, 1920s; photographs of recent years, from the water",,
+garden.wall,Its garden wall,4,built,built,what shape,stone balls on the piers,,,as built,A,source,"a photograph of sailors on parade, no date",,
+lantern,The lantern on its roof and the round window heads,5,built,built,was it there,"on the navy's drawing, on no photograph",,,as built,A,source,"the navy's plan and bird's-eye view, X0183 p. 230; I0008 and G0036, the postcard of the base, 1920s",,
+band,The red of the band under the roof,5,built,built,what surface,"red, from the name alone",,,as built,D4,inferred,,,
+shed,The low shed before the south-west end,5,built,built,was it there,"on the postcard; not known for 1938, left out",,,as built,D4,inferred,,,

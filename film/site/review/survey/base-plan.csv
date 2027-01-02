@@ -1,0 +1,11 @@
+key,number,legend,where,e,n,long,short,turn,share,shift_e,shift_n
+base-stores,9,Magazzini Base Navale,"North of the parade ground, west of the two. Two storeys on the view",2303.3,-3942.8,36.0,11.5,6.5,0.9,1.5,-1.0
+base-petty,7,Alloggi Sottufficiali scapoli,"North of the parade ground, east of the two. Two storeys on the view",2354.9,-3935.3,47.2,13.8,7.5,0.73,0.5,0.0
+base-pool,,,"By a round basin in a garden, north of the road",2379.1,-3905.8,15.6,12.0,-6.4,0.79,0.0,1.5
+hospital-north,,,North of the hospital grounds,2245.1,-3631.2,12.4,9.8,-75.7,1.0,-0.5,2.0
+hospital-east,,,"In the hospital grounds, north-east of it, with a path to the avenue",2265.8,-3666.2,28.1,20.2,28.3,0.96,0.0,1.5
+hospital-south-a,,,South wing of the L-shaped house south of the hospital,2215.3,-3816.1,22.4,11.6,29.2,0.9,-1.5,-2.0
+hospital-south-b,,,West wing of the same house,2206.9,-3801.4,18.3,8.4,-58.5,0.94,-0.5,-0.5
+hospital-west,,,"In a plot of its own west of the hospital, planted on three sides",2150.7,-3762.0,18.4,15.9,28.6,0.9,-0.5,-3.0
+hospital-mound,,,"On a round mound west of the hospital, with a path up to it",2144.8,-3704.1,13.9,9.1,-62.8,0.8,-0.5,1.5
+slope-south,,,On the slope west of the road to the hospital,2151.1,-3809.9,12.8,11.3,-57.3,1.0,1.0,-3.0

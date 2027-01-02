@@ -1,5 +1,7 @@
 # The air photograph of about 1933 as a surveyor
 
+**The year is wrong, 1 January 2027.** The finished school in it was drawn in November 1934. The town hall, built from 1935 to 1938, is foundations. So it is of 1935 or 1936. The name of this file stays, because others point to it. Read "1933" below as "when this was taken".
+
 The town from the south-west, the side opposite to the photograph of 1940. The market, three blocks of shops, the customs house, the Casa del Balilla and the school are finished. The town hall is a set of foundation trenches, and older houses fill the plot where hotel and cinema will stand. Page 6 of AIAL's [talk of 21 June 2023](https://issuu.com/aial.leros/docs/portolago.pres_ita-21.6.23), 3000 × 1687. The date comes from the caption to fig. 86 of the [Patras thesis](https://issuu.com/aial.leros/docs/da_sabaudia_a_porto_lago).
 
 **We measure on the print and don't show it.** Nothing with the picture in it goes onto this branch. Numbers and the link do.

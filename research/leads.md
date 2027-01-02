@@ -4,6 +4,7 @@ What we know of and haven't read. The rule is in [mission.md](mission.md#how-to-
 
 | Lead | Why it matters | Who | State |
 |---|---|---|---|
+| Federico Fiorillo, photographer in Portolago: the Governor of Lero's letter, the picture of the shop front, the glass and film he took to Bari | He lived and worked in the town while it was built. His negatives would be the best record there is | builder | page read (O0759). Waits: Silingardi's book of 2018 has to be bought, and a letter to him or the family is the owner's to send |
 | Kostopoulos 2015, all 363 pages, not only the buildings chapter (O0697 to O0713 come from it) | Series numbers in the State Archives, contractors, expropriations plot by plot, every plan | builder | read whole; its footnotes are below |
 | Six other Greek theses held here: Bonis and Mitta, Gega, Papageorgiou, Kilafi, three short papers from Chania | Listing decrees, plans, today's state, their own footnotes | builder | read whole; their footnotes are below |
 | The AIAL's documents on Issuu that no record cites yet | About thirty, only skimmed | builder those already held; Codex the rest of the shelf | reading |

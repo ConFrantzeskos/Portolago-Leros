@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CANON = ROOT / "pipeline" / "vision" / "canon"
 OUT = ROOT / "work" / "record"
-FIELDS = ["id", "about", "asks", "says", "unit", "out_by", "period", "grade", "basis", "limits", "words", "sources", "roots", "judged", "part", "kept_in"]
+FIELDS = ["id", "about", "asks", "says", "unit", "out_by", "period", "grade", "basis", "limits", "words", "sources", "roots", "judged", "part", "item", "chain", "in_chain", "kept_in"]
 ASKS = ["was it there", "where", "how high", "what shape", "what surface", "what room", "when", "who made it", "what for", "what happened"]
 BASIS = ["source", "inferred", "not known"]
 NUMBER = re.compile(r"\b[A-Z]\d{4}\b")
@@ -195,6 +195,14 @@ def guide(rec):
                 rec.claim(p["key"], asks, p[field], words, kept_in="film/site/places.json")
 
 
+def outside(rec):
+    """Places that the ground of the canon doesn't reach and the guide doesn't have."""
+    for r in rows(HERE / "record" / "things.csv"):
+        if r["key"] in rec.things:
+            raise ValueError(f"things.csv: {r['key']} is there already")
+        rec.thing(r["key"], r["name"], r["kind"], int(r["layer"]), r["state"])
+
+
 def dossiers(rec):
     """The files of the mission: number 1 and 2 by building, and every other row that record/links.csv ties to a thing."""
     def key(words):
@@ -204,7 +212,7 @@ def dossiers(rec):
         rec.thing(k, name, "part", 5, "built", "querini")
     for r in rows(HERE / "dossiers" / "01-the-nineteen-buildings.csv"):
         for asks, field in (("when", "dates"), ("who made it", "architect_contractor"), ("how high", "written_heights_m")):
-            if r[field]:
+            if r[field] and not r[field].startswith("See "):               # a pointer to another page is no claim
                 rec.claim(key(r["board_id"]), asks, r[field], [r["primary_drawings"], r["evidence_file"]], kept_in="dossiers/01", part="dossier-01")
     for r in rows(HERE / "dossiers" / "02-what-stood-on-21-april-1938.csv"):
         rec.claim(key(r["group_id"]), "was it there", r["verdict_1938_04_21"], [r["earliest_finished_proof"], r["latest_missing_or_unfinished_proof"]], period="21 April 1938",
@@ -228,9 +236,11 @@ def dossiers(rec):
 def parts(rec):
     """Parts of a building, one file each: record/market.csv and so on."""
     for path in sorted((HERE / "record").glob("*.csv")):
-        for n, r in enumerate(rows(path) if path.stem != "links" else []):
+        for n, r in enumerate(rows(path) if path.stem not in ("links", "things") else []):
             if "about" in r:                                                 # claims about whole buildings, several to a file
-                rec.claim(r["about"], r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"{path.stem}-{n + 1}", roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()])
+                for about in r["about"].split("; "):
+                    rec.claim(about, r["asks"], r["says"], [r["words"]], limits=r["limits"], period=r["period"], grade=r["grade"], basis=r["basis"], kept_in=f"research/record/{path.name}", part=f"{path.stem}-{n + 1}", roots=[x.strip() for x in r.get("roots", "").split(";") if x.strip()],
+                              item=r.get("item", ""), unit=r.get("unit", ""), chain=r.get("chain", ""), in_chain=r.get("in_chain", ""), out_by="as written, the building may differ" if "item" in r else "")
                 continue
             key = f"{path.stem}.{r['part']}"
             if key not in rec.things:
@@ -241,7 +251,7 @@ def parts(rec):
 
 def gather():
     rec = Record()
-    for step in (library, places, lines, levels, facts, guide, dossiers, parts):
+    for step in (library, places, lines, levels, facts, guide, outside, dossiers, parts):
         step(rec)
     for group, heads in GROUPS.items():
         for t in rec.things.values():
@@ -330,7 +340,7 @@ def write(rec):
 
 def show(claims):
     for c in claims:
-        says = str(c["says"])
+        says = f"{c['item']}: {c['says']} {c['unit']}" if c["item"] else str(c["says"])
         print(f"{c['id']}\n   {says[:160]}{'…' if len(says) > 160 else ''}\n   {c['basis']} · {c['grade'] or 'no grade'} · out by {str(c['out_by'])[:40] or '?'} · {' '.join(c['sources']) or '; '.join(c['words'])[:110] or 'no source'}")
 
 
