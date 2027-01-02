@@ -42,6 +42,8 @@ python3 research/library.py check
 
 ---
 
+**A fact in a text goes into the readings**, `readings.csv` for Codex and Antigravity and `readings-builder.csv` for the builder: one row for a passage, with the number of its source and the page. What the town rests on goes on from there into the record.
+
 **Seen means numbered.** Whoever looks through a book, a deck or a folder gives every picture that bears on Portolago its own row in the catalogue the same day, and then writes the work off on the shelf.
 
 **One picture on five sites is one witness.** `python3 research/twins.py <folder>` finds the same picture in another size. Compare each pair yourself before you count.
