@@ -26,4 +26,4 @@ Metres across the street, every mark [in the table](kerb-levels.csv), nothing le
 
 **Still to look at:** the market's two eastern marks (−0.76 and −1.78), the post office's last mark on the square (2.84), and the two on customs_north, which both miss to the same side.
 
-[How it was worked out](kerb_levels.py)
+[How it was worked out](kerb_levels.py) · [Codex's replay, the corrected ring at 8B and the four places revisited](kerb-replay.md)

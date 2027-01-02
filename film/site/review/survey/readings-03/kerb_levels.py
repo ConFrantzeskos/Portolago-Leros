@@ -17,8 +17,19 @@ def ground(x,y):
         z=float(np.ravel(canon.pavement(np.array([p[0]]),np.array([p[1]])))[0]); p=ray_to_z(cam,x,y,z+0.0)
     return p[0],p[1],z
 def miss(line,e,n):
-    a=line; b=np.vstack([a[0]+(a[0]-a[1])/np.hypot(*(a[0]-a[1]))*40,a,a[-1]+(a[-1]-a[-2])/np.hypot(*(a[-1]-a[-2]))*40])
-    l=LineString(b); p=Point(e,n); q=l.project(p); r=l.interpolate(q); t=l.interpolate(min(q+.1,l.length)); s=np.sign((t.x-r.x)*(n-r.y)-(t.y-r.y)*(e-r.x)); return s*p.distance(r), q<39.9 or q>l.length-39.9
+    """Signed distance to the finite kerb. Only a real end warrants an extended tangent."""
+    edge = LineString(line)
+    p = Point(e, n)
+    at = edge.project(p)
+    foot = edge.interpolate(at)
+    start = edge.interpolate(max(0, at - 0.01))
+    finish = edge.interpolate(min(edge.length, at + 0.01))
+    dx, dy = finish.x - start.x, finish.y - start.y
+    x, y = e - foot.x, n - foot.y
+    cross = dx * y - dy * x
+    if not edge.is_closed and (at == 0 or at == edge.length):
+        return cross / np.hypot(dx, dy), abs(x * dx + y * dy) > 1e-9
+    return np.copysign(p.distance(foot), cross), False
 if __name__=="__main__":
     out={}; rows=[]
     for r in csv.DictReader(open(D+'kerbs-pixels.csv')):

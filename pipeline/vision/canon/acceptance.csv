@@ -25,7 +25,7 @@ land,shore lepida_point_to_san_giorgio,yes,yes,no,yes,36.77,2.00,today's coast (
 land,shore san_giorgio_quays,yes,yes,no,yes,46.97,2.00,today's coast (openstreetmap); us vertical 27 nov 1942 (2 to 7 m). 1924 shore 30 to 75 m further inland,codex,
 land,shore san_giorgio_to_punta_angistro_rock,yes,yes,no,yes,8.00,2.00,"naval chart 372, surveyed 1924; today's coast (openstreetmap)",codex,
 edge,town_wall,yes,yes,no,yes,1.38,0.50,esri-2021; esri-2024; mosaic-1943; oblique-1933; oblique-1940,codex,
-edge,mole_end,yes,no,no,yes,4.00,0.50,esri-2024; mosaic-1943,,
+edge,mole_end,yes,yes,no,yes,5.27,0.50,esri-2024; mosaic-1943,codex,
 edge,naval_quay,yes,yes,no,yes,1.33,0.50,esri-2021; esri-2024; mosaic-1943,codex,
 edge,main,yes,yes,no,yes,10.22,0.50,mosaic-1943; oblique-1933; oblique-1940,codex,
 edge,short,no,yes,no,yes,6.26,0.50,oblique-1940,codex,
@@ -34,19 +34,19 @@ edge,mooring,yes,yes,no,yes,7.70,0.50,base-plan; esri-2024; mosaic-1943; slide-1
 edge,stub,no,yes,no,yes,13.93,0.50,mosaic-1943,codex,
 edge,south,yes,yes,no,yes,9.76,0.50,base-plan; mosaic-1943,codex,
 edge,north,no,yes,no,yes,7.79,0.50,mosaic-1943,codex,
-streets,north_block,yes,yes,no,yes,1.20,0.50,esri-2024; oblique-1940; temi-corner; temi-street,codex,
-streets,upper_shops,yes,yes,yes,no,0.50,0.50,esri-2024; oblique-1940; postcard-1936; street-1938; street-today,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
-streets,lower_shops,yes,yes,yes,no,0.50,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
-streets,market,yes,yes,no,yes,0.99,0.50,esri-2024; kaaf-survey; oblique-1940,codex,
+streets,north_block,yes,yes,no,yes,0.59,0.50,esri-2024; oblique-1940; temi-corner; temi-street,codex,
+streets,upper_shops,yes,yes,no,no,1.01,0.50,esri-2024; oblique-1940; postcard-1936; street-1938; street-today,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
+streets,lower_shops,yes,yes,no,no,0.93,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
+streets,market,yes,yes,no,yes,1.78,0.50,esri-2024; kaaf-survey; oblique-1940,codex,
 streets,hotel_and_cinema,yes,yes,no,yes,1.50,0.50,esri-2024; oblique-1940,codex,
-streets,post_office,yes,yes,no,yes,2.89,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,
-streets,customs_north,yes,yes,no,yes,0.98,0.50,oblique-1933; oblique-1940,codex,
-streets,side_street_south,yes,yes,no,yes,1.10,0.50,esri-2024; oblique-1940,codex,
-streets,side_street_north,yes,yes,no,yes,1.52,0.50,esri-2024; oblique-1940,codex,
+streets,post_office,yes,yes,no,yes,2.84,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,
+streets,customs_north,yes,yes,no,yes,1.25,0.50,oblique-1933; oblique-1940,codex,
+streets,side_street_south,yes,yes,no,yes,0.54,0.50,esri-2024; oblique-1940,codex,
+streets,side_street_north,yes,yes,yes,no,0.43,0.50,esri-2024; oblique-1940,codex,Distinguish gutter from kerb across the hidden stretch and check the local height independently before a half-metre pass. See readings-03/kerb-replay.md
 streets,customs_sea,yes,yes,no,yes,1.00,0.50,esri-2024; oblique-1940,codex,
-streets,planted_island,yes,yes,no,yes,1.77,0.50,esri-2024; oblique-1940,codex,
-streets,north_street,yes,yes,no,yes,1.11,0.50,esri-2024; oblique-1940,codex,
-streets,north_street_west,yes,yes,no,yes,0.86,0.50,esri-2024; oblique-1940,codex,
+streets,planted_island,yes,yes,yes,no,0.40,0.50,esri-2024; oblique-1940,codex,Check both road levels and the outer kerb on independent control. The same 1940 picture gave the model line and the close marks. The western paving has changed. See readings-03/kerb-replay.md
+streets,north_street,yes,yes,no,yes,0.60,0.50,esri-2024; oblique-1940,codex,
+streets,north_street_west,yes,yes,no,yes,0.80,0.50,esri-2024; oblique-1940,codex,
 places,market,yes,no,no,yes,1.52,0.50,esri-2024; plan-1934,builder,
 places,market · floor,yes,no,no,yes,0.20,0.15,incis-levels; photographs-today; street-prints-1930s,,
 places,barracks,yes,no,no,yes,0.89,0.50,esri-2024; microsoft,builder,

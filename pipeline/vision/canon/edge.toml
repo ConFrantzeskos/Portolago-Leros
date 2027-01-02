@@ -50,6 +50,8 @@ parts = [
 ]
 
 [lines.mole_end]
+read_by = ["codex"]
+read_at = ["film/site/review/survey/readings-03/mole-east.csv#2"]
 name = "The end of the mole and its eastern side"
 grade = "B"
 state = "altered"

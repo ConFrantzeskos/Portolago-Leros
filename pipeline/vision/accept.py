@@ -88,9 +88,29 @@ def distance(row, field):
     return value
 
 
-def evidence(rows, ends):
+def at_street_level(rows, levels):
+    """Match the 1940 readings before applying their signed cross-street distances.
+    A different edge stays excluded, even if the new distance happens to be small."""
+    expected = {(r["item"], r["line"], r["end"]): r["note"] for r in rows
+                if r["file"] == "kerbs.csv" and r["source"].startswith("1940")}
+    result = {}
+    for r in levels:
+        key = r["item"], r["kerbs_csv_line"], {"A": "1", "B": "2"}[r["point"]]
+        if expected.pop(key, None) != r["note"] or not r["note"]:
+            raise ValueError(f"unmatched street level reading {key}")
+        distance(r, "street_level_m")
+        if not all(isfinite(float(r[k] or "nan")) for k in ("across_at_1.20_m", "across_at_the_street_m")):
+            raise ValueError(f"non-finite street comparison {key}")
+        result[key] = abs(float(r["across_at_the_street_m"]))
+    if expected:
+        raise ValueError(f"missing street level readings: {list(expected)}")
+    return result
+
+
+def evidence(rows, ends, levels=None):
     """Use the historical checks except where the entire modern set is identified as the same exposed rock.
     A kerb mark beyond the end tests the direction across the street. Its full miss stays in the source table."""
+    adjusted = at_street_level(rows, levels) if levels is not None else {}
     by, seen = {}, set()
     for q in rows:
         key = q["file"], q["line"], q["end"]
@@ -110,6 +130,9 @@ def evidence(rows, ends):
             if abs(full - miss) > 0.0055 + 1e-9 or abs(hypot(across, past) - full) > 0.0013:
                 raise ValueError(f"{k} row {q['line']}: stale or inconsistent end comparison")
             miss = across
+        if q["file"] == "kerbs.csv" and q["source"].startswith("1940") and levels is not None:
+            # Already transverse at the new height, including where the nearest end changed.
+            miss = adjusted[k, q["line"], q["end"]]
         by.setdefault(k, {}).setdefault(modern, []).append((q, miss))
 
     result = {}
@@ -150,13 +173,14 @@ def confirmed():
                     raise ValueError(f"duplicate kerb end {key}")
                 ends[key] = r
     readings = {}
-    for file in ("kerbs.csv", "jetties.csv", "shore.csv", "coast-west.csv", "coast-east.csv", "coast-south.csv"):
+    for file in ("kerbs.csv", "jetties.csv", "mole-east.csv", "shore.csv", "coast-west.csv", "coast-east.csv", "coast-south.csv"):
         with open(SEEN.with_name(file), encoding="utf8") as f:
             readings[file] = list(csv.DictReader(f))
     with open(SEEN, encoding="utf8") as f:
         rows = list(csv.DictReader(f))
     paired(rows, readings)
-    return evidence(rows, ends)
+    with open(SEEN.with_name("kerb-levels.csv"), encoding="utf8") as f:
+        return evidence(rows, ends, csv.DictReader(f))
 
 
 def widest(own, *checks):
@@ -240,6 +264,18 @@ def prove():
     end = {("test", "2", "1"): dict(offset_m="4", across_m="0.8", past_end_m="3.919")}
     if evidence([dict(old, file="kerbs.csv")], end) != {"test": 0.8} or evidence([old], end) != {"test": 4.0}:
         raise SystemExit("accept.py is broken: only the named kerb takes the transverse component")
+    mark = dict(old, file="kerbs.csv", source="1940 aerial.jpg")
+    level = dict(item="test", kerbs_csv_line="2", point="A", street_level_m="1.7", note="reading",
+                 **{"across_at_1.20_m": "0.80", "across_at_the_street_m": "-1.25"})
+    if evidence([mark, old], end, [level]) != {"test": 4.0} or evidence([mark], end, [level]) != {"test": 1.25}:
+        raise SystemExit("accept.py is broken: a local height belongs to one mark, even past an end")
+    for bad in ([], [level, level], [dict(level, item="other")], [dict(level, note="hotel boundary uncertain")],
+                [dict(level, street_level_m="-1")], [dict(level, across_at_the_street_m="nan")]):
+        try:
+            evidence([mark], end, bad)
+        except ValueError:
+            continue
+        raise SystemExit(f"accept.py took an invalid street level: {bad}")
     if (within([0.1] * 19 + [-9.0]), within([0.1] * 20 + [-9.0]), within([0.2, -0.4]), within([])) != (9.0, 0.1, 0.4, None) or (widest(0.2, 0.9), widest(0.9, 0.2), widest(None, 0.2)) != (0.9, 0.9, None):
         raise SystemExit("accept.py is broken: a margin may not be smaller than what the second reading bears out")
     if item("places", "planted", ["a", "b"], [("codex", here)], 2.0, 0.5, lost, [])["exact"] != "conceded":

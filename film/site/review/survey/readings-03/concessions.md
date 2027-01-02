@@ -33,8 +33,8 @@ Two lists, each written without the other: [Codex's](concessions-codex.md), 36 i
 | quays at Gonia, west and north | both faces against the navy's plan, which is on the grid | Codex |
 | the mole on the east horn | against the two town plans | Codex |
 | mooring and southern jetties | the axis against the navy's plan and the three pieces that still stand | Codex |
-| mole's end | one blind mark on its lost eastern face | Codex |
-| ten kerbs other than the two before the shops and the one by the sea | sign the reduction at the street's level. Look again at four places: the market's two eastern marks, the post office's last one, both on customs_north, the hotel's side | Codex signs, the builder redraws the line if it's the line |
+| mole's end | **Done:** [one blind mark](mole-east.md), 5.3 m from ours with a margin of 51. It closes at 5.3, seen in 1943 only | Codex |
+| ten kerbs other than the two before the shops and the one by the sea | **Done:** [Codex's replay](kerb-replay.md). Each closes at the larger of its maker's margin and the worst mark at the street's own height. Left: the strip north of the customs house and the width of the Mercato's gutter, each on a second picture | both |
 
 ## Four jetties with one source
 
