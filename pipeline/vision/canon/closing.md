@@ -10,9 +10,9 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 |---|---|---|---|---|---|---|
 | 0 Frame: pictures and plans on the grid | 9 | 0 | 0 | 7 | 9 | **0** |
 | 1 Land: levels, and the shore of the whole bay | 16 | 13 | 0 | 1 | 16 | **0** |
-| 2 Water's edge: wall, quays, jetties | 10 | 3 | 0 | 1 | 10 | **0** |
+| 2 Water's edge: wall, quays, jetties | 10 | 6 | 0 | 1 | 10 | **0** |
 | 3 Streets: measured kerbs | 13 | 13 | 0 | 9 | 13 | **0** |
-| 4 Places: 37 buildings and their floors | 74 | 34 | 6 | 10 | 74 | **0** |
+| 4 Places: 37 buildings and their floors | 74 | 41 | 6 | 10 | 74 | **0** |
 
 Counted by `accept.py` on 2 January 2027, item by item, in [acceptance.csv](acceptance.csv). **It looks worse than the town is, and it is the truth about what we can prove.** Two things explain most of it:
 
@@ -31,7 +31,7 @@ The table knows the kerbs that were measured. The streets of the base and the ou
 | 4 | The commander's terrace, down by 2.9 m to 7.1 above the sea, 6.0 above the yard, good to 1 m | both agree | in the code, built with the next town |
 | 5 | The officers' club: its place and size, once, from the slide of 1944 and the two plans together | builder solves, Codex judges | [solved](../../../film/site/review/survey/club.md): 2.4 m from where it stood, 1.31 times as large, no hall, and the road before it follows the quay. Good to 3 m. Codex to judge |
 | 6 | The departures from the survey by the base's west slope: one look each, keep or mend | Codex | [done](../../../film/site/review/survey/readings-02/west.md): four mended in code, two go with job 4, four kept with their reasons |
-| 7 | **The sheet filled, in one pass.** First credit the blind readings that exist (`read_by`, with file and row). Then read, once each, only what nobody but the builder has read. Solve what differs, concede what can't come nearer, with its reason | Codex reads and credits, builder solves, both sign the concessions | open |
+| 7 | **[The sheet filled, in one pass](../../../film/site/review/survey/readings-03/README.md).** First credit the blind readings that exist (`read_by`, with file and row). Then read, once each, only what nobody but the builder has read. Solve what differs, concede what can't come nearer, with its reason | Codex reads and credits, builder solves, both sign the concessions | open |
 | 7b | The direction of the walls where the sum has none: the Mercato, Via Querini, the Casa del Balilla, house 29 by the barracks. Without it each may stand two degrees askew, and that alone is most of their margin | Codex, blind, on the pictures of 2024 and of 1940 | to do |
 | 8 | The finished bare town laid over four old photographs and walked once | Codex judges | after 1 to 7 |
 | 9 | The owner sees the sheet and its concessions, then the seal: ground 1.0 | builder | after 8 |
