@@ -1,6 +1,7 @@
 # Survey returns · 2 January 2027
 
-- [School ground and the rebuilt cut](../school-ground-02.md). Keep the new grading and check the full town.
+- [School ground and the rebuilt cut](../school-ground-02.md). The shorter yard and a second trial behind the deeper wing. Check the southern bank in the full town.
+- [F.113 across three views](front.md). The short roof and the long frontage. A farther house accounts for the five upper windows.
 - [The bay mosaic of August 1943](mosaic.md). Two roof fits, the square and the naval base. [Three shapes in the trees](triangle.md) and [a morning shadow test](shadows.md).
 - [Town hall shadows and eleven old houses](august.md). A lower range may explain the narrow strip. The wider part starts well inland of the known house.
 - [The customs roof](square.md). Three coping corners agree with the first reading. Hold the square east to west.

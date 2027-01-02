@@ -1,0 +1,33 @@
+id,x_px,y_px,pick_px,east_at_Z7_m,north_at_Z7_m,pick_impact_m,feature
+A,1140,1466,8,2579.5,-3954.1,1.9,SW eave lost in lit wall
+B,1151,1434,4,2586.2,-3949.8,1.0,bend or step near shadow
+C,1158,1415,4,2590.2,-3947.3,1.0,change of roof tone
+D,1206,1341,3,2609.1,-3939.5,0.8,NE seaward corner
+E,1175,1332,3,2606.9,-3934.6,0.8,NE corner at dark seam
+F,1165,1351,4,2602.2,-3936.9,1.0,rear edge below small patch
+G,1132,1408,4,2588.3,-3943.4,1.0,rear edge at change of tone
+H,1126,1408,4,2587.6,-3942.8,1.0,possible short step
+I,1117,1424,3,2583.8,-3944.6,0.7,reentrant
+J,1040,1413,6,2576.5,-3934.7,1.4,inland edge near tree
+K,1035,1438,7,2571.8,-3938.5,1.7,back of SW eave faint
+L,1095,1454,6,2576.2,-3947.4,1.4,check on SW eave
+M,1102,1445,4,2578.5,-3946.6,0.9,dark break on return
+N,1108,1433,4,2581.2,-3945.2,1.0,other end of break
+P,1148,1326,6,2604.6,-3930.6,1.5,small NE patch
+Q,1148,1344,5,2601.4,-3933.8,1.3,small NE patch rear
+R,1109,1419,5,2583.7,-3942.9,1.2,pale inner patch
+S,1071,1409,6,2580.9,-3937.2,1.5,inner patch back
+T,1074,1388,7,2584.7,-3933.9,1.7,inner patch behind tree
+U,1101,1374,7,2590.4,-3934.2,1.7,inner patch east
+V,1122,1380,7,2591.9,-3937.5,1.7,inner patch toward range
+a,1069,1391,5,2583.6,-3933.9,1.2,rear cap SW
+b,1104,1337,6,2597.2,-3927.9,1.5,rear cap NE
+c,1087,1330,8,2596.4,-3924.8,2.0,rear ambiguous edge
+d,1054,1376,6,2584.4,-3929.7,1.5,rear ambiguous edge
+m,1181,1445,5,2587.9,-3954.8,1.2,thin seaward line
+n,1217,1380,5,2603.4,-3947.5,1.2,thin seaward line
+o,1136,1473,6,2577.9,-3954.8,1.4,further SW edge alternative
+W,1136,1484,5,,,1.2,possible SW foot
+X,1203,1364,6,,,1.5,possible NE foot
+Y,1032,1459,6,,,1.4,possible rear foot
+Z,1153,1453,6,,,1.4,shadow at change
