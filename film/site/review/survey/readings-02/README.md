@@ -5,6 +5,7 @@
 - [Town hall shadows and eleven old houses](august.md). A lower range may explain the narrow strip. The wider part starts well inland of the known house.
 - [The customs roof](square.md). Three coping corners agree with the first reading. Hold the square east to west.
 - [The bay in 1924](chart.md). Eleven waterfront symbols and three more in the gardens. [Read every 25 m](offsets-25m.csv).
+- [The waterfront from the eastern hill](bay.md). One exposure in three copies, an island-wide comparison of the skyline and two lanterns seen from opposite sides.
 - [Over Lepida in the late 1920s](lepida.md). Five possible fronts and a four-row reflection at Gonia. Hold the shore.
 - [Postcard before the quay](card.md). The three houses, their roof lines and [38 water marks against the chart](card-edge.csv).
 - [How old is the naval plan?](naval-date.md) The hospital narrows the context. The five housing outlines occur on an earlier scheme too. No firm date for the huts in April 1938.

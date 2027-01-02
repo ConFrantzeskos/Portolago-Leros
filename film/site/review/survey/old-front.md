@@ -33,6 +33,8 @@ The builder tried the skyline from 15,738 standing points, every one within 350 
 
 Before the sea wall, so before the works of 1934 (Codex, from X0183 pp. 263 and 267). No road runs along the shore. **1912 stands in one caption,** repeated on copies of one print. That is one witness, and the year stays open.
 
+[Codex's marks, camera and trials](readings-02/bay.md) hold the villa as a range, and the feet of both lantern houses open.
+
 ## Limits
 
 One pixel is half a metre of depth at the near houses and 3 to 5 m at the far ones. Left out in turn, the seven houses fall 2.5 to 8.3 m from their places. House 26 of the chart reads 20 m too far east.
