@@ -2,7 +2,7 @@
 
 29 December 2026 · [Five questions first](../../film/site/review/evidence/base-17-questions.md) · [42 readings with links and limits](17-the-base.csv) · No independent reply yet.
 
-**2 January 2027** · [The slide check](../../film/site/review/survey/readings-03/gd15.md) flags six descriptions including three reported wrecks. W0209, W0152, W0036 and I0126 reproduce one quay view. The surviving crane is visible in X0415. The visit gallery mixes periods and cannot date the earlier paint scheme.
+**2 January 2027** · [The slide check](../../film/site/review/survey/readings-03/gd15.md) led to six corrected descriptions, including three reported wrecks. A seventh entry leaves the location open. W0209, W0152, W0036 and I0126 reproduce one quay view. The surviving crane is visible in X0415. The visit gallery mixes periods and cannot date the earlier paint scheme.
 
 ## The film
 
