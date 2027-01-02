@@ -1,5 +1,7 @@
 """The library's own tests, each with a planted fault. Run: python3 -B research/test_library.py"""
-import csv, sys, tempfile
+import csv
+import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -29,6 +31,8 @@ with tempfile.TemporaryDirectory() as tmp:
     # A page is found in any language, without its accents; what a script says isn't a page
     assert lib.ask("customs qwertz")[0]["page"][0][0] == "deck/p1.txt"
     assert lib.ask("κουρειον")[0]["page"] and lib.ask("uiopas")[0]["page"] and not lib.ask("zxcvb")[0]["page"]
+    two = [dict(id=i, sha256="a", file=f, page="", same_as=s) for i, f, s in (("A1", "x", ""), ("A2", "y", ""), ("A3", "x", ""), ("A4", "z", "A1"))]
+    assert lib.same_print(two) == ["A1 and A2 have one fingerprint and two addresses"]
     wrong = ("Το Λακκί της Λέρου " * 30).encode("cp1253").decode("latin-1")
     assert "Λακκί" in lib.greek(wrong) and lib.greek("perché città è così " * 40).startswith("perché")
     # Our own words: an apostrophe, a slash, a hyphen, a number, a question with nothing in it
@@ -44,7 +48,8 @@ with tempfile.TemporaryDirectory() as tmp:
         return lib.check(), lib.done(lib.shelf()[0])
 
     whole = dict(read="all", by="A reader", on="2027-01-02", bears="yes")
-    assert write(**whole) == ([], False)                                   # it bears on the town and has no number
+    assert write(**whole | {"read": "part"}) == ([], False)
+    assert write(**whole) == ([], True)
     assert write(**whole, id="X0183") == ([], True)
     assert write(**whole | {"bears": "no"}) == ([], True)
     for fault in ({"by": ""}, {"on": "yesterday"}, {"bears": "perhaps"}, {"read": "nearly"}, {"id": "X9999"}, {"kind": "thing"}):

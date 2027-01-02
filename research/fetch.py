@@ -8,7 +8,13 @@ fingerprint is the one in the list. What has changed at its source goes to "chan
 isn't counted. What the archive already holds under another name (--also) isn't fetched twice. It can be stopped and
 started again at any time. The result stands in receipts.csv in the folder itself. Needs nothing but Python 3.9.
 """
-import argparse, csv, hashlib, sys, threading, time, urllib.request
+import argparse
+import csv
+import hashlib
+import sys
+import threading
+import time
+import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone

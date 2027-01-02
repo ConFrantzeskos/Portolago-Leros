@@ -1,159 +1,159 @@
 work,kind,files,print,id,read,bears,by,on,note
-aial_1935,pictures,4,c00fea57fae99812,X0055,no,,,,
+aial_1935,pictures,4,c00fea57fae99812,I0001 I0003 I0009 X0055,all,yes,"Builder, reader of pictures B",2027-01-02,"Sailors' barracks front, Caserma Regina front, parade of 4 November 1935: I0001, I0003, I0009, and a second print of the parade."
 aial_1935/*.html,web pages,1,3b897f3926759904,,no,,,,
-air,pictures,7,d3777949fa1be9d5,,all,yes,"Builder, reader of pictures A",2027-01-02,7 files; six numbered elsewhere. The card Casa Littoria is not.
+air,pictures,7,d3777949fa1be9d5,O1029,all,yes,"Builder, reader of pictures A",2027-01-02,7 files; six numbered elsewhere. The card Casa Littoria is not.
 air/*.html,web pages,5,6de4f30f395471bc,,no,,,,
-barracks,pictures,21,0fe7d999a35c920f,,all,yes,"Builder, reader of pictures A",2027-01-02,"21 files: cuts of Martinoli & Perotti 1999 pp. 242-244 (X0183), legend enlargements; no new picture."
+barracks,pictures,21,0fe7d999a35c920f,X0183,all,yes,"Builder, reader of pictures A",2027-01-02,"21 files: cuts of Martinoli & Perotti 1999 pp. 242-244 (X0183), legend enlargements; no new picture."
 barracks/*.html,web pages,6,d5d9e974a44eff7c,,no,,,,
-casarossa,pictures,1,27f08c126b226e3f,,no,,,,
+casarossa,pictures,1,27f08c126b226e3f,,all,yes,"Builder, reader of pictures B",2027-01-02,"One page picture with three photographs of the officers' guest house at Gonia, old and new."
 casarossa/*.html,web pages,2,8854b6df4713af08,,no,,,,
-church,pictures,58,c227cd7551d12cf1,,all,yes,"Builder, reader of pictures A",2027-01-02,"58 files: crops and enlargements of W0126-W0128, C0068, C0071, W0124, W0125; five photographs of today, one old interior."
+church,pictures,58,c227cd7551d12cf1,C0068 C0071 W0124 W0125 W0126 W0128 X0171,all,yes,"Builder, reader of pictures A",2027-01-02,"58 files: crops and enlargements of W0126-W0128, C0068, C0071, W0124, W0125; five photographs of today, one old interior."
 church/*.html,web pages,3,bcdc87cc09473609,,no,,,,
 fiorillo,pictures,2,10593b0d66987311,,all,no,"Builder, reader of pictures A",2027-01-02,2 screen pictures of a page on the photographers Fiorillo of Alexandria; nothing on Leros seen.
 fiorillo/*.html,web pages,14,d80db39915acb137,,no,,,,
 fiorillo/condotte.pdf,pdf,1,f43cf0b3c24b3d38,,all,no,"Builder, reader of PDFs A",2027-01-02,"Condotte building company: its works, 1880-2024. Searched in full; one Rhodes aqueduct of 1939, nothing on Leros."
-fiorillo/rodi.pdf,pdf,1,a0e1371a2bd35595,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Foreign ministry's catalogue of the photograph fund ""Rodi"" (Espinoza), 27 pp.: four Leros lots, 1925 onward. Titles only, no pictures."
-garrison,pictures,111,34f0eaaedf048751,,no,,,,
+fiorillo/rodi.pdf,pdf,1,a0e1371a2bd35595,O0898,all,yes,"Builder, reader of PDFs B",2027-01-02,"Foreign ministry's catalogue of the photograph fund ""Rodi"" (Espinoza), 27 pp.: four Leros lots, 1925 onward. Titles only, no pictures."
+garrison,pictures,111,34f0eaaedf048751,,all,yes,"Builder, reader of pictures B",2027-01-02,"Uniform and garrison pictures, 1912 to 1943, from Luce, LMH, Bundesarchiv and others; every Leros picture already has a number, the 28 others show Kos, Rhodes, Samos, Italy."
 garrison/html/*.html,web pages,140,1be986bacd2d867f,,no,,,,
-island/aial,pictures,58,3fab442115d6b206,X0014 X0055 X0060,no,,,,
-island/aial/x,pictures,4,00bb664f4aa800b9,,no,,,,
+island/aial,pictures,58,3fab442115d6b206,I0103 O0109 X0014 X0055 X0060,all,yes,"Builder, reader of pictures B",2027-01-02,AIAL website pictures of military Leros and their thumbnails; all numbered but four modern or decorative ones.
+island/aial/x,pictures,4,00bb664f4aa800b9,I0014 I0015 I0028,all,yes,"Builder, reader of pictures B",2027-01-02,"Four enlarged parts made here of I0028, I0015 and I0014; nothing new in them."
 island/html/*.html,web pages,12,3823c2f3a0357f37,,no,,,,
-island/pic,pictures,35,cee1cd0735464700,,no,,,,
+island/pic,pictures,35,cee1cd0735464700,I0020 I0023 I0151 O0109 O0128 O0340 O0380 W0021 W0168 X0052,all,yes,"Builder, reader of pictures B",2027-01-02,"Island desk: scans from Martinoli and Perotti 1999, chart 372, then-and-now cards, Parteni air crops. Most show Agia Marina and Lepida."
 islanders/*.html,web pages,7,3639789700431a1c,,no,,,,
 islanders/mecenero.pdf,pdf,1,56e4db0a3f39ccda,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Thesis on islanders' memory of Italian rule. Searched in full, 8 passages on Leros; airship shed of 1912 taken down for barracks."
-kaaf,pictures,14,3a96f447a5f37033,,all,yes,"Builder, reader of pictures A",2027-01-02,"14 files of the KAAF market scheme (X0147): computer pictures, measured details, two drone views."
+kaaf,pictures,14,3a96f447a5f37033,O1031 X0147,all,yes,"Builder, reader of pictures A",2027-01-02,"14 files of the KAAF market scheme (X0147): computer pictures, measured details, two drone views."
 kaaf/*.html,web pages,6,de21eb74c6fc6225,X0147,no,,,,
 land_26/*.html,web pages,1,f43873f8c5799085,,no,,,,
 lerian/*.html,web pages,16,6f1502a95bf69d9e,,no,,,,
 lerian/konstantinidou.pdf,pdf,1,1ab5d91e2c0c79f9,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: the saved file is a site's ""Just a moment"" check page. Work not held."
-library,pictures,3,5938c54204c87441,O0694,no,,,,
+library,pictures,3,5938c54204c87441,O0694 P0015 W0128,all,yes,"Builder, reader of pictures B",2027-01-02,"Church foundation plan (W0128), a petty officers' flat (O0694) and one unnumbered view of cinema and hotel."
 library/*.html,web pages,6,fb378c37e0c8fbae,X0167,no,,,,
 library/polito_tesi_16504.pdf,pdf,1,5eca966e328343e5,X0002,all,yes,"Builder, reader of PDFs A",2027-01-02,"Raspollini, 2020 (X0002): the town and a new use for the market. Town chapters read, rest searched, every page looked at; already used throughout."
-lw,pictures,7,a1ff308bd3f772e5,,no,,,,
-media/dodec,pictures,11,567c1a813f415b32,,part,yes,"Builder, reader of pictures A",2027-01-02,"11 files; five (w0-w4) are not readable as pictures. Four are W0009, W0010, W0026, W0032; the rest Rhodes and W0022."
+lw,pictures,7,a1ff308bd3f772e5,W0142 W0147,all,yes,"Builder, reader of pictures B",2027-01-02,"Seven pictures of The Leros Way; six numbered W0142-W0147, one modern meal on a counter."
+media/dodec,pictures,11,567c1a813f415b32,W0009 W0010 W0022 W0026 W0032,part,yes,"Builder, reader of pictures A",2027-01-02,"11 files; five (w0-w4) are not readable as pictures. Four are W0009, W0010, W0026, W0032; the rest Rhodes and W0022."
 media/dodec/*.html,web pages,5,f8a9c2dc9afc8fe0,,no,,,,
 microsite/*.html,web pages,2,41294fc0914079c5,,no,,,,
 mil/*.html,web pages,2,b04173cd95cbf192,,no,,,,
 mil/ath/*.html,web pages,10,2ee4ca2b12095c5f,,no,,,,
-mil/hosp,pictures,6,1090487f2ed633bc,,no,,,,
+mil/hosp,pictures,6,1090487f2ed633bc,,part,yes,"Builder, reader of pictures B",2027-01-02,Looks like the project owner's own; one private item left alone.
 nh/*.html,web pages,7,b83dda5040f2766f,,no,,,,
-oldtown,pictures,18,46337323ff97939e,,no,,,,
+oldtown,pictures,18,46337323ff97939e,,all,yes,"Builder, reader of pictures B",2027-01-02,"18 old views of Platanos, Agia Marina, Pandeli and the castle; every one numbered already."
 oldtown/aial/*.html,web pages,5,f52e85d0e8279a46,,no,,,,
 oldtown/buerchner/*.html,web pages,2,a966be4efb67e0c7,,no,,,,
 oldtown/gerola/*.html,web pages,4,5f4a70f785ce61a6,,no,,,,
 oldtown/html/*.html,web pages,21,e0a9e14bf4529e60,,no,,,,
-oldtown/pic,pictures,15,94b668ea5201bffb,,no,,,,
+oldtown/pic,pictures,15,94b668ea5201bffb,,all,yes,"Builder, reader of pictures B",2027-01-02,"Seven 1913 postcards and the castle panorama, all numbered; seven comparison sheets made here of Platanos, not evidence of their own."
 oldtown/shop,pictures,7,4583d1c64fe36930,,all,no,"Builder, reader of pictures A",2027-01-02,7 files of a pastry shop in the old town and its cakes; b.jpg is not a picture.
 oldtown/shop/*.html,web pages,5,acf52a719684f1b2,,no,,,,
 oldtown/txt/*.html,web pages,16,aa1dcbb81bf69cf1,,no,,,,
-pages,pictures,33,f23033a2585e53ce,,all,yes,"Builder, reader of pictures A",2027-01-02,"33 spreads of Raspollini 2020 (X0002), pp. about 58-123, town analysis and archive drawings."
+pages,pictures,33,f23033a2585e53ce,X0002,all,yes,"Builder, reader of pictures A",2027-01-02,"33 spreads of Raspollini 2020 (X0002), pp. about 58-123, town analysis and archive drawings."
 pdf/*.html,web pages,2,d64ac965458f8581,,no,,,,
 pdf/neri2017.pdf,pdf,1,e5ef94edac971d6c,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""One moment, please"" waiting page. The article is held as X0018 (arredo_citta_2017_1.pdf)."
-pdf/rca,pictures,71,ac0caffc31eecfcf,O0874,all,yes,"Builder, reader of pictures A",2027-01-02,"71 images out of two RCA papers (X0133, X0017), many only strips. Street plan Strade I lotto has no number."
+pdf/rca,pictures,71,ac0caffc31eecfcf,I0122 O0874 O1013 O1014 O1015 O1016 X0017 X0133,all,yes,"Builder, reader of pictures A",2027-01-02,"71 images out of two RCA papers (X0133, X0017), many only strips. Street plan Strade I lotto has no number."
 pdf/rca2018.pdf,pdf,1,d0999b9a9164c713,X0133,all,yes,"Builder, reader of PDFs A",2027-01-02,"Hughes and others, 2018: Islands of Exile, exhibition booklet (X0133). Read whole, all pictures looked at; five have no number of their own."
 pdf/rca2024.pdf,pdf,1,c794989993824fb1,X0017,all,yes,"Builder, reader of PDFs B",2027-01-02,"Hughes and Issaias 2023, already X0017. Town passages and all figures gone through; puts the 1923 airport at Partheni and 7,500 people in 1936."
-r10_photo/pic,pictures,15,361751827c19cd3f,,all,yes,"Builder, reader of pictures A",2027-01-02,"15 pictures, P0001-P0014 and one without number."
-r11_codex,pictures,13,04c94b39a48de321,,no,,,,
-r12_delcampe,pictures,6,eb6654858f8166bb,O0756 O0757 X0016,no,,,,
+r10_photo/pic,pictures,15,361751827c19cd3f,O1034 P0001 P0014,all,yes,"Builder, reader of pictures A",2027-01-02,"15 pictures, P0001-P0014 and one without number."
+r11_codex,pictures,13,04c94b39a48de321,P0015,all,yes,"Builder, reader of pictures B",2027-01-02,"Thirteen modern pictures listed in list.md; five files are only an error text, eight open."
+r12_delcampe,pictures,6,eb6654858f8166bb,O0756 O0757 O1067 O1068 O1069 X0016,all,yes,"Builder, reader of pictures B",2027-01-02,"Six postcards from sale lots; three numbered (O0756, O0757, X0016), Via Nazionale twice and Gonia 1935 without numbers."
 r13_temi/*.html,web pages,1,c9645ffa21baad2e,,no,,,,
 r14_codex/*.html,web pages,1,0489573f35fce815,,no,,,,
 r14_codex/X0004.pdf,pdf,1,bf30580cc90fe972,X0004,all,yes,"Builder, reader of PDFs A",2027-01-02,"Foreign Ministry commercial affairs 1927, file list. Searched in full, 3 passages: Lero postal receivership 18/8, seaplane station Portolago 42/1. Files themselves unseen."
-r14_codex/X0005.pdf,pdf,1,e252bad9683b8d05,X0005,all,yes,"Builder, reader of PDFs B",2027-01-02,"Already X0005, a Foreign Ministry inventory. Searched in full, one passage: the file on Portolago's military works, already X0033."
+r14_codex/X0005.pdf,pdf,1,e252bad9683b8d05,X0005 X0033,all,yes,"Builder, reader of PDFs B",2027-01-02,"Already X0005, a Foreign Ministry inventory. Searched in full, one passage: the file on Portolago's military works, already X0033."
 r14_codex/X0006.pdf,pdf,1,60ba0321c46fba28,X0006,all,yes,"Builder, reader of PDFs A",2027-01-02,"Mangione, Case del Fascio, part I (2003). Searched in full, last 29 pages by OCR; Portolago printed p. 127, figs 62-64, already numbered."
 r14_codex/X0007.pdf,pdf,1,285ee6f4f34f47ac,X0007,all,yes,"Builder, reader of PDFs B",2027-01-02,"Already X0007, on Casa del Fascio archives. Searched in full, 5 passages: files in busta 1731, two figures taken from Livadiotti and Rocco."
 r14_codex/X0054.pdf,pdf,1,7dbaa998546af6fe,X0054,all,no,"Builder, reader of PDFs A",2027-01-02,"Mangione, Case del Fascio, part II A (2003), registers of Italian federations. Searched in full, no passage on Leros."
-r15_codex,pictures,48,82035ba1798d7cbe,X0055 X0057 X0058 X0059 X0060 X0061 X0062 X0063 X0064 X0065 X0066 X0067 X0068 X0069 X0070 X0071 X0072 X0073 X0074 X0075 X0076 X0077 X0078 X0079 X0080 X0081 X0082 X0083 X0084 X0085 X0086 X0087 X0088 X0089 X0090 X0091 X0092 X0093 X0094 X0095 X0096 X0116 X0117 X0118 X0119 X0120 X0121,no,,,,
+r15_codex,pictures,48,82035ba1798d7cbe,X0055 X0057 X0058 X0059 X0060 X0061 X0062 X0063 X0064 X0065 X0066 X0067 X0068 X0069 X0070 X0071 X0072 X0073 X0074 X0075 X0076 X0077 X0078 X0079 X0080 X0081 X0082 X0083 X0084 X0085 X0086 X0087 X0088 X0089 X0090 X0091 X0092 X0093 X0094 X0095 X0096 X0116 X0117 X0118 X0119 X0120 X0121,all,yes,"Builder, reader of pictures B",2027-01-02,"Codex's copies of X0055 to X0121: US report cards, air photographs, pages. All numbered; X0104.jpg is not a picture (failed download, same picture held as A0009)."
 r15_codex/*.html,web pages,6,19262d11f57b0fc1,,no,,,,
 r16_lerosisland/*.html,web pages,1,a5bee64b16074489,X0229,no,,,,
 r16_lerosisland/pic,pictures,59,4fa95387e6460a72,O0614 O0615 O0616 O0617 O0618 O0619 O0620 O0621 O0622 O0623 O0624 O0625 O0626 O0627 O0628 O0629 O0630 O0631 O0632 O0633 O0634 O0635 O0636 O0637 O0638 O0639 O0640 O0641 O0642 O0643 O0644 O0645 O0646 O0647 O0648 O0649 O0650 O0651 O0652 O0653 O0654 O0655 O0656 O0657 O0658 O0659 O0660 O0661 O0662 O0663 O0664 O0665 O0666 O0667 O0668 O0669 O0670 O0720,all,yes,"Builder, reader of pictures A",2027-01-02,"59 files, all numbered but a 70-pixel icon. Many of the best post-war views of the town."
-r17_new,pictures,5,255d9fda956cb826,O0681 O0692 X0056,all,yes,"Builder, reader of pictures A",2027-01-02,"5 files: sailors barracks, great store, garrison club in the customs house."
+r17_new,pictures,5,255d9fda956cb826,G0129 O0679 O0681 O0689 O0692 O1030 X0056,all,yes,"Builder, reader of pictures A",2027-01-02,"5 files: sailors barracks, great store, garrison club in the customs house."
 r17_new/*.html,web pages,7,5d881e868b5e2f7f,X0173,no,,,,
-r17_new/leth,pictures,17,61a48fff1cec7f85,O0679 O0680 O0681 O0682 O0683 O0684 O0685 O0686 O0687 O0688 O0689 O0690 O0691,no,,,,
-r19_travelgr,pictures,11,e58cc9c5861f5b3d,O0693 O0694 O0695,all,yes,"Builder, reader of pictures A",2027-01-02,11 large modern photographs of Lakki from travel.gr.
+r17_new/leth,pictures,17,61a48fff1cec7f85,O0679 O0680 O0681 O0682 O0683 O0684 O0685 O0686 O0687 O0688 O0689 O0690 O0691,all,yes,"Builder, reader of pictures B",2027-01-02,"Rooms of the gendarmerie club to let, Lakki; 13 of 17 numbered O0679-O0691, four more without numbers."
+r19_travelgr,pictures,11,e58cc9c5861f5b3d,G0038 I0053 O0693 O0694 O0695 P0011 P0012 W0157 W0160,all,yes,"Builder, reader of pictures A",2027-01-02,11 large modern photographs of Lakki from travel.gr.
 r19_travelgr/*.html,web pages,1,9056e702d1e0e8ec,,no,,,,
-r1_air/folem,pictures,160,143e312cc33a48d2,,all,yes,"Builder, air desk",2026-12-25,"United States Navy report on Leros, 3 January 1944"
+r1_air/folem,pictures,160,143e312cc33a48d2,,part,yes,"Builder, air desk",2026-12-25,"United States Navy report on Leros, 3 January 1944. Gone through in round one; its finds are in the notes and not all in the catalogue"
 r1_air/folem_full,pictures,9,958dfaf315171163,X0064 X0067,all,yes,"Builder, reader of pictures A",2027-01-02,"9 scans of US report LT-001: p. 103 and 158 numbered; Samos, Bodrum and lists besides."
 r1_air/html/*.html,web pages,94,1be240361c031ab3,,no,,,,
 r1_air/mipi,pictures,653,c27837ca8634a385,X0074 X0075 X0076 X0077 X0078 X0079 X0080 X0081 X0082 X0083 X0084 X0085 X0086 X0087 X0088 X0089 X0090 X0091 X0092 X0093 X0094 X0095 X0096,all,yes,"Builder, air desk",2026-12-25,cards of the American index of air photographs; the 370 on Leros are written out in our notes
-r1_air/pic,pictures,29,bb9db7da05f86a50,X0057 X0058 X0059 X0064 X0067,no,,,,
+r1_air/pic,pictures,29,bb9db7da05f86a50,A0001 A0031 X0057 X0058 X0059 X0064 X0067,all,yes,"Builder, reader of pictures B",2027-01-02,"US, British, German, Polish air and press pictures of Leros 1942 and 1943; all numbered A0001 to A0031 but three crops made by the desk."
 r20_portolago_gr,pictures,3,a192344921371a62,,all,no,"Builder, reader of pictures A",2027-01-02,3 screen pictures of our own site.
 r20_portolago_gr/*.html,web pages,6,580985eeb1d7aaec,,no,,,,
-r20_portolago_gr/old,pictures,118,b5f2ff5b22836760,E0024 E0025 O0614 O0615 O0616 O0617 O0618 O0619 O0620 O0621 O0623 O0624 O0625 O0626 O0627 O0628 O0629 O0630 O0631 O0632 O0633 O0634 O0635 O0636 O0637 O0638 O0639 O0640 O0641 O0642 O0643 O0644 O0645 O0646 O0647 O0648 O0649 O0650 O0651 O0652 O0653 O0654 O0655 O0656 O0657 O0658 O0659 O0660 O0661 O0662 O0663 O0664 O0665 O0666 O0667 O0668 O0669 O0670 O0718 O0719 O0720 O0721 O0722 O0723 O0724 O0725 O0726 O0727 O0728 O0729 O0730 O0731 O0732 O0733 O0734 O0735 O0736 O0737 O0738 O0739 O0740 O0741,all,yes,"Builder, reader of pictures A",2027-01-02,"118 pictures from the municipal site lerosisland.gr, old and recent; most numbered O0614-O0741, 21 not yet."
+r20_portolago_gr/old,pictures,118,b5f2ff5b22836760,E0024 E0025 O0614 O0615 O0616 O0617 O0618 O0619 O0620 O0621 O0623 O0624 O0625 O0626 O0627 O0628 O0629 O0630 O0631 O0632 O0633 O0634 O0635 O0636 O0637 O0638 O0639 O0640 O0641 O0642 O0643 O0644 O0645 O0646 O0647 O0648 O0649 O0650 O0651 O0652 O0653 O0654 O0655 O0656 O0657 O0658 O0659 O0660 O0661 O0662 O0663 O0664 O0665 O0666 O0667 O0668 O0669 O0670 O0718 O0719 O0720 O0721 O0722 O0723 O0724 O0725 O0726 O0727 O0728 O0729 O0730 O0731 O0732 O0733 O0734 O0735 O0736 O0737 O0738 O0739 O0740 O0741 O0995 O0996 O0997 O0998 O0999 O1000 O1001 O1002 O1003 O1004 O1005 O1006 O1007 O1008 O1009 O1010 O1011 O1012,all,yes,"Builder, reader of pictures A",2027-01-02,"118 pictures from the municipal site lerosisland.gr, old and recent; most numbered O0614-O0741, 21 not yet."
 r20_portolago_gr/src,pictures,2,6ccf3935e39482ac,,all,no,"Builder, reader of pictures A",2027-01-02,2 contact sheets made by a desk from the min and kp folders.
 r20_portolago_gr/src/*.html,web pages,1,731f1dd627f8688b,,no,,,,
-r20_portolago_gr/src/kp,pictures,5,42995ee7f99c12ef,,all,yes,"Builder, reader of pictures A",2027-01-02,"5 page images of X0003, pp. 42-52, read under that book."
-r20_portolago_gr/src/min,pictures,8,8401b049327f1d8d,,all,yes,"Builder, reader of pictures A",2027-01-02,"8 pictures, copies of G0128, G0129, G0131, I0051, W0044; a model view and a portrait of a minister."
-r20_portolago_gr/src/new,pictures,12,94d2ff63b4f611a6,,no,,,,
+r20_portolago_gr/src/kp,pictures,5,42995ee7f99c12ef,X0003,all,yes,"Builder, reader of pictures A",2027-01-02,"5 page images of X0003, pp. 42-52, read under that book."
+r20_portolago_gr/src/min,pictures,8,8401b049327f1d8d,G0128 G0129 G0131 I0051 W0044,all,yes,"Builder, reader of pictures A",2027-01-02,"8 pictures, copies of G0128, G0129, G0131, I0051, W0044; a model view and a portrait of a minister."
+r20_portolago_gr/src/new,pictures,12,94d2ff63b4f611a6,G0120 O0029 O0291 O0818 O0923 O0924,all,yes,"Builder, reader of pictures B",2027-01-02,"Seven pictures of Gonia and a sound mirror, five old cards cut from Kogiopoulos 2002, pages 42 and 44."
 r21_theses/auth_bonis_mitta.pdf,pdf,1,f14feee541270e8e,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Bonis and Mitta 2023. Searched in full, pages 53 to 69 read and every picture looked at. Copies Kostopoulos; one market sheet worth a number."
 r21_theses/auth_gega.pdf,pdf,1,0d605735c9a2fed5,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Gega, 2020, student paper on architecture and mental hospitals. Searched in full, Leros chapter read, its pictures looked at: one old view of Lepida."
-r21_theses/auth_plates,pictures,10,9e4a8e321517b373,,no,,,,
-r21_theses/bari_2006,pictures,11,158120114afc64c2,,no,,,,
+r21_theses/auth_plates,pictures,10,9e4a8e321517b373,G0103 I0029 I0175 O0699 O0706 O0708 O0709 O0717 O0746 W0146 X0164,all,yes,"Builder, reader of pictures B",2027-01-02,"Eleven plates from Bonis and Mitta, AUTh 2023, pp. 54-61; the cadastral sheet is O0746, most others held under other numbers."
+r21_theses/bari_2006,pictures,11,158120114afc64c2,,all,yes,"Builder, reader of pictures B",2027-01-02,"Sheets made by the desk from the Bari Politecnico boards on Portolago (2005-2006), the Giglio talk and others; the boards have no numbers."
 r21_theses/bari_2006/*.html,web pages,4,d2675ecf8ab225f4,,no,,,,
-r21_theses/bari_2006/cat,pictures,19,6c50b8e7da63daaf,O0826,no,,,,
+r21_theses/bari_2006/cat,pictures,19,6c50b8e7da63daaf,O0826,all,yes,"Builder, reader of pictures B",2027-01-02,"Citta di Pietra, Venice Biennale catalogue 2006, 19 leaves; Il progetto di Portolago, pp. 142-147, by Pagano, Ria, Sivo, Tau. One leaf numbered O0826."
 r21_theses/bari_2006/gal,pictures,11,28fc2c5b3da2c21e,,all,no,"Builder, reader of pictures A",2027-01-02,"11 snapshots of the 2018 conference in the school court, poster and panels; nothing old."
-r21_theses/bari_2006/giglio,pictures,71,09912f68e5779e36,,all,yes,"Builder, reader of pictures A",2027-01-02,"Deck of 4 Aug 2018, 71 slides: facsimiles, Bernabiti drawings, Bari models, other new towns. Deck has no X number."
-r21_theses/bari_2006/ve,pictures,35,ede73403e3449855,,all,yes,"Builder, reader of pictures A",2027-01-02,"35 photographs of the Bari exhibition panels; models and measured plates, modern work of 2005-06."
-r21_theses/gr20_1172.pdf,pdf,1,9741c650b8f6ccd4,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Recovery fund decision, 29 February 2024, Hotel Leros phase B: work list, and what was rebuilt in 2010 (pp. 9-10)."
+r21_theses/bari_2006/giglio,pictures,71,09912f68e5779e36,G0032 I0002 O0337 O0349 O0818 O0822 O0823 O0824 O1017 O1018 O1019 X0183,all,yes,"Builder, reader of pictures A",2027-01-02,"Deck of 4 Aug 2018, 71 slides: facsimiles, Bernabiti drawings, Bari models, other new towns. Deck has no X number."
+r21_theses/bari_2006/ve,pictures,35,ede73403e3449855,O1020 O1021 O1022 O1023 O1024,all,yes,"Builder, reader of pictures A",2027-01-02,"35 photographs of the Bari exhibition panels; models and measured plates, modern work of 2005-06."
+r21_theses/gr20_1172.pdf,pdf,1,9741c650b8f6ccd4,O0899,all,yes,"Builder, reader of PDFs B",2027-01-02,"Recovery fund decision, 29 February 2024, Hotel Leros phase B: work list, and what was rebuilt in 2010 (pp. 9-10)."
 r21_theses/gr20_1725.pdf,pdf,1,b8c7ac03ffc5fef0,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Economy Ministry decision, second amendment, Hotel Leros restoration phase B, Recovery Fund. Read whole: funding, works list, monument decree number. No measurements."
-r21_theses/gr20_266.pdf,pdf,1,4955b40c82662e0f,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Recovery fund decision, 13 April 2022, that takes Hotel Leros phase B in. Money and duties only."
+r21_theses/gr20_266.pdf,pdf,1,4955b40c82662e0f,O0900,all,yes,"Builder, reader of PDFs B",2027-01-02,"Recovery fund decision, 13 April 2022, that takes Hotel Leros phase B in. Money and duties only."
 r21_theses/kilafi_gis.pdf,pdf,1,0cabbcc3db65f6ee,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Kilafi, 2009: planning database for Leros. Italian street plan still in force at Lakki; listed settlement since 1975, its limits never fixed."
-r21_theses/kostopoulos_2015,pictures,154,afba0125a706d950,O0696 O0697 O0698 O0699 O0700 O0701 O0702 O0703 O0704 O0705,no,,,,
+r21_theses/kostopoulos_2015,pictures,154,afba0125a706d950,O0696 O0697 O0698 O0699 O0700 O0701 O0702 O0703 O0704 O0705 O1060 O1061 O1062 O1063 O1064 O1065,all,yes,"Builder, reader of pictures B",2027-01-02,"D. Kostopoulos, doctoral thesis, NTUA 2015 (363 pp., read by the builder in notes) with its 154 loose plates, all looked at."
 r21_theses/kostopoulos_2015/thesis.pdf,pdf,1,0c99955f9f7b02d6,O0755,part,yes,"Builder, reader of PDFs B",2027-01-02,"Kostopoulos 2015, O0755, 363 pages without pictures. Leros pages 244-310 and land decrees 335-341 read; general chapters on other islands only searched."
-r21_theses/notes/pic,pictures,24,b59d7caa9df95d38,O0746,all,yes,"Builder, reader of pictures A",2027-01-02,"24 cuts from three theses (Bonis-Mitta, Gega, Gratsou); most matched by the desk. Colour card of the hotel has no number."
+r21_theses/notes/pic,pictures,24,b59d7caa9df95d38,O0699 O0708 O0746 O1032,all,yes,"Builder, reader of pictures A",2027-01-02,"24 cuts from three theses (Bonis-Mitta, Gega, Gratsou); most matched by the desk. Colour card of the hotel has no number."
 r21_theses/ntua_papageorgiou.pdf,pdf,1,3f4f2e4ba46de7ec,,all,no,"Builder, reader of PDFs A",2027-01-02,"Papageorgiou, 2023, industry in the Dodecanese. Searched in full; 4 mentions of Leros, no building described."
-r21_theses/thessaly_nikiforos_2016.pdf,pdf,1,ec4614bfa17c4d61,O0754,part,yes,"Builder, reader of PDFs B",2027-01-02,"Nikiforos 2016, already O0754. Pages 77 to 89 and every picture there read; survey chapters follow our notes; policy chapters 122 to 157 not read."
-r22_pictures,pictures,147,6561da4fbca976c4,,no,,,,
-r23_hosts,pictures,35,6a43f61485c93bb5,,no,,,,
+r21_theses/thessaly_nikiforos_2016.pdf,pdf,1,ec4614bfa17c4d61,O0370 O0754 O0920,part,yes,"Builder, reader of PDFs B",2027-01-02,"Nikiforos 2016, already O0754. Pages 77 to 89 and every picture there read; survey chapters follow our notes; policy chapters 122 to 157 not read."
+r22_pictures,pictures,147,6561da4fbca976c4,O1038 O1039 O1040 O1041 O1042 O1043 O1044 O1045 O1046 O1047 O1048 O1049 O1050 O1051 O1052 O1053 O1054 O1055 O1056 O1057 O1058 O1059,all,yes,"Builder, reader of pictures B",2027-01-02,"Pictures fetched from Rome state archive (ACS), Bundesarchiv, AIAL, Delcampe and others; 113 ACS previews (250 px), mostly guns and sailors, winter 1942."
+r23_hosts,pictures,35,6a43f61485c93bb5,C0053 I0002 O0742 O0747 O0748 O0749 O0882 W0133 X0002 X0015,all,yes,"Builder, reader of pictures B",2027-01-02,"Page images of the Greek gazettes that list Lakki, Lepida, cinema, hotel, market; numbered already as O0742, O0747, O0748, O0749."
 r23_hosts/*.html,web pages,20,5b5c17385b22c809,,no,,,,
 r23_hosts/bau540.pdf,pdf,1,c5944023d3d32a04,O0753 O0875,all,yes,"Builder, reader of PDFs A",2027-01-02,"BauNetzWoche 540 (2019), 28 pages all looked at, text read: walk through Lakki, sound mirror, seven old pictures, one unknown drawing."
-r23_hosts/bn,pictures,28,c68f09ae40a0c2f1,,no,,,,
+r23_hosts/bn,pictures,28,c68f09ae40a0c2f1,O0753,all,yes,"Builder, reader of pictures B",2027-01-02,"Page images of BaunetzWoche 540 (2019), Lakki, Moderne in der Aegaeis; numbered already as O0753."
 r23_hosts/cicop.pdf,pdf,1,5b3227e1509de90c,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not a PDF: a ""404 Not Found"" page. Work not held."
 r23_hosts/dv/60ΣΒ46ΝΚΟΤ-82Τ.pdf,pdf,1,c9f2d2aeef4763bf,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Second payment certificate, Hotel Leros restoration, 27 November 2025, 432,867.51 euro. One scanned page, looked at. Money only."
-r23_hosts/dv/62ΚΤΩΛΓ-ΑΧΑ.pdf,pdf,1,6e9efbac30ba26a8,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leros municipality, 19 May 2021: 24,800 euro for a consultant on lighting and planting of the market at Lakki. Spending only."
-r23_hosts/dv/64Δ94653Π4-ΚΘ7.pdf,pdf,1,f7e7a667797bb90d,,all,yes,"Builder, reader of PDFs A",2027-01-02,Culture Ministry letter of 7 June 2023 announcing the listing of the Patella sound mirror; the decision itself is O0749.
+r23_hosts/dv/62ΚΤΩΛΓ-ΑΧΑ.pdf,pdf,1,6e9efbac30ba26a8,O0897,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leros municipality, 19 May 2021: 24,800 euro for a consultant on lighting and planting of the market at Lakki. Spending only."
+r23_hosts/dv/64Δ94653Π4-ΚΘ7.pdf,pdf,1,f7e7a667797bb90d,O0749,all,yes,"Builder, reader of PDFs A",2027-01-02,Culture Ministry letter of 7 June 2023 announcing the listing of the Patella sound mirror; the decision itself is O0749.
 r23_hosts/dv/69ΞΡΩΛΓ-0ΑΕ.pdf,pdf,1,2e01598a3a67d3dc,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leros municipality, 19 May 2021: 24,800 euro for a consultant on the museum design of the market at Lakki. Spending only."
 r23_hosts/dv/6ΑΩ94653Π4-76Γ.pdf,pdf,1,cfc95f24b75f4e41,O0750,all,yes,"Builder, reader of PDFs A",2027-01-02,"Ministry approval of the market's preliminary restoration study, 25 October 2022, eight conditions. Already numbered."
-r23_hosts/dv/6ΔΚ7ΩΛΓ-ΦΓΝ.pdf,pdf,1,29c82109f71c89a3,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Mayor's award, 23 December 2020: architectural design for restoring and reusing the former market at Lakki, 24,759.82 euro."
+r23_hosts/dv/6ΔΚ7ΩΛΓ-ΦΓΝ.pdf,pdf,1,29c82109f71c89a3,O0894,all,yes,"Builder, reader of PDFs B",2027-01-02,"Mayor's award, 23 December 2020: architectural design for restoring and reusing the former market at Lakki, 24,759.82 euro."
 r23_hosts/dv/6Θ99ΩΛΓ-4Α1.pdf,pdf,1,a05eaa6984e24992,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Municipality sets aside 24,759.82 euro for an adviser on the market's restoration design, 5 March 2021. Money only."
-r23_hosts/dv/6ΘΔ4ΩΛΓ-5ΤΓ.pdf,pdf,1,e434b88cdcb102f3,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leros municipality, 23 February 2018: 17,500 euro to paint the fronts of the hotel ""Leros"". Colour not named."
+r23_hosts/dv/6ΘΔ4ΩΛΓ-5ΤΓ.pdf,pdf,1,e434b88cdcb102f3,O0891,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leros municipality, 23 February 2018: 17,500 euro to paint the fronts of the hotel ""Leros"". Colour not named."
 r23_hosts/dv/6ΚΡΟΩΛΓ-6Θ0.pdf,pdf,1,d899ecdc3b9e8a65,O0751,all,yes,"Builder, reader of PDFs A",2027-01-02,Contract of 30 April 2015 for a survey of sea-front buildings with a study of old air photographs. Already numbered; the study unseen.
-r23_hosts/dv/6ΨΨ4ΩΛΓ-Θ1Ι.pdf,pdf,1,fc9b221952c1ac9f,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Council decision 48/2015: survey of seafront buildings at Lakki, with a photo-interpretation study to date them. The study itself is not held."
+r23_hosts/dv/6ΨΨ4ΩΛΓ-Θ1Ι.pdf,pdf,1,fc9b221952c1ac9f,O0889,all,yes,"Builder, reader of PDFs B",2027-01-02,"Council decision 48/2015: survey of seafront buildings at Lakki, with a photo-interpretation study to date them. The study itself is not held."
 r23_hosts/dv/7729ΟΡΗΜ-ΧΑΦ.pdf,pdf,1,29afbe4d860ee7d1,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Patmos harbour fund sets aside 51,000 euro to repair damage to the shore quay at Lakki, 17 July 2014."
-r23_hosts/dv/78ΒΡΩΛΓ-ΖΙΟ.pdf,pdf,1,37b4aa88c4984b0a,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Payment order, 9 November 2015, for the seafront survey and photo-interpretation study of decision 48/2015: so it was delivered."
-r23_hosts/dv/7Β4ΑΩΛΓ-Θ6Ι.pdf,pdf,1,94d0634c9be52bf1,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Municipality sets aside 3,500 euro for the sea-front survey and air-photograph study, 20 November 2014. See O0751."
-r23_hosts/dv/9ΝΣΠ46Ψ842-530.pdf,pdf,1,21e20b7cffd2a385,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Pre-approval of 7 April 2023 for the market's restoration: plot, built area, five storeys, uses by floor."
+r23_hosts/dv/78ΒΡΩΛΓ-ΖΙΟ.pdf,pdf,1,37b4aa88c4984b0a,O0890,all,yes,"Builder, reader of PDFs B",2027-01-02,"Payment order, 9 November 2015, for the seafront survey and photo-interpretation study of decision 48/2015: so it was delivered."
+r23_hosts/dv/7Β4ΑΩΛΓ-Θ6Ι.pdf,pdf,1,94d0634c9be52bf1,O0751,all,yes,"Builder, reader of PDFs A",2027-01-02,"Municipality sets aside 3,500 euro for the sea-front survey and air-photograph study, 20 November 2014. See O0751."
+r23_hosts/dv/9ΝΣΠ46Ψ842-530.pdf,pdf,1,21e20b7cffd2a385,O0888,all,yes,"Builder, reader of PDFs B",2027-01-02,"Pre-approval of 7 April 2023 for the market's restoration: plot, built area, five storeys, uses by floor."
 r23_hosts/dv/9ΠΟΔ46ΝΚΟΤ-ΟΩΚ.pdf,pdf,1,5a9ad0da50768f74,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Third payment certificate, Hotel Leros restoration, 12 December 2025, 104,718.50 euro. One scanned page, looked at. Money only."
 r23_hosts/dv/9ΥΥ146Ψ842-ΨΧΠ.pdf,pdf,1,f01bb9a044a2e3c9,,all,no,"Builder, reader of PDFs B",2027-01-02,"Rhodes permit, 2 April 2024, for a building in Papanikolaou and Lerou streets, Rhodes town. Only the street name is Leros."
 r23_hosts/dv/ΒΙΚ5ΩΛΓ-Χ8Κ.pdf,pdf,1,0fae86aa3501ee61,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Council decision 51/2014 approves the town's own study 8/2014 for repairing Lakki's pavements, 39,990.99 euro. Study not attached."
-r23_hosts/dv/ΒΙΞΠΩΛΓ-ΚΘΕ.pdf,pdf,1,53ff859b782623b4,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Tender of 2014 for repairing the pavements of Lakki, 39,991 euro. No drawings or materials."
+r23_hosts/dv/ΒΙΞΠΩΛΓ-ΚΘΕ.pdf,pdf,1,53ff859b782623b4,O0895,all,yes,"Builder, reader of PDFs B",2027-01-02,"Tender of 2014 for repairing the pavements of Lakki, 39,991 euro. No drawings or materials."
 r23_hosts/dv/Ρ1ΘΝ46Ψ842-ΓΘΚ.pdf,pdf,1,9767ba3afed9e100,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Building permit 679104 for restoring the market, 10 May 2023: plot corners, footprint, greatest height, volume, design team."
 r23_hosts/dv/ΡΘ4546Ψ842-Χ1Τ.pdf,pdf,1,f71a7d215e2cf5c9,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Building permit of 10 May 2023 for the market: greatest height 19.85 m, volume 6,187, plot corners in the Greek grid."
 r23_hosts/dv/ΡΨΕΖ46ΝΚΟΤ-ΜΓΙ.pdf,pdf,1,7ab51f27af5ade68,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Fifth payment certificate, Hotel Leros restoration, 24 February 2026, 164,786.35 euro. One scanned page, looked at. Money only."
-r23_hosts/dv/Ψ68Ξ46ΝΚΟΤ-3ΚΓ.pdf,pdf,1,9ddd5d617d0e0061,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Contract of 6 March 2025 for phase B of the Hotel Leros restoration, 1,739,637.20 euro. Legal text, no drawings."
+r23_hosts/dv/Ψ68Ξ46ΝΚΟΤ-3ΚΓ.pdf,pdf,1,9ddd5d617d0e0061,O0893,all,yes,"Builder, reader of PDFs B",2027-01-02,"Contract of 6 March 2025 for phase B of the Hotel Leros restoration, 1,739,637.20 euro. Legal text, no drawings."
 r23_hosts/dv/ΨΖΡ24653Π4-ΥΩΓ.pdf,pdf,1,57e7f3484c8e55a0,,all,no,"Builder, reader of PDFs A",2027-01-02,"Ministry decision about one private building on Chios, 2019. Not about Leros."
-r23_hosts/dv/ΨΘ7Π4653Π4-Γ27.pdf,pdf,1,03dbf849a419d7f9,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Ministry letter, 31 May 2023, announcing the listing of the naval barracks and the great warehouse. Decision itself is X0127."
+r23_hosts/dv/ΨΘ7Π4653Π4-Γ27.pdf,pdf,1,03dbf849a419d7f9,X0127,all,yes,"Builder, reader of PDFs B",2027-01-02,"Ministry letter, 31 May 2023, announcing the listing of the naval barracks and the great warehouse. Decision itself is X0127."
 r23_hosts/dv/ΨΙΗΟ46ΝΚΟΤ-ΙΜΣ.pdf,pdf,1,38d272d7b4b448f7,,all,no,"Builder, reader of PDFs A",2027-01-02,"Ministry decision about one private listed house at Agia Marina, December 2026. Not about Lakki; private owner, details left out."
-r23_hosts/dv/ΨΚΕΔ46ΝΚΟΤ-Κ94.pdf,pdf,1,ba6ba015c27ba094,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Tender notice, 3 November 2023, phase B of the Hotel Leros: cultural uses below, municipal guesthouse above."
+r23_hosts/dv/ΨΚΕΔ46ΝΚΟΤ-Κ94.pdf,pdf,1,ba6ba015c27ba094,O0892,all,yes,"Builder, reader of PDFs B",2027-01-02,"Tender notice, 3 November 2023, phase B of the Hotel Leros: cultural uses below, municipal guesthouse above."
 r23_hosts/dv/Ω38ΦΩΛΓ-4ΑΤ.pdf,pdf,1,11c5c19f4d601a44,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Mayor's decision 275/2022 awards the structural study for the market's restoration, 22 December 2022, 37,014 euro. No measurements."
-r23_hosts/dv/ΩΓΛΠΩΛΓ-ΦΘΤ.pdf,pdf,1,37bfd8eb4610d914,,all,yes,"Builder, reader of PDFs B",2027-01-02,Council decision 27/2015: agreement in principle to remake the seafront road at Lakki. No design in it.
-r23_hosts/dv/ΩΗ87ΩΛΓ-Ω6Ι.pdf,pdf,1,e146ead2b31edf2f,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Municipality sets aside 3,500 euro again for the sea-front survey and air-photograph study, 23 January 2015. See O0751."
+r23_hosts/dv/ΩΓΛΠΩΛΓ-ΦΘΤ.pdf,pdf,1,37bfd8eb4610d914,O0896,all,yes,"Builder, reader of PDFs B",2027-01-02,Council decision 27/2015: agreement in principle to remake the seafront road at Lakki. No design in it.
+r23_hosts/dv/ΩΗ87ΩΛΓ-Ω6Ι.pdf,pdf,1,e146ead2b31edf2f,O0751,all,yes,"Builder, reader of PDFs A",2027-01-02,"Municipality sets aside 3,500 euro again for the sea-front survey and air-photograph study, 23 January 2015. See O0751."
 r23_hosts/fek.pdf,pdf,1,82cb4ff0820fff21,O0742,all,yes,"Builder, reader of PDFs B",2027-01-02,"Gazette D 704, 30 October 2020: Lakki and Lepida historic places, two maps. Already O0742."
 r23_hosts/fek95_503.pdf,pdf,1,33df396f854e1ac1,O0747,all,yes,"Builder, reader of PDFs A",2027-01-02,"Gazette B 503/1995, 12 pages, looked at and machine-read: cinema and Hotel Leros listed. Already numbered O0747."
 r23_hosts/fek97_856.pdf,pdf,1,d6359079a1170c94,O0748,all,yes,"Builder, reader of PDFs B",2027-01-02,"Gazette B 856, 25 September 1997, scan looked at: the market listed among others. Already O0748."
 r23_hosts/fek_19950200462.pdf,pdf,1,1be0bc804b26eb53,,all,no,"Builder, reader of PDFs A",2027-01-02,"Gazette B 462/1995, 8 pages, looked at and machine-read: two private houses at Agia Marina and places elsewhere. Nothing on Lakki."
 r23_hosts/fek_20230400433.pdf,pdf,1,d99780d1dd49bf64,X0127,all,yes,"Builder, reader of PDFs B",2027-01-02,"Gazette D 433, 25 May 2023: naval barracks and great warehouse listed, with an air-photo plan. Already X0127."
 r23_hosts/fek_20230400451.pdf,pdf,1,2572b6517f6d27a1,O0749,all,yes,"Builder, reader of PDFs A",2027-01-02,"Gazette D 451/2023, all pages looked at. Listing of the sound mirror O0749; pages 4801-4802 carry an unnumbered survey plan of Patella hill."
-r23_hosts/fk,pictures,19,e726332dae1d66b6,,all,yes,"Builder, reader of pictures A",2027-01-02,"19 page images of two Gazettes of 2023: X0127 (sailors barracks, corner coordinates) and O0749 (Patella)."
+r23_hosts/fk,pictures,19,e726332dae1d66b6,O0749 X0127,all,yes,"Builder, reader of pictures A",2027-01-02,"19 page images of two Gazettes of 2023: X0127 (sailors barracks, corner coordinates) and O0749 (Patella)."
 r23_hosts/gratsou.pdf,pdf,1,bb2c9cc941b807f9,O0745,all,yes,"Builder, reader of PDFs B",2027-01-02,"Abstract only, 9 October 2013: student research paper on the base Gianni Rossetti as school, hospital and prison. Already O0745."
-r23_hosts/m41,pictures,2,8a4037f168960227,,no,,,,
+r23_hosts/m41,pictures,2,8a4037f168960227,O0752,all,yes,"Builder, reader of pictures B",2027-01-02,"Two pages, article on the new church; numbered O0752."
 r23_hosts/miss41.pdf,pdf,1,977dfd29e4ef6d23,O0752,all,yes,"Builder, reader of PDFs A",2027-01-02,"Le Missioni Scalabriniane, January 1941, machine-read, 3 pages name Lero: the new church, pp. 21-22. Already numbered O0752."
-r23_hosts/pan,pictures,34,67eef06f91f47c71,,all,yes,"Builder, reader of pictures A",2027-01-02,"34 colour photographs of the ruined barracks at Lepida, Nefeli publishers: already O0743 and O0744."
-r23_hosts/pan/pagesFrom-panourgia-leros.pdf,pdf,1,9a82ff2e91111d74,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Panourgia, book extract, 21 pages. Former prisoners name Lakki as a camp; four photographs of 2018, San Giorgio barracks and the Tsigada villa."
-r24_regina,pictures,9,1abd172bae3db2a5,,no,,,,
+r23_hosts/pan,pictures,34,67eef06f91f47c71,O0743 O0744,all,yes,"Builder, reader of pictures A",2027-01-02,"34 colour photographs of the ruined barracks at Lepida, Nefeli publishers: already O0743 and O0744."
+r23_hosts/pan/pagesFrom-panourgia-leros.pdf,pdf,1,9a82ff2e91111d74,O0743,all,yes,"Builder, reader of PDFs B",2027-01-02,"Panourgia, book extract, 21 pages. Former prisoners name Lakki as a camp; four photographs of 2018, San Giorgio barracks and the Tsigada villa."
+r24_regina,pictures,9,1abd172bae3db2a5,G0103 G0123 I0175 X0164,all,yes,"Builder, reader of pictures B",2027-01-02,"Nine pictures of the web page on the Caserma Regina, X0164: portal, corridor, air view, old card and statue."
 r25_press/news/*.html,web pages,15,1530e2eb94000ea7,,no,,,,
 r26_bib/greek/files/*.html,web pages,6,eb59390f99a6a80f,,no,,,,
 r26_bib/greek/files/bl/*.html,web pages,4,a35a62f06ae0f41c,,no,,,,
-r26_bib/greek/files/cult,pictures,3,d18fdeffd0dd35ce,,no,,,,
+r26_bib/greek/files/cult,pictures,3,d18fdeffd0dd35ce,O0745 O0746 O0884 O0885 X0001,all,yes,"Builder, reader of pictures B",2027-01-02,Three pages of summary of Gratsou 2013 on the air base; the work is O0745.
 r26_bib/greek/files/cult/*.html,web pages,22,954486ffa33a147e,X0019,no,,,,
 r26_bib/greek/files/cult/1406.Apokatastasi_Provlita_E.G-O.G_skafwn_limena_Lakiou_Lerou_5223974.pdf,pdf,1,8b38d15e4b7c3180,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Economy Ministry, 20 August 2024: 995,000 euro to repair the ferry pier of Lakki harbour, its footing washed out."
 r26_bib/greek/files/cult/1aa0a234-7ccb-4c29-9424-d4792fbe1355.pdf,pdf,1,30285b68038e3507,,all,no,"Builder, reader of PDFs B",2027-01-02,Not the work: a security-check page of PANDEMOS (Panteion University). Work not held.
@@ -179,15 +179,15 @@ r26_bib/greek/files/cult/eapfl.pdf,pdf,1,aa25d106c5cf7f14,,all,no,"Builder, read
 r26_bib/greek/files/cult/ek.pdf,pdf,1,82c5a614cf0c0492,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""Just a moment"" check page. Work not held."
 r26_bib/greek/files/cult/g1.pdf,pdf,1,86a13de1e6f6362c,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Economy Ministry amendment of the Hotel Leros restoration funding, April 2026. Same project form as the 2025 one; no measurements."
 r26_bib/greek/files/cult/g2.pdf,pdf,1,bd37f9bf8a6d0392,,all,no,"Builder, reader of PDFs B",2027-01-02,"One-page programme of the 75th anniversary meeting on the battle, Lakki theatre, 26 September 2018. Titles of talks only."
-r26_bib/greek/files/cult/gry.pdf,pdf,1,027e7864d8a198b1,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Gryllaki and others, 2016: reuse of the Lepida hospital (G0001). All 15 sheets read and looked at; every old picture and survey sheet already numbered."
+r26_bib/greek/files/cult/gry.pdf,pdf,1,027e7864d8a198b1,G0001,all,yes,"Builder, reader of PDFs A",2027-01-02,"Gryllaki and others, 2016: reuse of the Lepida hospital (G0001). All 15 sheets read and looked at; every old picture and survey sheet already numbered."
 r26_bib/greek/files/cult/n52088.pdf,pdf,1,0365129a3a21fe67,,all,no,"Builder, reader of PDFs B",2027-01-02,"Thesis, 74 pages. Searched in full in Greek, Italian and English: nothing on Leros."
 r26_bib/greek/files/cult/perg.pdf,pdf,1,d995932a5133ebb2,,all,yes,"Builder, reader of PDFs A",2027-01-02,"2024 thesis on the camps of 1967-74, with talks by former prisoners. Searched in full, 40 passages; life in the San Giorgio barracks."
 r26_bib/greek/files/cult/pn.pdf,pdf,1,39ca28bf82173234,,all,no,"Builder, reader of PDFs B",2027-01-02,Not the work: a security-check page of PANDEMOS (Panteion University). Work not held.
 r26_bib/greek/files/cult/sterg.pdf,pdf,1,ff113c1db5cd4eb2,,all,no,"Builder, reader of PDFs A",2027-01-02,"Stergiou, 2023, architecture paper on places of exile. Searched in full; Leros only in the book list."
 r26_bib/greek/files/ist/*.html,web pages,7,b8eabeb5d5dbf4b4,,no,,,,
 r26_bib/greek/files/karp.pdf,pdf,1,c8a3ada7fa3e5b75,,all,no,"Builder, reader of PDFs B",2027-01-02,Not the work: a security-check page of Hellanicus (University of the Aegean). Work not held.
-r26_bib/greek/files/kd,pictures,26,e332bbb1c75efb6a,,all,yes,"Builder, reader of pictures A",2027-01-02,"26 page images: Thessaly diploma on a memorial in the San Giorgio barracks, one cadastre page; pages read only at 340 px."
-r26_bib/greek/files/nik,pictures,7,47c5f337743069da,,no,,,,
+r26_bib/greek/files/kd,pictures,26,e332bbb1c75efb6a,I0020 I0030,all,yes,"Builder, reader of pictures A",2027-01-02,"26 page images: Thessaly diploma on a memorial in the San Giorgio barracks, one cadastre page; pages read only at 340 px."
+r26_bib/greek/files/nik,pictures,7,47c5f337743069da,O0370 O0754 X0035,all,yes,"Builder, reader of pictures B",2027-01-02,Pages and pictures cut from Nikiforos 2016 (O0754); the power-line plan is there WHOLE AND IN COLOUR.
 r26_bib/greek/files/pdf/*.html,web pages,4,9b1226cb6b31f0bf,,no,,,,
 r26_bib/greek/files/pdf/antoniou.pdf,pdf,1,b5f2caac93f323d3,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Antoniou: how the Italian land register works. Searched in full, every Leros passage read; Kos-Leros survey 1927-33, Lakki its one district."
 r26_bib/greek/files/pdf/hel8286.pdf,pdf,1,ebe442df39c2cd55,,all,no,"Builder, reader of PDFs B",2027-01-02,Not the work: a security-check page of Hellanicus (University of the Aegean). Work not held.
@@ -198,12 +198,12 @@ r26_bib/greek/files/pdf/karp.pdf,pdf,1,e51247c336e743f2,,all,no,"Builder, reader
 r26_bib/greek/files/pdf/karyd.pdf,pdf,1,dea11a325e677449,,all,no,"Builder, reader of PDFs A",2027-01-02,Not a PDF: a browser-check page saved in place of the file. Nothing to read; the work itself is not held.
 r26_bib/greek/files/pdf/katsou.pdf,pdf,1,488e96e969dea844,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Katsou 2013, sonar survey. Searched in full, 8 passages. Results chapter with the Lakki maps is missing from this copy; greek.md section 9 has it."
 r26_bib/greek/files/pdf/konst.pdf,pdf,1,7c4bb3d11af0520c,,all,no,"Builder, reader of PDFs A",2027-01-02,Not a PDF: a browser-check page saved in place of the file. Nothing to read; the work itself is not held.
-r26_bib/greek/files/pdf/kost_dipl.pdf,pdf,1,526e8bee92af0274,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Diploma design, prison-camp memorial in the San Giorgio barracks, 25 pages. Measured plan, fronts, sections of the barracks at scale; two photographs."
+r26_bib/greek/files/pdf/kost_dipl.pdf,pdf,1,526e8bee92af0274,O0726,all,yes,"Builder, reader of PDFs B",2027-01-02,"Diploma design, prison-camp memorial in the San Giorgio barracks, 25 pages. Measured plan, fronts, sections of the barracks at scale; two photographs."
 r26_bib/greek/files/pdf/mastro.pdf,pdf,1,fcbf2326df625edd,,all,no,"Builder, reader of PDFs A",2027-01-02,"Mastrogianni, 2026: tourist limits in island plans. Searched in full; three pages on Leros today, none on the old town."
 r26_bib/greek/files/pdf/met.pdf,pdf,1,daab8455f36a2f75,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""Just a moment"" check page. Work not held."
 r26_bib/greek/files/pdf/n47888.pdf,pdf,1,629265a14359659a,,all,no,"Builder, reader of PDFs A",2027-01-02,"Not a PDF: a repository's ""request a copy"" page saved in place of the file. The work itself is not held."
 r26_bib/greek/files/pdf/neusis.pdf,pdf,1,ef8ecf3018c17300,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""Just a moment"" check page. Work not held."
-r26_bib/greek/files/pdf/nik,pictures,4,d8b499b001627ff6,O0873,all,yes,"Builder, reader of pictures A",2027-01-02,4 page images of Nikiforos 2016; the electricity plan in colour is worth more than every print we use.
+r26_bib/greek/files/pdf/nik,pictures,4,d8b499b001627ff6,O0370 O0754 O0873 X0035 X0037 X0287,all,yes,"Builder, reader of pictures A",2027-01-02,4 page images of Nikiforos 2016; the electricity plan in colour is worth more than every print we use.
 r26_bib/greek/files/pdf/papa.pdf,pdf,1,56312f629c483d85,,all,no,"Builder, reader of PDFs A",2027-01-02,"Student paper, 2026: pasture plants and grazing on Leros. Searched in full; a few general lines on Lakki."
 r26_bib/greek/files/pdf/petsini.pdf,pdf,1,eb51fbb11b7f7287,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""Just a moment"" check page. Work not held."
 r26_bib/greek/files/pdf/polito36649.pdf,pdf,1,1f5304edbe73fecf,,all,no,"Builder, reader of PDFs A",2027-01-02,"Turin thesis, 2024-25, on wine houses; another subject. Searched in full."
@@ -214,18 +214,18 @@ r26_bib/greek/files/pdf/u84666.pdf,pdf,1,595e58bc53e57f85,,all,yes,"Builder, rea
 r26_bib/greek/files/rca/*.html,web pages,1,b4b486bb8337b196,,no,,,,
 r26_bib/greek/files/rep/*.html,web pages,18,91bf693c51ef488c,,no,,,,
 r26_bib/greek/files/scl/*.html,web pages,15,9ce6645a34eec9e9,,no,,,,
-r26_bib/greek/files/tuc,pictures,1,df6b13181cf241f9,,no,,,,
+r26_bib/greek/files/tuc,pictures,1,df6b13181cf241f9,,all,no,"Builder, reader of pictures B",2027-01-02,"Cover of a Crete Polytechnic paper on Italian industrial building; machine drawings of a slaughterhouse, no Leros on it."
 r26_bib/greek/files/tuc/*.html,web pages,119,532975c8129eb991,,no,,,,
 r26_bib/greek/files/tuc/vk.pdf,pdf,1,5b7af7a067e569c7,,all,no,"Builder, reader of PDFs B",2027-01-02,Two-page summary of a Crete student paper (2012) on industrial buildings of the Italian Dodecanese. Leros not named.
 r26_bib/greek/files/web/*.html,web pages,8,3520e57bc6db95dd,,no,,,,
 r26_bib/italian/files/*.html,web pages,2,b43ec9ea2ae3b305,,no,,,,
 r26_bib/italian/files/aial/2_a.tirondola-text.pdf,pdf,1,07661f4a6e5fd049,X0136,all,yes,"Builder, reader of PDFs A",2027-01-02,"Tirondola's talk, 2017: submarine Scire at the submarine quay of Portolago, 9-14 and 22 December 1941, from Borghese's report. Already numbered X0136."
-r26_bib/italian/files/aial/2_it.st_ago14_skoumbarda.pdf,pdf,1,5edc8f8f7705608a,,all,yes,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, August 2014: battery San Giorgio and PL 262 on Scumbarda, at the bay's mouth. Plans already I0061."
-r26_bib/italian/files/aial/3_it.st_giu15_lepida1.pdf,pdf,1,77dd0e8589760cd3,,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, June 2015: Lepida and San Giorgio, labelled plan of the seaplane station (already I0062)."
+r26_bib/italian/files/aial/2_it.st_ago14_skoumbarda.pdf,pdf,1,5edc8f8f7705608a,I0061,all,yes,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, August 2014: battery San Giorgio and PL 262 on Scumbarda, at the bay's mouth. Plans already I0061."
+r26_bib/italian/files/aial/3_it.st_giu15_lepida1.pdf,pdf,1,77dd0e8589760cd3,I0062,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, June 2015: Lepida and San Giorgio, labelled plan of the seaplane station (already I0062)."
 r26_bib/italian/files/aial/4_it.st_lug15_diapori.pdf,pdf,1,97e6fc9160264ec8,,all,no,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, July 2015: batteries PL 281 and PL 388 at Diapori, Xerocampo. Parts already I0063 to I0071, G0091."
 r26_bib/italian/files/aial/54_leriakanea_gen-feb.17.pdf,pdf,1,d09f50a94102b39e,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Leriaka Nea, January-February 2017, one page: steamer Toscana, held at Lakki from May 1940 and made a hospital ship there."
-r26_bib/italian/files/aial/54_leriakanea_toscana.it_.pdf,pdf,1,b1a240156b8af64a,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Article (Bonanno) on the steamer Toscana, moored at Lakki from June 1940 and made a hospital ship there by March 1941."
-r26_bib/italian/files/aial/5_it.st_ago15_lepida2.3.4.pdf,pdf,1,0db9a09f76c32e48,,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, August 2015: Lepida and San Giorgio. Same labelled plan as I0062."
+r26_bib/italian/files/aial/54_leriakanea_toscana.it_.pdf,pdf,1,b1a240156b8af64a,O0903,all,yes,"Builder, reader of PDFs B",2027-01-02,"Article (Bonanno) on the steamer Toscana, moored at Lakki from June 1940 and made a hospital ship there by March 1941."
+r26_bib/italian/files/aial/5_it.st_ago15_lepida2.3.4.pdf,pdf,1,0db9a09f76c32e48,I0062,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, August 2015: Lepida and San Giorgio. Same labelled plan as I0062."
 r26_bib/italian/files/aial/68_baunetz_ita.pdf,pdf,1,c0bd4b68ee28d7e1,,all,yes,"Builder, reader of PDFs B",2027-01-02,Italian version of Baunetzwoche 540 (2019) on Lakki. Leans on the guide Bonanno; our notes class it as a copy.
 r26_bib/italian/files/aial/68_frankfurter_it.pdf,pdf,1,4bab9fe61de8e2e7,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Frankfurter Allgemeine, 17 November 2018, in Italian translation: the town's architecture and its claim to world heritage. Nothing new."
 r26_bib/italian/files/aial/68_protothema.rodiaki_ita.pdf,pdf,1,fe1382cf295df934,,all,yes,"Builder, reader of PDFs B",2027-01-02,Italian version of a Proto Thema article (2019) on Leros's war remains. No sources; repeats the de Chirico tale.
@@ -233,40 +233,40 @@ r26_bib/italian/files/aial/6_K.ASLANIDIS.pdf,pdf,1,7c28fd0d370de1d4,X0269,all,ye
 r26_bib/italian/files/aial/6_it.st_ago16_timari.pdf,pdf,1,95211c072c2355f1,,all,no,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, August 2016: batteries PL 888 and 899 at Cape Timari; old map of the Parteni bay. Not the town."
 r26_bib/italian/files/aial/75th_relaz_2-l.alberghini.pdf,pdf,1,fe379828f0e5085e,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Alberghini Maltoni, 2018: the listening posts of Leros, with a table of sound locators and where each stood."
 r26_bib/italian/files/aial/75th_relaz_5-d.kostopoulos.pdf,pdf,1,1e6d235e3d460398,,all,no,"Builder, reader of PDFs B",2027-01-02,"One page (Kostopoulos, 2018) on a German newspaper of 18 November 1943 about the fall of Leros. Town not described."
-r26_bib/italian/files/aial/8_it.st_lug18_patella-web.pdf,pdf,1,f4369e27022f0b41,,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, July 2018: Monte Patella command post, plan of the shelter (already I0042), air view of the remains."
+r26_bib/italian/files/aial/8_it.st_lug18_patella-web.pdf,pdf,1,f4369e27022f0b41,I0042,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, July 2018: Monte Patella command post, plan of the shelter (already I0042), air view of the remains."
 r26_bib/italian/files/aial/9_it.st_lug19_blefouti-web.pdf,pdf,1,984d3b8e5e9a6bac,,all,no,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, July 2019: battery PL 899 at Blefuti. Drawings already I0018, I0077, O0095, O0096."
 r26_bib/italian/files/aial/comunicareilterritorio.tv_.pdf,pdf,1,7743b02484dfa6ae,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Screen print of a Sabaudia news page, 20 April 2015: the Portolago exhibition opens. Nothing on buildings."
 r26_bib/italian/files/aial/corrieredilatina.pdf,pdf,1,931bf4b527aefb2b,X0399,all,yes,"Builder, reader of PDFs B",2027-01-02,"Press cutting, 13 April 2015, on the Portolago exhibition at Sabaudia. Already X0399."
 r26_bib/italian/files/aial/eureka.mag15.pdf,pdf,1,d4b42fb1949b342d,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Eureka, May 2015: Lakki and Sabaudia exhibition, by Bonanno. Gives 1933 as founding year for both towns."
 r26_bib/italian/files/aial/eureka_sett13_salutidaleros.pdf,pdf,1,c57ac885d59ccbd6,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Newspaper Eureka, August-September 2013: piece on Manzella's guide ""Saluti da Leros"". Cover air photograph small; nothing new."
 r26_bib/italian/files/aial/ilmessagero.pdf,pdf,1,d34edcc6944cef8a,X0400,all,yes,"Builder, reader of PDFs A",2027-01-02,"Screen print of Il Messaggero, April 2015: the Portolago exhibition at Sabaudia. Already numbered X0400."
-r26_bib/italian/files/aial/intervento.SG_portovenere-10.6.17.pdf,pdf,1,16864574797931c5,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Talk by Bonanno, Portovenere, 10 June 2017: what the base and town buildings were used for after 1945."
+r26_bib/italian/files/aial/intervento.SG_portovenere-10.6.17.pdf,pdf,1,16864574797931c5,O0905,all,yes,"Builder, reader of PDFs B",2027-01-02,"Talk by Bonanno, Portovenere, 10 June 2017: what the base and town buildings were used for after 1945."
 r26_bib/italian/files/aial/intervento.lialios_it.pdf,pdf,1,3c2c117dd8ad9814,X0408,all,yes,"Builder, reader of PDFs A",2027-01-02,"Lialios, speech at Lakki school, 3 September 2014: why to protect the town. Already numbered X0408."
 r26_bib/italian/files/aial/intro_promoz.turist.it_.pdf,pdf,1,8d3afc97bc417fa1,,all,no,"Builder, reader of PDFs B",2027-01-02,"Introduction to a picture evening at Lakki theatre, 9 July 2011, on Italian tourist promotion, mostly of Rhodes."
 r26_bib/italian/files/aial/katimeini_14.9.14_it.pdf,pdf,1,6a4919fb0b4388d3,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Kathimerini, 14 September 2014, in Italian translation: Lakki as a film set; the Eritalia project. Nothing new on buildings."
 r26_bib/italian/files/aial/leriak_nea_ott_11_-_conf.turism.pdf,pdf,1,0fad398058b0e428,,all,no,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 421, October 2011: report of that picture evening. Read by OCR; nothing on the town's buildings."
 r26_bib/italian/files/aial/leriaka.nea_ago14_gak.pdf,pdf,1,b60292f40d2988cb,,all,no,"Builder, reader of PDFs A",2027-01-02,"Leriaka Nea, July-August 2014, one page: 23 years of the local state archive, closed since September 2013."
-r26_bib/italian/files/aial/leriakanea_449-p.10.pdf,pdf,1,171a68ff0e7ef989,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 449, May-June 2015, p. 10: the Sabaudia exhibition; names its sources of drawings and photographs. Read by OCR."
+r26_bib/italian/files/aial/leriakanea_449-p.10.pdf,pdf,1,171a68ff0e7ef989,O0906,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 449, May-June 2015, p. 10: the Sabaudia exhibition; names its sources of drawings and photographs. Read by OCR."
 r26_bib/italian/files/aial/leriakanea_sett-ott.2015.pag_5.it_.pdf,pdf,1,03cdd3d3a537c3bb,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Leriaka Nea, autumn 2015, in Italian: exhibition at Lepida on the hospital; names two talks on the site's building history."
-r26_bib/italian/files/aial/leriakanea_sett-ott.2015.pag_6.it_.pdf,pdf,1,19f90662b26838ec,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 451, 2015, p. 6, Italian text: the memorial stele beside PIKPA restored, opened 14 September 2015."
+r26_bib/italian/files/aial/leriakanea_sett-ott.2015.pag_6.it_.pdf,pdf,1,19f90662b26838ec,O0907,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 451, 2015, p. 6, Italian text: the memorial stele beside PIKPA restored, opened 14 September 2015."
 r26_bib/italian/files/aial/leriakanea_sett-ott.2015.pag_7.it_.pdf,pdf,1,326421cf1a78699c,,all,no,"Builder, reader of PDFs A",2027-01-02,"Leriaka Nea, autumn 2015, in Italian: visit of the mayor of Sabaudia, friendship pact. Nothing on buildings."
-r26_bib/italian/files/aial/lerik_nea.ago_13_mostra_razionalismo.pdf,pdf,1,8a9d91e9bf6d251d,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 438, July-August 2013: talks at the school on the town's architecture, lives of Petracco and Bernabiti. Read by OCR."
+r26_bib/italian/files/aial/lerik_nea.ago_13_mostra_razionalismo.pdf,pdf,1,8a9d91e9bf6d251d,G0034 O0904,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 438, July-August 2013: talks at the school on the town's architecture, lives of Petracco and Bernabiti. Read by OCR."
 r26_bib/italian/files/aial/presentaz_artem.it_.pdf,pdf,1,f5c826ffdbf54cb7,,all,no,"Builder, reader of PDFs A",2027-01-02,"AIAL's own account of its work for the Artemis prize, 2016. Nothing on buildings."
 r26_bib/italian/files/arch_terra_confine.pdf,pdf,1,8cef30a574f65d72,,all,no,"Builder, reader of PDFs B",2027-01-02,"Booklet on Italian buildings in the Aegean. Searched in full, 4 passages; Leros named only beside Rhodes and Kos."
 r26_bib/italian/files/core1.pdf,pdf,1,0f40d0a66d7bf64a,,all,no,"Builder, reader of PDFs A",2027-01-02,Not a PDF: a browser-check page saved in place of the file. Nothing to read; the work itself is not held.
 r26_bib/italian/files/ej/*.html,web pages,11,df6b502e3c63b53f,,no,,,,
 r26_bib/italian/files/espinoza_lero_attende.pdf,pdf,1,16a87f43e4f34f69,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Espinoza, veterans' journeys to Leros, 25 pages. Searched in full; the town only on page 11, as seen by veterans in 1983."
 r26_bib/italian/files/galis_en.pdf,pdf,1,c26793d8417aae32,,all,no,"Builder, reader of PDFs A",2027-01-02,"Galis, summary in English of a Turin thesis on Italian architects in the Dodecanese. Lakki named once."
-r26_bib/italian/files/perin.pdf,pdf,1,bbe798f23a60b43f,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Italian civil post exhibit, 128 pages. Searched in full, town pages read and looked at. Every Leros item already numbered I0163 to I0180."
+r26_bib/italian/files/perin.pdf,pdf,1,bbe798f23a60b43f,I0163 I0180,all,yes,"Builder, reader of PDFs B",2027-01-02,"Italian civil post exhibit, 128 pages. Searched in full, town pages read and looked at. Every Leros item already numbered I0163 to I0180."
 r26_bib/italian/files/perincens.pdf,pdf,1,6755b484f73dde55,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Perincens: censors' marks on Dodecanese post, 32 pages, all looked at. One cover from Leros, 15 July 1942."
 r26_bib/italian/files/rizou_2023.pdf,pdf,1,bdd1d8aca06bd8dc,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""Human Verification"" page. Work not held."
 r26_bib/italian/files/sirotti2.pdf,pdf,1,27044b51ac79a1fc,,all,no,"Builder, reader of PDFs A",2027-01-02,"Sirotti: British and Indian field post offices, 1943-47. Two lines on Leros."
-r26_bib/makers/files/zen,pictures,4,ad5878e70c4b9a49,,no,,,,
+r26_bib/makers/files/zen,pictures,4,ad5878e70c4b9a49,I0053,all,yes,"Builder, reader of pictures B",2027-01-02,"Two plates, pp. 78-79, of Bruno, Segni italiani in Egeo, 2026 (CC-BY 4.0), each kept in two sizes."
 r26_bib/makers/files/zen/22859865.pdf,pdf,1,f64a7f75acf90647,,all,no,"Builder, reader of PDFs B",2027-01-02,"Bruno, shorter work on Lago's buildings, 108 pp. Searched in full, 9 passages; only INCIS housing and general lines on Portolago."
 r26_bib/makers/files/zen/22860135.pdf,pdf,1,850c7f9cff234b2f,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Bruno, 2025: guide in English to Italian buildings, Leros pp. 57-80 read and looked at; rest searched in full. Follows Martinoli; colour photographs of today."
-r26_bib/makers/files/zen/22877963.pdf,pdf,1,a4f0469fef7d7849,O0872,all,yes,"Builder, reader of PDFs B",2027-01-02,"Bruno, Mario Lago, 2026, 215 pp. Searched in full, 128 passages: founding letters and the 1936-37 works programme for Portolago."
+r26_bib/makers/files/zen/22877963.pdf,pdf,1,a4f0469fef7d7849,O0872 X0183,all,yes,"Builder, reader of PDFs B",2027-01-02,"Bruno, Mario Lago, 2026, 215 pp. Searched in full, 128 passages: founding letters and the 1936-37 works programme for Portolago."
 r26_bib/makers/files/zen/22879650.pdf,pdf,1,28b2e6cac4fe28f1,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Bruno, 2026: proposal to put Lakki and five other towns on the World Heritage List. Read whole; nothing new on buildings."
-r26_bib/makers/files/zen/25466785.pdf,pdf,1,f8455f9fa7a9143c,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Bruno, Segni italiani in Egeo, 2026, 99 pp. Searched in full, every passage on Leros read: plaques, an iron hydrant cover, customs house 1933."
+r26_bib/makers/files/zen/25466785.pdf,pdf,1,f8455f9fa7a9143c,O0909 O0910 O0911 O0912,all,yes,"Builder, reader of PDFs B",2027-01-02,"Bruno, Segni italiani in Egeo, 2026, 99 pp. Searched in full, every passage on Leros read: plaques, an iron hydrant cover, customs house 1933."
 r26_bib/reference/files/*.html,web pages,5,37419346276e3022,,no,,,,
 r26_bib/reference/files/img/*.html,web pages,1,62fc94f33f9c5294,,no,,,,
 r26_bib/reference/files/tr/117760.pdf,pdf,1,8ac816d51f1c5bbd,,all,no,"Builder, reader of PDFs A",2027-01-02,Turkish article on the Dodecanese question; population figures only. Searched in full.
@@ -294,7 +294,7 @@ r26_bib/round2/opened/files/kurtcephe.pdf,pdf,1,0425484c8bd8e34f,,all,no,"Builde
 r26_bib/round2/opened/files/manola2024.pdf,pdf,1,d5f79398c2b40b6a,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Manola 2024, heritage and technology, 13 pages. Town described second-hand; interview of a municipal officer says most Italian buildings stand in bad condition."
 r26_bib/round2/opened/files/mcguire2019.pdf,pdf,1,1682fadc77e53a67,,all,no,"Builder, reader of PDFs A",2027-01-02,"McGuire, 2019: architecture and tourism on Rhodes. Searched in full, 2 mentions of Leros."
 r26_bib/round2/trade/files/gel/g.pdf,pdf,1,b8c61adb262e8c84,,all,yes,"Builder, reader of PDFs B",2027-01-02,"School project, Leros lyceum, 2021-22, 19 slides. From web pages; already on the reading list. Repeats Urban-Espain and Mario Panerai."
-r26_bib/round3/opened/files,pictures,8,5eccad3f40e001f4,,no,,,,
+r26_bib/round3/opened/files,pictures,8,5eccad3f40e001f4,G0128 G0129 G0131 O0628 O0818 X0001 X0056,all,yes,"Builder, reader of pictures B",2027-01-02,"Large hospital ruin, Faccioli panorama in an English book, four Gonia pictures of 2023, two enlargements."
 r26_bib/round3/opened/files/*.html,web pages,9,0e74269c9a180d33,,no,,,,
 r26_bib/voices/people/dl/*.html,web pages,7,2dec64b56b072b6a,,no,,,,
 r26_bib/voices/people/dl/w/*.html,web pages,6,d778eee2b55db8ad,,no,,,,
@@ -308,26 +308,26 @@ r26_bib/voices/people/files/cam/treatment-of-the-mentally-ill-on-leros-a.pdf,pdf
 r26_bib/voices/people/files/cam/treatment-of-the-mentally-ill-on-leros.pdf,pdf,1,0eefcb76ca25d902,,all,no,"Builder, reader of PDFs A",2027-01-02,"Letter on care of the mentally ill on Leros, about 1990. Read whole; nothing on the buildings."
 r26_bib/voices/people/files/issuu/75th_powerp_4-j.peakman_ceacec6defe757,pictures,20,c62ffd0fe047df28,,all,no,"Builder, AIAL desk",2026-12-31,"Peakman, British side (seen whole, nothing for us)"
 r26_bib/voices/people/files/issuu/75th_powerp_5-d.kostopoulos,pictures,7,0c80f22d8a29dd44,,all,no,"Builder, AIAL desk",2026-12-31,"Kostopoulos, battery map system (seen whole, nothing for us)"
-r26_bib/voices/people/files/issuu/80.of.leros.battle_opuscolo-gre.2,pictures,16,0d0dfe7dbce8ab29,,all,yes,"Builder, AIAL desk",2026-12-31,"2023 booklet, Greek (read whole)"
+r26_bib/voices/people/files/issuu/80.of.leros.battle_opuscolo-gre.2,pictures,16,0d0dfe7dbce8ab29,,part,yes,"Builder, AIAL desk",2026-12-31,"2023 booklet, Greek (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r26_bib/voices/people/files/issuu/80xronia_dim.sxoleio.lakki_4.3.15,pictures,31,4638bcbf1d16700a,O0446 O0447 O0448 O0449 O0450 O0451 O0452 O0453 O0454 O0455 O0456 O0457 O0458 O0459 O0460 O0461 O0462 O0463 O0464 O0465 O0466 O0467 O0468 O0469 O0470 O0471 O0472 O0473 O0474 O0475 O0476 O0477 O0478 O0479 O0480 O0481 O0482 O0483 O0484 O0485 O0486 O0487 O0488 O0489 O0490 O0491 O0492 O0493 O0494 O0495 O0496 O0497 O0498 O0499 O0500 O0501 O0502 O0503 O0504 O0505 O0506 O0507 O0508 O0509 O0510 O0511 O0512 O0513 O0514 O0515 O0516 O0517 O0518 O0519 O0520 O0521 O0522 O0523 O0524 O0525 O0526 O0527 O0528 O0529 O0530 O0531 O0532 O0533 O0534 O0535 O0536 O0537 O0538 O0539 O0540,part,,"Builder, AIAL desk",2026-12-31,80 years of the school (cited; looked through)
 r26_bib/voices/people/files/issuu/9_convegno_la_tradizione_nel_dodecaneso_,pictures,21,410dc5ad4bc3d664,,all,no,"Builder, AIAL desk",2026-12-31,"meeting programme (seen whole, nothing for us)"
-r26_bib/voices/people/files/issuu/9_l.pusceddu,pictures,16,c7bf73aa78299a6f,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, soldier's papers (seen whole)"
+r26_bib/voices/people/files/issuu/9_l.pusceddu,pictures,16,c7bf73aa78299a6f,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, soldier's papers (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r26_bib/voices/people/files/issuu/a.martelli_una_sigaretta_sotto_il_temporale,pictures,77,cc37c7d56e34ee82,O0827 O0828 O0829 O0830 O0831 O0832 O0833 O0834 O0835 O0836 O0837 O0838 O0839 O0840 O0841 O0842 O0843 O0844 O0845 O0846 O0847 O0848 O0849,all,yes,"Builder, AIAL desk",2026-12-31,"MARTELLI deck, Sept 2026 (seen whole)"
 r26_bib/voices/people/files/issuu/al_tempo_d_italia__-_pdf,pictures,152,30b8b60d308f1715,E0037 E0038 E0040 E0041 E0042 O0267 O0268 O0269 O0270 O0611,all,yes,"Builder, AIAL desk",2026-12-31,"Marabini thesis, 8 interviews (read whole)"
-r26_bib/voices/people/files/issuu/atti.80th_finale,pictures,218,ec3fe7b32af99a29,,all,yes,"Builder, AIAL desk",2026-12-31,"Acts of the 80th, 218 leaves (read whole)"
+r26_bib/voices/people/files/issuu/atti.80th_finale,pictures,218,ec3fe7b32af99a29,,part,yes,"Builder, AIAL desk",2026-12-31,"Acts of the 80th, 218 leaves (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r26_bib/voices/people/files/issuu/blumagazine_103_7-8.2024,pictures,42,f9c7b8a5d4105239,,all,no,"Builder, AIAL desk",2026-12-31,"travel magazine (seen whole, nothing for us)"
 r26_bib/voices/people/files/issuu/cimitero_di_portolago_-_lero_dodecaneso_,pictures,20,6a6f89713be965c2,O0109 O0110 O0111 O0112 O0113 O0114 O0115 O0116 O0117 O0118 O0119 O0120 O0121 O0122 O0123 O0124 O0125 O0126 O0127 O0128,part,,"Builder, AIAL desk",2026-12-31,cemetery of Portolago (cited; looked through)
-r26_bib/voices/people/files/issuu/clio_37.4-2011_pignataro,pictures,43,7a7489353dbcbaf7,,all,yes,"Builder, AIAL desk",2026-12-31,"Pignataro, Rhodes 1945-47 (read whole)"
+r26_bib/voices/people/files/issuu/clio_37.4-2011_pignataro,pictures,43,7a7489353dbcbaf7,,part,yes,"Builder, AIAL desk",2026-12-31,"Pignataro, Rhodes 1945-47 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r26_bib/voices/people/files/issuu/diario_della_naja.it,pictures,23,184e235d2e383a22,,all,no,"Builder, AIAL desk",2026-12-31,"soldier's cartoons (seen whole, nothing for us)"
-r26_bib/voices/people/files/issuu/edoardo.fino_caduti.lero,pictures,10,86e705eee41e160d,,all,yes,"Builder, AIAL desk",2026-12-31,"Fino, list of the dead (seen whole)"
+r26_bib/voices/people/files/issuu/edoardo.fino_caduti.lero,pictures,10,86e705eee41e160d,,part,yes,"Builder, AIAL desk",2026-12-31,"Fino, list of the dead (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r26_bib/voices/people/files/issuu/eroi_dimanticati_abstracts,pictures,7,230399821006c460,,all,no,"Builder, AIAL desk",2026-12-31,"1915-18 meeting (seen whole, nothing for us)"
-r26_bib/voices/people/files/issuu/il_poema_di_lero_una_testimonianza_in_versi_sulla,pictures,34,05d95f62c455f987,,all,yes,"Builder, AIAL desk",2026-12-31,deck on the poem (seen whole)
+r26_bib/voices/people/files/issuu/il_poema_di_lero_una_testimonianza_in_versi_sulla,pictures,34,05d95f62c455f987,,part,yes,"Builder, AIAL desk",2026-12-31,deck on the poem (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r26_bib/voices/people/files/issuu/il_simbolo_ed_il_ricordo_il_caso_di_leros,pictures,53,564010c27019dd10,O0814 O0815 O0816,all,yes,"Builder, AIAL desk",2026-12-31,"Bonanno, monuments of Leros (read whole)"
 r26_bib/voices/people/files/issuu/itinerari_storici_merikia,pictures,39,27779311a2033bee,O0850 O0851 O0852 O0853 O0854 O0855 O0856 O0857 O0858 O0859 O0860 O0861 O0862 O0863 O0864 O0865 O0866,all,yes,"Builder, AIAL desk",2026-12-31,"= 3.7_polveriera, same slides (seen whole)"
 r26_bib/voices/people/files/issuu/la_felicit_una_lunga_pazienza_1.eb,pictures,17,f12fe9bdccc31def,,all,no,"Builder, AIAL desk",2026-12-31,"philosophy evenings (seen whole, nothing for us)"
 r26_bib/voices/people/files/issuu/la_felicita_e_una_lunga_pazienza_2.vg,pictures,12,a2921de12e9681ab,,all,no,"Builder, AIAL desk",2026-12-31,"philosophy evenings (seen whole, nothing for us)"
 r26_bib/voices/people/files/issuu/la_felicita_e_una_lunga_pazienza_3,pictures,12,3fedb84e551ea76e,,all,no,"Builder, AIAL desk",2026-12-31,"philosophy evenings (seen whole, nothing for us)"
-r26_bib/voices/people/files/issuu/leriak___nea_sett-ott16,pictures,3,c2b5d25f96b9a10a,,all,yes,"Builder, AIAL desk",2026-12-31,magazine 2016 (read whole)
+r26_bib/voices/people/files/issuu/leriak___nea_sett-ott16,pictures,3,c2b5d25f96b9a10a,,part,yes,"Builder, AIAL desk",2026-12-31,magazine 2016 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r26_bib/voices/people/files/issuu/leriakanea_bts.2012,pictures,5,318acce16ba258e4,O0869 O0870,all,yes,"Builder, AIAL desk",2026-12-31,"Royal Technical Schools, photographs (seen whole)"
 r26_bib/voices/people/files/issuu/m.batt_pps.6-k.aslanidis,pictures,44,57e32a323c004881,O0050 O0051 O0052 O0053 O0054 O0055 O0056 O0057 O0058 O0059 O0060 O0061 O0062 O0063 O0064 O0065 O0066,part,,"Builder, AIAL desk",2026-12-31,"Aslanidis, the miller's notebooks (cited; looked through)"
 r26_bib/voices/people/files/issuu/m.batt_pps.7-p.schenk,pictures,18,1b1f3e3b5e18a24d,O0428 O0429 O0430 O0431 O0432 O0433 O0434 O0435 O0436 O0437 O0438 O0439 O0440 O0441 O0442 O0443 O0444 O0445,part,,"Builder, AIAL desk",2026-12-31,Schenk (cited; looked through)
@@ -336,12 +336,12 @@ r26_bib/voices/people/files/issuu/nati.per.riesistere_presentazione,pictures,28,
 r26_bib/voices/people/files/issuu/pl899.blefuti_9th-27.7.19,pictures,78,3116a7b2be9ee90f,O0091 O0092 O0093 O0094 O0095 O0096 O0097 O0098 O0099 O0100 O0101 O0102 O0103 O0104 O0105 O0106 O0107 O0108 X0063,part,,"Builder, AIAL desk",2026-12-31,Blefuti battery (cited; looked through)
 r26_bib/voices/people/files/issuu/portolago.pres_ita-21.6.23,pictures,101,3eab53412cb99993,O0337 O0338 O0339 O0340 O0341 O0342 O0343 O0344 O0345 O0346 O0347 O0348 O0349 O0350 O0351 O0352 O0353 O0354 O0355 O0356 O0357 O0358 O0359 O0360 O0361 O0362 O0363 O0364 O0365 O0366 O0367 X0119,part,,"Builder, AIAL desk",2026-12-31,presentation of the book (cited; looked through)
 r26_bib/voices/people/files/issuu/presentazione_leros,pictures,67,40f94562b3e152f7,,all,no,"Builder, AIAL desk",2026-12-31,"Sabaudia (seen whole, nothing for us)"
-r26_bib/voices/people/files/issuu/s.ten._art._corrado_spagnolo_movm_-_un_memoriale,pictures,37,0efe4c073338401c,,all,yes,"Builder, AIAL desk",2026-12-31,Spagnolo; letters of the hospital nuns 1945-46 (read whole)
-r26_bib/voices/people/files/issuu/saluti_da_leros,pictures,14,a9ac18edb6dcaebe,,all,yes,"Builder, AIAL desk",2026-12-31,"Manzella, extract (read whole)"
-r26_bib/voices/people/files/issuu/tirondola_la_notte_di_alessandria,pictures,8,ceb5091ee067a707,,all,yes,"Builder, AIAL desk",2026-12-31,submarine Scire at Leros 1941 (read whole)
-r26_bib/voices/people/files/issuu/umberto_galeota_il_poema_di_lero_brani_scelti_,pictures,17,21246b16cf108465,,all,yes,"Builder, AIAL desk",2026-12-31,"Galeota, poem (seen whole)"
-r26_bib/voices/people/files/issuu/v.spigai_lero-inedibus__2017,pictures,28,ff71a1833c23919d,,all,yes,"Builder, AIAL desk",2026-12-31,"Spigai, first 32 pages only (seen whole)"
-r26_bib/voices/people/files/issuu/vittorio_holzer_memorie_di_battaglia_e_di_prigion,pictures,74,2d7413870546bd27,,all,yes,"Builder, AIAL desk",2026-12-31,"HOLZER, typescript 1943-45 (read whole)"
+r26_bib/voices/people/files/issuu/s.ten._art._corrado_spagnolo_movm_-_un_memoriale,pictures,37,0efe4c073338401c,,part,yes,"Builder, AIAL desk",2026-12-31,Spagnolo; letters of the hospital nuns 1945-46 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r26_bib/voices/people/files/issuu/saluti_da_leros,pictures,14,a9ac18edb6dcaebe,,part,yes,"Builder, AIAL desk",2026-12-31,"Manzella, extract (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r26_bib/voices/people/files/issuu/tirondola_la_notte_di_alessandria,pictures,8,ceb5091ee067a707,,part,yes,"Builder, AIAL desk",2026-12-31,submarine Scire at Leros 1941 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r26_bib/voices/people/files/issuu/umberto_galeota_il_poema_di_lero_brani_scelti_,pictures,17,21246b16cf108465,,part,yes,"Builder, AIAL desk",2026-12-31,"Galeota, poem (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r26_bib/voices/people/files/issuu/v.spigai_lero-inedibus__2017,pictures,28,ff71a1833c23919d,,part,yes,"Builder, AIAL desk",2026-12-31,"Spigai, first 32 pages only (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r26_bib/voices/people/files/issuu/vittorio_holzer_memorie_di_battaglia_e_di_prigion,pictures,74,2d7413870546bd27,,part,yes,"Builder, AIAL desk",2026-12-31,"HOLZER, typescript 1943-45 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r26_bib/voices/people/files/issuu/vivere.all.italiana_2018-gr,pictures,12,9cf4222a2eacb15e,,all,no,"Builder, AIAL desk",2026-12-31,"language course (seen whole, nothing for us)"
 r26_bib/voices/people/lwb/*.html,web pages,81,c5691211b13f4fa3,,no,,,,
 r26_bib/voices/war/files/*.html,web pages,74,4f1d7340e0a67fa9,X0158,no,,,,
@@ -352,7 +352,7 @@ r26_bib/voices/war/files/np/x.pdf,pdf,1,ab5b9ae27d786de5,,all,no,"Builder, reade
 r26_bib/voices/war/files/postal.pdf,pdf,1,892cc5229625a1d0,,all,no,"Builder, reader of PDFs B",2027-01-02,"Table of the islands' postal history, four pages. Leros once, by area and people."
 r26_bib/voices/war/files/siniscalco.pdf,pdf,1,db9be9d404497914,,all,no,"Builder, reader of PDFs A",2027-01-02,"Siniscalco: Italian prisoners' memoirs. Searched in full, one line on Leros."
 r26_bib/voices/war/files/web/vdm/*.html,web pages,14,1303f46a92c6806f,,no,,,,
-r26_bib/world/files,pictures,1,bc22e36ab7b92c9f,,all,no,"Builder, reader of pictures A",2027-01-02,"One page of The Ely Miner, March 1936, with a view of the old town."
+r26_bib/world/files,pictures,1,bc22e36ab7b92c9f,O1033,all,no,"Builder, reader of pictures A",2027-01-02,"One page of The Ely Miner, March 1936, with a view of the old town."
 r26_bib/world/files/*.html,web pages,59,6de1b51b189ddc82,,no,,,,
 r26_bib/world/files/arslan/*.html,web pages,1,b3df142f706c20f3,,no,,,,
 r26_bib/world/files/funamb.pdf,pdf,1,a5852b79f699f8c4,,all,yes,"Builder, reader of PDFs B",2027-01-02,"The Funambulist 19, September 2018: two pages on Leros, exile and the camp at Lepida, two photographs of 2014. Nothing on building dates."
@@ -369,19 +369,19 @@ r27_opened/hughes2019.pdf,pdf,1,f13f50e4280ec2db,,all,yes,"Builder, reader of PD
 r27_opened/iacovelli.pdf,pdf,1,bbed50daa51db239,,all,no,"Builder, reader of PDFs B",2027-01-02,"Not the work: a ""Just a moment"" check page. Work not held."
 r28_volonakis/*.html,web pages,1,41a8aade4aaf4464,,no,,,,
 r28_volonakis/v.pdf,pdf,1,fc6bbfe52ccb89ff,,all,yes,"Builder, reader of PDFs A",2027-01-02,"Volonakis, 1922: The Island of Roses. Searched in full by loose text, every Leros passage and its pictures seen: folding view of Lakki."
-r29_istat,pictures,14,0614c32ba04e0666,,all,yes,"Builder, reader of pictures A",2027-01-02,"14 census pages, 1922 to 1936: X0196, X0197, X0286. Lero lines read; other islands passed over."
+r29_istat,pictures,14,0614c32ba04e0666,X0196 X0197 X0286,all,yes,"Builder, reader of pictures A",2027-01-02,"14 census pages, 1922 to 1936: X0196, X0197, X0286. Lero lines read; other islands passed over."
 r29_istat/21.pdf,pdf,1,ab84d29a242ac8c1,X0286,all,yes,"Builder, reader of PDFs B",2027-01-02,"Italian census of the colonies, already X0286. Searched in full, 5 passages: 1917 and 1922, Porto Laki 400 people."
 r29_istat/31.pdf,pdf,1,5dd3eb1ef573e311,X0196,all,yes,"Builder, reader of PDFs A",2027-01-02,"Census of 21 April 1931. Searched in full, two pages read: Portolago 445 Italians, Lepida 215; already used by the library."
 r29_istat/36.pdf,pdf,1,68832cf97cec93f1,X0197,all,yes,"Builder, reader of PDFs B",2027-01-02,"Italian census of 21 April 1936, already X0197 and dossier 29. Searched in full, 18 lines read: nothing beyond the dossier."
-r2_italy/pic/aial,pictures,59,a15a8e8f0a933c3f,X0014 X0015 X0055 X0060 X0061 X0116 X0117,no,,,,
-r2_italy/pic/itinerari,pictures,36,81f1c590831a09f6,,all,yes,"Builder, reader of pictures A",2027-01-02,"36 images from AIAL walk leaflets, batteries and Lepida (plan = I0072/I0073), and a 2013 newspaper report on the town architects."
+r2_italy/pic/aial,pictures,59,a15a8e8f0a933c3f,I0001 I0059 X0014 X0015 X0055 X0060 X0061 X0116 X0117,all,yes,"Builder, reader of pictures B",2027-01-02,"AIAL's pictures of the military buildings, plans and batteries of Leros; all 59 already numbered (I0001 to I0059)."
+r2_italy/pic/itinerari,pictures,36,81f1c590831a09f6,I0072 I0073,all,yes,"Builder, reader of pictures A",2027-01-02,"36 images from AIAL walk leaflets, batteries and Lepida (plan = I0072/I0073), and a 2013 newspaper report on the town architects."
 r2_italy/txt/aial/*.html,web pages,60,7c357fb58148dabd,,no,,,,
-r2_italy/txt/aial/1_it.st_lug14_merovigli.pdf,pdf,1,fa77e2606250b74f,,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, July 2014: battery PL 127, Meraviglia, with the 1:500 plan (already I0060)."
-r2_italy/txt/aial/7_it.st_ago17_vigla.pdf,pdf,1,192a1ee6162029c2,,all,yes,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, August 2017: battery PL 306 on Monte Vigla, overlooking the bay. Plan already I0075."
+r2_italy/txt/aial/1_it.st_lug14_merovigli.pdf,pdf,1,fa77e2606250b74f,I0060,all,yes,"Builder, reader of PDFs A",2027-01-02,"AIAL walk leaflet, July 2014: battery PL 127, Meraviglia, with the 1:500 plan (already I0060)."
+r2_italy/txt/aial/7_it.st_ago17_vigla.pdf,pdf,1,192a1ee6162029c2,I0075,all,yes,"Builder, reader of PDFs B",2027-01-02,"AIAL walk leaflet, August 2017: battery PL 306 on Monte Vigla, overlooking the bay. Plan already I0075."
 r2_italy/txt/aial/eleros_mostra.eritalia.pdf,pdf,1,1c78e612e129ae7c,,all,no,"Builder, reader of PDFs A",2027-01-02,"Screen print of an e-leros news page, September 2014, announcing the Eritalia exhibition at Lakki school."
 r2_italy/txt/aial/www.lerosnews.gr_mostra.razionalismo.pdf,pdf,1,23a0a9b1037ce800,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Print of a news page, 2013, announcing the exhibition on rationalism at Lakki. Three lines, nothing more."
 r2_italy/txt/pdf/leriakanea16.pdf,pdf,1,b08629cee8f5b2bf,X0131,all,yes,"Builder, reader of PDFs A",2027-01-02,"Leriaka Nea, November-December 2016: the sound mirror on Patella. Already numbered X0131."
-r2_italy/txt/pdf/militari_deceduti.pdf,pdf,1,b42b71d6fc07947f,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Roll of Italian servicemen who died on Leros 1939-45, 198 entries with grave numbers. Only its dates used; no name taken."
+r2_italy/txt/pdf/militari_deceduti.pdf,pdf,1,b42b71d6fc07947f,O0921,all,yes,"Builder, reader of PDFs B",2027-01-02,"Roll of Italian servicemen who died on Leros 1939-45, 198 entries with grave numbers. Only its dates used; no name taken."
 r2_italy/txt/web/*.html,web pages,6,11b7a48dc6432cee,,no,,,,
 r30_press,pictures,4,d9819167036ab7cd,,all,yes,"Builder, reader of pictures A",2027-01-02,"4 images of one Gazette, decree on the colonel at Lero, 1935."
 r30_press/*.html,web pages,1,ad867a89bad3e7e0,,no,,,,
@@ -391,35 +391,35 @@ r30_press/gu/webfetch-1798770315617-ydf6x7.pdf,pdf,1,b0c5bd719515e20b,,all,no,"B
 r30_press/gu/webfetch-1798770316642-iefeuh.pdf,pdf,1,a55b1a3a985d36db,,all,no,"Builder, reader of PDFs A",2027-01-02,"State gazette, 6 July 1935. All pages read again by machine and searched in full, 0 passages on Leros."
 r30_press/gu/webfetch-1798770398966-wxjjwu.pdf,pdf,1,2fd0d4ac0c1f3322,,all,no,"Builder, reader of PDFs B",2027-01-02,"Gazzetta Ufficiale, 12 September 1936, 8 pages. Searched in full: nothing on the islands."
 r30_press/gu/webfetch-1798770399270-ft9iod.pdf,pdf,1,1db8b97f99ebb02e,,all,no,"Builder, reader of PDFs A",2027-01-02,"State gazette, 15 December 1938. All pages read again by machine and searched in full, 0 passages on Leros."
-r30_press/gu/webfetch-1798770399848-noz4x1.pdf,pdf,1,d7c34826ac2a1db0,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Gazzetta Ufficiale 67, 21 March 1929. Poor OCR, searched: p. 9, Lero added as a seat (B) for carabinieri officers."
+r30_press/gu/webfetch-1798770399848-noz4x1.pdf,pdf,1,d7c34826ac2a1db0,O0901,all,yes,"Builder, reader of PDFs B",2027-01-02,"Gazzetta Ufficiale 67, 21 March 1929. Poor OCR, searched: p. 9, Lero added as a seat (B) for carabinieri officers."
 r30_press/gu/webfetch-1798770403967-ddrbmo.pdf,pdf,1,f30786ac67df6c9b,,all,no,"Builder, reader of PDFs A",2027-01-02,"State gazette, 12 July 1937. All pages read again by machine and searched in full, 0 passages on Leros."
-r32/w.pdf,pdf,1,81afc02694996cc8,,all,yes,"Builder, reader of PDFs B",2027-01-02,"R. Wightman, postal history of Calymnos province, 91 pp. Every page naming Leros read; pages 54 to 65 looked at. Naval and town postmarks 1924-45."
+r32/w.pdf,pdf,1,81afc02694996cc8,O0025 O0913 O0914 O0915,all,yes,"Builder, reader of PDFs B",2027-01-02,"R. Wightman, postal history of Calymnos province, 91 pp. Every page naming Leros read; pages 54 to 65 looked at. Naval and town postmarks 1924-45."
 r3_greece/html/*.html,web pages,38,1d7ab1e742219ee7,,no,,,,
 r3_greece/pdf/aial_alberghini_1-2.pdf,pdf,1,e6d6b391dd23d44a,G0088,all,yes,"Builder, reader of PDFs A",2027-01-02,"Alberghini Maltoni, 2016: history of the seaplane station at Lepida, its hangars, barracks, command house. Already numbered G0088."
 r3_greece/pdf/aial_ler.nea_gen-feb15.pdf,pdf,1,4e9985fe16eb0925,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Leriaka Nea 447, January-February 2015: short news of the coming Sabaudia exhibition. Read by OCR."
 r3_greece/pdf/aial_leriaka.nea_ago14_rubrica.pdf,pdf,1,066bc28629f12f5a,,all,no,"Builder, reader of PDFs A",2027-01-02,"Leriaka Nea, July-August 2014, gossip column. Nothing on the town's buildings."
 r3_greece/pdf/arredo_citta_2017_1.pdf,pdf,1,3650a1c571ccfdce,X0018,all,yes,"Builder, reader of PDFs B",2027-01-02,"Arredo e Citta 2017, already X0018 and used in dossiers 07, 08 and 15. Searched in full, every town passage gone through: lamps, railings, covers."
-r3_greece/pic,pictures,124,945b7d8b5d2aa1f8,,no,,,,
-r3_greece/txt/pdf_pages,pictures,2,77cd2f7ee6b6c8c2,,no,,,,
+r3_greece/pic,pictures,124,945b7d8b5d2aa1f8,G0008 I0023 O0246 O0247 O0248 O0700 O0705 O0713 O1066 W0133 W0166 X0002,all,yes,"Builder, reader of pictures B",2027-01-02,"Pictures from the Leros state archive, AIAL's 2013 exhibition, two Athens theses, the Turin thesis and the Tsagaris album, 1913 to 2016."
+r3_greece/txt/pdf_pages,pictures,2,77cd2f7ee6b6c8c2,,all,no,"Builder, reader of pictures B",2027-01-02,AIAL leaflet of a walk at Lepida 2015 and a newspaper page on the Leros archive 2014; no old picture.
 r40_std/*.html,web pages,1,969bec3c8e331a37,,no,,,,
 r40_std/asprs.pdf,pdf,1,ed80b6eb713953d1,X0289,all,no,"Builder, reader of PDFs A",2027-01-02,"Accuracy standard for map data, 2024; a working standard, not about the town. Searched in full."
 r40_std/ukbim.pdf,pdf,1,521f6a82c514f462,,all,no,"Builder, reader of PDFs B",2027-01-02,"British guide to building information, 135 pages. Searched in full: nothing on Leros, a working standard."
-r41,pictures,1,159450ba3db9531a,,no,,,,
+r41,pictures,1,159450ba3db9531a,W0152 W0209,all,yes,"Builder, reader of pictures B",2027-01-02,"One photograph of flying boats at the Lepida quay, numbered W0152 and W0209."
 r41/*.html,web pages,1,865a83e3972ca1cb,,no,,,,
 r41/uth.pdf,pdf,1,2ae5437f24a001fe,,all,no,"Builder, reader of PDFs A",2027-01-02,Not a PDF: the login page of the University of Thessaly eClass site. The work itself is not held.
 r4_cards/html/*.html,web pages,81,2ac32cd9119a0519,,no,,,,
 r4_cards/html/atl/*.html,web pages,63,8d41fa6f5edd1513,,no,,,,
 r4_cards/html/sc/*.html,web pages,41,e7879930e8243965,,no,,,,
-r4_cards/pdf/occup1303.pdf,pdf,1,54873c9887ad8919,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Two pages of a stamp catalogue on the British occupation posts, 1945: Lero post office from 18 June 1945."
-r4_cards/pic,pictures,109,31bae420a810b153,X0236,all,yes,"Builder, reader of pictures A",2027-01-02,"109 cards and photographs; 87 numbered, 15 more are second copies. New: San Francesco tower (43) and ELIA 355954."
+r4_cards/pdf/occup1303.pdf,pdf,1,54873c9887ad8919,O0902,all,yes,"Builder, reader of PDFs B",2027-01-02,"Two pages of a stamp catalogue on the British occupation posts, 1945: Lero post office from 18 June 1945."
+r4_cards/pic,pictures,109,31bae420a810b153,C0071 C0074 O1025 O1026 X0236,all,yes,"Builder, reader of pictures A",2027-01-02,"109 cards and photographs; 87 numbered, 15 more are second copies. New: San Francesco tower (43) and ELIA 355954."
 r4_cards/pic/rejected,pictures,2,0e351b6c0d09a200,,all,no,"Builder, reader of pictures A",2027-01-02,A lace card of St Catherine and a card of Rhodes 1912; rightly rejected.
-r4_cards/pic/shop,pictures,11,8e862a094f617bc4,,no,,,,
+r4_cards/pic/shop,pictures,11,8e862a094f617bc4,,all,no,"Builder, reader of pictures B",2027-01-02,Eleven modern pictures of a sweet shop at Agia Marina; no old picture on its signs.
 r5_witness/html/*.html,web pages,132,4db7691603465929,,no,,,,
-r5_witness/pic,pictures,55,3c617f3a63958f3a,X0121,no,,,,
-r6_base/pic,pictures,55,a34347dd8d0faf0b,X0121,all,yes,"Builder, reader of pictures A",2027-01-02,"55 pictures; 48 numbered. Batteries, submarines and air frames besides. New: seafront lamp post and three posts from Neri."
+r5_witness/pic,pictures,55,3c617f3a63958f3a,W0112 W0165 X0121,all,yes,"Builder, reader of pictures B",2027-01-02,"Witness desk: The Leros Way, Illustrated Leros, 1913 cards; all numbered (W0112 to W0165, C, O) except one comparison sheet made by the desk."
+r6_base/pic,pictures,55,a34347dd8d0faf0b,O0732 O1027 O1028 X0121,all,yes,"Builder, reader of pictures A",2027-01-02,"55 pictures; 48 numbered. Batteries, submarines and air frames besides. New: seafront lamp post and three posts from Neri."
 r6_base/txt/*.html,web pages,9,3ba652dab284fd0b,,no,,,,
 r6_base/txt/batt/2_H.P.EISENBACH.pdf,pdf,1,013299a90b7a47e2,X0268,all,yes,"Builder, reader of PDFs A",2027-01-02,"Eisenbach, 2015: German bombing raids on Leros, autumn 1943, day by day. Already numbered X0268."
-r6_base/txt/batt/5_P.SCHENK.pdf,pdf,1,566a85d88959b878,,all,yes,"Builder, reader of PDFs B",2027-01-02,"Talk by P. Schenk, 2015: the batteries under the Germans; their artillery workshop office stood in the town."
+r6_base/txt/batt/5_P.SCHENK.pdf,pdf,1,566a85d88959b878,O0908,all,yes,"Builder, reader of PDFs B",2027-01-02,"Talk by P. Schenk, 2015: the batteries under the Germans; their artillery workshop office stood in the town."
 r6_base/txt/batt/7_P.SCHENK.pdf,pdf,1,c8c80bde456571f8,,all,no,"Builder, reader of PDFs A",2027-01-02,"Schenk, 2015: who painted the wall pictures in the barracks at Diapori. Nothing on town or its buildings."
 r6_base/txt/dod/*.html,web pages,11,5cafb9dab2e6da1d,,no,,,,
 r6_base/txt/eg/*.html,web pages,18,dc0e2d4113a9b6c7,,no,,,,
@@ -435,60 +435,60 @@ r7_greek/html,pictures,25,3315e8e59f930a13,,all,yes,"Builder, reader of pictures
 r7_greek/html/*.html,web pages,18,0d4a2534dc5403e8,X0181,no,,,,
 r7_greek/html/ln/*.html,web pages,10,b5ea3ac6d89b074c,X0150,no,,,,
 r7_greek/html/tlw/*.html,web pages,23,6afefa532f759256,,no,,,,
-r7_greek/pdf/kogiopoulos_selides.pdf,pdf,1,1bfdb7be78fb530d,X0003,all,yes,"Builder, reader of PDFs B",2027-01-02,"Already X0003, 292 pages. Text sits in an old Greek code; converted, searched in full, town passages read, 24 picture pages seen."
-r7_greek/pic,pictures,29,abce8e0ab9d8e6ba,,all,yes,"Builder, reader of pictures A",2027-01-02,29 files; most are copies of numbered pictures. The card Casa Littoria has no number. Two old-town portraits left undescribed.
-r7_greek/pic/kog,pictures,487,a01937a9e9f37422,,all,yes,"Builder, reader of pictures A",2027-01-02,"Kogiopoulos 2002 (X0003), looked at with captions. Pp. 76-117, 150, 156, 177 have no files here; seen in the PDF."
-r8_italian/pic,pictures,99,d808e607860f5263,X0062,no,,,,
+r7_greek/pdf/kogiopoulos_selides.pdf,pdf,1,1bfdb7be78fb530d,C0063 O0916 O0917 O0918 O0919 X0003,all,yes,"Builder, reader of PDFs B",2027-01-02,"Already X0003, 292 pages. Text sits in an old Greek code; converted, searched in full, town passages read, 24 picture pages seen."
+r7_greek/pic,pictures,29,abce8e0ab9d8e6ba,O1035,all,yes,"Builder, reader of pictures A",2027-01-02,29 files; most are copies of numbered pictures. The card Casa Littoria has no number. Two old-town portraits left undescribed.
+r7_greek/pic/kog,pictures,487,a01937a9e9f37422,O0922 O0923 O0924 O0925 O0926 O0927 O0928 O0929 O0930 O0931 O0932 O0933 O0934 O0935 O0936 O0937 O0938 O0939 O0940 O0941 O0942 O0943 O0944 O0945 O0946 O0947 O0948 O0949 O0950 O0951 O0952 O0953 O0954 O0955 O0956 O0957 O0958 O0959 O0960 O0961 O0962 O0963 O0964 O0965 O0966 O0967 O0968 O0969 O0970 O0971 O0972 O0973 O0974 O0975 O0976 O0977 O0978 O0979 O0980 O0981 O0982 O0983 O0984 O0985 O0986 O0987 O0988 O0989 O0990 O0991 O0992 O0993 O0994,all,yes,"Builder, reader of pictures A",2027-01-02,"Kogiopoulos 2002 (X0003), looked at with captions. Pp. 76-117, 150, 156, 177 have no files here; seen in the PDF."
+r8_italian/pic,pictures,99,d808e607860f5263,I0103 I0201 X0062,all,yes,"Builder, reader of pictures B",2027-01-02,"Postal history, air force slides, a 1943-2023 booklet on Leros, submarines, gazettes; all 99 already have numbers I0103 to I0201, though the files are not linked."
 r8_italian/txt/*.html,web pages,23,a0e690978712c0f3,,no,,,,
 r8_italian/txt/caracol_kawamura.pdf,pdf,1,a13a8200bf05deb9,,all,no,"Builder, reader of PDFs A",2027-01-02,"Kawamura: articles of a hotel magazine, 1925-43. Searched in full; hotels of Rhodes, none of Leros."
-r8_italian/txt/gd15_80_leros_battle_opuscolo_ITA.pdf,pdf,1,b1e200a1c7556567,E0004,all,yes,"Builder, reader of PDFs B",2027-01-02,"Programme booklet of the 80th anniversary, 2023, already E0004 and I0147. Every passage on the town read; general, nothing beyond the library."
+r8_italian/txt/gd15_80_leros_battle_opuscolo_ITA.pdf,pdf,1,b1e200a1c7556567,E0004 I0147,all,yes,"Builder, reader of PDFs B",2027-01-02,"Programme booklet of the 80th anniversary, 2023, already E0004 and I0147. Every passage on the town read; general, nothing beyond the library."
 r8_italian/txt/gd15_depponti_1_testo.pdf,pdf,1,cddc40ad41896403,X0413,all,yes,"Builder, reader of PDFs A",2027-01-02,"De Ponti, 2023: flying boat units at Leros 1923-43, squadron by squadron. Already numbered X0413."
 r8_italian/txt/gd15_depponti_corretta_it_gr.pdf,pdf,1,6608ad20a10320c3,,all,no,"Builder, reader of PDFs B",2027-01-02,"Talk by De Ponti, 27 September 2023, on the flying boats of Leros 1923-43. Units and aircraft; the town is not described."
-r8_italian/txt/gd15_depponti_unita_RA_Leros.pdf,pdf,1,c37713e9dd31cf08,X0412,all,yes,"Builder, reader of PDFs A",2027-01-02,"De Ponti, 2023: 28 slides for the same talk. Already numbered X0412, each slide I0115 to I0142."
+r8_italian/txt/gd15_depponti_unita_RA_Leros.pdf,pdf,1,c37713e9dd31cf08,I0115 I0142 X0412,all,yes,"Builder, reader of PDFs A",2027-01-02,"De Ponti, 2023: 28 slides for the same talk. Already numbered X0412, each slide I0115 to I0142."
 r8_italian/txt/gu_1923_10_11_239.pdf,pdf,1,63c628e07db524fe,X0226,all,no,"Builder, reader of PDFs B",2027-01-02,"Gazzetta Ufficiale no. 239, 11 October 1923, already X0226, 20 pages. Searched in full: Leros isn't named in the text."
 r8_italian/txt/gu_1925_12_29_301.pdf,pdf,1,a5cf3831a7d1e7c0,X0227,all,no,"Builder, reader of PDFs A",2027-01-02,"State gazette, 29 December 1925. All pages read again by machine and searched in full, 0 passages on Leros."
 r8_italian/txt/gu_1926_12_15_288.pdf,pdf,1,7aacb3962c9cde93,,all,no,"Builder, reader of PDFs B",2027-01-02,"Gazzetta Ufficiale no. 288, 15 December 1926, 16 pages. Searched in full: nothing on the islands."
 r8_italian/txt/gu_1929_04_19_92.pdf,pdf,1,dbc3489217b46df6,X0228,all,no,"Builder, reader of PDFs A",2027-01-02,"State gazette, 19 April 1929. All pages read again by machine and searched in full, 0 passages on Leros."
 r8_italian/txt/gu_1931_01_13_9.pdf,pdf,1,03aef0312229437e,,all,no,"Builder, reader of PDFs B",2027-01-02,"Gazzetta Ufficiale no. 9, 13 January 1931, 16 pages. Searched in full: nothing on Leros."
 r8_italian/txt/polito_5125_galis.pdf,pdf,1,47f37a712edd48d4,,all,no,"Builder, reader of PDFs A",2027-01-02,"Galis, three-page summary in Italian of a Turin thesis. Read whole; Lakki only named."
-r9_archives/notes/dl,pictures,15,9439f1a956b4367c,,no,,,,
+r9_archives/notes/dl,pictures,15,9439f1a956b4367c,I0002 O0340 O0818 O0822 O0823 O0825 X0001 X0183,all,yes,"Builder, reader of pictures B",2027-01-02,"Sixteen working sheets by the desk: book pages, slides, drawings, charts 349 and 372. Most also stand in notes/pic."
 r9_archives/notes/dl/*.html,web pages,6,7d4d536346c01c10,,no,,,,
 r9_archives/notes/dl/html/*.html,web pages,88,333b16b9cff7268d,,no,,,,
 r9_archives/notes/dl/p/10_y.voutsinas,pictures,48,b56a288022c573fe,O0760 O0761 O0762 O0763 O0764 O0765 O0766 O0767 O0768 O0769 O0770 O0771 O0772 O0773 O0774 O0775 O0776 O0777 O0778 O0779 O0780 O0781,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, families' photographs of the town 1937-48 (read whole)"
-r9_archives/notes/dl/p/11_a.zappa,pictures,13,c83d0a949d01093b,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, German target list (seen whole)"
-r9_archives/notes/dl/p/12_a.calandrelli,pictures,41,2691b743107e2af5,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, prisoners (seen whole)"
+r9_archives/notes/dl/p/11_a.zappa,pictures,13,c83d0a949d01093b,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, German target list (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/12_a.calandrelli,pictures,41,2691b743107e2af5,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, prisoners (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/13_b.moscardelli_1.slide,pictures,8,19473e3ce59c910b,O0787 O0788 O0789 O0790 O0791 O0792 O0793,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, Carabiniere's album 1938-43 (read whole)"
 r9_archives/notes/dl/p/1821-1861_italia_e_grecia_verso_l_indipendenza,pictures,36,03cd775015aa6675,,all,no,"Builder, AIAL desk",2026-12-31,"Greek independence (seen whole, nothing for us)"
-r9_archives/notes/dl/p/1_g.de.ponti.pptx,pictures,29,37dba182235c0ed6,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, air units (held from gd15.it) (seen whole)"
+r9_archives/notes/dl/p/1_g.de.ponti.pptx,pictures,29,37dba182235c0ed6,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, air units (held from gd15.it) (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/1st_d-cat_rally,pictures,17,ae6b557deaad855e,,all,no,"Builder, AIAL desk",2026-12-31,"sailing rally (seen whole, nothing for us)"
 r9_archives/notes/dl/p/2-5_eisenbach,pictures,104,0a9661183d448aa1,,all,no,"Builder, AIAL desk",2026-12-31,"air battle 9 Oct 1943 (seen whole, nothing for us)"
 r9_archives/notes/dl/p/3_l.a.maltoni_1.slide,pictures,24,05c27628f5b90434,O0794 O0795 O0796 O0797 O0798 O0799 O0800 O0801 O0802 O0803 O0804 O0805 O0806,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, seaplane base, dated photographs (seen whole)"
 r9_archives/notes/dl/p/3_p.schenk-slides_24e3f7d46a90bf,pictures,18,4f64c0f3bfbfcf9f,O0394 O0395 O0396 O0397 O0398 O0399 O0400 O0401 O0402 O0403 O0404 O0405 O0406 O0407 O0408 O0409 O0410 O0411 O0608,part,,"Builder, AIAL desk",2026-12-31,"Schenk slides, battle (held as cited) (cited; looked through)"
-r9_archives/notes/dl/p/4_k.kogiopoulos_1.slide,pictures,18,c4f6f14eb0d883c5,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, wrecks and air crews (seen whole)"
-r9_archives/notes/dl/p/5_t.rogers,pictures,26,7479275889bd3811,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, battle, two Lakki photographs (seen whole)"
+r9_archives/notes/dl/p/4_k.kogiopoulos_1.slide,pictures,18,c4f6f14eb0d883c5,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, wrecks and air crews (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/5_t.rogers,pictures,26,7479275889bd3811,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, battle, two Lakki photographs (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/62_premesse__genesi_ed_evoluzione_d,pictures,11,822f2900666f66db,,all,no,"Builder, AIAL desk",2026-12-31,"Sabaudia (seen whole, nothing for us)"
-r9_archives/notes/dl/p/6_w.cacciatori_1.slide,pictures,8,d1113e88d6f31994,,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, prisoner's story (seen whole)"
-r9_archives/notes/dl/p/75th_abstracts.web,pictures,11,d85a58c91ec0bdde,,all,yes,"Builder, AIAL desk",2026-12-31,"2018 meeting, abstracts (read whole)"
+r9_archives/notes/dl/p/6_w.cacciatori_1.slide,pictures,8,d1113e88d6f31994,,part,yes,"Builder, AIAL desk",2026-12-31,"QR deck, prisoner's story (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/75th_abstracts.web,pictures,11,d85a58c91ec0bdde,,part,yes,"Builder, AIAL desk",2026-12-31,"2018 meeting, abstracts (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/75th_powerp_1-n.jellicoe,pictures,24,1d7ec57da25a302f,,all,no,"Builder, AIAL desk",2026-12-31,"Jellicoe (seen whole, nothing for us)"
-r9_archives/notes/dl/p/75th_powerp_2-l.alberghini,pictures,12,c2331d158a8162bb,,all,yes,"Builder, AIAL desk",2026-12-31,Alberghini 2018 (seen whole)
+r9_archives/notes/dl/p/75th_powerp_2-l.alberghini,pictures,12,c2331d158a8162bb,,part,yes,"Builder, AIAL desk",2026-12-31,Alberghini 2018 (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/75th_powerp_3-p.schenk.2,pictures,26,c585f444966b8f56,O0811 O0812 O0813,all,yes,"Builder, AIAL desk",2026-12-31,"Schenk, diary of Dr Repp Nov 1943 (read whole)"
 r9_archives/notes/dl/p/7_n.debono,pictures,44,c87880ae8dc29f80,,all,no,"Builder, AIAL desk",2026-12-31,"QR deck, Malta (seen whole, nothing for us)"
-r9_archives/notes/dl/p/80.of.leros.battle_opuscolo-gre.2,pictures,16,e48a9d98d0760643,,all,yes,"Builder, AIAL desk",2026-12-31,"2023 booklet, Greek (read whole)"
+r9_archives/notes/dl/p/80.of.leros.battle_opuscolo-gre.2,pictures,16,e48a9d98d0760643,,part,yes,"Builder, AIAL desk",2026-12-31,"2023 booklet, Greek (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/8_tassos.ntallaris_1._slide,pictures,11,7dec9ff8518b8174,O0782 O0783 O0784 O0785 O0786,all,yes,"Builder, AIAL desk",2026-12-31,"QR deck, INSIDE THE MARKET, about 1938-40 (read whole)"
-r9_archives/notes/dl/p/a.antoniadis_-_italian_architecture,pictures,8,2957278626e4c469,,all,yes,"Builder, AIAL desk",2026-12-31,Antoniades 1984 (read whole)
+r9_archives/notes/dl/p/a.antoniadis_-_italian_architecture,pictures,8,2957278626e4c469,,part,yes,"Builder, AIAL desk",2026-12-31,Antoniades 1984 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/after.the.battle_p.schenk.final,pictures,35,d0408d090f0532d8,O0034 O0035 O0036 O0037 O0038 O0039 O0040 O0041 O0042 O0043 O0044 O0045 O0046 O0047 O0048 O0049,part,,"Builder, AIAL desk",2026-12-31,After the Battle 90 (cited; looked through)
-r9_archives/notes/dl/p/alle_origini_del_sar_it,pictures,16,818b2db53dec2bcc,,all,yes,"Builder, AIAL desk",2026-12-31,"origins of air-sea rescue, booklet (seen whole)"
-r9_archives/notes/dl/p/arabeschi,pictures,54,2b2e38602a9876c9,,no,,,,
+r9_archives/notes/dl/p/alle_origini_del_sar_it,pictures,16,818b2db53dec2bcc,,part,yes,"Builder, AIAL desk",2026-12-31,"origins of air-sea rescue, booklet (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/arabeschi,pictures,54,2b2e38602a9876c9,,all,no,"Builder, reader of pictures B",2027-01-02,"Arabeschi no. 10, a journal issue on the theatre maker Emma Dante; nothing of Leros."
 r9_archives/notes/dl/p/art_goes_to_school_catalog,pictures,83,d035dbc7e6028f18,,all,no,"Builder, AIAL desk",2026-12-31,"school art (seen whole, nothing for us)"
-r9_archives/notes/dl/p/atrium.2013_italian_architecture_in_the_dodecanese,pictures,9,fbcd8c6506b42a7f,,all,yes,"Builder, AIAL desk",2026-12-31,Colonas 2013 (read whole)
+r9_archives/notes/dl/p/atrium.2013_italian_architecture_in_the_dodecanese,pictures,9,fbcd8c6506b42a7f,,part,yes,"Builder, AIAL desk",2026-12-31,Colonas 2013 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/bertarelli_tci.1929,pictures,5,10e7c601033fb0b5,O0599 O0600 O0601 O0602 O0603,part,,"Builder, AIAL desk",2026-12-31,Touring guide 1929 (cited; looked through)
-r9_archives/notes/dl/p/censimento.1922_dodecaneso,pictures,10,bd720a47e557f5fa,,all,yes,"Builder, AIAL desk",2026-12-31,census: Lakki hamlet figures (read whole)
-r9_archives/notes/dl/p/censimento.1931_dodecaneso,pictures,21,1ad122e193359b54,,all,yes,"Builder, AIAL desk",2026-12-31,"census: ""Porto Lago"" (read whole)"
-r9_archives/notes/dl/p/censimento.1936_dodecaneso,pictures,48,b55dabe258c3f43e,,all,yes,"Builder, AIAL desk",2026-12-31,census: Portolago the comune (read whole)
+r9_archives/notes/dl/p/censimento.1922_dodecaneso,pictures,10,bd720a47e557f5fa,,part,yes,"Builder, AIAL desk",2026-12-31,census: Lakki hamlet figures (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/censimento.1931_dodecaneso,pictures,21,1ad122e193359b54,,part,yes,"Builder, AIAL desk",2026-12-31,"census: ""Porto Lago"" (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/censimento.1936_dodecaneso,pictures,48,b55dabe258c3f43e,,part,yes,"Builder, AIAL desk",2026-12-31,census: Portolago the comune (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/comics_catalogo.web,pictures,48,236ba8ae1c7cd080,,all,no,"Builder, AIAL desk",2026-12-31,"comics catalogue (seen whole, nothing for us)"
 r9_archives/notes/dl/p/coronelli-isola_di_rodi__leros,pictures,30,62ea35ad5bea3114,,all,no,"Builder, AIAL desk",2026-12-31,"Coronelli 1688 (seen whole, nothing for us)"
 r9_archives/notes/dl/p/da_sabaudia_a_porto_lago,pictures,104,45b64dbc47fb0a63,E0001 O0277 O0278 O0279 O0280 O0281 O0282 O0283 O0284 O0285 O0286 O0287 O0288 O0289 O0290 O0291 O0292 O0293 O0294 O0295 O0296 O0297 O0298 O0299 O0300 O0301 O0302 O0303 O0304 O0305 O0306 O0307 O0308 O0309 O0310 O0311 O0312 X0118,part,,"Builder, AIAL desk",2026-12-31,Zachariou thesis (cited; looked through)
-r9_archives/notes/dl/p/e.cernuschi_riv.marit-giu.97,pictures,17,3075a688ac751356,,all,yes,"Builder, AIAL desk",2026-12-31,"Cernuschi 1997, British landing plan 1939-40 (read whole)"
+r9_archives/notes/dl/p/e.cernuschi_riv.marit-giu.97,pictures,17,3075a688ac751356,,part,yes,"Builder, AIAL desk",2026-12-31,"Cernuschi 1997, British landing plan 1939-40 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/gazzetta_ufficiale_della_r.i._supplemento_n_285,pictures,5,74edc0b9e4e4ed66,,all,no,"Builder, AIAL desk",2026-12-31,"two decrees of recent years (seen whole, nothing for us)"
 r9_archives/notes/dl/p/gazzetta_ufficiale_della_r.i._supplemento_n_295,pictures,5,a4e9a52c2b1273c6,,all,no,"Builder, AIAL desk",2026-12-31,"two decrees of recent years (seen whole, nothing for us)"
 r9_archives/notes/dl/p/gidipi_aerovisioni.catalogo.2,pictures,96,996f6dac50db0f0a,,all,no,"Builder, AIAL desk",2026-12-31,"aircraft posters (seen whole, nothing for us)"
@@ -499,60 +499,60 @@ r9_archives/notes/dl/p/il_corpo_di_spedizione_italiano_in_macedonia_1916,picture
 r9_archives/notes/dl/p/il_sacrificio_di_coo_8_settembre_4_ottobre_1943,pictures,14,714272f4db87ef27,,all,no,"Builder, AIAL desk",2026-12-31,"Kos 1943 (seen whole, nothing for us)"
 r9_archives/notes/dl/p/il_soccorso,pictures,17,6a0d6008926dc383,,all,no,"Builder, reader of pictures A",2027-01-02,"17 slides on the Italian field hospitals at Salonica, 1916-18."
 r9_archives/notes/dl/p/isis-admiralty_leros,pictures,24,d6fd34a8e946e6d9,O0221 O0222 O0223 O0224 O0225 O0226 O0227 O0228 O0229 O0230 O0231 O0232 O0233 O0234 O0235 O0236 O0237 O0238 O0239 O0240 O0241 O0242 O0243 O0244 O0609,part,,"Builder, AIAL desk",2026-12-31,Admiralty report (cited; looked through)
-r9_archives/notes/dl/p/l.illustrazione.coloniale_1924-1bis_crop-2,pictures,8,e0cdba440237f663,,all,yes,"Builder, AIAL desk",2026-12-31,Illustrazione coloniale 1924 (read whole)
+r9_archives/notes/dl/p/l.illustrazione.coloniale_1924-1bis_crop-2,pictures,8,e0cdba440237f663,,part,yes,"Builder, AIAL desk",2026-12-31,Illustrazione coloniale 1924 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/l.italia.a.rodi,pictures,19,0a673185c9025172,O0807 O0808 O0809 O0810,all,yes,"Builder, AIAL desk",2026-12-31,"L'Italia a Rodi 1946, extract (read whole)"
 r9_archives/notes/dl/p/l_italia_nell_egeo_defrenzi,pictures,19,ed6229cc1906b4ac,E0036 O0129 O0130 O0131 O0132 O0133 O0134 O0135 O0136 O0137 X0199,part,,"Builder, AIAL desk",2026-12-31,Defrenzi 1913 (cited; looked through)
 r9_archives/notes/dl/p/le_antiche_pietre_mod,pictures,112,2b0896063c1ea358,,all,no,"Builder, AIAL desk",2026-12-31,"Murer sculpture (seen whole, nothing for us)"
 r9_archives/notes/dl/p/le_vie_di_italia,pictures,11,c36a3ff28bcf7936,O0138 O0139 O0140 O0141 O0142 O0143 O0144 O0145 O0146 O0147 O0148,part,,"Builder, AIAL desk",2026-12-31,Desio 1926 (cited; looked through)
-r9_archives/notes/dl/p/lectures.sar_abstracts,pictures,15,d8cdc4523f2fecf4,,all,yes,"Builder, AIAL desk",2026-12-31,air-sea rescue abstracts (read whole)
+r9_archives/notes/dl/p/lectures.sar_abstracts,pictures,15,d8cdc4523f2fecf4,,part,yes,"Builder, AIAL desk",2026-12-31,air-sea rescue abstracts (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/liberta_diritto,pictures,58,489009d238bcda63,,all,no,"Builder, reader of pictures A",2027-01-02,58 slides of a lecture on Greek law and liberty. Nothing on Leros but a book notice.
 r9_archives/notes/dl/p/liberta_elleni,pictures,11,8e88acb49e176733,,all,no,"Builder, reader of pictures A",2027-01-02,"11 pages of a review article on liberty among the Greeks; looked at, text not read."
 r9_archives/notes/dl/p/loginitaly_calendario.finale,pictures,3,6d51602cac4d9593,,all,no,"Builder, AIAL desk",2026-12-31,"calendar (seen whole, nothing for us)"
-r9_archives/notes/dl/p/m.batt_pps.1-t.rogers,pictures,41,1826d516132ff418,,all,yes,"Builder, AIAL desk",2026-12-31,"Rogers 2015, view of the town 1941 (seen whole)"
+r9_archives/notes/dl/p/m.batt_pps.1-t.rogers,pictures,41,1826d516132ff418,,part,yes,"Builder, AIAL desk",2026-12-31,"Rogers 2015, view of the town 1941 (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/m.batt_pps.2-h.p.eisenbach,pictures,126,60f7eac2f2e27e3d,O0149 O0150 O0151 O0152 O0153 O0154 O0155 O0156 O0157 O0158 O0159 O0160 O0161 O0162 O0163 O0164 O0165 O0166 O0167 O0168 O0169 O0170 O0171 O0172 O0173 O0174 O0175 O0176 O0177 O0178 O0179 O0180 O0181 O0182 O0183 O0184 O0185 O0186 O0187 O0188 O0189 O0190 O0191 O0192 O0193 O0194 O0195 O0196 O0197 O0198 O0199 O0200 O0201 O0202 O0203 O0204 O0205 O0206 O0207 O0208 O0209 O0210,part,,"Builder, AIAL desk",2026-12-31,Eisenbach 2015 (cited; looked through)
-r9_archives/notes/dl/p/m.batt_pps.3-l.alberghini,pictures,15,b85b115cd751eb63,,all,yes,"Builder, AIAL desk",2026-12-31,"Alberghini 2015, listening post (seen whole)"
+r9_archives/notes/dl/p/m.batt_pps.3-l.alberghini,pictures,15,b85b115cd751eb63,,part,yes,"Builder, AIAL desk",2026-12-31,"Alberghini 2015, listening post (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/m.batt_pps.5-p.schenk,pictures,16,fb4b8d4093615a08,O0412 O0413 O0414 O0415 O0416 O0417 O0418 O0419 O0420 O0421 O0422 O0423 O0424 O0425 O0426 O0427,part,,"Builder, AIAL desk",2026-12-31,Schenk (cited; looked through)
 r9_archives/notes/dl/p/m.santi_saia_fert,pictures,35,b9719ac40debde3c,,all,no,"Builder, AIAL desk",2026-12-31,"FERT institute, Rhodes (seen whole, nothing for us)"
 r9_archives/notes/dl/p/n._._2,pictures,17,fce0af09d611b44f,O0541 O0542 O0543 O0544 O0545 O0546 O0547 O0548 O0549 O0550 O0551 O0552 O0553 O0554 O0555 O0556 O0557,part,,"Builder, AIAL desk",2026-12-31,see catalogue (cited; looked through)
 r9_archives/notes/dl/p/notice_of_race_2012.print,pictures,16,9b12e742556b5beb,,all,no,"Builder, AIAL desk",2026-12-31,"regatta (seen whole, nothing for us)"
-r9_archives/notes/dl/p/nuovastoriacontemp.12.n3-2008_pignataro.2,pictures,38,34d40b86215b6d43,,all,yes,"Builder, AIAL desk",2026-12-31,Pignataro 2008 (read whole)
+r9_archives/notes/dl/p/nuovastoriacontemp.12.n3-2008_pignataro.2,pictures,38,34d40b86215b6d43,,part,yes,"Builder, AIAL desk",2026-12-31,Pignataro 2008 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/pasquale_rossi_tracce_di_storia_ed_architettura_n,pictures,27,853d7cd6b011f984,,all,no,"Builder, AIAL desk",2026-12-31,"Rossi 2021, Kallithea (seen whole, nothing for us)"
 r9_archives/notes/dl/p/percorsi_grafici_per_una_genesi_informale,pictures,50,8615ed3b480c4ca5,,all,no,"Builder, AIAL desk",2026-12-31,"art show (seen whole, nothing for us)"
 r9_archives/notes/dl/p/perlastre,pictures,52,8069bf77d24bd5bc,,all,no,"Builder, reader of pictures A",2027-01-02,52 pages of an exhibition of modern prints.
 r9_archives/notes/dl/p/polerio.ed.il.gambetto.del.re-presentazione,pictures,56,69f92f374215ac53,,all,no,"Builder, AIAL desk",2026-12-31,"chess (seen whole, nothing for us)"
-r9_archives/notes/dl/p/portolago.e.dintorni_text_cover,pictures,22,787f527f211552b1,,all,yes,"Builder, AIAL desk",2026-12-31,"book, abstract and bibliography (read whole)"
-r9_archives/notes/dl/p/pres.lero_opuscolo.virt-ita.1,pictures,12,731581f7a2832646,,all,yes,"Builder, AIAL desk",2026-12-31,AIAL leaflet on Portolago (read whole)
+r9_archives/notes/dl/p/portolago.e.dintorni_text_cover,pictures,22,787f527f211552b1,,part,yes,"Builder, AIAL desk",2026-12-31,"book, abstract and bibliography (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/pres.lero_opuscolo.virt-ita.1,pictures,12,731581f7a2832646,,part,yes,"Builder, AIAL desk",2026-12-31,AIAL leaflet on Portolago (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
 r9_archives/notes/dl/p/recital_2019-libretto..a4_web,pictures,34,52d473edde0d47a6,,all,no,"Builder, AIAL desk",2026-12-31,"songs (seen whole, nothing for us)"
-r9_archives/notes/dl/p/restauro.ag.theologos_testo-ita,pictures,4,da0e954fd7ed3234,,all,yes,"Builder, AIAL desk",2026-12-31,"Pitsinos, San Giovanni Teologo (read whole)"
-r9_archives/notes/dl/p/restauro.teatro_testo.ita,pictures,9,841c73334778b7bd,,all,yes,"Builder, AIAL desk",2026-12-31,"Pitsinos, cinema (read whole)"
-r9_archives/notes/dl/p/ric_fr,pictures,24,f7ce869278a0b828,,no,,,,
-r9_archives/notes/dl/p/ric_gr,pictures,27,5537082893cb769f,,no,,,,
-r9_archives/notes/dl/p/ricettario_it,pictures,25,f60891deed8a18cf,,no,,,,
+r9_archives/notes/dl/p/restauro.ag.theologos_testo-ita,pictures,4,da0e954fd7ed3234,,part,yes,"Builder, AIAL desk",2026-12-31,"Pitsinos, San Giovanni Teologo (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/restauro.teatro_testo.ita,pictures,9,841c73334778b7bd,,part,yes,"Builder, AIAL desk",2026-12-31,"Pitsinos, cinema (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/ric_fr,pictures,24,f7ce869278a0b828,,all,no,"Builder, reader of pictures B",2027-01-02,"AIAL recipe booklet of an Italian cookery course, French edition."
+r9_archives/notes/dl/p/ric_gr,pictures,27,5537082893cb769f,,all,no,"Builder, reader of pictures B",2027-01-02,"AIAL recipe booklet of an Italian cookery course, Greek edition."
+r9_archives/notes/dl/p/ricettario_it,pictures,25,f60891deed8a18cf,,all,no,"Builder, reader of pictures B",2027-01-02,"AIAL recipe booklet of an Italian cookery course, Italian edition."
 r9_archives/notes/dl/p/ripam.7-18.11.2019_r.forte,pictures,17,f908b4fcfd3f501f,E0013,all,yes,"Builder, AIAL desk",2026-12-31,Forte 2019 (read whole)
-r9_archives/notes/dl/p/rivistaaeronautica_2016-n.5,pictures,3,3e640c42bcc9c9d5,,all,yes,"Builder, AIAL desk",2026-12-31,"school courtyard, one page (seen whole)"
+r9_archives/notes/dl/p/rivistaaeronautica_2016-n.5,pictures,3,3e640c42bcc9c9d5,,part,yes,"Builder, AIAL desk",2026-12-31,"school courtyard, one page (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
 r9_archives/notes/dl/p/sabudia_28.10.23-2_giglio,pictures,66,42eb297086052219,O0817 O0818 O0819 O0820 O0821 O0822 O0823 O0824 O0825,all,yes,"Builder, AIAL desk",2026-12-31,GIGLIO 2023 (read whole)
-r9_archives/notes/dl/p/saia,pictures,49,1933d5d25269328f,X0037 X0038 X0039 X0040 X0041 X0042 X0043 X0047 X0048 X0049 X0050 X0051 X0052 X0053,no,,,,
+r9_archives/notes/dl/p/saia,pictures,49,1933d5d25269328f,X0037 X0038 X0039 X0040 X0041 X0042 X0043 X0047 X0048 X0049 X0050 X0051 X0052 X0053,all,yes,"Builder, reader of pictures B",2027-01-02,"La presenza italiana nel Dodecaneso 1912-1948 (1996), 49 leaves; Portolago chapter numbered, but not its lists of architects and firms, pp. 292-296."
 r9_archives/notes/dl/p/sfacteria_-_le_profezie_di_santorre,pictures,23,e3dae923f03adbef,,all,no,"Builder, AIAL desk",2026-12-31,"poetry (seen whole, nothing for us)"
 r9_archives/notes/dl/p/stefanini.desio_le.colonie.e.rodi_2,pictures,106,ba70577a93b98d93,O0558 O0559 O0560 O0561 O0562 O0563 O0564,part,,"Builder, AIAL desk",2026-12-31,Stefanini-Desio 1928 (cited; looked through)
-r9_archives/notes/dl/p/stele_caduti_battaglia_di_leros,pictures,11,4ef1e623a92b6941,,all,yes,"Builder, AIAL desk",2026-12-31,the monument; Regina monument photo (seen whole)
-r9_archives/notes/dl/p/storia_battaglie_2.2000,pictures,14,460ce60ab46280ef,O0867 O0868,all,yes,"Builder, AIAL desk",2026-12-31,"Poggiali 2000, photographs (read whole)"
-r9_archives/notes/dl/p/storiamilitare_feb2006,pictures,15,be327202d23d7041,,all,yes,"Builder, AIAL desk",2026-12-31,"Alberghini 2006, battery table (read whole)"
-r9_archives/notes/dl/p/touring_1913final,pictures,10,d3d351e6c65c68ab,,all,yes,"Builder, AIAL desk",2026-12-31,Gerola 1913 (read whole)
-r9_archives/notes/dl/p/xvi._assemblea_generale_2025,pictures,49,a1087ec91a62acff,,all,yes,"Builder, AIAL desk",2026-12-31,assembly 2025 (seen whole)
-r9_archives/notes/dl/p/xvii._assemblea_generale_2026,pictures,38,09abdf0144d9342a,,all,yes,"Builder, AIAL desk",2026-12-31,assembly 2026 (seen whole)
-r9_archives/notes/dl/p/xxiv.katsouni_16.08.2025,pictures,17,f0d0d0001c8c93f0,,all,yes,"Builder, AIAL desk",2026-12-31,Katsouni walk (seen whole)
-r9_archives/notes/dl/p/xxv.skoumbarda_26.7.2026,pictures,39,dc3f5978749b324d,,all,yes,"Builder, AIAL desk",2026-12-31,Skoumbarda walk (seen whole)
-r9_archives/notes/dl/p/xxvi.timari_22.8.2026,pictures,50,c5861002e7b4ef37,,all,yes,"Builder, AIAL desk",2026-12-31,Timari walk (seen whole)
-r9_archives/notes/pic,pictures,161,b68a27be7b8ce4cf,O0762 O0763 O0764 O0765 O0766 O0767 O0768 O0769 O0770 O0771 O0774 O0775 O0776 O0777 O0778 O0779 O0780 O0781 O0782 O0783 O0784 O0785 O0786 O0787 O0788 O0789 O0790 O0791 O0792 O0793 O0794 O0795 O0796 O0797 O0798 O0799 O0800 O0801 O0802 O0803 O0804 O0805 O0806 O0835 O0836 O0837 O0838 O0839 O0840 O0841 O0842 O0844 O0845 O0847 O0850 O0851 O0852 O0853 O0854 O0855 O0858 O0859 O0864 O0865 O0869 O0870,no,,,,
+r9_archives/notes/dl/p/stele_caduti_battaglia_di_leros,pictures,11,4ef1e623a92b6941,,part,yes,"Builder, AIAL desk",2026-12-31,the monument; Regina monument photo (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/storia_battaglie_2.2000,pictures,14,460ce60ab46280ef,O0867 O0868 O1037,all,yes,"Builder, AIAL desk",2026-12-31,"Poggiali 2000, photographs (read whole)"
+r9_archives/notes/dl/p/storiamilitare_feb2006,pictures,15,be327202d23d7041,,part,yes,"Builder, AIAL desk",2026-12-31,"Alberghini 2006, battery table (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue"
+r9_archives/notes/dl/p/touring_1913final,pictures,10,d3d351e6c65c68ab,,part,yes,"Builder, AIAL desk",2026-12-31,Gerola 1913 (read whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/xvi._assemblea_generale_2025,pictures,49,a1087ec91a62acff,,part,yes,"Builder, AIAL desk",2026-12-31,assembly 2025 (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/xvii._assemblea_generale_2026,pictures,38,09abdf0144d9342a,,part,yes,"Builder, AIAL desk",2026-12-31,assembly 2026 (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/xxiv.katsouni_16.08.2025,pictures,17,f0d0d0001c8c93f0,,part,yes,"Builder, AIAL desk",2026-12-31,Katsouni walk (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/xxv.skoumbarda_26.7.2026,pictures,39,dc3f5978749b324d,,part,yes,"Builder, AIAL desk",2026-12-31,Skoumbarda walk (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/dl/p/xxvi.timari_22.8.2026,pictures,50,c5861002e7b4ef37,,part,yes,"Builder, AIAL desk",2026-12-31,Timari walk (seen whole). Gone through in round one; its finds are in the notes and not all in the catalogue
+r9_archives/notes/pic,pictures,161,b68a27be7b8ce4cf,O0762 O0763 O0764 O0765 O0766 O0767 O0768 O0769 O0770 O0771 O0774 O0775 O0776 O0777 O0778 O0779 O0780 O0781 O0782 O0783 O0784 O0785 O0786 O0787 O0788 O0789 O0790 O0791 O0792 O0793 O0794 O0795 O0796 O0797 O0798 O0799 O0800 O0801 O0802 O0803 O0804 O0805 O0806 O0835 O0836 O0837 O0838 O0839 O0840 O0841 O0842 O0844 O0845 O0847 O0850 O0851 O0852 O0853 O0854 O0855 O0858 O0859 O0864 O0865 O0869 O0870 O1018 O1020 O1022 O1023 O1024 O1036 O1037,all,yes,"Builder, reader of pictures B",2027-01-02,"Leaves and cut-outs from AIAL's Issuu shelf: old photographs, drawings, charts, censuses, talks on Portolago. 66 by file, 39 more by leaf already numbered."
 r9_archives/pic,pictures,28,4090c1da525709f9,,all,yes,"Builder, reader of pictures A",2027-01-02,"28 files: Laskaridis charts and photographs, Paolini drawings, all numbered."
 r9_archives/pic/bernabiti_pellicciari_2014,pictures,24,166cfc06d57aaa11,,all,yes,"Builder, reader of pictures A",2027-01-02,24 pages and cuts of Pellicciari on Bernabiti; pictures already numbered from other copies.
-r9_archives/pic/gerola_1916,pictures,10,fb1932e17781b9b0,,no,,,,
-r9_archives/pic/patras_thesis_2016,pictures,36,b811d48a7b7a5751,X0118,all,yes,"Builder, reader of pictures A",2027-01-02,"36 pages and cuts of the Zachariou thesis, O0288-O0312. Air view fig. 86 wrongly captioned 1933."
-r9_archives/pic/pitsinos_cinema_restoration_2015,pictures,24,4d247e2e7d0f205e,,no,,,,
-r9_archives/pic/presenza_italiana_1996_leros,pictures,26,0275d9f60bb7ca5b,X0037 X0038 X0039 X0040 X0041 X0043 X0047 X0048 X0049 X0050 X0051 X0052 X0053,no,,,,
-r9_archives/pic/school_80_years_2015,pictures,64,012192df49f3aef7,,no,,,,
-r9_archives/pic/stefanini_desio_1928,pictures,7,04d30b2a7fb24ce6,,all,yes,"Builder, reader of pictures A",2027-01-02,"7 pages: O0558-O0564. Photographs show Pandeli, Agia Marina and Alinda, not Lakki."
-r9_archives/pic/storia_militare_2003,pictures,34,fb44d2edd76aa983,X0120,no,,,,
+r9_archives/pic/gerola_1916,pictures,10,fb1932e17781b9b0,,all,no,"Builder, reader of pictures B",2027-01-02,"Gerola 1916 on the castle and Platanos, all numbered O0211-O0220; nothing on the bay."
+r9_archives/pic/patras_thesis_2016,pictures,36,b811d48a7b7a5751,O0288 O0312 X0118,all,yes,"Builder, reader of pictures A",2027-01-02,"36 pages and cuts of the Zachariou thesis, O0288-O0312. Air view fig. 86 wrongly captioned 1933."
+r9_archives/pic/pitsinos_cinema_restoration_2015,pictures,24,4d247e2e7d0f205e,O0315 O0336,all,yes,"Builder, reader of pictures B",2027-01-02,"N. Pitsinos on the restoration of the cinema, 2015, 22 leaves; numbered O0315 to O0336; two crops of figures 7 and 25."
+r9_archives/pic/presenza_italiana_1996_leros,pictures,26,0275d9f60bb7ca5b,X0037 X0038 X0039 X0040 X0041 X0043 X0047 X0048 X0049 X0050 X0051 X0052 X0053,all,yes,"Builder, reader of pictures B",2027-01-02,"Portolago pages of La presenza italiana nel Dodecaneso (1996) and crops of figures; pages all numbered O0381 to O0393, X0037 to X0053."
+r9_archives/pic/school_80_years_2015,pictures,64,012192df49f3aef7,O0449 O0538,all,yes,"Builder, reader of pictures B",2027-01-02,"Slides of a talk on 80 years of the Lakki primary school, 4 March 2015; every slide already numbered (O0449 to O0538); some show pupils."
+r9_archives/pic/stefanini_desio_1928,pictures,7,04d30b2a7fb24ce6,O0558 O0564,all,yes,"Builder, reader of pictures A",2027-01-02,"7 pages: O0558-O0564. Photographs show Pandeli, Agia Marina and Alinda, not Lakki."
+r9_archives/pic/storia_militare_2003,pictures,34,fb44d2edd76aa983,O0565 O0598 X0120,all,yes,"Builder, reader of pictures B",2027-01-02,"L. Alberghini Maltoni, La battaglia di Lero, Storia Militare 2003, 29 leaves and crops; all numbered O0565 to O0598; one is blank."
 r9_archives/txt/ntrs_19930081474.pdf,pdf,1,9c3ca7ecf9934e77,,all,no,"Builder, reader of PDFs B",2027-01-02,"American NACA technical note, tank tests of flying-boat hulls ""Savoia S-55-X"". Nothing on Leros."
 r9_archives/txt/ntrs_19930089827.pdf,pdf,1,87304900f88890ac,,all,no,"Builder, reader of PDFs A",2027-01-02,"NACA circular on the Savoia S.55 seaplane. Read for the islands; aircraft only, a type that used Leros."
 raid/src/*.html,web pages,33,7eadec0d7a3c4797,X0172,no,,,,

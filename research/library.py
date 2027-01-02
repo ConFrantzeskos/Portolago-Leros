@@ -11,7 +11,7 @@ Questions may be in English, Italian or Greek: words.txt holds the words that me
 
 Three things are kept, each in one place. What is true: the record (record.py). Where it comes from: the catalogue
 (catalogue/). What we hold: the shelf (shelf/<desk>.csv), one row for each work, a work being a PDF or a folder.
-A work is done when somebody named has read all of it and said whether it bears on the town; if it does, it has a number.
+A work is done when somebody named has read all of it and said whether it bears on the town. Its finds go into the catalogue first; the work itself needs a number only when something cites it.
 When a file is added to a folder or changed, the folder's print no longer fits and the work is open again.
 
 The index is work/library.db, made here from those lists and from the texts on this machine. It is never pushed.
@@ -133,12 +133,23 @@ def shelf():
 
 
 def done(r):
-    return r["read"] == "all" and (r["bears"] == "no" or (r["bears"] == "yes" and bool(r["id"])))
+    return r["read"] == "all" and r["bears"] in {"yes", "no"}
+
+
+def same_print(numbers):
+    """One file under two numbers has one address, or one of the two says that it is the other."""
+    first, wrong = {}, []
+    for r in numbers:
+        if not (mark := r.get("sha256")): continue
+        was = first.setdefault(mark, r)
+        if was is not r and (was["file"] or was["page"]) != (r["file"] or r["page"]) and not (r["same_as"] or was["same_as"]):
+            wrong.append(f"{was['id']} and {r['id']} have one fingerprint and two addresses")
+    return wrong
 
 
 def check():
-    ids = {r["id"] for p in (HERE / "catalogue").glob("*.csv") for r in rows(p)}
-    wrong, seen = [], set()
+    numbers = [r for p in (HERE / "catalogue").glob("*.csv") for r in rows(p)]
+    ids, wrong, seen = {r["id"] for r in numbers}, same_print(numbers), set()
     for r in shelf():
         def say(what): wrong.append(f"shelf/{r['desk']}.csv: {what}: {r['work'][:80]}")
         if set(r) != {*COLUMNS, "desk"}: say("wrong columns")

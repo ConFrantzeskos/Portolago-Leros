@@ -14,7 +14,7 @@ It answers from everything at once: what we say and how sure we are, the sources
 | --- | --- | --- |
 | **What is true, and how sure?** | [The record](record.md), joined from the files where each claim stands | Every claim names its source, its margin and its reader. [`verified.md`](../pipeline/vision/standards/verified.md) says what counts as a second witness |
 | **Where does it come from?** | The catalogue: `catalogue/builder.csv`, `codex.csv`, `antigravity.csv` | One number for each thing, never changed. Only its own desk writes in a list |
-| **What do we hold, and has it been read?** | The shelf: `shelf/<desk>.csv`, one row for each work | Done when a named reader has gone through all of it, said whether it bears on the town and, if it does, given it a number |
+| **What do we hold, and has it been read?** | The shelf: `shelf/<desk>.csv`, one row for each work | Done when a named reader has gone through all of it, entered its finds and said whether it bears on the town |
 
 **The day's work at a desk, in three commands:**
 
