@@ -6,14 +6,14 @@
 A layer is accepted when every item in it meets all four. Nothing is averaged: one item that fails keeps its layer open.
 
   researched   two sources or more that don't share a root, both named
-  agreed       a second reader who isn't its maker measured it from the source, and it is written down who (`read_by`, or the survey's own `by`)
-  exact        its margin at 19 chances in 20 lies inside the table of layers.md: for a building the whole region, offset and all, in one solution of every source. What no surviving source can place so well is locked at the margin reached, with the reason
-               (`beyond`): that is a concession, counted apart and never called exact
+  agreed       a second reader who isn't its maker measured it from the source, and it is written down who and where (`read_by` and `read_at`, or the survey's own `by` and `read_at`)
+  exact        its margin at 19 chances in 20 lies inside the table of layers.md: for a building every corner of it, offset and turn and all, in one solution of every source. What no surviving source can place so well is locked at the margin reached, with the reason
+               (`beyond`) and a second reader who agrees to it (`beyond_read_by`): that is a concession, counted apart and never called exact
   clean        the machine finds nothing wrong with it, and no open job of canon/closing.md touches it (`job`)
 """
 import csv
 import sys
-from math import hypot
+from math import isfinite
 from pathlib import Path
 
 import canon
@@ -21,21 +21,36 @@ import canon
 MOST = dict(frame=0.5, land=2.0, edge=0.5, streets=0.5, places=0.5)    # the table of layers.md, in metres. Shore 2 m, heights in town apart
 HEIGHT = dict(land=0.3, places=0.15)
 OUT = Path(__file__).parent / "canon" / "acceptance.csv"
+ROOT = Path(__file__).resolve().parents[2]
 ASKS = ("researched", "agreed", "exact", "clean")
 
 
+def clean(names):
+    """Names as they count: a blank, a stray space or another way of writing it is no second source and no second reader."""
+    return sorted({str(n).strip().lower() for n in names if str(n).strip()})
+
+
+def found(places):
+    """The file and row of a reading, `film/site/review/survey/x.csv#row`. It counts when the file is there. What it supports, a person has to look up."""
+    return [p for p in places if str(p).strip() and (ROOT / str(p).split("#")[0].strip()).is_file()]
+
+
 def item(layer, name, roots, readers, margin, most, v, wrong):
-    """One row. A margin that nobody has written down fails, and so does a concession without its reason."""
-    beyond = v.get("beyond", "")
-    exact = "yes" if margin is not None and margin <= most + 1e-6 else "conceded" if margin is not None and beyond else "no"
-    return dict(layer=layer, item=name, researched="yes" if len(set(roots)) > 1 else "no", agreed="yes" if set(readers) - {"builder"} else "no", exact=exact,
+    """One row. `readers`: (name, where the reading is written) pairs. A margin that nobody has written down fails, and so does a concession without its reason and
+    a second reader who has agreed to it (`beyond_read_by`)."""
+    roots, beyond = clean(roots), str(v.get("beyond", "")).strip()
+    others = clean(n for n, at in readers if found(at) and str(n).strip().lower() != "builder")
+    fit = margin is not None and isfinite(margin) and margin >= 0
+    granted = beyond and [n for n in clean(v.get("beyond_read_by", [])) if n != "builder"]
+    exact = "yes" if fit and margin <= most + 1e-6 else "conceded" if fit and granted else "no"
+    return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "no", agreed="yes" if others else "no", exact=exact,
                 clean="no" if wrong or v.get("job") else "yes", margin="" if margin is None else f"{margin:.2f}", most=f"{most:.2f}",
-                roots="; ".join(sorted(set(roots))), readers="; ".join(sorted(set(readers))), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else [])]))
+                roots="; ".join(roots), readers="; ".join(clean(n for n, _ in readers)), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else [])]))
 
 
 def readers(v, surveys=(), used=()):
-    """Who measured it. Only what is written down counts: on the thing itself, or on the survey that read it."""
-    return list(v.get("read_by", [])) + [r for s in used for r in surveys.get(s, {}).get("by", [])]
+    """Who measured it, and where that is written. Only what is written down counts: on the thing itself, or on the survey that read it."""
+    return [(n, v.get("read_at", [])) for n in v.get("read_by", [])] + [(n, surveys.get(s, {}).get("read_at", [])) for s in used for n in surveys.get(s, {}).get("by", [])]
 
 
 def sheet():
@@ -66,30 +81,35 @@ def sheet():
         v = canon.settled(k)
         if not canon.stands(v):
             continue
-        region = hypot(*adjust.report(k, net)[:2]) + far[k] if k in far else None    # the whole region at 19 in 20, with its offset, inside the circle (agreed 2 January, before either had seen who passes)
+        region = far.get(k)    # every corner at 19 in 20, offset and turn included, inside the circle (agreed 2 January, before either had seen who passes)
         if region and v.get("not_known"):
             region = max(region, v["allowed"])
         also = canon.against(k, v, ours[k])[2] if k in ours else set()
         rows.append(item("places", k, also, readers(v, surveys, v.get("measured", {})), region, MOST["places"], v,
                          about("places", k) + [f for f in faults["streets"] if f.startswith(k + " ")]))
         high = v.get("level_may_be_out")
-        rows.append(item("places", k + " · floor", v.get("level_roots", []), list(v.get("level_read_by", [])), high, HEIGHT["places"],
-                         dict(beyond=v.get("level_beyond", ""), job=v.get("level_job", "")), []))
+        rows.append(item("places", k + " · floor", v.get("level_roots", []), [(n, v.get("level_read_at", [])) for n in v.get("level_read_by", [])], high, HEIGHT["places"],
+                         dict(beyond=v.get("level_beyond", ""), beyond_read_by=v.get("level_beyond_read_by", []), job=v.get("level_job", "")), []))
     return rows
 
 
 def prove():
-    """One good item, and one fault planted in it at a time. Each must be caught by its own question and by no other."""
-    good = dict(roots=["a", "b"], readers=["builder", "codex"], margin=0.4, v={}, wrong=[])
-    planted = {None: {}, "researched": dict(roots=["a", "a"]), "agreed": dict(readers=["builder"]), "exact": dict(margin=0.6), "clean": dict(wrong=["out"])}
-    for asks, fault in planted.items():
+    """One good item, and one fault planted in it at a time. Each must be caught by its own question and by no other. Most of these are Codex's of 2 January."""
+    here = ["pipeline/vision/accept.py#1"]
+    good = dict(roots=["a", "b"], readers=[("builder", here), ("codex", here)], margin=0.4, v={}, wrong=[])
+    lost = dict(beyond="lost", beyond_read_by=["codex"])
+    planted = [(None, {}), ("researched", dict(roots=["a", "a"])), ("researched", dict(roots=["a", " "])), ("researched", dict(roots=["a", "a "])),
+               ("agreed", dict(readers=[("builder", here)])), ("agreed", dict(readers=[("Builder ", here)])), ("agreed", dict(readers=[("", here)])), ("agreed", dict(readers=[("codex", [])])),
+               ("agreed", dict(readers=[("codex", ["no/such/file.csv#4"])])), ("exact", dict(margin=0.6)), ("exact", dict(margin=-0.1)), ("exact", dict(margin=float("nan"))),
+               ("exact", dict(margin=None, v=lost)), ("exact", dict(margin=2.0, v={**lost, "beyond": "  "})), ("exact", dict(margin=2.0, v=dict(beyond="lost"))),
+               ("exact", dict(margin=2.0, v={**lost, "beyond_read_by": ["builder"]})), ("clean", dict(wrong=["out"])), ("clean", dict(v=dict(job="open")))]
+    for asks, fault in planted:
         g = {**good, **fault}
         r = item("places", "planted", g["roots"], g["readers"], g["margin"], 0.5, g["v"], g["wrong"])
         if [a for a in ASKS if r[a] == "no"] != ([asks] if asks else []):
-            raise SystemExit(f"accept.py is broken: a fault planted in '{asks}' came out as {r}")
-    told = item("places", "planted", ["a", "b"], ["codex"], 2.0, 0.5, dict(beyond="lost"), [])["exact"], item("places", "planted", ["a", "b"], ["codex"], None, 0.5, dict(beyond="lost"), [])["exact"]
-    if told != ("conceded", "no"):
-        raise SystemExit("accept.py is broken: a concession needs a margin and a reason")
+            raise SystemExit(f"accept.py is broken: {fault} planted in '{asks}' came out as {r}")
+    if item("places", "planted", ["a", "b"], [("codex", here)], 2.0, 0.5, lost, [])["exact"] != "conceded":
+        raise SystemExit("accept.py is broken: a concession with its margin, its reason and its second reader must stand")
 
 
 def refused(layer):

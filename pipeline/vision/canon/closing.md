@@ -10,14 +10,14 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 |---|---|---|---|---|---|---|
 | 0 Frame: pictures and plans on the grid | 9 | 0 | 0 | 7 | 9 | **0** |
 | 1 Land: levels, and the shore of the whole bay | 16 | 13 | 0 | 1 | 16 | **0** |
-| 2 Water's edge: wall, quays, jetties | 10 | 3 | 2 | 1 | 10 | **1** |
+| 2 Water's edge: wall, quays, jetties | 10 | 3 | 0 | 1 | 10 | **0** |
 | 3 Streets: measured kerbs | 13 | 13 | 0 | 9 | 13 | **0** |
-| 4 Places: 37 buildings and their floors | 74 | 33 | 9 | 10 | 73 | **0** |
+| 4 Places: 37 buildings and their floors | 74 | 34 | 6 | 10 | 74 | **0** |
 
 Counted by `accept.py` on 2 January 2027, item by item, in [acceptance.csv](acceptance.csv). **It looks worse than the town is, and it is the truth about what we can prove.** Two things explain most of it:
 
-- **Agreed** is low because the second reader was seldom written down beside the thing. Many of those readings exist, in Codex's files. Nobody can check what isn't written, so it counts as no.
-- **Exact** is now told at 19 chances in 20, offset and all. Both of us chose that level before looking at who would pass, and **no building passes it today.** Of 36, 10 lie within 0.75 m and 25 within a metre. Part of that is offset: our places aren't where all sources together put them, and job 7 sets them there once. The rest is the limit of a satellite picture with half a metre to the point, and only measuring on the spot goes below it. Those are conceded, each with its margin.
+- **Exact** is told at 19 chances in 20 and for every corner of a building, offset and turn and all. **No building passes it today.** Of 36, 9 lie within a metre and 24 within 1.5 m. Part of that is offset: our places aren't where all sources together put them, and job 7 sets them there once. The rest is the limit of a satellite picture with half a metre to the point, and only measuring on the spot goes below it. Those are conceded, each with its margin, its reason and a second reader who agrees.
+- **Agreed** now wants the file of the reading beside the reader's name (`read_at`). Readings that are made but not pointed to don't count, so the number fell.
 
 The table knows the kerbs that were measured. The streets of the base and the outer town have none, and enter it as conceded items with the widths of the plans.
 
