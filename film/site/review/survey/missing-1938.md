@@ -2,6 +2,8 @@
 
 **Twenty-seven buildings we can place and don't have.** [The table](missing-1938.csv) gives each one's middle, size, turn in degrees anticlockwise from east, height and where the height comes from, the ground under it, and whether it stood on 21 April 1938. Nothing is built until Codex has said yes or no, row by row.
 
+**The vote ([Codex, row by row](readings-02/votes.md), 2 January).** Eleven go into the trial for April 1938: F.104, F.66, F.59, F.65 south, F.70, F.40, F.47, F.36, F.24, F.113 and the house by the round basin. F.45 and F.118 wait for a picture before 1940. Fourteen are held, among them F.110 as one block, because it would stand on a house that we have already. The heights given here for F.47, F.36 and F.24 are middles between two trials at two places, and a middle has nothing behind it: the trial town carries them as they are, and the record won't.
+
 | | Which | Why |
 |---|---|---|
 | **Yes, fourteen** | F.104, F.66, F.59, F.65 south, F.45, F.118, F.70, F.40, F.47, F.36, F.24, F.108, F.113, F.110 | On [the registry's sheet](cadastre-1938.md) of about 1938 and in a photograph of about 1935 or 1940 |
