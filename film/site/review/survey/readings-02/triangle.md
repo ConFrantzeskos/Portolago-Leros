@@ -35,7 +35,7 @@ The [first roof fit](mosaic.md) gives the following positions in the town grid. 
 
 | Mark | East, north (m) | Bright extent (m) | Turn | Candidate on plan | Centre gap (m) |
 | --- | --- | --- | --- | --- | ---: |
-| T1 | 2444.9, −3996.5 | 40 × 21 | −55° ±12° | Long oblique building in the garden | 5.8 |
+| T1 | 2444.9, −3996.5 | 40 × 21 | −55° ±12° | Tennis court in the garden, identified after comparison | 5.8 |
 | T2 | 2474.2, −4037.4 | 18 × 12 | 89° ±35° | Seaward point, officers’ club site | 3.2 |
 | T3 | 2435.5, −4018.7 | 12 × 6 | Unresolved | Nearer house between the barracks and club | 3.9 |
 
@@ -43,4 +43,4 @@ The [first roof fit](mosaic.md) gives the following positions in the town grid. 
 - T2 · (861,733), (891,708), (905,733), (883,751).
 - T3 · (804,686), (833,681), (839,715), (813,720).
 
-T1 agrees in both direction and size. T2 fits the position of the point. At the resolution of the mosaic T3 could be a fragment of a roof, a break in the foliage or the edge of T1. The three labels identify search areas. None establishes the height, use or complete extent of a building.
+I first called T1 a possible building. The [larger reading of the sheet](naval-date.md) shows the court markings, and the mosaic gives no distinct shadow. The court agrees in both direction and size. T2 fits the position of the point. At the resolution of the mosaic T3 could be a fragment of a roof, a break in the foliage or the edge of T1. The three labels identify search areas. None establishes the height, use or complete extent of a building.

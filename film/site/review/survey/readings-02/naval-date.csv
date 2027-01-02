@@ -1,0 +1,6 @@
+town_key,navy_mark,base_u,base_v,town_u,town_v,fig46_u,fig46_v,grid_from_base_e,grid_from_base_n,centre_gap_m,town_omitted_gap_px,fig46_omitted_gap_px,note
+workers-11,E03,939.0,489.0,802,1128,514,265,2509.58,-3888.48,1.64,2.86,8.04,complete outline
+workers-12,E02,886.0,509.0,731,1156,421,294,2477.38,-3900.61,2.22,0.53,4.11,complete outline
+workers-13,E01,868.0,561.0,706,1228,387,392,2466.42,-3932.19,0.73,3.66,3.55,complete outline
+workers-14,E04,901.0,612.0,758,1293,458,487,2486.45,-3963.18,1.6,5.1,8.26,complete outline
+workers-15,edge,975.0,629.0,851,1328,566,521,2531.39,-3973.53,2.44,,,"partial at right edge, approximate centre only"
