@@ -118,7 +118,9 @@ def main():
         return 2
     if "--extra" in sys.argv[1:]:
         print("Turn alone, for comparison with the separate angular limit:")
-        rectangle(0.0, 0.70)
+        if rectangle(0.0, 0.70)[0] != "no":
+            print("A turn outside the limit passed.")
+            return 1
     return int(bool(missed) or tilted != "no")
 
 

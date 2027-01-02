@@ -1,5 +1,6 @@
 # Survey returns · 2 January 2027
 
+- [The landing at the officers’ club](landing.md). The historical road checks out. Its bend crosses the inferred garden.
 - [Ten departures at the naval base and the grid edges](west.md). Four mended in the trial, four kept and two for the commander’s terrace.
 - [One photograph with two versions of the Mercato clocks](dials.md). The dial facing the court is unresolved.
 - [How much of the courtyard was visible](court.md). The 5.9 m threshold at centre cannot establish the planting. Closed as unknown.

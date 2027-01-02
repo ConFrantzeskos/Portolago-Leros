@@ -54,3 +54,7 @@ The diagnostic at the end turns the centred house 0.70°. It fits the distance t
 The two long eaves are [three passes on each date](../survey/hall-turn.md). The [four roof locations](../survey/roofs21.md) were fixed before comparison. The two additional Regina angles come from the [2021 outlines](../survey/older-01.md#L49). For the nearby-house comparison I supplied [pixels](../survey/eaves21-codex.csv) with [prior knowledge recorded](../findings.md#L1624). The builder derived the two positions relative to nine neighbours. Those centres are one reduction of the same photograph.
 
 For the sea wall and naval quay the references start at the relevant runs in both station tables. The [wall test](../survey/wall-check.md#L13) records 108 stations on the main sweep and 38 along the long quay. At the quay the 2024 reading falls 0.89 m landward on average. The shifted 2021 reading falls 0.47 m landward. The references document the measurements. They grant no increase in the allowed error.
+
+## Retest on 93a18ee9
+
+Five controls pass and all 15 planted wall faults are refused. The centred house at a 0.70° turn fails the separate angle test even though the positional margin is still 0.30 m. The extended test now requires that refusal. The untwisted, displaced and combined cases keep their earlier results.
