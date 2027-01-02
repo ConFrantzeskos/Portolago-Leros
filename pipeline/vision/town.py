@@ -2445,6 +2445,14 @@ def build(names, grey=False):
                     # for settlement and surface detail beneath them.
                     clearance = 0.065 if key == "club" else 0.02
                     field.level(c & ~seen & ~paved, ground - clearance)
+                    if p.get("passage_edge"):
+                        # A bank can rise through the last metre of the passage
+                        # between grid points. Grade the four corners of each
+                        # face crossed by its outer edge. Keep the plot as drawn.
+                        ends = canon.on_grid(key, p["passage_edge"])
+                        support = shapely.MultiPoint([(x + dx, y + dy) for x, y in ends
+                                                      for dx in (-STEP, STEP) for dy in (-STEP, STEP)]).convex_hull
+                        field.level(field.cells(support) & ~seen & ~paved, ground - clearance)
                 field.kind["plot"] |= c & ~seen & ~paved
             for x0, y0, x1, y1, low in p.get("front") and (p["front"] if isinstance(p["front"], list) else [p["front"]]) or ():
                 # Ground before a front that lies lower than the rest of the plot.

@@ -44,6 +44,8 @@ C, R = (54.40, 26.45), 8.35              # centre and outer radius of the ring c
 SITES = {"school": dict(site="18", **canon.place("school"),
                         # Limit of grading, not a property line. O0338 shows broken cover behind the wing.
                         plot=[(-7, -4.5), (71, -4.5), (75.5, 8), (76, 32), (62, 37), (33, 37), (33, 22), (-7, 22)],
+                        # Outer edge of the straight passage behind the deep wing, 2.35 m from the wall.
+                        passage_edge=[(35.23, 37), (56.11, 37)],
                         street=[(-60, -13.5), (74, -13.5), (74, -4.5), (-60, -4.5)])}
 VIEWS = dict(
     hero=dict(at=(58.4, 15.9, 1.85), to=(52.7, 8.6, 4.35), lens=28, day="1939-03-21", hour=9.6, sky="blue", focus=(4.0, 7.5)),

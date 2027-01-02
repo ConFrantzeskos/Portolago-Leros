@@ -1,6 +1,6 @@
 # Behind the classrooms · 2 January
 
-**Take the shorter grading limit into the next bare town. Keep the ground open.** The new line takes away an unsupported cut. The depth of the yard in 1938 is still an estimate.
+**Use the shorter yard and the [protected passage](#the-passage-between-grid-points) for the next bare town. Keep the bank open for review.** The new line takes away an unsupported cut. The depth of the yard in 1938 is still an estimate.
 
 ## What the photograph can show
 
@@ -44,3 +44,21 @@ In the [town ground builder](../../../../pipeline/vision/town.py) give the schoo
 | Gaps on the four school sections | 0 of 1,444 | 0 of 1,444 |
 
 Use `mesh_audit.survey_patches` with E 2890–2986, N −4025 to −3900 and a 7 m ceiling. Both runs have 5,553 stations. A separate pair near N −3927 remains. The 26-station check above still has zero over 0.90 m and one over 0.30 m. Five southern misses lie within the footprint and twelve more within 1.25 m of it. Some difference is unavoidable if the floor and rear passage hold their grade. Repeat in the complete town and inspect the south bank from ground level before accepting. No photograph yet fixes this cut.
+
+## The passage between grid points
+
+**The one-cell trial alone fails.** Its vertices are right but the slope between them rises into the passage. On the school sheet the straight wall ends at y 34.65. The outer edge at y 37 should leave 2.35 m. The separate 0.91 m pinch round the turn is unchanged. Neither width is an archival measurement.
+
+Using the shared [section reader](sections_33.py), sample the first visible surface every 0.25 m along x 35.25–56 and every 0.05 m from y 34.65 to 37. Of the 4,032 hits, roofs or copings cover 2,094. Treat those as hidden. On the exposed part, stop at the first rise more than 0.10 m above the 1.30 m level. This is a diagnostic threshold. [All 84 transects](school-passage-02.csv) include the clear outer edge. The width column measures from the wall to the last passing station, assuming the covered part is clear.
+
+| Measure | One cell alone | One cell with passage protected |
+|---|---:|---:|
+| Exposed samples above +1.40 m | 469 of 1,938 | 0 of 1,938 |
+| Highest at the outer edge | +1.860 m | +1.318 m |
+| Narrowest distance before a rise | 1.50 m | 2.35 m |
+| Southern stations over 0.90 m from the survey | 92 | 133 |
+| Deepest southern cut | 2.486 m | 2.576 m |
+
+The [school sheet](../../../../pipeline/vision/school.py) identifies the edge from x 35.23 to 56.11. Carry its grade to all four corners of the grid faces it crosses. This keeps the bank out of the passage and leaves the plot untouched. The extra **41** large differences are the cost of protecting the width. The earlier three-cell build had **200**. The worst point now lies at E 2955 N −3975. The first peak at E 2957.5 N −3971.25 is up to +2.811 m. [Three transects](school-south-02.csv) include the protected version.
+
+The final school-only trial matches the initial 155 wall vertices exactly. The four original sections have 1,444 hits, no holes and a largest step between adjoining ground hits of 0.155 m at 0.25 m spacing. The original north line still has one station outside 0.30 m and none outside 0.90 m. Check the whole town, the obscured strip and the bank in the next build. Do not infer a historical passage width from these results.
