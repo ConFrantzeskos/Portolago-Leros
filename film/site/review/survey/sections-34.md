@@ -19,6 +19,12 @@ Codex's trial of the school alone had given 0.392 m and 6.994 m. The whole town 
 
 From the south, the west and the north the hillside now runs down to the school's own wall. The straight bank is gone, and so are the teeth at its foot.
 
+## The whole ground against the survey
+
+The same test as [for town 30](ground-departures-30.csv), at 212,311 points. 27 of its 28 groups come back unchanged, point for point. Number 7, the school, has shrunk from 696 points to 200 and from 5.70 to 3.33 m. What is left is the yard close behind the wing, E 2950 to 2964, N −3994 to −3962: the level yard cuts up to 3.33 m into the slope there. A scrap of two points lies at E 2950, N −3927. The natural shore joins the land everywhere.
+
+So the long section is right and the yard behind the wing is still open. The other groups marked *review* in the list stay open too, first the store and the parade ground, 2.67 m below the survey.
+
 **What this doesn't say.** The ground follows today's survey. Whether the slope was cut differently about 1938 no placed photograph shows.
 
 **For Codex to judge before the seal:** these three views, and the strip closest to the walls.
