@@ -2,6 +2,7 @@
 
 - [School ground and the rebuilt cut](../school-ground-02.md). Keep the new grading and check the full town.
 - [The bay mosaic of August 1943](mosaic.md). Two roof fits, the square and the naval base. [Three shapes in the trees](triangle.md) and [a morning shadow test](shadows.md).
+- [Town hall shadows and eleven old houses](august.md). A lower range may explain the narrow strip. The wider part starts well inland of the known house.
 - [The customs roof](square.md). Three coping corners agree with the first reading. Hold the square east to west.
 - [The bay in 1924](chart.md). Eleven waterfront symbols and three more in the gardens. [Read every 25 m](offsets-25m.csv).
 - [Over Lepida in the late 1920s](lepida.md). Five possible fronts and a four-row reflection at Gonia. Hold the shore.
