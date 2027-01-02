@@ -1,6 +1,7 @@
 """The record refuses what it must refuse. Run: python3 research/test_record.py"""
 import unittest
 
+import objects
 import record
 
 
@@ -84,6 +85,15 @@ class Planted(unittest.TestCase):
         r.sources |= {"O0001": same, "O0002": same}
         r.by_address["example.org/album"] = ["O0001", "O0002"]
         self.assertEqual(r.at("https://example.org/album"), [])
+
+    def test_every_piece_of_a_tied_model_has_its_claim_or_says_that_it_has_none(self):
+        for building in objects.buildings():
+            self.assertEqual(objects.faults(building), [])
+
+    def test_the_first_line_that_fits_counts_and_numbers_stand_for_any(self):
+        self.assertTrue(objects.pattern("market_column_#").fullmatch(objects.plain("16 • market_column_4.001")))
+        self.assertFalse(objects.pattern("market_column_#").fullmatch(objects.plain("16 • market_column_4_capital.001")))
+        self.assertEqual(objects.plain("16 • Line • Terracotta • drip bead"), "Terracotta • drip bead")
 
 
 if __name__ == "__main__":

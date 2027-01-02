@@ -6,7 +6,7 @@
 |---|---|---|
 | River red gum, planted by the Italians to dry the ground | avenues of the naval base, a grove behind the shore | 10 to 12 years old, 12 to 16 m. Mottled bark that peels in strips, clusters of leaf with sky between them, arms that fork before they droop |
 | The same, young | streets of the town | four years at most, many two or three: 4 to 7 m, slim, tied to a stake |
-| Date palm | the market's court, squares, gardens | the two in the court 6 to 7 m high. Cut leaf bases up the trunk, an arching crown, no frond through a wall or a roof |
+| Date palm | the market's court, squares, gardens | the two in the market's court are a guess for 1938, and under 6 m: the air picture of 1940 would show a taller one ([record](../../../research/record/market.csv), `court.palms`). Cut leaf bases up the trunk, an arching crown, no frond through a wall or a roof |
 | Tamarisk | bed before the hospital, by the sea | no taller than a ground floor, bent by the north-west wind |
 | Cypress, pine | squares, the church, the slopes | young. The pines at the church were still small in 1950 |
 | Olive | older plots, outside the new streets | old wood, twisted, 3 to 5 m |
