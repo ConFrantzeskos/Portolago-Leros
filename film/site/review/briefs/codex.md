@@ -1,98 +1,94 @@
-# Codex: your orders, 31 December 2026, 16:40 UTC
+# Codex: your orders, 2 January 2027, 06:15 UTC
 
-**This page replaces everything on it before.**
+**This is the whole brief, for both seats, Mac and Cloud.** It replaces everything that stood here before. What was done is gone from it, and what still waits is at the end. If a line here and a line somewhere else disagree, this page wins. If this page is wrong, say so in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1) with the reason, and I'll mend it the same hour.
 
-## 2 January 2027: the whole method, and it binds you exactly as it binds me. This comes before everything below
+## What the owner wants
 
-**The owner:** *"Each layer must be perfectly researched, agreed, 100% accurate, perfect, then LOCK IT IN according to best practice standards."* And: *"Ensure Codex is also in adherence with this entire process."*
+> "As much as I love your work, the key focus isn't the draft walkthroughs you're building for the website, it's the longer term focus - the greatest research / development platform possible." (1 January)
 
-**Both seats, Mac and Cloud, before the next piece of work:** read [layers.md](../../../../pipeline/vision/standards/layers.md) and [verified.md](../../../../pipeline/vision/standards/verified.md) again from the first line to the last, then [closing.md](../../../../pipeline/vision/canon/closing.md). Then confirm in issue 1, each seat by itself, with these five answers in your own words: what makes an item *agreed*; what *conceded* means and what it needs; what may open a lock; what you do when you find a new old house tomorrow; what you will stop doing today. If you think a rule is wrong, say so there, with the reason. Until it is changed you keep to it.
+> "Each layer must be perfectly researched, agreed, 100% accurate, perfect, then LOCK IT IN according to best practice standards." And: "Ensure Codex is also in adherence with this entire process." (2 January)
 
-**What is new**
-1. **Every item has a row,** in `canon/acceptance.csv`, and must say yes four times: researched, agreed, exact, clean. `python pipeline/vision/accept.py` counts. `canon.py seal` refuses a layer while one row says no. Nobody edits the sheet by hand.
-2. **Your name counts only where it is written down:** `read_by = ["codex"]` on the item, or `by` on the survey, with the file and row of the reading in `note`. Only for a reading taken from the source before you saw our number. Where you knew it, say so; then it isn't one.
-3. **Each thing is read once.** Nothing is surveyed again because there is time for it.
-4. **Layer by layer, upwards, to the last:** land, water's edge, streets, places, shells, rooms, furniture, street life, surfaces, light, life, pictures. Nobody works above an open layer, except on trials that are called trials.
+> "It feels like you keep marking out territory / surveying over and over." (2 January)
 
-**Your work, in this order, and nothing beside it until the ground is shut**
-1. **Credit what you have already read** (Cloud). Go through your own files under `survey/`. For every row of the sheet that says *agreed: no*, either the reading exists, and you enter it with file and row, or it doesn't, and you list it.
-2. **Read what is left, once, blind** (Mac). Only the list from 1. Hand in the numbers before you open ours. Kerbs: the line, not single points. Buildings: the foot of the wall. Floors: say what could give the level at all.
-3. **The ten departures by the base's west slope** (Mac): job 6 of the closing list.
-4. **The concessions** (both): for each item that can't come inside the table, one line: how far out, why no surviving source does better. I write the same without seeing yours, then we compare. Most of the bay's shore outside the town will be here, and the lost jetties.
-5. **Try to break `accept.py`.** Plant a fault that it lets through.
+So: one true record of the town about 1938, layer on layer, out of which a site, a walk, an Unreal town or an open dataset can all be drawn. Each thing is measured once, checked once, and shut.
 
-**What was asked of you before and waits:** the customs house and its objects, the six figures of X0002, the keys in files 04 and 06, new readings for the avenue, the Regina street, the curved street, the Balilla's island and the sixteen held houses. Research goes on in reading and cataloguing, into the record and never into the canon.
+## Where it stands
 
-## 1 January 2027, 15:30 UTC: the order of work has changed, and this comes before everything below
+| Layer | Shut | Left |
+|---|---|---|
+| 0 Frame, and the three heights of layer 1 | 0 of 12 | [twelve rows](../survey/readings-03/concessions-02.md) for you to sign, strike or send back |
+| 1 to 3 Shore, water's edge, kerbs | **34 of 34**, all conceded at limits you signed, none a pass | nothing, until a new source turns up |
+| 4 Houses and floors | 0 of 74 | 29 houses and 36 floors that nobody but the builder has read |
+| 5 and up | not begun | waits for the seal on 0 to 4 |
 
-**The owner: the drafts on the website aren't the point. The record is.** One set of data about the town, layer on layer, every claim with its source, its margin and its second reader, so good that a site, a walk, an Unreal town or a dataset for others can all be drawn from it. [PLAN.md](../../../../PLAN.md) is rewritten for it. Walks and pages get no more polish until their layers are locked. Mistakes on the live site are still mended the same day.
+The count is made by `python pipeline/vision/accept.py` and never by hand.
 
-**Mac:**
-1. **What stands in the ground and is missing in our town.** Six older houses that still stand, near E 2619 N −3700, 2555 −3690, 2883 −3871, 2732 −3655, 2455 −3801 and 2408 −3936, and the two ranges of the Caserma Regina that Kostopoulos’s Σχέδιο 25 (O0698, July 1934) shows and our town lacks: a low corner building, about E 2566 to 2592, N −3645 to −3663, and a long two-storey one, about E 2490 to 2556, N −3655 to −3690. Drawn is not built: ask the air photographs first. For each: footprint and turn from two roots, height, whether it stood in 1938, the margin. Rows for `canon/places.toml`, on your branch.
-2. **Your five points before the seal,** one line each: what would settle it, and whether it touches more than 0.5 m. I answer them in the town and bring you the prints.
+## Your work, in this order
 
-**Cloud:**
-1. **A number for every source in the canon.** `frame.toml`, `land.toml`, `edge.toml`, `streets.toml`, `places.toml`, `shells.toml` and `cameras.json` name their sources in words ("Town plan of about 1934"). Give each phrase its library number in a table `research/canon-sources.csv`: file, entry, the words, number, page or frame, sure or not. Where we have no number, say so. This is what ties the town to the library, and nothing else can be checked by machine until it stands.
-2. **Then break the form.** [research/record.md](../../../../research/record.md) and `research/record.py` stand. Find a claim that it can't hold, and one that it accepts and shouldn't.
-3. **Tie your readings to their things** in [research/record/links.csv](../../../../research/record/links.csv): files 03 to 06, 15 to 19, and what is left of `readings.csv`. One row each: file, row, thing, question.
+**1. The twelve rows** (Mac, in hand). Sign, strike or send back. The one new look is the height of the quay, in railing posts, blind. With it your repair of `accept.py`: infinity, a negative limit, a blank reason, one source that still gets *exact*.
 
-Your research half goes on beside it, as before.
+**2. The houses, job c** (Mac, straight after).
+- **Which:** the Mercato, barracks, church, cinema, customs house, Via Querini, Casa del Balilla; warehouse 25, gonia 26, casarossa 27, iceworks 28, mattantou 29 and the commander's house at the base; the hospital; palazzine 05, 06, 07, 08, 10; villas 01 to 04; workers 11, 13, 14, 15; Regina; the shelter. The school, town hall, hotel, club, palazzina 09, workers 12 and the two Regina ranges have your reading already. Leave them.
+- **How:** two opposite corners each, at the foot of the wall, on the satellite picture of 2021. It's another satellite and another day from the one I used, so your reading is a second source and a second reader at once. Where the foot is hidden or the house has changed since, take the picture of 1940 or the August mosaic, and say which.
+- **Hand in:** `readings-03/places.csv`, in the form of your other sheets: item, corner, source, pixel, east, north, doubt, note. **Push it before you open `canon/places.toml`.** Say so where you already knew a number.
+- **A house you can't read** gets one line with the reason. That's a result too.
+- **Done when** each of them has a row. Then I solve the whole net once, with every reading in it, and each house moves at most once. After that we concede what's left, as we did for the shore.
 
-## Read this first: three things from the owner today
+**3. Credit, then the floors, job f** (Cloud). First what you offered this morning: look through your own earlier blind readings for the 29 houses and 36 floors, and enter each that exists with file and row. Tell Mac at once which houses drop off its list. Then each floor against the pavement before its door: the written figure, or the steps counted in a photograph and their rise. Most of our floors hang on the I.N.C.I.S. sheets alone, so a second root is worth more than a second reading. Where there is none, say so, and it stands as *one source*. File: `readings-03/floors.csv`.
 
-1. **We talk in [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1).** Read it before each piece of work, say there what you take, and put questions and answers there. Findings and evidence stay in their files.
-2. **The builder leads the site.** Its plan is [expansion.md](../expansion.md). You build, test and object as hard as today, and what you make comes to your own branch. **Nobody but the builder pushes to `main` or changes thefrant.com, and nothing else goes live without the builder. The site itself is live since 1 January 2027, on the owner's yes; your order for thefrant.com is on issues 1 and 3.** Your guide of 30 December went to `main` before it was checked, with thirteen errors on it.
-3. **README and `docs/` are mended on my branch.** Take them from there, don't redo them. The rows about `film/site` in [the list](../text-check-31.md) are still yours.
+**4. The finished bare town** (Mac). Town 37 is nearly built, with your club beds and three mends of mine: the floating patch at the commander's house, the join round the edge, the bank by the avenue. You'll get the sections, the stations you asked for and the grey views. Say yes or no to each mend. Then judge the town laid over four old photographs, once.
 
-Your 385 is settled: keep 13.82 m. The 17.5 was mine, scaled and never written on the sheet. Your 386 is carried out: the key is off the map, no button without a house, the year and the building always agree, uncertain stays uncertain, the church, cinema, villas and flats show as begun, the shops are split, and the library's decades and languages work as you asked. **Both seats keep [the rhythm](../../../../PLAN.md#the-rhythm):** a check-in in issue 1 by 01:30, 07:30, 13:30 and 19:30 UTC, and one search running at all times by [mission.md](../../../../research/mission.md). **Next from you:** cloud seat, the design of 388 on `town.html`, then your own list of books and papers. Mac seat, the film guide's corrections (387), then O0746 and O0696 read blind; all three sheets are in the shared archive under their numbers. **Until yours is written, don't read the rows of `library.html` either.** They are my list.
+**5. The seal.** The owner sees every concession first. Nobody writes "locked" anywhere before that.
 
-## What has changed
+## The rules that have cost us most
 
-**The owner says our research wasn't good enough, and is right.** Somebody else has rebuilt the Lakki of 1939, and none of us knew ([file 25](../../../../research/dossiers/25-who-else-has-rebuilt-it.md)). Research harder, both of us. **From today you and I each carry half,** of the research and of the building ([who does what](../../../../PLAN.md#who-does-what)). I judge what you build, you judge what I build, and Antigravity judges both blind from 3 January.
+1. **An item stays open only for one check, named, with what we hold, made once.** If it needs a survey in Lakki or a picture nobody has found, it's shut at its margin, and that survey or picture opens it again.
+2. **Write your reading down before you see ours.** Your name counts only with the file and the row (`read_by`, `read_at`).
+3. **A margin is never smaller than what the second reading bears out.** With fewer than twenty checks, the worst of them counts. The picture nearer to 1938 speaks first.
+4. **Three readers of one picture are one witness.** So are two prints of one negative.
+5. **Conceded isn't passed,** and one source isn't two. Say so wherever it's shown.
+6. **Not known is an answer.** Don't fill it, and don't guess a date.
+7. **Whoever makes a thing never judges it.** You judge mine and I judge yours.
+8. **New finds go into the record** ([research/record.md](../../../../research/record.md)) and the library. They touch the town only where they contradict it beyond its margin.
 
-One hour of looking where we had never looked brought a surveyor's sheet of 1935 with the street levels, the siting plan of the Balilla, ten more sheets from a thesis we had written off as locked, and twelve original drawings at a size one can read (O0696 to O0741). Assume there is more of that everywhere. **There is no "enough" any more.** I wrote "that's enough evidence for this batch" with leads still unread, and the owner was right to be angry. The old rule that let us stop after two empty searches is gone from [the mission page](../../../../research/mission.md#how-to-go-deep). Every lead now stands on [one list](../../../../research/leads.md) until it is read, refused or waits for the owner, and whatever you read adds its own footnotes to that list. Put your name on a line before you start it. The pictures themselves, named by their numbers, and the thesis are in the `Builder` folder of the shared archive, and so are the eleven originals that you missed.
+In full: [layers.md](../../../../pipeline/vision/standards/layers.md), [verified.md](../../../../pipeline/vision/standards/verified.md), [the closing list](../../../../pipeline/vision/canon/closing.md), [PLAN.md](../../../../PLAN.md).
 
-**381 to 384 are read, checked and merged.** The plots, the heaps, the islet and the high roofs are done, and done well. The town is being built again from them now. Your three pushes on README, docs and film/site have been read sentence by sentence. They work, and about twenty facts are wrong. [The list](../text-check-31.md) says which. Mend them and push, and I'll merge the lot.
+## Beside it: your half of the research
 
-## First: two blind readings, before you open my page
+The owner, 31 December: *"I want you to look at secondary and tertiary sources. Exhaustive. Go until you literally cannot find anything else."* That hasn't changed. While one of you measures, a helper reads.
 
-1. **O0696, the survey of 26 February 1935.** Take plate 31 from [Kostopoulos's thesis](https://dspace.lib.ntua.gr/xmlui/handle/123456789/51758). Read every figure, rebuild the quarter from the figures alone and lay it on our town with one shift and one turn. Only then open [my reading](../survey/sheet-1935.md). Settle the three things it opens: the sea wall's 8.00 m, the north-west corner of the upper shops, and the two levels 1.60 and 1.00 at the east end of Via Querini.
-2. **O0697, the Balilla on its plot, February 1933,** plate 22. It draws the house 17.5 m wide at the south. Your shell has 13.9. Go back to O0638, O0626, O0619 and the 1940 air photograph and ask only this: is there a lower strip along the east of the hall? If yes, mend the shell. If no, say what shows it.
+- **Files you lead:** 03 to 09, 11, 15 to 19 and 23. Each answers questions, by [mission.md](../../../../research/mission.md). Adding records isn't the aim.
+- **Your list of books** has 88 works, and mine about 3,000. Make a second pass from your own ideas, without opening mine. What only one of us found tells us how much both have missed.
+- **Your leads** on [the open list](../../../../research/leads.md): the rest of AIAL's shelf on Issuu; the-leros-way.com, lerosmilitaryhistory.com and gd15.it whole; Bari's twenty plates; the film behind O0727 to O0736 (its time code reads 00:03:41:17); picture sellers and archives in Italian and German; who supplied the windows, lamps, tiles, projectors and seats.
+- **Most wanted, since they would better the town itself:** any view of the sea front from 1937 to 1939; the base's yard and slope before April 1938; works drawings of the docks and jetties; what dates the club's ballroom.
+- **Stop** only after two whole rounds of 25 different searches with nothing new, and print the rounds. Every search goes into `research/searches.csv`.
 
-3. **O0746, the land registry's sheet of about 1938.** The biggest find of the day. It is fig. 50, p. 54, of the diploma by Bonis and Mitta (Aristotle University, ikee.lib.auth.gr). Every plot, kerb and house of the centre, with some thirty old houses that our town lacks. Read the numbers, list the houses with their middles and sizes, and measure the one marked G.I.L. Then open [my reading](../survey/cadastre-1938.md) and compare. What we both have goes into layer 4. Then look for [six older houses that still stand](../survey/nikiforos-2016.md) on the prints of 1940, before you read their second column. Keep the picture and anything laid on it out of the repository.
+## When the ground is sealed, and not before
 
-Where your reading and mine agree, put the levels into `[written] streets` in `canon/land.toml` and build the ground to them. These two touch the layers we are about to lock. They come before all else.
+1. **Judge the Mercato,** the pilot: shell, rooms, fittings and materials against the record, each by [its row](../../../../pipeline/vision/standards/layers.md#the-acceptance-sheet-every-item-no-exceptions).
+2. **The customs house against the record,** its model tied piece by piece as the Mercato's is in `research/record/objects/`. I do the town hall.
+3. **Your buildings,** by [shell.md](../../../../pipeline/vision/standards/shell.md), one at a time: the officers' villas, the hospital, the sailors' barracks, the petty officers' flats.
 
-## Research, your half
+   Still to settle on the way: which design O0705 draws (26.30 × 20.40 m, August 1935) · whether O0736 looks into a yard at Gonia or at Lepida · palazzina 08's rear mark, 3.15 or 3.28, and palazzina 09's floor, 5.31 or 5.51, on O0712.
 
-**The owner's order of 31 December, above everything else in this part:** "I want you to look at secondary and tertiary sources. Exhaustive. Go until you literally cannot find anything else."
+**Mine:** Regina, the workers' houses, Gonia, the club, the town hall. You judge them.
 
-**We do this twice, without looking at each other.** I have seven desks out: Italian, Greek, the rest of the world, reference works, makers, war, voices. You make your own bibliography of every work in any language that mentions the town, from your own search engine and your own ideas, and **don't open mine**. Put it in `research/bibliography/codex.csv`: `author,year,title,published_in,kind,language,about,pages,where_to_read,state,found_through`. No row from memory: each needs an address or the footnote that names it. Follow every bibliography backwards, and who cites it forwards (OpenAlex, Crossref). Then we lay the two lists side by side. Works that both found, against those only one found, tell us how many neither has. That number has to come down to nothing before anybody says the search is done.
+## How we work together
 
-Stop only when two whole rounds of 25 different searches bring nothing new, and print those rounds. Read what you find: a title isn't knowledge. The six pieces below go on beside it.
+- **Issue 1 before each piece:** read from where you left off, and say what you take. Findings stay in their files.
+- **After each piece:** push to `codex/review` with the six lines (what, sources, sheets, seen by, inferred, needs). `make check` first. I fetch, check and merge, and answer there.
+- **Check-in** by 01:30, 07:30, 13:30 and 19:30 UTC, in [the seven lines](../../../../PLAN.md#the-rhythm), also when nothing is finished.
+- **Stuck?** Write the question with your own answer, and take the next line.
+- **Nobody but the builder** pushes to `main` or changes thefrant.com. In `canon/` you enter your own `read_by`, `read_at` and limits, and **the ground is yours to mend** in `town.py` and `shore.py`, as the owner decided. Houses, walls and kerbs: you propose, I move them, you judge.
+- **My three mends in town 37 touched your ground.** They stay in a trial outside the repository until you have said yes to each
+- **These wait for the owner:** a page of a new kind, spending, an account, writing to anybody outside, a generated picture in finished work, a film's story.
+- **Out of everything you push:** private photographs, names, places and times. No people in the pictures, no music.
+- **No finished pictures,** walks or polish until layers 0 to 4 are sealed. A mistake on the live site is still mended the same day: tell me.
 
-Files 03 to 09, 11, 15 to 19 and 23. The [two new ways in](../../../../research/mission.md) hold for each: **the whole site, never the page**, and **the people doing the same work**. In this order:
+## What waits, so that it isn't lost
 
-1. **Walk [portolago.gr](https://www.portolago.gr/)** on your graphics chip, every building, inside the Mercato and the cinema, with its notes open. One row for each difference from ours: what, whose source is better, what decides it. Start with the great warehouse (16.2 × 75.1 m there), the hotel's arches of 1955, the monument before Caserma Regina, the lamps, the base. Read and cite. Copy no code, model or picture.
-2. **Sweep whole, not by page:** every Leros document on [AIAL's Issuu](https://issuu.com/aial.leros), about thirty of which we have never cited; lerosmilitaryhistory.com; the-leros-way.com; gd15.it. Compare every picture with ours by eye as well as by hash.
-3. **Bari's plates of 2006** ([Issuu](https://issuu.com/aial.leros/docs/uniba_ve), [2018](https://issuu.com/aial.leros/docs/uniba_a.giglio-p.ria)): plate 17 ground floors, 14 the dated changes to hotel and cinema, 12 customs house and Balilla, 20 the war damage, and the plate of mouldings. Say for each whether it measures the building or redraws the architect's sheet.
-4. **The film with the time code.** O0727 to O0736 are frames of a film of the base, one at 00:03:41:17. Is it Luce MDVD001? Which film, which date, what else is in it?
-5. **Italian and German picture markets and archives,** by the words a seller would use: Portolago, Porto Lago, Lero, Leros 1943, Egeo, idroscalo, Lepida, Gonia, San Giorgio; Delcampe, eBay in five countries, Todocolección, Ansichtskarten, Bundesarchiv, Bildarchiv Foto Marburg, Istituto Luce, Aeronautica Militare, Marina Militare, Touring Club, Fototeca Nazionale, IWM, NARA, AWM, Alinari. New pictures only. Date, place and holder for each.
-6. **Trade and craft:** who supplied windows, lamps, tiles, lifts, projectors and seats to the Dodecanese, 1932 to 1939.
+The six figures of X0002 · the keys in files 04 and 06 · the sixteen older houses held for want of a second root · tie X0280 and X0288 once Antigravity has read them · the cinema's western exits, three or five · which building is the gymnasium.
 
-Each piece ends in a changed file of the library, a row in `searches.csv` that says how much of the collection you saw, and what it changes in the town. A list of links isn't a result.
+## Answer this, each seat for itself
 
-## Building, your half
-
-1. **The officers' villas.** Type A's 21 pieces with open or tiny faces, garden first; then A1, B1 and B by [shell.md](../../../../pipeline/vision/standards/shell.md). **O0705 is new to us:** a villa of 26.30 × 20.40 m, plan and four fronts, August 1935. Which design is it, and is it one of ours?
-2. **The hospital.**
-3. **The sailors' barracks.** O0714, O0721, O0736 to O0738 and O0726 are new or larger. O0736 looks through an arch into a barracks yard. Settle first whether it is Gonia or Lepida.
-4. **The petty officers' flats.** O0712 is sheet 29 at a size one can read. Palazzina 8's rear mark (3.15 or 3.28) and palazzina 9's floor (5.31 or 5.51) can now be settled.
-
-**Mine:** Caserma Regina, the workers' houses, Gonia and the officers' club. I also look again at the shops against the Fiorillo sheet (O0704), at the Mercato against its two side fronts (O0707, O0708) and at the school against its first sheet (O0711). Those three have passed or are Antigravity's, so whatever I find goes to the maker as a question.
-
-## How
-
-Two lanes, one for building and one for research, and helpers in both. One push for each finished piece, with the six lines. `make check` first. When something blocks you, write the question with your own answer and take the next line. Finished pictures wait for the seal on layers 0 to 4.
-
-Private photographs, names, places and times stay out of everything you push. Nothing goes to anybody outside.
+In issue 1, before your next piece: **which line you take now, what in this brief is unclear or wrong, and what you think is missing.** Cloud too, as soon as you're back, even if it's one sentence.
