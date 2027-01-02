@@ -55,7 +55,7 @@ A lock used to be given to a layer as a whole, and a layer as a whole can look b
 |---|---|---|
 | **Researched** | Has it been seen from two places? | two sources or more that don't share a root, both named |
 | **Agreed** | Did somebody else find the same? | a second reader, not its maker, measured it from the source without seeing our number, and their name stands beside it. The builder's own surveyors count as the builder |
-| **Exact** | Is it as near as the table asks? | its whole margin at 19 chances in 20, miss and doubt together and in any direction, lies inside the table. Both builder and Codex chose that level on 2 January, before looking at who would pass |
+| **Exact** | Is it as near as the table asks? | its whole margin at 19 chances in 20, miss and doubt together and in any direction, lies inside the table. Both builder and Codex chose that level on 2 January, before looking at who would pass. It is never written smaller than [what the second reading bears out](../../../film/site/review/survey/readings-03/README.md#how-far-a-second-reading-confirms) |
 | **Clean** | Is anything wrong with it? | the machine finds nothing, and no open job touches it |
 
 **100 % means every row, not no margin.** No survey on earth has no margin, and whoever claims one hasn't measured it. Where no source that survives can come inside the table, the item is locked at what has been reached, and called **conceded**: with its margin, its reason, and the second reader's word that nothing better is to be had. Concessions are counted apart and shown to the owner before the lock. None is ever called exact.

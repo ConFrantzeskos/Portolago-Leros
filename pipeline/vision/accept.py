@@ -7,13 +7,13 @@ A layer is accepted when every item in it meets all four. Nothing is averaged: o
 
   researched   two sources or more that don't share a root, both named
   agreed       a second reader who isn't its maker measured it from the source, and it is written down who and where (`read_by` and `read_at`, or the survey's own `by` and `read_at`)
-  exact        its margin at 19 chances in 20 lies inside the table of layers.md: for a building every corner of it, offset and turn and all, in one solution of every source. What no surviving source can place so well is locked at the margin reached, with the reason
+  exact        its margin at 19 chances in 20 lies inside the table of layers.md, and is never smaller than what the second reading bears out (`within`): for a building every corner of it, offset and turn and all, in one solution of every source. What no surviving source can place so well is locked at the margin reached, with the reason
                (`beyond`) and a second reader who agrees to it (`beyond_read_by`): that is a concession, counted apart and never called exact
   clean        the machine finds nothing wrong with it, and no open job of canon/closing.md touches it (`job`)
 """
 import csv
 import sys
-from math import isfinite
+from math import ceil, isfinite
 from pathlib import Path
 
 import canon
@@ -24,6 +24,8 @@ OUT = Path(__file__).parent / "canon" / "acceptance.csv"
 ROOT = Path(__file__).resolve().parents[2]
 TURN = 0.5                                                             # degrees, each way, at 19 in 20
 OTHERS = {"codex", "antigravity", "state surveyors"}                   # who counts as a second reader. Anybody new is written in here first
+SEEN = ROOT / "film/site/review/survey/readings-03/comparison.csv"      # maker against second reader, mark by mark
+ANOTHER = {"hotel boundary uncertain", "neighbouring stretch"}         # the reader had another edge before him: no reading of this one
 ASKS = ("researched", "agreed", "exact", "clean")
 
 
@@ -58,6 +60,29 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
                 roots="; ".join(roots), readers="; ".join(clean([n for n, _ in readers])), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else [])]))
 
 
+def within(misses):
+    """How far off nineteen in twenty of the checks lie at most. Under twenty checks that's the worst of them. Nothing is taken off for the reader's own unsteadiness:
+    nobody knows how it divides between the two, so this is how far a second pair of eyes confirms the thing, and no more."""
+    m = sorted(abs(x) for x in misses)
+    return m[ceil(0.95 * (len(m) - 1))] if m else None
+
+
+def confirmed():
+    """The same for every item of the comparison sheet. Where a run was read on pictures of two dates, the one nearer to 1938 speaks. That was settled by the date and
+    not by the size of a miss."""
+    by = {}
+    with open(SEEN, encoding="utf8") as f:
+        for q in csv.DictReader(f):
+            if q["offset_m"] and q["note"] not in ANOTHER:
+                by.setdefault(q["item"], {}).setdefault(q["source"][:4] == "2024", []).append(float(q["offset_m"]))
+    return {k: within(v.get(False) or v[True]) for k, v in by.items()}
+
+
+def widest(own, seen):
+    """A margin is the larger of what its maker claims and what the second reading bears out."""
+    return own if seen is None or own is None else max(own, seen)
+
+
 def readers(v, surveys=(), used=()):
     """Who measured it, and where that is written. Only what is written down counts: on the thing itself, or on the survey that read it."""
     return [(n, v.get("read_at", [])) for n in clean(v.get("read_by", []))] + [(n, surveys.get(s, {}).get("read_at", [])) for s in used for n in clean(surveys.get(s, {}).get("by", []))]
@@ -68,6 +93,7 @@ def sheet():
     frame, land, edge, streets = (canon.layer(n) for n in ("frame", "land", "edge", "streets"))
     surveys = frame.get("surveys", {})
     faults = {n: canon.TESTS[n]() for n in MOST}
+    eyes = confirmed()
     about = lambda layer, key: [f for f in faults[layer] if f.startswith(key + ":") or f.startswith(key + " ") or f" and {key} stand" in f]
 
     for k, v in frame.get("sources", {}).items():
@@ -77,12 +103,12 @@ def sheet():
         v = land.get(k, {})
         rows.append(item("land", k, v.get("roots", [v["root"]] if "root" in v else []), readers(v), v.get("may_be_out"), HEIGHT["land"], v, about("land", k)))
     for k, v in land.get("shore", {}).items():
-        rows.append(item("land", "shore " + k, [v[w] for w in ("taken_from", "checked_with") if v.get(w)], readers(v), v.get("may_be_out"), MOST["land"], v, about("land", k)))
+        rows.append(item("land", "shore " + k, [v[w] for w in ("taken_from", "checked_with") if v.get(w)], readers(v), widest(v.get("may_be_out"), eyes.get(k)), MOST["land"], v, about("land", k)))
 
     for layer, groups in (("edge", ("lines", "piers")), ("streets", ("lines",))):
         for g in groups:
             for k, v in canon.layer(layer).get(g, {}).items():
-                rows.append(item(layer, k, v.get("roots", []), readers(v), v.get("may_be_out"), MOST[layer], v, about(layer, k)))
+                rows.append(item(layer, k, v.get("roots", []), readers(v), widest(v.get("may_be_out"), v.get("confirmed_to", eyes.get(k))), MOST[layer], v, about(layer, k)))
 
     import adjust
     net = adjust.solve(adjust.table())
@@ -120,6 +146,8 @@ def prove():
         r = item("places", "planted", g["roots"], g["readers"], g["margin"], 0.5, g["v"], g["wrong"], g.get("turn", 0.0))
         if [a for a in ASKS if r[a] == "no"] != ([asks] if asks else []):
             raise SystemExit(f"accept.py is broken: {fault} planted in '{asks}' came out as {r}")
+    if (within([0.1] * 19 + [-9.0]), within([0.1] * 20 + [-9.0]), within([0.2, -0.4]), within([])) != (9.0, 0.1, 0.4, None) or (widest(0.2, 0.9), widest(0.9, 0.2), widest(None, 0.2)) != (0.9, 0.9, None):
+        raise SystemExit("accept.py is broken: a margin may not be smaller than what the second reading bears out")
     if item("places", "planted", ["a", "b"], [("codex", here)], 2.0, 0.5, lost, [])["exact"] != "conceded":
         raise SystemExit("accept.py is broken: a concession with its margin, its reason and its second reader must stand")
 

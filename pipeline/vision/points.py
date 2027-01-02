@@ -76,6 +76,18 @@ def points():
     for key, door in DOORS.items():
         c = ours[key].centroid
         row(rows, "threshold", f"{canon.layer('places')[key]['name']}: top of the threshold, {door}", c.x, c.y, "sum", "threshold, and the pavement before it")
+    # Three more checks at the rims of the town, and one corner that is gone: Codex, readings-03/field.md. Numbers once given stay with their points.
+    for key in ("hospital", "regina"):
+        free = [p for p in corners(ours[key]) if all(hypot(p[0] - float(r["east"]), p[1] - float(r["north"])) > 3 for r in rows)]
+        p = max(free, key=lambda p: p[1])
+        row(rows, "corner", f"{canon.layer('places')[key]['name']} ({key}): northern corner, at the foot of the wall", *p, "check", "foot of the wall")
+    quay = LineString(canon.line(canon.layer("edge")["lines"]["naval_quay"]))
+    q = max((quay.interpolate(5), quay.interpolate(quay.length - 5)), key=lambda q: min(hypot(q.x - float(r["east"]), q.y - float(r["north"])) for r in rows if r["role"] == "check"))
+    row(rows, "sea wall", "Outer edge of the coping (naval quay, its far end), any sound spot within ten metres", q.x, q.y, "check", "top of the coping, and the water with its hour")
+    for r in rows:
+        if r["point"] == "S03":
+            assert "(cinema)" in r["what"]
+            r.update(role="gone", what="Cinema (cinema): outer corner of the side portico, which is gone. Photograph the spot, measure nothing")
     return rows
 
 
@@ -103,7 +115,7 @@ def chart(rows):
     taken = []
     for r in rows:
         x, y = at((float(r["east"]), float(r["north"])))
-        colour = (190, 30, 30) if r["role"] == "check" else (30, 30, 30)
+        colour = {"check": (190, 30, 30), "gone": (170, 170, 170)}.get(r["role"], (30, 30, 30))
         d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=colour)
         for dx, dy in ((7, -20), (7, 3), (-42, -20), (-42, 3), (-18, -30), (-18, 10), (14, -38), (14, 22)):
             b = box(x + dx, y + dy, x + dx + 36, y + dy + 18)
