@@ -178,6 +178,9 @@ sewers = [
 # The shore away from the town, about 1938. Layer 2 has the town's own wall and the naval quay. ----------------------------------------------------------------
 
 [shore.punta_cazzuni_to_merikia_rock]
+beyond = "The inside ledges. A surveyed point could place the tip behind the boom."
+beyond_to = 8.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#2",
@@ -195,6 +198,9 @@ may_be_out = 8
 points = [[467.0, -5814.4], [421.5, -5825.0], [304.6, -5823.2], [297.9, -5811.9], [336.1, -5765.0], [335.1, -5745.4], [316.5, -5718.1], [336.2, -5672.8], [305.3, -5660.2], [287.2, -5635.7], [293.4, -5605.2], [282.2, -5579.2], [284.1, -5563.8], [311.9, -5542.6], [324.9, -5524.6], [337.2, -5477.7], [400.1, -5525.1], [409.2, -5484.9], [408.0, -5435.1], [414.2, -5407.5], [459.8, -5368.0], [434.0, -5332.0], [423.7, -5292.8], [492.2, -5246.6], [752.8, -5193.1], [839.1, -5114.2], [884.7, -5098.2], [891.5, -5068.3], [858.7, -5021.0], [871.2, -5007.3], [889.1, -4979.5], [903.1, -4966.4], [924.9, -4959.5], [951.3, -4972.7], [969.9, -4972.7], [967.6, -4963.4], [955.2, -4944.1], [970.8, -4935.4], [996.4, -4941.8], [1020.6, -4937.2], [1033.3, -4933.0], [993.1, -4874.5], [1008.0, -4846.4], [1045.9, -4809.5], [1080.3, -4811.6], [1132.5, -4830.9], [1155.8, -4829.6], [1184.0, -4817.3], [1204.7, -4796.1], [1225.1, -4735.3], [1255.0, -4680.6], [1259.8, -4637.4], [1278.6, -4622.6], [1288.7, -4620.5]]
 
 [shore.merikia_beach_and_rocks]
+beyond = "A beach strip. A dated levelled profile would place the strandline."
+beyond_to = 13.19
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#6",
@@ -212,6 +218,9 @@ may_be_out = 12
 points = [[1288.7, -4620.5], [1318.9, -4614.0], [1355.1, -4614.4], [1424.1, -4629.6], [1466.7, -4636.5], [1584.8, -4668.4], [1606.1, -4681.7], [1626.0, -4746.6], [1633.1, -4745.8], [1628.4, -4721.0], [1688.4, -4709.0], [1740.0, -4734.1], [1775.3, -4730.8], [1836.9, -4746.6]]
 
 [shore.merikia_to_gonia_rock]
+beyond = "The exposed rocky turns. Leave the stones in the shallows unresolved."
+beyond_to = 8.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#8",
@@ -229,6 +238,9 @@ may_be_out = 8
 points = [[1836.9, -4746.6], [1845.2, -4685.7], [1855.1, -4679.3], [1883.8, -4683.7], [1929.9, -4664.9], [1951.9, -4644.7], [1946.7, -4604.2], [1924.6, -4596.7], [1923.0, -4565.6], [1948.4, -4528.1], [1950.8, -4471.6], [1960.4, -4458.6], [1979.8, -4445.9], [2023.6, -4448.1], [2040.5, -4441.7], [2062.0, -4414.9], [2064.4, -4354.9], [2078.8, -4339.5], [2180.9, -4307.6]]
 
 [shore.gonia_west_quay]
+beyond = "The inland face I. The strip between J and O belongs to the mooring. Keep the south turn approximate."
+beyond_to = 10.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#11",
@@ -243,6 +255,9 @@ may_be_out = 10
 points = [[2180.9, -4307.6], [2214.9, -4307.7], [2229.8, -4313.6], [2284.0, -4303.0], [2284.9, -4300.1], [2279.9, -4295.3], [2260.2, -4211.2], [2244.8, -4128.7], [2256.9, -4113.4], [2261.4, -4110.3]]
 
 [shore.gonia_north_quay]
+beyond = "The slant and long face. The plan and current outline differ at the return. A dated survey could settle the bend."
+beyond_to = 8.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#14",
@@ -257,6 +272,9 @@ may_be_out = 8
 points = [[2261.4, -4110.3], [2301.2, -4082.4], [2490.5, -4062.1], [2494.4, -4064.8], [2499.0, -4065.2], [2502.9, -4063.2]]
 
 [shore.town_mole_on_the_east_horn]
+beyond = "The broad approach. At N −4065 the plans differ by 12.18 m and both drawings stop early. No terminal shape from the plans."
+beyond_to = 20.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#17",
@@ -271,6 +289,9 @@ may_be_out = 20
 points = [[2917.7, -4063.1], [2916.5, -4069.1], [2888.1, -4126.5], [2914.1, -4128.4], [2931.5, -4096.6], [2949.8, -4091.9]]
 
 [shore.temenia_bight]
+beyond = "The former bight. Marina works have replaced the edge. Reopen with a plan from before the fill."
+beyond_to = 22.81
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#20",
@@ -288,6 +309,9 @@ may_be_out = 15
 points = [[2950.8, -4104.5], [2975.9, -4104.2], [2995.4, -4093.2], [3012.2, -4089.9], [3023.3, -4085.6], [3040.1, -4074.0], [3062.4, -4061.3], [3104.3, -4043.2], [3121.0, -4022.7], [3129.4, -4018.4], [3140.6, -4016.8], [3162.9, -4022.5], [3174.1, -4022.6], [3193.6, -4017.1], [3229.9, -4016.8], [3238.3, -4012.4], [3249.4, -3998.0], [3260.6, -3987.0], [3271.7, -3981.5], [3285.7, -3984.9], [3319.2, -4007.5], [3349.4, -4048.9], [3362.2, -4082.4], [3366.7, -4107.5], [3366.7, -4152.1], [3363.9, -4166.0], [3363.9, -4213.3], [3370.6, -4255.2], [3376.7, -4269.1], [3374.5, -4276.9], [3369.5, -4280.8], [3361.1, -4283.0], [3336.0, -4282.8], [3322.0, -4280.5], [3309.7, -4287.6], [3305.3, -4285.4], [3294.1, -4274.7], [3277.4, -4266.2], [3246.7, -4261.0], [3213.2, -4251.3], [3188.0, -4250.0], [3168.5, -4242.6], [3146.2, -4245.2], [3135.0, -4250.2], [3123.8, -4259.0], [3092.0, -4300.5], [3079.2, -4322.7], [3075.9, -4336.6], [3068.0, -4353.3], [3068.6, -4378.4], [3079.8, -4406.3], [3106.0, -4445.5], [3137.8, -4479.7], [3140.6, -4490.3]]
 
 [shore.east_shore_rock]
+beyond = "The exposed tongue beyond the new works. Reopen with surveyed ledges."
+beyond_to = 8.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#24",
@@ -305,6 +329,9 @@ may_be_out = 8
 points = [[3135.1, -4498.9], [3137.9, -4504.3], [3135.9, -4512.4], [3129.1, -4521.3], [3120.4, -4527.7], [3109.4, -4521.7], [3097.8, -4508.5], [3083.0, -4514.8], [3076.6, -4520.8], [3071.8, -4532.5], [3077.3, -4557.8], [3029.9, -4622.5], [3004.0, -4618.8], [2998.6, -4621.6], [3006.3, -4628.6], [2985.6, -4637.8], [2965.1, -4637.1], [2958.6, -4640.1], [2954.3, -4676.1], [2963.9, -4704.4], [2981.7, -4715.7], [3009.8, -4717.3], [3040.1, -4716.6], [3050.1, -4721.6], [3052.0, -4729.9], [3035.5, -4750.4], [3014.8, -4789.3], [3010.3, -4808.9], [3016.1, -4853.8], [3027.3, -4873.2], [3065.0, -4915.3], [3086.1, -4931.0], [3126.2, -4943.4], [3187.5, -4972.4], [3198.2, -4999.2]]
 
 [shore.lepida_head_of_the_bay]
+beyond = "Background only: nothing is built on it and nothing measured from it. The double margin and cloud leave the head in doubt. Resolve with Lepida's own frame."
+beyond_to = 39.03
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#26",
@@ -322,6 +349,9 @@ may_be_out = 20
 points = [[3198.2, -4999.2], [3200.4, -5004.6], [3195.8, -5036.1], [3236.9, -5054.4], [3279.1, -5053.9], [3310.0, -5064.8], [3331.9, -5085.4], [3344.5, -5110.8], [3360.8, -5190.6], [3434.3, -5301.2], [3416.3, -5334.3]]
 
 [shore.lepida_north_quay]
+beyond = "Background only: nothing is built on it and nothing measured from it. The apron is distinct from the early coast. Register its corners locally with the station."
+beyond_to = 8.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#29",
@@ -336,6 +366,9 @@ may_be_out = 8
 points = [[3416.3, -5334.3], [3406.1, -5353.2], [3357.0, -5383.4], [3162.0, -5290.5], [3093.1, -5286.9], [2873.5, -5232.1], [2858.0, -5222.8], [2817.7, -5207.3], [2795.4, -5210.2]]
 
 [shore.lepida_point_to_san_giorgio]
+beyond = "Background only: nothing is built on it and nothing measured from it. Two possible edges by the road. A section predating the works would separate them."
+beyond_to = 36.77
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#32",
@@ -353,6 +386,9 @@ may_be_out = 12
 points = [[2795.4, -5210.2], [2774.1, -5242.0], [2748.7, -5339.0], [2727.4, -5379.1], [2697.5, -5407.7], [2658.5, -5432.0], [2651.7, -5452.9], [2675.8, -5517.2], [2674.2, -5547.8], [2654.5, -5553.5], [2651.9, -5600.5]]
 
 [shore.san_giorgio_quays]
+beyond = "Background only: nothing is built on it and nothing measured from it. Large disagreement between old registration and modern corners. Resolve on the station plan."
+beyond_to = 46.97
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#35",
@@ -370,6 +406,9 @@ may_be_out = 8
 points = [[2651.9, -5600.5], [2649.8, -5637.1], [2634.6, -5657.0], [2599.1, -5669.8], [2450.9, -5676.6], [2446.4, -5668.2], [2324.7, -5730.4], [2324.6, -5759.3]]
 
 [shore.san_giorgio_to_punta_angistro_rock]
+beyond = "Background only: nothing is built on it and nothing measured from it. The two noses are visible. Keep the tip behind the boom approximate."
+beyond_to = 8.00
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/shore.csv#38",

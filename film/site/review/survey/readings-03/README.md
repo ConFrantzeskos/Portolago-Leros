@@ -1,5 +1,7 @@
 # Job 7: every item of the ground, read once by somebody who didn't make it
 
+[Codex's decision on all 36 shore, wall, pier and street limits](concessions-signed-codex.md) · [Gonia](gonia.md) · [Eastern mole](horn.md) · [Street identifications](kerb-edges.md)
+
 One pass, and then it's done. For each row the reader opens the raw source, measures, writes it down, and only then lets the machine compare. Our numbers aren't given here, and whoever reads doesn't look them up in `canon/` first.
 
 **How a reading is written:** one line in a CSV in this folder: `item, source, what was read, east, north, second point east, second point north, height, doubt, how, when`. The doubt is the largest error the reader would bet nineteen to one against. Then the file and its row go into `read_at`, beside `read_by`, on the item in `canon/*.toml`. `accept.py write` does the rest.
@@ -38,9 +40,11 @@ Settled on 2 January, after [Codex's comparison](comparison.md) and [his check o
 6. **At an open kerb end** keep the full miss and the distance beyond the end in [the return](kerb-ends.md). Use the component across the end tangent for the street check. This says nothing about where the kerb stops.
 7. Small differences can't prove what both readings share. So what this gives is the smallest margin we may write, not the truth.
 
-`accept.py` works it out from [comparison.csv](comparison.csv) each time. For the two walls it's written in `canon/edge.toml` as `confirmed_to`.
+`accept.py` pairs [comparison.csv](comparison.csv) with the original readings. For 1940 kerbs it takes the [local street level](kerb-levels.csv), with the [edge identifications](kerb-edges.md) recorded on both sheets. For the two walls it's written in `canon/edge.toml` as `confirmed_to`.
 
-**What it did:** the sea wall goes from 0.50 to 1.38 m and loses its pass, the naval quay from 1.00 to 1.33, and seven of nine kerbs fall back. Both walls go by the picture of 2021, because rule 3 holds even where it hurts: the builder had taken 2024 at first, and Codex put it right. Two kerbs are left, before the upper and the lower shops of Via Querini. Codex holds both: the camera of 1940 was fitted on corners of those very shops, so marks picked through it can't vouch for half a metre.
+**First comparison, before the street levels were applied.** the sea wall goes from 0.50 to 1.38 m and loses its pass, the naval quay from 1.00 to 1.33, and seven of nine kerbs fall back. Both walls go by the picture of 2021, because rule 3 holds even where it hurts: the builder had taken 2024 at first, and Codex put it right. Two kerbs are left, before the upper and the lower shops of Via Querini. Codex holds both: the camera of 1940 was fitted on corners of those very shops, so marks picked through it can't vouch for half a metre.
+
+**At street height** the island and north side street take the place of the shops inside half a metre. Both remain held. The shop limits are 1.01 and 0.93 m after the height test. All 13 streets have a recorded decision.
 
 ## Two questions of rule, not yet decided
 

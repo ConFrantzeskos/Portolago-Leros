@@ -14,6 +14,9 @@
 # one another without a corner. `may_be_out` is in metres. `width` belongs to a pier or path whose middle line this is.
 
 [lines.town_wall]
+beyond = "Retain the school bend and the 2021 floor on the unchanged sections. All five departures in Antigravity's O0693 reading remain. A measured coping could reopen it."
+beyond_to = 1.38
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 confirmed_to = 1.38       # nineteen in twenty of Codex's sections lie within this: the 63 that the school bend did not touch, on the earlier of the two pictures, 2021 (readings-03/wall-check.csv). On that of 2024 it is 0.78, in the bend 0.49
 read_by = ["codex"]
 read_at = [
@@ -50,6 +53,9 @@ parts = [
 ]
 
 [lines.mole_end]
+beyond = "As it was in August 1943; that it was so in April 1938 is inferred. One rim in O0633. The 5.27 m is a discrepancy, with 51 m reading doubt. Strike any promise of a surveyed 5.3 m position or a known 1938 end."
+beyond_to = 5.27
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = ["film/site/review/survey/readings-03/mole-east.csv#2"]
 name = "The end of the mole and its eastern side"
@@ -62,6 +68,9 @@ may_be_out = 4.0
 parts = [ { to = [[2885.08, -4124.84], [2902.9, -4135.6], [2908.6, -4135.6], [2927.5, -4100.2]] } ]
 
 [lines.naval_quay]
+beyond = "The 38 checks on the long face. Exclude the return and the untested far end."
+beyond_to = 1.33
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 confirmed_to = 1.33       # the same over the 38 sections of the long quay, 2021. On 2024 it is 1.07
 read_by = ["codex"]
 read_at = [
@@ -86,6 +95,9 @@ parts = [ { to = [[2277.87, -4292.0], [2244.3, -4129.9], [2257.0, -4112.6], [229
 # Piers and jetties: the middle line, and how wide. -------------------------------------------------------------------------------------------------------------
 
 [piers.main]
+beyond = "A lost jetty with two widths, about 82 m long. A dock drawing could fix its head."
+beyond_to = 10.22
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#2",
@@ -102,6 +114,11 @@ may_be_out = 2.5
 pieces = [ { line = [[2749.0, -3942.4], [2747.0, -3985.0]], width = 2.2 }, { line = [[2747.0, -3985.0], [2743.5, -4026.0]], width = 6.3 } ]
 
 [piers.short]
+beyond = "The 1940 image shows a platform. Lower a grade and label any use in April 1938 as inferred."
+beyond_to = 6.26
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
+single = "One photograph shows it and no second source is known. Its presence in April 1938 is inferred"
+single_read_by = ["codex"]
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#3",
@@ -116,6 +133,11 @@ may_be_out = 2.0
 pieces = [ { line = [[2776.6, -3945.0], [2776.6, -3954.0]], width = 1.2 } ]
 
 [piers.thin]
+beyond = "O0338 shows a thin projection by a hull. Lower a grade. Its presence in April 1938 remains inferred."
+beyond_to = 4.95
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
+single = "One photograph shows it and no second source is known. Its presence in April 1938 is inferred"
+single_read_by = ["codex"]
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#4",
@@ -130,6 +152,9 @@ may_be_out = 2.5
 pieces = [ { line = [[2684.5, -3943.0], [2687.5, -3981.0]], width = 1.3 } ]
 
 [piers.mooring]
+beyond = "The plan, continuous wartime line and three fragments support the axis. A works drawing would fix the attachments."
+beyond_to = 7.70
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#5",
@@ -144,6 +169,8 @@ may_be_out = 1.0
 pieces = [ { line = [[2256.0, -4113.0], [2265.8, -4162.5], [2277.5, -4222.5], [2293.0, -4302.0]], width = 4.3 } ]
 
 [piers.stub]
+stands = false                     # not in April 1938
+stands_why = "Only the mosaic of August 1943 shows it. The builder and Codex looked for an earlier trace and found none (readings-03/concessions-signed-codex.md)"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#6",
@@ -157,6 +184,9 @@ may_be_out = 7.0
 pieces = [ { line = [[2278.0, -4200.0], [2303.0, -4200.0]], width = 6.0 } ]
 
 [piers.south]
+beyond = "The 71.47 m design supports the length. The root and width remain uncertain. Today's apron projects beyond it."
+beyond_to = 9.76
+beyond_read_by = ["codex"]            # readings-03/concessions-signed-codex.md
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#7",
@@ -170,6 +200,8 @@ may_be_out = 7.0
 pieces = [ { line = [[2290.0, -4298.0], [2362.0, -4303.0]], width = 5.0 } ]
 
 [piers.north]
+stands = false                     # not in April 1938
+stands_why = "Only the mosaic of August 1943 shows it. The builder and Codex looked for an earlier trace and found none (readings-03/concessions-signed-codex.md)"
 read_by = ["codex"]
 read_at = [
     "film/site/review/survey/readings-03/jetties.csv#8",

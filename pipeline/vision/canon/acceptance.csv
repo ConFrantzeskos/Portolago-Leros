@@ -11,42 +11,40 @@ frame,mosaic_1943,no,no,yes,yes,16.90,20.00,mosaic_1943,,
 land,zero,no,no,no,yes,0.40,0.30,,,
 land,ground,no,no,no,yes,,0.30,,,
 land,quay,no,no,yes,yes,0.30,0.30,quay-photographs,,
-land,shore punta_cazzuni_to_merikia_rock,yes,yes,no,yes,8.00,2.00,"naval chart 372, surveyed 1924; air mosaic aug 1943; today's coast (openstreetmap)",codex,
-land,shore merikia_beach_and_rocks,yes,yes,no,yes,13.19,2.00,"naval chart 372, surveyed 1924 (median 10 m inland); air mosaic aug 1943 (median 3 m); today's coast (openstreetmap)",codex,
-land,shore merikia_to_gonia_rock,yes,yes,no,yes,8.00,2.00,"naval chart 372, surveyed 1924; air mosaic aug 1943; today's coast (openstreetmap)",codex,
-land,shore gonia_west_quay,yes,yes,no,yes,10.00,2.00,"air mosaic aug 1943; greek chart, about 1955. 1924 shore up to 30 m further west; today's coast (openstreetmap), without today's quay arm",codex,
-land,shore gonia_north_quay,yes,yes,no,yes,8.00,2.00,"air mosaic aug 1943; greek chart, about 1955; today's coast (openstreetmap)",codex,
-land,shore town_mole_on_the_east_horn,yes,yes,no,yes,20.00,2.00,"a mole is there on air mosaic aug 1943 and greek chart, about 1955, spit already on naval chart 372, surveyed 1924; today's coast (openstreetmap) (ferry quay)",codex,
-land,shore temenia_bight,yes,yes,no,yes,22.81,2.00,"greek chart, about 1955: median 3 m apart, but possibly copied from the italian chart; air mosaic aug 1943: no marina, no fill; naval chart 372, surveyed 1924",codex,
-land,shore east_shore_rock,yes,yes,no,yes,8.00,2.00,"naval chart 372, surveyed 1924; us vertical 27 nov 1942; air mosaic aug 1943; today's coast (openstreetmap)",codex,
-land,shore lepida_head_of_the_bay,yes,yes,no,yes,39.03,2.00,"naval chart 372, surveyed 1924; today's coast (openstreetmap)",codex,
-land,shore lepida_north_quay,yes,yes,no,yes,8.00,2.00,today's coast (openstreetmap); us vertical 27 nov 1942; air mosaic aug 1943. 1924 shore 25 to 35 m further inland,codex,
-land,shore lepida_point_to_san_giorgio,yes,yes,no,yes,36.77,2.00,today's coast (openstreetmap); us vertical 27 nov 1942; air mosaic aug 1943,codex,
-land,shore san_giorgio_quays,yes,yes,no,yes,46.97,2.00,today's coast (openstreetmap); us vertical 27 nov 1942 (2 to 7 m). 1924 shore 30 to 75 m further inland,codex,
-land,shore san_giorgio_to_punta_angistro_rock,yes,yes,no,yes,8.00,2.00,"naval chart 372, surveyed 1924; today's coast (openstreetmap)",codex,
-edge,town_wall,yes,yes,no,yes,1.38,0.50,esri-2021; esri-2024; mosaic-1943; oblique-1933; oblique-1940,codex,
-edge,mole_end,yes,yes,no,yes,5.27,0.50,esri-2024; mosaic-1943,codex,
-edge,naval_quay,yes,yes,no,yes,1.33,0.50,esri-2021; esri-2024; mosaic-1943,codex,
-edge,main,yes,yes,no,yes,10.22,0.50,mosaic-1943; oblique-1933; oblique-1940,codex,
-edge,short,no,yes,no,yes,6.26,0.50,oblique-1940,codex,
-edge,thin,no,yes,no,yes,4.95,0.50,oblique-1933,codex,
-edge,mooring,yes,yes,no,yes,7.70,0.50,base-plan; esri-2024; mosaic-1943; slide-1944,codex,
-edge,stub,no,yes,no,yes,13.93,0.50,mosaic-1943,codex,
-edge,south,yes,yes,no,yes,9.76,0.50,base-plan; mosaic-1943,codex,
-edge,north,no,yes,no,yes,7.79,0.50,mosaic-1943,codex,
-streets,north_block,yes,yes,no,yes,0.59,0.50,esri-2024; oblique-1940; temi-corner; temi-street,codex,
-streets,upper_shops,yes,yes,no,no,1.01,0.50,esri-2024; oblique-1940; postcard-1936; street-1938; street-today,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
-streets,lower_shops,yes,yes,no,no,0.93,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
-streets,market,yes,yes,no,yes,1.78,0.50,esri-2024; kaaf-survey; oblique-1940,codex,
-streets,hotel_and_cinema,yes,yes,no,yes,1.50,0.50,esri-2024; oblique-1940,codex,
-streets,post_office,yes,yes,no,yes,1.29,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,
-streets,customs_north,yes,yes,no,yes,1.25,0.50,oblique-1933; oblique-1940,codex,
-streets,side_street_south,yes,yes,no,yes,0.54,0.50,esri-2024; oblique-1940,codex,
-streets,side_street_north,yes,yes,yes,no,0.43,0.50,esri-2024; oblique-1940,codex,Distinguish gutter from kerb across the hidden stretch and check the local height independently before a half-metre pass. See readings-03/kerb-replay.md
-streets,customs_sea,yes,yes,no,yes,1.00,0.50,esri-2024; oblique-1940,codex,
-streets,planted_island,yes,yes,yes,no,0.40,0.50,esri-2024; oblique-1940,codex,Check both road levels and the outer kerb on independent control. The same 1940 picture gave the model line and the close marks. The western paving has changed. See readings-03/kerb-replay.md
-streets,north_street,yes,yes,no,yes,0.60,0.50,esri-2024; oblique-1940,codex,
-streets,north_street_west,yes,yes,no,yes,0.80,0.50,esri-2024; oblique-1940,codex,
+land,shore punta_cazzuni_to_merikia_rock,yes,yes,conceded,yes,8.00,2.00,"naval chart 372, surveyed 1924; air mosaic aug 1943; today's coast (openstreetmap)",codex,The inside ledges. A surveyed point could place the tip behind the boom.
+land,shore merikia_beach_and_rocks,yes,yes,conceded,yes,13.19,2.00,"naval chart 372, surveyed 1924 (median 10 m inland); air mosaic aug 1943 (median 3 m); today's coast (openstreetmap)",codex,A beach strip. A dated levelled profile would place the strandline.
+land,shore merikia_to_gonia_rock,yes,yes,conceded,yes,8.00,2.00,"naval chart 372, surveyed 1924; air mosaic aug 1943; today's coast (openstreetmap)",codex,The exposed rocky turns. Leave the stones in the shallows unresolved.
+land,shore gonia_west_quay,yes,yes,conceded,yes,10.00,2.00,"air mosaic aug 1943; greek chart, about 1955. 1924 shore up to 30 m further west; today's coast (openstreetmap), without today's quay arm",codex,The inland face I. The strip between J and O belongs to the mooring. Keep the south turn approximate.
+land,shore gonia_north_quay,yes,yes,conceded,yes,8.00,2.00,"air mosaic aug 1943; greek chart, about 1955; today's coast (openstreetmap)",codex,The slant and long face. The plan and current outline differ at the return. A dated survey could settle the bend.
+land,shore town_mole_on_the_east_horn,yes,yes,conceded,yes,20.00,2.00,"a mole is there on air mosaic aug 1943 and greek chart, about 1955, spit already on naval chart 372, surveyed 1924; today's coast (openstreetmap) (ferry quay)",codex,The broad approach. At N −4065 the plans differ by 12.18 m and both drawings stop early. No terminal shape from the plans.
+land,shore temenia_bight,yes,yes,conceded,yes,22.81,2.00,"greek chart, about 1955: median 3 m apart, but possibly copied from the italian chart; air mosaic aug 1943: no marina, no fill; naval chart 372, surveyed 1924",codex,The former bight. Marina works have replaced the edge. Reopen with a plan from before the fill.
+land,shore east_shore_rock,yes,yes,conceded,yes,8.00,2.00,"naval chart 372, surveyed 1924; us vertical 27 nov 1942; air mosaic aug 1943; today's coast (openstreetmap)",codex,The exposed tongue beyond the new works. Reopen with surveyed ledges.
+land,shore lepida_head_of_the_bay,yes,yes,conceded,yes,39.03,2.00,"naval chart 372, surveyed 1924; today's coast (openstreetmap)",codex,Background only: nothing is built on it and nothing measured from it. The double margin and cloud leave the head in doubt. Resolve with Lepida's own frame.
+land,shore lepida_north_quay,yes,yes,conceded,yes,8.00,2.00,today's coast (openstreetmap); us vertical 27 nov 1942; air mosaic aug 1943. 1924 shore 25 to 35 m further inland,codex,Background only: nothing is built on it and nothing measured from it. The apron is distinct from the early coast. Register its corners locally with the station.
+land,shore lepida_point_to_san_giorgio,yes,yes,conceded,yes,36.77,2.00,today's coast (openstreetmap); us vertical 27 nov 1942; air mosaic aug 1943,codex,Background only: nothing is built on it and nothing measured from it. Two possible edges by the road. A section predating the works would separate them.
+land,shore san_giorgio_quays,yes,yes,conceded,yes,46.97,2.00,today's coast (openstreetmap); us vertical 27 nov 1942 (2 to 7 m). 1924 shore 30 to 75 m further inland,codex,Background only: nothing is built on it and nothing measured from it. Large disagreement between old registration and modern corners. Resolve on the station plan.
+land,shore san_giorgio_to_punta_angistro_rock,yes,yes,conceded,yes,8.00,2.00,"naval chart 372, surveyed 1924; today's coast (openstreetmap)",codex,Background only: nothing is built on it and nothing measured from it. The two noses are visible. Keep the tip behind the boom approximate.
+edge,town_wall,yes,yes,conceded,yes,1.38,0.50,esri-2021; esri-2024; mosaic-1943; oblique-1933; oblique-1940,codex,Retain the school bend and the 2021 floor on the unchanged sections. All five departures in Antigravity's O0693 reading remain. A measured coping could reopen it.
+edge,mole_end,yes,yes,conceded,yes,5.27,0.50,esri-2024; mosaic-1943,codex,"As it was in August 1943; that it was so in April 1938 is inferred. One rim in O0633. The 5.27 m is a discrepancy, with 51 m reading doubt. Strike any promise of a surveyed 5.3 m position or a known 1938 end."
+edge,naval_quay,yes,yes,conceded,yes,1.33,0.50,esri-2021; esri-2024; mosaic-1943,codex,The 38 checks on the long face. Exclude the return and the untested far end.
+edge,main,yes,yes,conceded,yes,10.22,0.50,mosaic-1943; oblique-1933; oblique-1940,codex,"A lost jetty with two widths, about 82 m long. A dock drawing could fix its head."
+edge,short,one source,yes,conceded,yes,6.26,0.50,oblique-1940,codex,The 1940 image shows a platform. Lower a grade and label any use in April 1938 as inferred.; One photograph shows it and no second source is known. Its presence in April 1938 is inferred
+edge,thin,one source,yes,conceded,yes,4.95,0.50,oblique-1933,codex,O0338 shows a thin projection by a hull. Lower a grade. Its presence in April 1938 remains inferred.; One photograph shows it and no second source is known. Its presence in April 1938 is inferred
+edge,mooring,yes,yes,conceded,yes,7.70,0.50,base-plan; esri-2024; mosaic-1943; slide-1944,codex,"The plan, continuous wartime line and three fragments support the axis. A works drawing would fix the attachments."
+edge,south,yes,yes,conceded,yes,9.76,0.50,base-plan; mosaic-1943,codex,The 71.47 m design supports the length. The root and width remain uncertain. Today's apron projects beyond it.
+streets,north_block,yes,yes,conceded,yes,0.59,0.50,esri-2024; oblique-1940; temi-corner; temi-street,codex,Exposed pieces. Retain the hidden side as an inference.
+streets,upper_shops,yes,yes,conceded,yes,1.01,0.50,esri-2024; oblique-1940; postcard-1936; street-1938; street-today,codex,Keep the height sensitivity and common shop controls visible. Require surveyed levels for a tighter claim.
+streets,lower_shops,yes,yes,conceded,yes,0.93,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,Same limit on the camera. The lower turn still has an unseen stretch.
+streets,market,yes,yes,conceded,yes,1.78,0.50,esri-2024; kaaf-survey; oblique-1940,codex,Keep the measured lower step. The outer band is a warning. Two plausible gutter readings today cannot remove a fixed width in 1940.
+streets,hotel_and_cinema,yes,yes,conceded,yes,1.50,0.50,esri-2024; oblique-1940,codex,Cinema and nose. Hotel lines 10 and 40 can be terrace edges. No back projection through the roof.
+streets,post_office,yes,yes,conceded,yes,1.29,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,The outside band turns round the corner. Mark 13B follows the apron. Mark 12A tests direction past the end.
+streets,customs_north,yes,yes,conceded,yes,1.25,0.50,oblique-1933; oblique-1940,codex,O0638 favours the ground stripe. The precise stone is uncertain. Keep the discrepancy in full.
+streets,side_street_south,yes,yes,conceded,yes,0.54,0.50,esri-2024; oblique-1940,codex,Direction only at 16B. The band can be a gutter.
+streets,side_street_north,yes,yes,conceded,yes,0.43,0.50,esri-2024; oblique-1940,codex,"Under half a metre, but one photograph carries both the line and its check. Never a pass. The band, hidden length and common camera leave the half-metre claim unproved. Keep the hold until independent control."
+streets,customs_sea,yes,yes,conceded,yes,1.00,0.50,esri-2024; oblique-1940,codex,Broad turn only. A dated return view could constrain the radius.
+streets,planted_island,yes,yes,conceded,yes,0.40,0.50,esri-2024; oblique-1940,codex,"Under half a metre, but one photograph carries both the line and its check. Never a pass. Close marks at the street level, shared camera and later changes to the west edge. Check both road levels independently."
+streets,north_street,yes,yes,conceded,yes,0.60,0.50,esri-2024; oblique-1940,codex,The maker's larger margin governs. Ground control at the far stone could tighten it.
+streets,north_street_west,yes,yes,conceded,yes,0.80,0.50,esri-2024; oblique-1940,codex,Direction on the far side of the road. Neither date shows the end stone.
 places,market,yes,no,no,yes,1.52,0.50,esri-2024; plan-1934,builder,
 places,market · floor,yes,no,no,yes,0.20,0.15,incis-levels; photographs-today; street-prints-1930s,,
 places,barracks,yes,no,no,yes,0.89,0.50,esri-2024; microsoft,builder,
