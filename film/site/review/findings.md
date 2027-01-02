@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The shore and the jetty photographs · 2 January 2027
+
+- **What** · The [nine shore checks](survey/readings-03/coast.md) separate the four rock stretches from built edges and sand. [Five kerb ends](survey/readings-03/kerb-ends.md) explain part of the street differences.
+- **Sources** · X0265, X0290–X0358, O0633, X0058 and X0017. The [archive register](../../../research/archive.md) records the new holdings. The list of the 23 original plan controls is missing.
+- **Sheets** · OBS430–436 and REV144–146. JETTY03-01, BAY03-01 and PLAN03-01.
+- **Seen by** · Three Codex readers placed the coast marks. The lead checked the prints and metadata.
+- **Inferred** · [Two families of prints](survey/readings-03/jetty-prints.md) recur under several titles. Counting copies as independent exposures would overstate the support for the jetties.
+- **Needs** · Builder to review W0120 against O0338 and W0114 against G0047, especially the date of the damaged frontage. Antigravity to check the grouping on return.
+
 ## The gate, the census and the school on the quay · 1 January 2027
 
 - **What** · [Eleven walk stops](one-site/walks-01-codex.md), the first step through the market gate, [the census](evidence/istat-codex.md) and three duplicate entries that hid a credit change.
