@@ -1,0 +1,61 @@
+id,face,feature,u1,v1,u2,v2,du,dv,visible_drop_px,confidence,note
+W01,three-floor white house,top,997,319,1066,319,3,3,,fair,Upper edge of light face
+W02,three-floor white house,band,995,333,1065,335,3,2,,fair,Dark upper cornice line
+W03,three-floor white house,band,995,352,1064,352,3,2,,fair,Lower band
+W04,three-floor white house,base,995,373,1063,374,3,3,,fair,Bottom of white finish. Ground partly hidden
+W05,three-floor white house,window,1022,321,1022,328,2,2,7,fair,Top row single dark opening
+W06,three-floor white house,marks,1042,321,1042,327,2,2,6,weak,First of five narrow dark strokes. Function unclear
+W07,three-floor white house,marks,1059,321,1059,327,2,2,6,weak,Last narrow stroke in upper right group
+W08,three-floor white house,window,1021,337,1021,349,2,2,12,fair,Middle row left
+W09,three-floor white house,window,1049,338,1049,349,2,2,11,fair,Middle row right
+W10,three-floor white house,window,1008,361,1008,369,2,2,8,fair,Lower row narrow
+W11,three-floor white house,window,1020,358,1020,369,2,2,11,fair,Lower row broad
+W12,three-floor white house,window,1031,361,1031,369,2,2,8,fair,Lower row narrow
+W13,three-floor white house,window,1048,358,1048,370,2,2,12,fair,Lower row broad
+N01,broad near block,rear rim,77,430,345,431,6,3,,weak,Far edges overlap
+N02,broad near block,parapet,42,460,227,463,4,3,,fair,Light top of front wall
+N03,broad near block,cornice,42,480,228,482,3,2,,firm,First light moulding
+N04,broad near block,cornice,43,485,227,487,4,2,,fair,Second light moulding
+N05,broad near block,window,104,508,104,549,3,2,41,firm,Left of shutter group spanning about x85 to 185
+N06,broad near block,window,168,509,168,550,3,2,41,firm,Right of same group
+N07,broad near block,partial,139,587,139,594,5,3,7,weak,Slit above nearer roof. Sill hidden
+A01,recessed right bay,parapet,258,452,312,453,4,2,,fair,Upper front edge
+A02,recessed right bay,cornice,260,470,311,470,3,2,,fair,Upper moulding
+A03,recessed right bay,cornice,261,474,311,475,4,2,,fair,Lower moulding
+A04,recessed right bay,band,256,548,311,549,4,2,,fair,Between openings
+A05,recessed right bay,window,278,492,278,533,3,2,41,firm,Left edge lost in shadow
+A06,recessed right bay,window,284,570,284,607,3,3,37,fair,Lower shutter group
+A07,recessed right bay,base,291,624,312,624,5,4,,weak,Last light before foreground
+P01,arched porch,parapet,318,528,384,529,4,2,,fair,Balustrade cap
+P02,arched porch,cornice,317,546,382,547,4,2,,fair,Bright line below railing
+P03,arched porch,arch,345,557,345,605,3,3,48,fair,Crown to last visible dark row
+P04,arched porch,band,322,577,382,579,4,3,,fair,Short bright strokes at springing
+P05,arched porch,base,320,623,379,620,5,4,,weak,Bottom fades in shade
+F01,lowest left roof,rear rim,25,593,155,596,4,3,,fair,Light line behind dark roof
+F02,lowest left roof,cornice,6,617,130,619,3,2,,fair,Bright front edge
+F03,lowest left roof,partial,36,641,36,678,4,5,37,weak,Dark opening merges into shade below
+L01,cropped left block,cornice,6,403,67,399,4,2,,fair,At left print edge
+L02,cropped left block,partial,30,418,30,438,4,3,20,weak,Dark window end blurred
+L03,cropped left block,window,51,416,51,433,3,3,17,fair,Right opening
+C01,small block behind porch,top,354,443,419,443,3,2,,firm,Bright cap
+C02,small block behind porch,window,399,469,399,484,2,2,15,firm,Isolated narrow opening
+C03,small block behind porch,partial,412,444,412,493,4,4,49,weak,Wall cut by foreground roof
+D01,gridded opening behind small block,top,418,387,501,388,5,2,,fair,Rear rim
+D02,gridded opening behind small block,cornice,399,402,429,402,3,2,,fair,Left segment
+D03,gridded opening behind small block,cornice,434,405,481,406,3,2,,fair,Right segment
+D04,gridded opening behind small block,partial,456,417,456,438,3,3,21,weak,Grid in opening. Tree obscures lower area
+E01,small pale face behind trees,top,335,379,364,380,3,2,,fair,Left of gridded opening
+E02,small pale face behind trees,partial,348,389,348,397,3,3,8,weak,Trees across lower edge
+V01,columned front left of white house,top,831,332,881,332,5,3,,weak,Shallow roof edge against background
+V02,columned front left of white house,cornice,837,340,865,341,3,2,,fair,Bright band above dark recess
+V03,columned front left of white house,partial,861,343,861,358,3,3,15,weak,Dark panel within surround
+Q01,pale centre-left block,top,407,308,475,309,4,3,,fair,Main roof excluding vertical feature
+Q02,pale centre-left block,cornice,408,315,424,316,3,2,,fair,Left face
+Q03,pale centre-left block,partial,447,338,447,350,3,3,12,fair,Lower central opening above dark base
+Q04,pale centre-left block,base,422,360,475,362,5,4,,weak,Contrast merges with trees
+R01,stepped left block,top,246,310,270,310,4,3,,fair,Bright upper front
+R02,stepped left block,band,246,333,271,333,4,3,,weak,Tonal break
+R03,stepped left block,window,266,339,266,350,2,3,11,fair,Lower opening
+R04,stepped left block,partial,251,321,251,333,3,3,12,weak,Faint upper opening
+Y01,cropped lower right roof,top,1133,560,1234,552,6,4,,weak,Rear roof edge fades into print grain
+Y02,cropped lower right roof,band,1137,567,1184,577,6,4,,weak,Pale ledge partly lost at right

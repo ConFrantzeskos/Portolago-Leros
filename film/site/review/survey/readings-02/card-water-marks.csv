@@ -1,0 +1,63 @@
+id,feature,u,v,du,dv,dark_v,confidence,note
+S01,shore,579,454,7,9,452,weak,first dark mark near occlusion
+S02,shore,585,457,4,8,452,weak,two dark rows
+S03,shore,600,455,4,8,449,weak,two dark rows
+S04,shore,615,452,4,7,448,weak,two dark rows
+S05,shore,625,450,4,6,445,fair,
+S06,shore,643,449,4,6,444,fair,
+S07,shore,665,445,4,5,441,fair,
+S08,shore,685,441,4,5,437,fair,
+S09,shore,705,438,4,5,434,fair,
+S10,shore,725,436,4,5,432,fair,
+S11,shore,745,434,4,5,430,fair,
+S12,shore,765,432,4,5,428,fair,
+S13,shore,775,432,4,4,429,fair,
+S14,shore,785,431,4,4,429,fair,
+S15,shore,805,431,4,5,428,fair,broad shadow
+S16,shore,825,429,4,5,425,fair,
+S17,shore,845,427,4,4,424,fair,
+S18,shore,855,427,4,4,424,fair,
+S19,shore,865,426,4,4,423,fair,
+S20,shore,875,424,4,4,421,fair,
+S21,shore,885,422,4,5,418,fair,
+S22,shore,895,420,4,4,417,fair,
+S23,shore,915,419,4,5,415,fair,
+S24,shore,935,417,4,5,414,fair,
+S25,shore,955,415,4,5,411,fair,
+S26,shore,975,412,4,5,408,fair,
+S27,shore,995,411,4,6,406,fair,broad shadow
+S28,shore,1015,409,4,5,405,fair,
+S29,shore,1035,405,4,5,401,fair,
+S30,shore,1055,402,4,5,399,fair,
+S31,shore,1075,401,4,5,397,fair,
+S32,shore,1095,399,4,4,396,fair,
+S33,shore,1115,399,4,4,396,fair,
+S34,shore,1135,398,4,4,394,fair,
+S35,shore,1155,398,4,4,395,fair,
+S36,shore,1165,397,4,4,395,fair,
+S37,shore,1175,396,5,4,394,weak,fading trace
+S38,shore,1179,396,12,5,394,weak,end of continuous trace
+M01,masonry_foot,600,490,3,4,,fair,Exposed outer corner below bright lip
+M02,masonry_foot,590,498,3,4,,fair,
+M03,masonry_foot,580,509,3,5,,fair,
+M04,masonry_foot,570,521,3,5,,fair,
+M05,masonry_foot,560,531,4,6,,weak,Soft edge
+M06,masonry_foot,555,537,4,5,,fair,
+M07,masonry_foot,540,543,4,6,,weak,Edge flattens near crossing
+M08,masonry_foot,524,547,8,7,,weak,Lower end disappears into darker foreground
+T01,masonry_top,599,464,3,3,,fair,Bright outer tip above M01
+T02,masonry_top,589,472,2,2,,firm,
+T03,masonry_top,576,485,2,2,,firm,
+T04,masonry_top,561,500,3,3,,fair,
+T05,masonry_top,537,511,3,3,,fair,Small break above this segment
+T06,masonry_top,520,524,5,4,,fair,Last bright edge above M08
+G01,narrow_link,532,556,9,4,,weak,Shore end hidden by foreground
+G02,narrow_link,616,558,5,2,,fair,Joint below post next to pale cover
+H01,low_horizontal_top,616,558,6,3,,weak,Left end of first pale cover
+H02,low_horizontal_top,920,568,5,3,,weak,Last pale horizontal stroke at right end
+H03,low_horizontal_foot,615,578,8,9,,weak,Left end in reflection and foreground overlap
+H04,low_horizontal_foot,924,585,5,5,,weak,Rightmost dark extremity
+B01,short_rear_top,608,523,7,5,,weak,Short dark shape behind first cover
+B02,short_rear_top,723,529,5,4,,weak,Right edge below upright
+B03,short_rear_foot,610,537,7,5,,weak,Dark end against water
+B04,short_rear_foot,725,542,5,5,,weak,Right edge at water
