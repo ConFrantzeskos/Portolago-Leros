@@ -17,7 +17,15 @@ When a file is added to a folder or changed, the folder's print no longer fits a
 The index is work/library.db, made here from those lists and from the texts on this machine. It is never pushed.
 A file <folder>/not-sources.txt, also never pushed, names what isn't a source: our own crops, tools, private pictures.
 """
-import csv, hashlib, html, os, re, sqlite3, subprocess, sys, unicodedata
+import csv
+import hashlib
+import html
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import unicodedata
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
