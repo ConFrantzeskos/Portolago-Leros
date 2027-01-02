@@ -25,16 +25,17 @@ Two lists, each written without the other: [Codex's](concessions-codex.md), 36 i
 | main jetty | 10.2 | a drawing of the docks |
 | the sea at the customs house | 1.00 | a view of the return with a date |
 | upper shops, lower shops | 1.01, 0.93 | a survey. Codex's own test, with the street half a metre higher or lower than we have it |
+| side street north, planted island | 0.43, 0.40 | nothing. Under half a metre, but one photograph carries both the line and the check. **Closed as conceded, never as passed,** until a survey or another picture confirms them |
 
 ## One check each, and then closed
 
 | Item | The check | Who |
 |---|---|---|
-| quays at Gonia, west and north | both faces against the navy's plan, which is on the grid | Codex |
+| quays at Gonia, west and north | **Done:** [57 points of the navy's plan and 18 sections of today](gonia.md). The west quay lies 0.4 to 1.4 m from ours along its face, the north one 2 to 4.4. They close at 10 and 8 | Codex |
 | the mole on the east horn | against the two town plans | Codex |
-| mooring and southern jetties | the axis against the navy's plan and the three pieces that still stand | Codex |
+| mooring and southern jetties | **Done:** the same page. The mooring's surviving pieces lie within 1.4 m of our axis. It closes at 7.7, for its two ends. The southern arm is 71.5 m long on the plan and 72.2 with us, and the plan has it 3 to 4.6 m further south: 9.8 | Codex |
 | mole's end | **Done:** [one blind mark](mole-east.md), 5.3 m from ours with a margin of 51. It closes at 5.3, seen in 1943 only | Codex |
-| ten kerbs other than the two before the shops and the one by the sea | **Done:** [Codex's replay](kerb-replay.md). Each closes at the larger of its maker's margin and the worst mark at the street's own height. The two last questions had their second picture (Codex, [issue 1](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1), 05:53). North of the customs house the strip lies at street height in O0638 too, so it isn't the top of a wall, as the builder thought, and the kerb may be 1.2 m further south: 1.25. The Mercato's gutter is 0.77 to 0.92 m wide today, which doesn't tell us its width in 1940: 1.78 | both |
+| ten kerbs other than the two before the shops and the one by the sea | **Done:** [Codex's replay](kerb-replay.md) and [four edges looked at again](kerb-edges.md). Each closes at the larger of its maker's margin and the worst mark at the street's own height. North of the customs house a strip lies at street height in O0638 as well, so the kerb may be 1.2 m further south: 1.25. The Mercato's gutter is 0.77 to 0.92 m wide today, which doesn't tell us its width in 1940: 1.78. The post office's last mark was the foot of its arcade: 1.29. The last three go to [a day in Lakki](../points-in-lakki.md) | both |
 
 ## Four jetties with one source
 
