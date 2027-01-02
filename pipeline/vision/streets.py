@@ -35,7 +35,10 @@ LIP = 0.004       # so much a footpath stays below the pavement that a building 
 WIDTH = {569134401: 16, 303513042: 14, 303513038: 14, 569134451: 14, 303513047: 11, 303513050: 11, 303513049: 11, 303513052: 11, 360599166: 11, 360599167: 11,
          303513037: 9, 303513045: 9, 303513046: 9, 303513051: 9, 360599171: 9, 569134450: 9, 976319991: 13.6, 976319992: 9, 976319995: 9, 569134462: 11, 619555362: 12, 1534646932: 9}
 # The street before the Caserma Regina is wider in its postcard than it is today: a path of 2.1 m under the wall, then 9.4 m of cement
-MOVED = {976319991: [(2570.9, -3544.2), (2578.9, -3557.6), (2581.9, -3566.2), (2600.0, -3652.3), (2603.7, -3661.4)],
+MOVED = {# Today's road runs straight over the officers' club, where the plan of the base and the air view of August 1943 have its garden. The road of 1938 kept to the
+         # quay, round the garden's wall. See film/site/review/survey/club.md
+         619555362: [(2401.0, -4064.4), (2437.6, -4061.7), (2469.3, -4060.1), (2485.2, -4057.1), (2495.6, -4051.4), (2504.8, -4038.3), (2512.8, -4027.9), (2524.5, -4014.5), (2538.0, -3997.0), (2553.0, -3981.0)],
+         976319991: [(2570.9, -3544.2), (2578.9, -3557.6), (2581.9, -3566.2), (2600.0, -3652.3), (2603.7, -3661.4)],
          # The side street behind the Balilla house ran straight on between its kerbs of 1940. Where it went beyond them nobody has seen
          976319992: [(2865.0, -3881.3), (2874.0, -3881.1), (2884.0, -3881.4), (2897.0, -3884.2), (2906.0, -3884.6), (2933.5, -3880.8)]}
 # Today's map lies this far off the grid of the drawings (canon/frame.toml)

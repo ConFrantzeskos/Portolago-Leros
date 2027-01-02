@@ -2442,7 +2442,7 @@ def build(names, grey=False):
                 # Keep the north yard wall at the town hall and the separate
                 # wall before the command porch. See survey/plots-30.md.
                 edge = {"barracks": [(-51, -6), (54, -6)], "casarossa-27": [(4, -19), (11, -19)],
-                        "regina": [(30, -9.6), (55, -9.6)], "club": [(-16, 15), (-13, 18)],
+                        "regina": [(30, -9.6), (55, -9.6)], "club": [(-26.3, -4), (-26.3, 3)],
                         "palazzina-10": [(-6, 1), (-8, 13)]}.get(key)
                 if edge:
                     field.open_edges |= field.cells(LineString(canon.on_grid(key, edge)).buffer(4 * STEP))

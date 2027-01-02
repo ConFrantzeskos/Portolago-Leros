@@ -378,6 +378,8 @@ places.toml,townhall.sources,"Esri picture of 2 July 2021, read blind",,"WorldVi
 places.toml,townhall.level_from,"The pavement before the main front, in one solution of ten pictures with hotel, cinema, jetty and railing in the same views. The photograph from the quay of 1935 to 1936 gives 1.30, give or take 0.40",O0375,Fig. 213 from the bay. Full list of the ten contributing frames unavailable.,partial
 places.toml,club.sources,"Plan of the naval base, after 1935 (Martinoli and Perotti 1999, p. 231), read by Antigravity and the builder, each alone",X0183,p. 231 · base-plan.jpg. The lower bound on the date varies in the canon.,yes
 places.toml,club.sources,"Town plan of 16 September 1933, read by Antigravity",X0183,p. 263 · plan-1933.jpg. The sheet is undated. Do not transfer the date of the letter to it.,yes
+places.toml,club.sources,"Air photograph of August 1943, read by Codex and the builder, each alone",O0633,"Vertical air photographs of August 1943, joined. White block behind the round landing.",yes
+places.toml,club.sources,"Two photographs of the ruin, 1944 (O0410 and I0029), read by Codex and the builder, each alone",O0410,Colour slide and cart photograph I0029. The same wreck on both.,yes
 places.toml,club.level_from,Inferred. No sheet of the house writes a height. The natural ground of land.toml reads 1.16 here,,Inferred from land.toml. No measured building level.,no
 places.toml,ginnasio.sources,None for the place,,No evidence cited for the location.,no
 places.toml,balilla.sources,Air photograph of 1940,X0183,"p. 265 · aerial.jpg, after L’Italia a Rodi p. 90. Exposure year disputed.",yes
@@ -563,3 +565,4 @@ places.toml,regina-long.sources,O0365 vertical photograph on slide 97,O0365,O036
 places.toml,regina-long.sources,"O0698 drawing 25, design only",O0698,"O0698 drawing 25, design only",yes
 places.toml,regina-long.level_from,Inferred. Natural ground below the roof centre in land.toml,,"Derived at roof centre, no written level.",no
 frame.toml,surveys.regina24.name,"Codex roof edges at the two Regina ranges on GeoEye-1 of 10 August 2024, with the roof lean removed. See older-01.md",,World Imagery z18 x150623–150625. See older-01.md for the two reads.,no
+frame.toml,surveys.mosaic43.name,"The vertical air photographs of August 1943, joined, in the sharp copy O0633 with its own fit: film/site/review/survey/mosaic-1943.md",O0633,"Vertical air photographs of August 1943, joined. Registration checked by Codex.",yes

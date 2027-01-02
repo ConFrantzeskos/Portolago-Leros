@@ -36,7 +36,7 @@ from math import cos, hypot, pi, radians, sin
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
@@ -247,9 +247,14 @@ LEFT, PIER, END, RIGHT, FAR = -12.65, -9.40, -6.55, -0.20, 15.40
 DEEP, CORE, REAR = 5.65, 3.38, 4.66
 G, F1, F2, EAVE = 1.45, 5.05, 8.35, 11.00
 DOORS = [3.50, 5.75, 8.05, 10.30, 12.55]
-LANDING, RADIUS = (-34.7, -7.1), 9.0
-COURT = (-13.0, 13.4, 18.0, 28.4)       # clay, with its run-off
-NET = 2.5
+# The figures above read the sheet at some 70 pixels of O0353 to the metre, which was a guess. Two photographs of the ruin, both plans, the air view of 1943 and the
+# usual sizes of steps, rails and doors together give 53.8: the whole house is 1.31 times as large. club() enlarges it about its middle when it is finished.
+# See film/site/review/survey/club.md.
+TRUE_SIZE, MIDDLE = 1.31, (-6.3, 0.0)
+LANDING, RADIUS = (-33.7, -2.0), 8.8     # the round head of canon/edge.toml on this sheet
+COURT = (25.2, -12.0, 61.2, 6.0)        # clay, with its run-off: midway between the air view and the plan of the base, which lie 5 m apart
+NET = 43.2
+HALL = False                            # the low hall with five arches is on the elevation only. Both plans and the air view of August 1943 have garden there
 
 
 def club_palette():
@@ -556,7 +561,12 @@ def club():
         table(inner, x, v, G + 0.012, 20 + i, cloth=False)
 
     grounds(group, mats)
-    return group, mats, [b.make(mats) for b in (walls, trims, base, wood, panes, iron, floors, inner, roof, hall, hallwood, hallglass, hallin)]
+    made = [b.make(mats) for b in (walls, trims, base, wood, panes, iron, floors, inner, roof) + ((hall, hallwood, hallglass, hallin) if HALL else ())]
+    to = Matrix.Translation((*MIDDLE, 0.0))
+    for o in made:
+        o.data.transform(to @ Matrix.Scale(TRUE_SIZE, 4) @ to.inverted())
+        o.data.update()
+    return group, mats, made
 
 
 def arched_door(b, g, path, s, z, w, spring, d=-0.17, mat="door"):
@@ -616,10 +626,10 @@ def table(b, x, y, z, seed, cloth=True):
         b.slab(Polygon([P(-0.21, -0.22, 0)[:2], P(0.20, -0.21, 0)[:2], P(0.20, 0.21, 0)[:2], P(-0.21, 0.22, 0)[:2]]), z + 0.44, z + 0.465, "wicker")
 
 
-ROUNDS = [Point(x, -12.4).buffer(1.5) for x in (-9.0, 0.4, 9.8)]
+ROUNDS = [Point(x, -14.2).buffer(1.5) for x in (-9.0, 0.4, 9.8)]
 BEDS = [box(*q).difference(unary_union(ROUNDS).buffer(1.1)) for q in (
-    (-24.0, -4.6, -17.6, 0.2), (-24.0, 2.4, -17.6, 7.2), (-14.0, 7.6, -7.6, 11.4), (-5.6, 7.6, 0.8, 11.4), (3.0, 7.6, 14.0, 11.4),
-    (-12.6, -15.4, -5.4, -9.4), (-3.2, -15.4, 4.0, -9.4), (6.2, -15.4, 13.4, -9.4))] + ROUNDS
+    (-24.0, -6.6, -19.4, -2.2), (-24.0, 0.8, -19.4, 6.6), (-14.0, 9.4, -7.6, 13.2), (-5.6, 9.4, 0.8, 13.2), (3.0, 9.4, 20.0, 13.2),
+    (-12.6, -17.2, -5.4, -11.2), (-3.2, -17.2, 4.0, -11.2), (6.2, -17.2, 13.4, -11.2))] + ROUNDS
 GARDENS = {"club": [q for shape in BEDS for q in kit.pieces(shape.buffer(-0.12))]}
 
 
@@ -627,9 +637,10 @@ def grounds(group, mats):
     """Garden, tennis court and round landing. They stay out of the list that build() returns, so the town does not take them for rooms."""
     g = Body("Lost • Garden and tennis court", group, 0.004)
     g.slab(unary_union([q.buffer(0.02).difference(q.buffer(-0.10)) for q in BEDS]), -0.10, 0.09, "kerb")
-    house = unary_union([box(LEFT, -DEEP, RIGHT, DEEP), box(RIGHT - 0.1, -DEEP, FAR, REAR)])
-    apron = box(LEFT - 3.6, -DEEP - 1.3, FAR + 1.0, DEEP + 1.0)
-    walks = box(-26.0, -17.2, 16.6, 12.4).difference(unary_union(BEDS).buffer(0.02)).difference(apron)
+    house = affinity.scale(unary_union([box(LEFT, -DEEP, RIGHT, DEEP)] + [box(RIGHT - 0.1, -DEEP, FAR, REAR)] * HALL), TRUE_SIZE, TRUE_SIZE, origin=MIDDLE)
+    x0, y0, x1, y1 = house.bounds
+    apron = box(x0 - 3.6, y0 - 1.3, x1 + 1.0, y1 + 1.0)
+    walks = box(-26.0, -19.0, 23.4, 14.2).difference(unary_union(BEDS).buffer(0.02)).difference(apron)
     g.slab(walks, -0.06, 0.004, "path")
     g.slab(apron.difference(house), -0.05, 0.012, "pave")
     # Its edge is a course of stone that goes down past the street, which lies lower than the garden.
@@ -663,7 +674,7 @@ def grounds(group, mats):
     for w in (150, 180, 210, 240, 300, 330):
         x, y = cx + (r - 0.32) * cos(radians(w)), cy + (r - 0.32) * sin(radians(w))
         q.turned(x, y, [(0, 0.07), (0.15, 0.07), (0.15, 0.11), (0.09, 0.14), (0.08, 0.36), (0.14, 0.42), (0.13, 0.47), (0, 0.50)], "iron", 20)
-    q.slab(Polygon([(cx + 6, cy - 2.2), (-26.0, -3.4), (-26.0, -0.2), (cx + 6, cy + 2.4)]).difference(Point(cx, cy).buffer(r - 0.02, 48)), -0.35, 0.014, "pave")
+    q.slab(Polygon([(cx + 6, cy - 2.2), (-26.0, -2.0), (-26.0, 0.6), (cx + 6, cy + 2.4)]).difference(Point(cx, cy).buffer(r - 0.02, 48)), -0.35, 0.014, "pave")
     q.make(mats)
 
 
@@ -1402,7 +1413,7 @@ _pm = dict(day="1939-03-21", hour=16.25, sky="blue")
 _am = dict(day="1939-03-21", hour=8.25, sky="clear")
 SITES = {
     "club": dict(site="X4", **canon.place("club"), court=COURT,
-                 plot=[(-15, 29), (19, 29), (19, -20), (-22, -20), (-30, -14), (-30, 2), (-22, 14)]),
+                 plot=[(-26.3, 14.5), (23.7, 14.5), (23.7, 6.4), (61.6, 6.4), (61.6, -12.4), (23.7, -12.4), (23.7, -19.3), (-26.3, -19.3)]),
     "ginnasio": dict(site="U1", **canon.place("ginnasio")),
     "balilla": dict(site="D3", **canon.place("balilla"), plot=[(-7.0, -8.5), (22.6, -8.5), (22.6, 19.0), (-7.0, 19.0)]),
     "airmen": dict(site="U2", **canon.place("airmen")),
