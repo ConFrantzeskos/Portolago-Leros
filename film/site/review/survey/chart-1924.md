@@ -24,7 +24,7 @@ At the head of the bay six houses that still stand, or stand on the land registr
 
 * **The second ruin of [1944](slide-1944.md) was an old house.** The chart draws a square one of about 15 by 15 m at E 2443, N −4015, alone in its garden. The slide has the near side of the ruin at E 2440, N −4008, and the navy's plan a house in a walled plot there. Three witnesses, twenty years apart.
 * **The block on the sea front west of the town hall was an old house too.** Number 33, 18 by 10 m, at E 2597, N −3948. Our [town plan page](town-plan-g0033.md#what-it-shows) has it at about E 2595, N −3942, on two sheets and in the air photograph of the mid-1930s, and could not say what it was.
-* **The officers' club isn't there.** Nothing is drawn within 35 m of its place, though a house of three floors on the shore is just what a chart shows. The book of 1999 calls it the Apostolidis villa, an existing building, and gives no year. So either the villa was built between 1924 and about 1930, or the surveyors left it out. Our record says "before 1912". That is now in dispute.
+* **The officers' club isn't there.** Nothing is drawn within 35 m of its place, though a house of three floors on the shore is just what a chart shows. The book of 1999 calls it the Apostolidis villa, an existing building, and gives no year. So either the villa was built between 1924 and about 1930, or the surveyors left it out. Our record says "before 1912". That is now in dispute. [A postcard of the 1920s](card-1920s.md) shows it standing before the quay and the barracks. It also shows two other big houses that the chart hasn't got, so the blank says less than it seemed to.
 
 ## What it can't say
 
