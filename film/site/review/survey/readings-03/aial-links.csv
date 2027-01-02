@@ -1,0 +1,61 @@
+search,url,checked
+AIAL03-03,https://issuu.com/aial.leros,Profile unavailable to web reader. HTTP 403 on public request. No Issuu files fetched.
+AIAL03-03,https://www.aial.gr/robots.txt,Public site instructions or directory checked
+AIAL03-03,https://www.aial.gr/sitemap_index.xml,Public site instructions or directory checked
+AIAL03-03,https://www.aial.gr/page-sitemap.xml,Public site instructions or directory checked
+AIAL03-03,https://www.aial.gr/post-sitemap.xml,Public site instructions or directory checked
+AIAL03-04,https://www.aial.gr/620cennibibliografici/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-04,https://www.aial.gr/bibliografia-online/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-05,https://www.aial.gr/621bibliografia-architettura/,AIAL page read and links checked. 10 distinct AIAL Issuu keys here.
+AIAL03-05,https://web.archive.org/web/20101101113136/http://www.akx.gr/20-07.asp,"1983 journal reference in the AIAL list. HTTP 429, stopped."
+AIAL03-06,https://www.aial.gr/622bibliografia-storia/,AIAL page read and links checked. 27 distinct AIAL Issuu keys here.
+AIAL03-07,https://www.aial.gr/623archeologia/,AIAL page read and links checked. 7 distinct AIAL Issuu keys here.
+AIAL03-07,https://www.aial.gr/624audiovisivi/,AIAL page read and links checked. 3 distinct AIAL Issuu keys here.
+AIAL03-08,https://www.aial.gr/atti-del-convegno-batterie/,AIAL page read and links checked. 6 distinct AIAL Issuu keys here.
+AIAL03-08,https://www.aial.gr/wp-content/uploads/2020/01/1_T.ROGERS.pdf,"Rogers, p.2 mentions Lakki as intended command post."
+AIAL03-09,https://www.aial.gr/atti-del-convegno-sar/,AIAL page read and links checked. 11 distinct AIAL Issuu keys here.
+AIAL03-10,https://www.aial.gr/atti-del-convegno-75th/,AIAL page read and links checked. 8 distinct AIAL Issuu keys here.
+AIAL03-10,https://www.aial.gr/wp-content/uploads/2018/10/75th_relaz_3-p.schenk.pdf,"Repp diary, dated port entries do not by themselves name Portolago."
+AIAL03-10,https://www.aial.gr/wp-content/uploads/2018/10/75th_relaz_4-j.peakman.pdf,"Peakman, explicit Portolago on pp.2–3."
+AIAL03-10,https://www.aial.gr/wp-content/uploads/2018/10/75th_relaz_6-h.p.heisenbach.pdf,Eisenbach pp.1–2 cover gun positions. PDF p.3 starts an Iatrou text.
+AIAL03-11,https://www.aial.gr/convegno-80th-battle-of-leros/,AIAL page read and links checked. 14 distinct AIAL Issuu keys here.
+AIAL03-12,https://www.aial.gr/la-ra-nel-dodecaneso-e-lidroscalo-grossetti/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-12,https://www.aial.gr/wp-content/uploads/2016/10/SAR_programma_en.pdf,Lakki and Lepida event programme read.
+AIAL03-12,https://www.aial.gr/wp-content/uploads/2012/01/13_pieghevole_aerovisioni.pdf,Exhibition art leaflet. First page inspected.
+AIAL03-13,https://www.aial.gr/illuminazione-pubblica-nella-leros-danteguerra/,AIAL page read and links checked. 1 distinct AIAL Issuu keys here.
+AIAL03-15,https://www.aial.gr/concordanze-e-dissonanze-tra-citta-di-fondazione/,AIAL page read and links checked. 4 distinct AIAL Issuu keys here.
+AIAL03-16,https://www.aial.gr/lero-di-vspigai/,AIAL page read and links checked. 5 distinct AIAL Issuu keys here.
+AIAL03-16,https://www.aial.gr/lero-a-portolago/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-16,https://www.aial.gr/wp-content/uploads/2017/10/2_a.tirondola-text.pdf,Identical to X0136 by SHA-256. See OBS228.
+AIAL03-16,https://www.aial.gr/wp-content/uploads/2017/10/3_p.schenk-text.pdf,Full lecture text. The related slide set includes O0410.
+AIAL03-17,https://www.aial.gr/portolago-a-sabaudia/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-17,https://www.aial.gr/leros-a-sabaudia/,AIAL page read and links checked. 1 distinct AIAL Issuu keys here.
+AIAL03-17,https://www.aial.gr/portolago-e-dintorni-a-sabaudia/,AIAL page read and links checked. 5 distinct AIAL Issuu keys here.
+AIAL03-17,https://www.aial.gr/portolago-e-dintorni/,AIAL page read and links checked. 1 distinct AIAL Issuu keys here.
+AIAL03-18,https://www.aial.gr/il-patrimonio-architettonico-razionalista-di-leros/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-18,https://www.aial.gr/ledilizia-militare-a-leros/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-18,https://www.aial.gr/topologia-a-tipologia-architettonica/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-18,https://www.aial.gr/la-citta-di-fondazione-di-portolago-prima-tappa-del-progetto-eritalia/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-18,https://www.aial.gr/larchivio-storico-si-leros-i-dettagli-della-memoria/,AIAL page read and links checked. 0 distinct AIAL Issuu keys here.
+AIAL03-18,https://www.aial.gr/wp-content/uploads/2014/09/intervento.lialios_it.pdf,"Exhibition opening remarks, 3 September 2014."
+AIAL03-18,https://www.aial.gr/wp-content/uploads/2014/09/katimeini_14.9.14_it.pdf,Italian version of the Greek clipping. Same work.
+AIAL03-18,https://www.aial.gr/wp-content/uploads/2012/01/kath-14.9.14.pdf,Greek original clipping seen. One newspaper image with photograph.
+AIAL03-19,https://www.arct.cam.ac.uk/Downloads/ichs/vol-2-1251-1270-giglio.pdf,AIAL link. HTTP 404.
+AIAL03-19,https://www.arct.cam.ac.uk/system/files/documents/vol-2-1251-1270-giglio.pdf,Link in previous log. HTTP 404.
+AIAL03-22,https://www.storiadellacitta.it/2021/11/27/litalia-del-touring-club-1894-2019-promozione-tutela-e-valorizzazione-del-patrimonio-culturale-e-del-paesaggio/,Read public issue page.
+AIAL03-22,https://www.storiadellacitta.it/wp-content/uploads/2021/11/lItalia-del-touring-club-1894-2019-WEB_compressed.pdf#page=373,Rossi printed p.371 lists Lero. No Portolago match in text.
+AIAL03-23,https://aial.gr/images/stories/aial/3561_SAR/1-2_alberghini-1.pdf,Old link unavailable to web reader. Compared G0088 via OBS217.
+AIAL03-23,https://www.aial.gr/wp-content/uploads/2016/10/1-2_alberghini-1.pdf#page=4,Read existing G0088 pp.1–5. Verified the local copy against its recorded checksum.
+AIAL03-24,https://www.aial.gr/leros-su-stampa-e-tv/,AIAL page read and links checked. 3 distinct AIAL Issuu keys here.
+AIAL03-24,https://iris.unige.it/retrieve/handle/11567/988155/379730/RIPAM_Naser%20Eslami_completo.pdf,TLS certificate expired. File not fetched.
+AIAL03-24,https://iris.unica.it/retrieve/e2f56ed8-bdb8-3eaf-e053-3a05fe0a5d97/The%20Sardinian%20coast.pdf#page=20,Contents page identifies Forte at printed p.1485.
+AIAL03-24,https://www.ripam.org/wp-ripam/wp-content/uploads/2024/01/RIPAM_2017_Resumes.pdf#page=243,"Read printed p.244, abstract. Related to the later chapter."
+AIAL03-24,https://ojs.francoangeli.it/_omp/index.php/oa/catalog/book/437,Publisher link from the AIAL press index. Redirected to the open book.
+AIAL03-24,https://series.francoangeli.it/index.php/oa/catalog/book/437,"Publisher, ISBN, licence and four linked PDFs."
+AIAL03-24,https://series.francoangeli.it/index.php/oa/catalog/view/437/245/2115,Public reader link to Part IV.
+AIAL03-24,https://series.francoangeli.it/index.php/oa/catalog/download/437/245/2115?inline=1,Printed pagination excludes p.1485. Rejected.
+AIAL03-24,https://series.francoangeli.it/index.php/oa/catalog/view/437/244/2113,Public reader link to Part III.
+AIAL03-24,https://series.francoangeli.it/index.php/oa/catalog/download/437/244/2113?inline=1,Forte pp.1485–1496. Full book part saved.
+AIAL03-25,https://www.aial.gr/saluti-da-leros/,AIAL page read and links checked. 7 distinct AIAL Issuu keys here.
+AIAL03-25,https://www.aial.gr/la-scuola-elementare-di-lakki-80-anni-di-storia/,AIAL page read and links checked. 1 distinct AIAL Issuu keys here.
+AIAL03-25,https://www.aial.gr/wp-content/uploads/2018/02/68_baunetz_ita.pdf,"Italian translation identified as Baunetz 540, O0753. No new witness."

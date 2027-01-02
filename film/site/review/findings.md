@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## The school proposal, the Bari boards and the hill at Lepida · 2 January 2027
+
+- **What** · [Dossier 01](../../../research/dossiers/01-the-nineteen-buildings.csv#L18) understated the length of the proposed secondary school by 4 m. Its plan gives 28.50 m to the stair return. The model already used that dimension.
+- **Sources** · [Plan and cross-check](survey/readings-03/athens.md#two-identifications-to-check) on X0183 and X0039, [AIAL](survey/readings-03/aial.md), [Bari](survey/readings-03/bari.md), X0396–X0409 and G0088.
+- **Sheets** · OBS452–458 and REV156–159. [107 AIAL document links](survey/readings-03/aial-listings.csv) and [supporting files](survey/readings-03/aial-sources.csv).
+- **Seen by** · Two desks looked for the exhibition and publication records. I checked the plans, the published page range, the municipal view and the Lepida passage.
+- **Inferred** · The Athens entry B/26044 might describe this school plan. At Lepida, the hangar apron cut into the hillside is distinct from the parade ground. No level for Gonia follows.
+- **Needs** · Check the exhibition captions and original photographs. The 83 document keys missing by URL include other languages and repeated works. The full profile was inaccessible.
+
 ## Corrections at Gonia and Regina, the Athens register and the film clocks · 2 January 2027
 
 - **What** · I marked a different frontage at Gonia 26 and the wrong Regina wing. The [recheck](survey/readings-03/places.md#corrections-after-the-comparison) excludes rows 35–36 and 45–46. Five direct marks on four buildings remain.

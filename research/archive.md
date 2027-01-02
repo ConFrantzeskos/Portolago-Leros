@@ -1,5 +1,11 @@
 # Shared archive handover · 2 January 2027
 
+## Bari and the AIAL publications
+
+[The Bari search](../film/site/review/survey/readings-03/bari.md) adds X0396–X0401. [The AIAL publication search](../film/site/review/survey/readings-03/aial.md) adds X0402–X0409. X0402 contains the full article listed under E0013. Both are the same work. The 14 original files total 46,085,366 bytes. Each matched the private copy by size and SHA-256.
+
+The 506-entry inventory contains 367 original files and 97 comparisons totalling 1,357,133,698 bytes, plus 34 links and eight blocked retrievals. Separately, the [manifest](../film/site/review/survey/readings-03/aial-sources.csv) covers 40 supporting files, 47,668,701 bytes before compression. The two private packages matched the local ones and every entry passed its own checksum. These include publication lists, alternative copies and negative checks. They add no independent witnesses. The 107 distinct document links, search logs, reading list and receipt inventory have private copies.
+
 ## Athens and ten film stills
 
 The [Athens search](../film/site/review/survey/readings-03/athens.md) adds X0393–X0395, three finding aids totalling 8,929,367 bytes. The photographs and drawing copies they describe remain unseen. [Ten comparisons](source-checks-02-clocks.csv) of O0727–O0736 add 1,451,399 bytes under Source checks 29 December. All 13 local files and private copies match in both byte count and SHA-256.
