@@ -29,6 +29,21 @@ The builder tried the skyline from 15,738 standing points, every one within 350 
 5. Low houses along the beach up to E 2870, and a whitewashed wall following it.
 6. Behind: walled gardens, dark trees, some thirty white houses on the rise. Terraces to the top of the hills and no wood on them.
 
+## What became of the house on arches
+
+Two readings again, each made without the other's.
+
+| Picture | Builder | Codex |
+|---|---|---|
+| Chart of 1924 | 18 × 10 m | the same house |
+| About 1935, O0338 | Stands. An L, its sea front 35.7 m, 5.7 deep, a wing of some 12 m at the western end. The old terrace still before it, on dry land | Stands. Whole front 32.9 ± 2.6 m, its eastern part alone 20.4, depth 5.4, the western return 17 to 19 |
+| Registry, about 1938 | F.113, 19 × 10 m | the same |
+| From the north-east before the raids, O0619 | The roof taken from 1935, at 8 m above the sea, falls on a white house along its whole right edge. High part 20 m | Probably stands. Upper edge 7.4 to 8.9 m above the sea. A lower building farther west isn't ruled out |
+| August 1943, O0633 | bright roof, dark west end | fits better than 72 trials nearby |
+| Late 1940s, O0626 | bare ground | no standing house, perhaps a low remnant |
+
+**So the house outlived the building of the town.** The sea wall went up 16 m in front of it, the sea under its arches became a road, and it stood there through April 1938. It was gone by the late 1940s. What became of the arches, and who lived there, we don't know.
+
 ## When
 
 Before the sea wall, so before the works of 1934 (Codex, from X0183 pp. 263 and 267). No road runs along the shore. **1912 stands in one caption,** repeated on copies of one print. That is one witness, and the year stays open.

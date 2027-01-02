@@ -16,6 +16,18 @@ The list above holds only houses that still stand. [The mosaic of August 1943](m
 
 **Did the two long buildings stand in 1938?** Not proved. The plan also shows the great store, which was still going up in November 1935. But the plan has that store narrower than it was built, as one would expect of a thing not yet there, and has these two right. So: standing, by inference. Two photographs were tried. In the parade of 4 November 1935 (I0009) the camera, solved anew on fourteen points of the barracks' back with a mean miss of 0.7 pixels, stands at E 2402, N −3929, good to 1.6 m: in the house behind the ice works, as we had thought. The nearest corner of the petty officers' building falls about 220 pixels outside its right edge. In the air photograph O0338 both lie outside as well.
 
+## Whose houses the base grew round
+
+[Kostopoulos](https://dspace.lib.ntua.gr/xmlui/handle/123456789/51758) (O0755, pp. 249 and 250) writes that the base grew round two mansions that were there already, those of Antonellos and Bellenis, *prominent Lerians*. The walls of their gardens were pulled down to make one ground of it. Two avenues lined with trees form an angle, he goes on, and these two houses stand at its point, holding the headquarters and, for a time, the officers' club.
+
+The navy's view makes number 1 the headquarters, and its plan puts that house where our Casa Rossa stands. One avenue runs down beside it, the other beside the house on the corner, number 3, the single officers'. So:
+
+* **Casa Rossa was one of the two mansions.** Inferred: his text names the use and the spot, the navy's key and plan name the building. Which family's it was, he doesn't say.
+* **The corner house may be the other one.** Only its place speaks for it. The low pavilion behind, number 2, is the other candidate for the first club.
+* Our list had called the corner house the headquarters. The navy's own key says otherwise, and the name is now put right.
+
+He also names houses taken over by decrees of 1927 and 1928: Tsalikis's for the school, Stamatiou's for the post and the customs, one of two floors on the hill north-east of the bay for the police, *one of two floors with a tiled roof on the beach* for the navy's engineers, two for the hospital. The villa with the tiled roof on [the picture from before the town](old-front.md) would suit the engineers' house. That is a question and no more.
+
 ## The officers' club, after the bombs
 
 The photograph of a soldier on a mule cart before the barracks (I0029, also I0051, X0116, G0114; 1944 by its file name) has a wrecked house at the right. Twenty-seven sills of the barracks' front give the camera: E 2291, N −4081, good to 1.6 m, mean miss 1.5 pixels. From there:
