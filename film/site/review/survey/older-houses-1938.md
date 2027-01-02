@@ -20,6 +20,8 @@ Turn: the long side, anticlockwise from east. The miss is the mean distance betw
 
 Between F.59 and the small house stands a round white tower with a rim, about 5.5 m high, at E 2781, N −3796. A well with its wheel, a cistern or a dovecote. **Not known.**
 
+**A third camera.** A photograph from the hill behind the school, taken before the raids (O0619, `centre-before-the-raids`), looks at the group from yet another side. The boxes were drawn on it untouched. F.59, F.66 and the small house fall on their walls to within about a metre. F.45 lies 1.3 m to one side. F.104 is half hidden by a tree.
+
 ## The long building behind the town hall
 
 **F.110 was standing, and ours has only its head.** In the picture of about 1935 it is the largest thing on the shore west of the Mercato: a long white building with a row of small windows and two or three doors towards its yard, running inland from the sea. Its back edge measures 53 m. The registry, read before this and by another road, gave 54 for the whole plot. It runs from about E 2652, N −3928 at the sea to E 2633, N −3879.
@@ -49,6 +51,10 @@ Of the eleven houses that [the chart](chart-1924.md) draws along the later sea f
 ## New between 1935 and 1940
 
 A white porch or open shed on posts, 4 by 4 m and 3.6 high, east of F.45 at E 2901, N −3847. It is neither in the picture of about 1935 nor on the registry's sheet. It may be later than April 1938.
+
+Two more houses stand in the foreground of O0619, on level ground east of F.45: one of 17 by 8 m with a raised roof edge, 3.5 high, about E 2918, N −3841, and a long low one of about 19 by 8, 3.3 high, about E 2932, N −3857. The picture of about 1935 has scrub there and the registry nothing. So both are left out of April 1938. A house with a pitched dark roof beside them, near E 2905, N −3876, is the outline that the registry crosses through in plot 40A. It stood before the raids, and lies in rubble in a later photograph (O0638).
+
+One white house more by the street, near E 2823, N −3792, 4.7 m wide and about 4 high, is in O0619 and at the edge of the picture of 1940. Whether it is in that of 1935 hasn't been read.
 
 ## To be read blind
 
