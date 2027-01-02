@@ -11,14 +11,16 @@ Lakki wasn't built on empty ground, and the old houses didn't vanish when the ne
 | On the registry | Middle, E, N | Size, m | Turn | Height | Miss on the other picture |
 |---|---|---|---|---|---|
 | F.104, two floors, white, a flat roof with a low edge | 2744.9, −3769.8 | 9.5 × 7.2 | 82° | 7.8 | 1.0 m |
-| F.66, one tall floor | 2753.9, −3792.4 | 12.3 × 4.5 | 167° | 4.3 | 3.6 m |
+| F.66, one tall floor | 2753.9, −3792.4 | 11.5 × 4.5 | 167° | 4.3 | 3.6 m |
 | F.59, one tall floor, end on to F.66 | 2774.9, −3798.6 | 10.1 × 4.7 | 171° | 4.4 | 2.2 m |
 | The small house north of it, in the yard of F.65 | 2778.8, −3788.4 | 6.7 × 4.1 | 169° | 4.8 | 1.6 m |
 | F.45, by the street of the school | 2883.6, −3835.9 | 6.1 × 4.2 | 157° | 4.2 | 1.6 m |
 
-Turn: the long side, anticlockwise from east. The miss is the mean distance between the roof's corners as foretold and as seen. Moved ten metres in any of eight directions, each box misses by 20 pixels or more, against 4 to 14 where it belongs. So these are the same houses. F.66 is the loose one: its roof edge towards the tree can't be told well in either picture.
+Turn: the long side, anticlockwise from east. The miss is the mean distance between the roof's corners as foretold and as seen. Moved ten metres in any of eight directions, each box misses by 20 pixels or more, against 4 to 14 where it belongs. So these are the same houses. F.66 is the loose one: its roof edge towards the tree can't be told well in either picture. I first read its length as 12.3 m. Codex, blind, read 11.05 on the same photograph and 9.4 from the two together. The registry's sheet draws it 11.4 ± 1. So 11.5 ± 1, and 9.4 is out. O0619 looks along the house and can't say.
 
 Between F.59 and the small house stands a round white tower with a rim, about 5.5 m high, at E 2781, N −3796. A well with its wheel, a cistern or a dovecote. **Not known.**
+
+**A second reader.** Codex measured all five blind, on the same photograph: [its figures](readings-02/houses.md). Every middle is within 0.8 m of the one above, every height within 0.3. It leaves open the width of F.104 (7.9 against 7.2), the length of F.66, and F.45 in the earlier picture, where leaves hide it.
 
 **A third camera.** A photograph from the hill behind the school, taken before the raids (O0619, `centre-before-the-raids`), looks at the group from yet another side. The boxes were drawn on it untouched. F.59, F.66 and the small house fall on their walls to within about a metre. F.45 lies 1.3 m to one side. F.104 is half hidden by a tree.
 
