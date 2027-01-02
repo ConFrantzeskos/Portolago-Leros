@@ -1,5 +1,11 @@
 # Before taking the field sheet to Lakki
 
+**Update · 2 January, after K50 and K51.** The [current sheet](../points-in-lakki.csv) has 100 unique identifiers. S03 is retired and has no measurement. Use 48 for the adjustment and reserve 51 as checks, comprising 36 corners and 15 checks across lines. None of the previous 98 identifiers or locations changed when the two kerb sections were added. The maximum round-trip difference for the printed coordinates is still 0.116 m.
+
+At K50 record every change from the customs wall to the carriageway. At K51 start at the foot of the lower step on the Mercato's southeast turn and record both lips of the gutter. Give each observed edge its own numbered reading under that check, in order from the building to the road. Keep one photograph showing the whole section with a staff. A series of readings across one kerb remains a single check. [What the two photographs leave uncertain](kerb-edges.md).
+
+## Review of the first list
+
 **Retire S03 as a historical control. Keep its number.** It is the outer corner of the cinema's lost portico. The other high priority is a few more checks at the northern and south-western limits of town.
 
 This review refers to [the 95 locations issued at 6587e664](https://github.com/ConFrantzeskos/Portolago-Leros/blob/6587e664/film/site/review/survey/points-in-lakki.csv). No field coordinate has been observed. Keep any revised list under its own date so a photograph labelled in the field will always lead back to the correct mark.

@@ -67,8 +67,14 @@ def item(layer, name, roots, readers, margin, most, v, wrong, turn=0.0):
     subject = name.removeprefix("shore ") if layer in ("frame", "land", "edge", "streets") else None
     others = clean([n for n, at in readers if found(at, subject)])
     fit = all(isinstance(m, (int, float)) and not isinstance(m, bool) and isfinite(m) and m >= 0 for m in (margin, turn))
-    granted = beyond and set(clean(v.get("beyond_read_by", []))) & OTHERS
-    exact = "yes" if fit and margin <= most + 1e-6 and turn <= TURN else "conceded" if fit and granted else "no"
+    # A shared source can invalidate a small numerical miss. An explicit limitation takes priority.
+    exact = "no"
+    if fit:
+        if beyond or v.get("beyond_read_by"):
+            if beyond and set(clean(v.get("beyond_read_by", []))) & OTHERS:
+                exact = "conceded"
+        elif margin <= most + 1e-6 and turn <= TURN:
+            exact = "yes"
     return dict(layer=layer, item=name, researched="yes" if len(roots) > 1 else "no", agreed="yes" if set(others) & OTHERS else "no", exact=exact,
                 clean="no" if wrong or v.get("job") else "yes", margin=f"{margin:.2f}" if fit else "", most=f"{most:.2f}",
                 roots="; ".join(roots), readers="; ".join(clean([n for n, _ in readers])), why="; ".join([*wrong, *([v["job"]] if v.get("job") else []), *([beyond] if beyond else [])]))
@@ -278,8 +284,13 @@ def prove():
         raise SystemExit(f"accept.py took an invalid street level: {bad}")
     if (within([0.1] * 19 + [-9.0]), within([0.1] * 20 + [-9.0]), within([0.2, -0.4]), within([])) != (9.0, 0.1, 0.4, None) or (widest(0.2, 0.9), widest(0.9, 0.2), widest(None, 0.2)) != (0.9, 0.9, None):
         raise SystemExit("accept.py is broken: a margin may not be smaller than what the second reading bears out")
-    if item("places", "planted", ["a", "b"], [("codex", here)], 2.0, 0.5, lost, [])["exact"] != "conceded":
-        raise SystemExit("accept.py is broken: a concession with its margin, its reason and its second reader must stand")
+    for limit in (0.40, 0.43, 0.50, 2.0):
+        for record, expected in ((lost, "conceded"), (dict(beyond="shared picture"), "no"),
+                                 (dict(beyond_read_by=["codex"]), "no"), (dict(lost, beyond_read_by=["builder"]), "no"),
+                                 ({}, "yes" if limit <= 0.50 else "no")):
+            actual = item("streets", "planted", ["a", "b"], [("codex", here)], limit, 0.5, record, [])["exact"]
+            if actual != expected:
+                raise SystemExit(f"accept.py lost a limitation at {limit}: {record} gave {actual}, expected {expected}")
 
 
 def refused(layer):
@@ -294,9 +305,9 @@ def main(args):
     rows = sheet()
     for layer in MOST:
         mine = [r for r in rows if r["layer"] == layer]
-        yes = {a: sum(r[a] in ("yes", "conceded") for r in mine) for a in ASKS}
+        yes = {a: sum(r[a] == "yes" for r in mine) for a in ASKS}
         done = sum(all(r[a] in ("yes", "conceded") for a in ASKS) for r in mine)
-        print(f"{layer:8s} {len(mine):3d} items   " + "   ".join(f"{a} {yes[a]}" for a in ASKS) + f"   of these conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
+        print(f"{layer:8s} {len(mine):3d} items   " + "   ".join(f"{a} {yes[a]}" for a in ASKS) + f"   conceded {sum(r['exact'] == 'conceded' for r in mine)}   ACCEPTED {done}")
     if "write" in args:
         with open(OUT, "w", newline="", encoding="utf8") as f:
             w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
