@@ -56,8 +56,8 @@ def found(places, subject=None, *, house=None):
                     continue
                 if subject and file.name == "wall-check.csv" and fields[0] != subject:
                     continue
-                if file.name == "places-pixels.csv":
-                    continue  # This is the raw return, including locators, before identification.
+                if file.name in ("places-pixels.csv", "places-review.csv"):
+                    continue  # Original labels and search results cannot supply measured positions.
                 if file.name == "places.csv":
                     mark = dict(zip(headings, fields))
                     if not house or mark.get("item") != house or mark.get("status") != "direct":
@@ -394,7 +394,8 @@ def prove():
     # A traceable building reference must be a contact on this wall, never a locator or a floor.
     path = SEEN.with_name("places.csv").relative_to(ROOT)
     for k, row, credit in (("market", 5, "yes"), ("market", 3, "no"), ("church", 6, "no"),
-                           ("barracks", 5, "no"), ("market · floor", 5, "no")):
+                           ("barracks", 5, "no"), ("market · floor", 5, "no"), ("regina", 45, "no"),
+                           ("gonia-26", 35, "no"), ("iceworks-28", 39, "no"), ("hospital", 42, "no")):
         trial = item("places", k, ["a", "b"], [("codex", [f"{path}#{row}"])], 0.4, 0.5, {}, [])
         if trial["agreed"] != credit:
             raise SystemExit(f"accept.py gave the wrong credit on {k} at {path}#{row}")

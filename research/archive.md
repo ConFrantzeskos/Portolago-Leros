@@ -1,5 +1,11 @@
 # Shared archive handover · 2 January 2027
 
+## Athens and ten film stills
+
+The [Athens search](../film/site/review/survey/readings-03/athens.md) adds X0393–X0395, three finding aids totalling 8,929,367 bytes. The photographs and drawing copies they describe remain unseen. [Ten comparisons](source-checks-02-clocks.csv) of O0727–O0736 add 1,451,399 bytes under Source checks 29 December. All 13 local files and private copies match in both byte count and SHA-256.
+
+The 492-entry private inventory includes 353 originals and 97 comparisons totalling 1,311,048,332 bytes, 34 links and eight blocked retrievals. The inventory, receipt registers, search log, addresses and [clock readings](../film/site/review/survey/readings-03/film-displays.csv) have matching private copies. Of seven legible displays, four exceed the 03:52 duration of X0239. A timecode can start partway through a reel or belong to another edit. The film remains unidentified.
+
 ## The 2021 picture and the Paolini collection
 
 X0362–X0391 complete 47 tiles of the 2021 survey alongside X0341–X0357. Their common acquisition is X0358. X0392 is the 2010 notice of the Paolini papers in Athens. [The dock search](../film/site/review/survey/readings-03/dock-works.md) records the new leads and links to the original documents.

@@ -2,6 +2,15 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 
 # Portolago · Independent review
 
+## Corrections at Gonia and Regina, the Athens register and the film clocks · 2 January 2027
+
+- **What** · I marked a different frontage at Gonia 26 and the wrong Regina wing. The [recheck](survey/readings-03/places.md#corrections-after-the-comparison) excludes rows 35–36 and 45–46. Five direct marks on four buildings remain.
+- **Sources** · [Athens register references](survey/readings-03/athens.md) X0393–95, [O0727–36](../../../research/source-checks-02-clocks.csv), the 2021 exposure and the earlier aerial.
+- **Sheets** · [29 decisions](survey/readings-03/places-review.csv), [time displays](survey/readings-03/film-displays.csv), OBS447–451, REV152–155 and [archive receipts](../../../research/archive.md).
+- **Seen by** · The builder spotted the mismatches after the original return. I checked the projections and retained the prior labels in the pixel file.
+- **Inferred** · B/549 could show the bay in 1923. Only the register has been seen. Four clocks exceed 03:52. The time origin is unknown.
+- **Needs** · Builder to keep both locations as gaps on this evidence. Compare the title on B/26041 with sheet 29 if the copy becomes available.
+
 ## The shore and the jetty photographs · 2 January 2027
 
 - **What** · The [nine shore checks](survey/readings-03/coast.md) separate the four rock stretches from built edges and sand. [Five kerb ends](survey/readings-03/kerb-ends.md) explain part of the street differences.

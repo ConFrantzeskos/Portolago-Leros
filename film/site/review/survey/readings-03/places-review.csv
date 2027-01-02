@@ -1,0 +1,30 @@
+item,test,result,direct,candidate,hidden,rejected,note
+market,place,contact,5,2 3 4,,,Identity and survival to check
+church,place,gap,,,6,,No foot visible
+cinema,place,gap,,8 9,7,,Unresolved basis for contact
+customs,place,gap,,11 12,10,,Unresolved basis for contact
+querini,place,contact,14 15,,13,,Identity and survival to check
+balilla,place,contact,17,18,16,,Identity and survival to check
+villa-01,place,gap,,,19,,No foot visible
+villa-02,place,gap,,21 22,20,,Unresolved basis for contact
+villa-03,place,gap,,,23,,No foot visible
+villa-04,place,gap,,25 26,24,,Unresolved basis for contact
+palazzina-05,place,gap,,,27,,No foot visible
+palazzina-06,place,gap,,,28,,No foot visible
+palazzina-07,place,gap,,,29,,No foot visible
+palazzina-08,place,gap,,,30,,No foot visible
+palazzina-10,place,gap,,,31,,No foot visible
+barracks,place,contact,32,33,,,Identity and survival to check
+warehouse-25,place,gap,,,34,,No foot visible
+gonia-26,place,gap,,,,35 36,Wrong frontage or range. No replacement reading.
+casarossa-27,place,gap,,,37,,No foot visible
+iceworks-28,place,gap,,38 39,,,Unresolved basis for contact
+mattantou-29,place,gap,,,40,,No foot visible
+comandante-16,place,gap,,,41,,No foot visible
+hospital,place,gap,,42 43 44,,,Unresolved basis for contact
+regina,place,gap,,,,45 46,Wrong frontage or range. No replacement reading.
+rifugio,place,gap,,,47,,No foot visible
+workers-11,place,gap,,48 49,,,Unresolved basis for contact
+workers-13,place,gap,,,50,,No foot visible
+workers-14,place,gap,,,51,,No foot visible
+workers-15,place,gap,,,52,,No foot visible
