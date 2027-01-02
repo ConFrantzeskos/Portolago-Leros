@@ -9,6 +9,9 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from pipeline.engine.mesh_audit import section_vegetation
+
 PLACES = {"1 school yard end": [(2966.25, -3943.75), (2960, -3980)], "2 store and parade": [(2290, -3966.25), (2280, -3942.5), (2330, -3935)],
           "3 Casa Rossa": [(2198.75, -4105), (2218.75, -4130)], "4 Regina and the survey margin": [(2587.64, -3562), (2760, -3560), (2910, -3556.25), (2178.75, -4021.25), (2600, -3550)],
           "5 Gonia and Temenia shore": [(2268.75, -4262.5), (2235, -4308.75), (2210, -4303.75), (3015, -4076.25), (2960, -4090), (2988.75, -4087.5)]}
@@ -18,7 +21,7 @@ bpy.ops.wm.open_mainfile(filepath=str(Path(sys.argv[1]).resolve()), load_ui=Fals
 s = bpy.context.scene
 s.render.engine = "CYCLES"
 for o in s.objects:                                                        # trees and the like are not ground
-    if o.type == "MESH" and any(w in o.name.lower() for w in ("leaf", "leaves", "tree", "palm", "canopy", "pine", "olive", "crown", "trunk")):
+    if o.type == "MESH" and section_vegetation(o.name):
         o.hide_set(True)
         o.hide_viewport = True
 deps = bpy.context.evaluated_depsgraph_get()
