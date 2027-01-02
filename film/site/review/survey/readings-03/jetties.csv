@@ -1,0 +1,10 @@
+item,source,what,east,north,east2,north2,height,doubt,how,when
+piers.main,O0338,Root to head and inner and outer widths 2.1 and 5.3 m,2752.7,-3942.2,2742.9,-4023.9,,6,ray_to_z at assumed Z=1 m. Join by boat at 1909/1165. Shared fit includes jetties.,2027-01-02
+piers.short,1940 aerial.jpg,Root to head and apparent width 3.1 m,2782.6,-3946.8,2781.5,-3952.4,,8,ray_to_z at assumed Z=1 m. Root from codex.csv line 268. Two pale rims may include a boat or step.,2027-01-02
+piers.thin,O0338,Root to head and width 1.2 m,2689.3,-3941.8,2690.1,-3979.8,,6,ray_to_z at assumed Z=1 m. Stop before adjacent boat. Shared fit includes jetties.,2027-01-02
+piers.mooring,O0633,Root to head and apparent width 7.0 m,2251.3,-4119.1,2287.3,-4305.4,,23,Outer roof fit. Deck width unresolved. Northern attachment to bend. Water strip separates long side from quay.,2027-01-02
+piers.stub,O0633,Root to head and apparent width 9.0 m,2268.2,-4209.9,2295.9,-4204.5,,23,Outer roof fit. Deck width unresolved. East spur from mooring. Bright end could include craft.,2027-01-02
+piers.south,O0633,Root to head and apparent width 6.1 m,2287.3,-4305.4,2355.3,-4310.1,,29,Outer roof fit. Deck width unresolved. From bend in mooring. Possible landward continuation across channel.,2027-01-02
+piers.north,O0633,Root to head and apparent width 8.4 m,2456.3,-4066.8,2461.3,-4115.2,,21,Outer roof fit. Deck width unresolved. Southward mark from northern shore. Neck fades at root.,2027-01-02
+piers.main,O0633,Root to head and apparent inner and outer widths 4.6 and 8.5 m,2745.9,-3941.6,2733.9,-4022.5,,20,Outer roof fit. Deck width unresolved. Bright outer section starts near 1084/270.,2027-01-02
+piers.main,1940 aerial.jpg,Root only and inner width 2.5 m,2752.9,-3942.3,,,,9,ray_to_z at assumed Z=1 m. Root from codex.csv line 265. Head outside picture. No head coordinate.,2027-01-02

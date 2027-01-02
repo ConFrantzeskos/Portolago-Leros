@@ -1,0 +1,42 @@
+item,source,what,east,north,east2,north2,height,doubt,how,when
+shore.punta_cazzuni_to_merikia_rock,O0633,S01 west bank between entrance noses,268.6,-5558.3,,,,187,"Water-facing break (290,805) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.punta_cazzuni_to_merikia_rock,O0633,S02 long bright shelf above Cazzuni,642.9,-5169.4,,,,156,"Water-facing break (409,675) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.punta_cazzuni_to_merikia_rock,O0633,S03 indentation west of boom,843.6,-4981.4,,,,140,"Water-facing break (473,612) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_beach_and_rocks,O0633,S04 pale west beach below fields,1090.2,-4797.7,,,,122,"Water-facing break (552,550) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_beach_and_rocks,O0633,S05 inner beach below road,1315.7,-4601.2,,,,102,"Water-facing break (624,484) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_beach_and_rocks,O0633,S06 straight beach west of pier,1516.7,-4649.1,,,,94,"Water-facing break (690,498) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_to_gonia_rock,O0633,S07 scallop above Merikia rocks,1895.5,-4566.7,,,,79,"Water-facing break (813,468) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_to_gonia_rock,O0633,S08 short eastern face of broad spur,2052.6,-4411.3,,,,66,"Water-facing break (863,416) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_to_gonia_rock,O0633,S09 last cove before base,2121.9,-4333.4,,,,61,"Water-facing break (885,390) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.gonia_west_quay,O0633,S10 upper mainland edge inside parallel pier,2243.1,-4143.4,,,,45,"Water-facing break (923,327) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.gonia_west_quay,O0633,S11 middle mainland edge inside parallel pier,2254.1,-4192.7,,,,47,"Water-facing break (927,343) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.gonia_west_quay,O0633,S12 lower mainland edge inside parallel pier,2262.3,-4232.7,,,,49,"Water-facing break (930,356) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.gonia_north_quay,O0633,S13 rounded west angle by base,2296.6,-4086.6,,,,41,"Water-facing break (940,308) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.gonia_north_quay,O0633,S14 pale front below yard,2355.0,-4078.8,,,,39,"Water-facing break (959,305) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.gonia_north_quay,O0633,S15 front west of projecting stem,2434.9,-4068.6,,,,37,"Water-facing break (985,301) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.town_mole_on_the_east_horn,O0633,S16 seaward incline of east horn,2896.8,-4092.4,,,,50,"Water-facing break (1136,305) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.town_mole_on_the_east_horn,O0633,S17 outer face above end,2884.0,-4113.5,,,,50,"Water-facing break (1132,312) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.town_mole_on_the_east_horn,O0633,S18 southern edge of pale loop,2901.8,-4138.5,,,,55,"Water-facing break (1138,320) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.temenia_bight,O0633,S19 inner north bank east of horn,3063.1,-4056.7,,,,60,"Water-facing break (1190,292) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.temenia_bight,O0633,S20 back of cove east of printed name,3349.5,-4119.0,,,,77,"Water-facing break (1284,310) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.temenia_bight,O0633,S21 southern margin east of road turn,3254.6,-4239.2,,,,75,"Water-facing break (1254,350) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.east_shore_rock,O0633,S22 steep west rim below cove,3058.2,-4375.2,,,,71,"Water-facing break (1191,396) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.east_shore_rock,O0633,S23 projecting rocky tongue,2949.4,-4684.9,,,,82,"Water-facing break (1158,498) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.east_shore_rock,O0633,S24 rounded bank outside road,2994.3,-4848.4,,,,92,"Water-facing break (1174,551) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_head_of_the_bay,O0633,S25 shore inside thin outer line,3327.0,-5141.6,,,,116,"Water-facing break (1285,644) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_head_of_the_bay,O0633,S26 elbow south of narrow projection,3357.9,-5252.6,,,,122,"Water-facing break (1296,680) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_head_of_the_bay,O0633,S27 return above quay,3377.3,-5332.8,,,,127,"Water-facing break (1303,706) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_north_quay,O0633,S28 diagonal apron near eastern end,3245.5,-5338.7,,,,121,"Water-facing break (1260,709) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_north_quay,O0633,S29 long front short of bend,3099.8,-5282.9,,,,117,"Water-facing break (1212,692) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_north_quay,O0633,S30 sloped front near western tip,2832.0,-5215.0,,,,105,"Water-facing break (1124,672) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_point_to_san_giorgio,O0633,S31 west face of rounded point,2729.5,-5270.6,,,,107,"Water-facing break (1091,691) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_point_to_san_giorgio,O0633,S32 coast below pale corner,2712.7,-5328.4,,,,114,"Water-facing break (1086,710) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.lepida_point_to_san_giorgio,O0633,S33 light rock above deep shade,2671.4,-5388.6,,,,120,"Water-facing break (1073,730) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.san_giorgio_quays,O0633,S34 eastern straight below return,2567.2,-5634.1,,,,127,"Water-facing break (1041,811) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.san_giorgio_quays,O0633,S35 middle of bright apron,2478.3,-5638.0,,,,127,"Water-facing break (1012,813) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.san_giorgio_quays,O0633,S36 stepped frontage west of printed leader,2342.8,-5668.4,,,,133,"Water-facing break (968,824) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.san_giorgio_to_punta_angistro_rock,O0633,S37 rim by eastern tank group,2029.1,-5715.6,,,,138,"Water-facing break (866,842) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.san_giorgio_to_punta_angistro_rock,O0633,S38 rock just west of inlet,1654.5,-5629.7,,,,140,"Water-facing break (743,817) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.san_giorgio_to_punta_angistro_rock,O0633,S39 shaded approach to mouth,1368.0,-5818.6,,,,163,"Water-facing break (651,881) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.merikia_beach_and_rocks,O0633,S40 pale shore below road between S05 and S06,1410.1,-4621.9,,,,98,"Water-facing break (655,490) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
+shore.east_shore_rock,O0633,S41 rock rim before the road bend between S23 and S24,2992.2,-4808.5,,,,89,"Water-facing break (1173,538) px. Outer roof fit. See shore.md and shore-pixels.csv.",2027-01-02
