@@ -1,0 +1,506 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+School - south-east,School not identified on H06,main coping,,,,,,,H01,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - south-east,School not identified on H06,high block,,,,,,,H02,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - south-east,School not identified on H06,five vaults,,,,,,,H03,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - south-east,School not identified on H06,long range,,,,,,,H04,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - south-east,School not identified on H06,tall curved end,,,,,,,H05,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - south-east,School not identified on H06,low curved court,,,,,,,H06,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - south-east,School not identified on H06,paired northern roofs,,,,,,,H07,can't tell,,,,No safe match. The round-ended cream building with a bell tower and steps is a separate structure.,H06
+School - Wayback 12457,Front high block,north west end by long wing,158,175,159,175,160,175,W01,tentative,2.0,0.0,3,Visible roof edge at height. Street side down. Coping and shadow can blend. Count once with W23.,WV03
+School - Wayback 12457,Front high block,north junction above vaults,175,177,176,177,175,178,W02,tentative,1.0,1.0,3,Visible roof edge at height. Street side down. Coping and shadow can blend. Count once with W24.,WV03
+School - Wayback 12457,Front high block,north east corner,220,189,219,189,220,188,W03,tentative,1.0,1.0,3,Visible roof edge at height. Street side down. Coping and shadow can blend.,WV03
+School - Wayback 12457,Front high block,east return at pale step,216,201,217,201,217,201,W04,tentative,1.0,0.0,3,Visible roof edge at height. Street side down. Coping and shadow can blend.,WV03
+School - Wayback 12457,Front high block,inside corner of raised return,184,192,185,192,184,191,W05,tentative,1.0,1.0,3,Visible roof edge at height. Street side down. Coping and shadow can blend.,WV03
+School - Wayback 12457,Front high block,short return at vaults,182,204,182,203,182,203,W06,tentative,0.0,1.0,3,Visible roof edge at height. Street side down. Coping and shadow can blend. Count once with W11.,WV03
+School - Wayback 12457,High stair end,westmost visible rim,146,181,148,180,149,180,W07,tentative,3.0,1.0,4,Soft west curve against trees. No radius inferred.,WV03
+School - Wayback 12457,High stair end,north shoulder,152,175,154,175,153,175,W08,tentative,2.0,0.0,4,Soft west curve against trees. No radius inferred.,WV03
+School - Wayback 12457,High stair end,turn back into wall,154,192,155,193,156,193,W09,tentative,2.0,1.0,4,Soft west curve against trees. No radius inferred.,WV03
+School - Wayback 12457,Open block roof,west back,155,199,156,199,156,198,W10,tentative,1.0,1.0,3,Ends of red field over five vaults. Interior seams too weak for individual crowns.,WV03
+School - Wayback 12457,Open block roof,east back,182,204,181,204,181,203,W11,tentative,1.0,1.0,3,Ends of red field over five vaults. Interior seams too weak for individual crowns. Count once with W06.,WV03
+School - Wayback 12457,Open block roof,west front,154,205,154,205,154,206,W12,tentative,0.0,1.0,3,Ends of red field over five vaults. Interior seams too weak for individual crowns.,WV03
+School - Wayback 12457,Open block roof,east front,178,212,179,212,179,212,W13,tentative,1.0,0.0,3,Ends of red field over five vaults. Interior seams too weak for individual crowns.,WV03
+School - Wayback 12457,Open block roof,individual vault boundaries,,,,,,,W14,can't tell,,,,Ends of red field over five vaults. Interior seams too weak for individual crowns.,WV03
+School - Wayback 12457,Low curved return,outer west shoulder,177,220,177,221,176,221,W15,tentative,1.0,1.0,4,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,outer south turn,190,239,191,239,191,238,W16,tentative,1.0,1.0,5,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,outer east shoulder,212,222,213,223,213,222,W17,tentative,1.0,1.0,4,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,junction east,217,205,216,205,215,205,W18,tentative,2.0,0.0,4,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,inner rim north west,189,211,189,212,189,212,W19,tentative,0.0,1.0,3,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,inner rim north east,204,216,205,216,204,217,W20,tentative,1.0,1.0,3,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,inner rim south east turn,198,232,198,232,197,232,W21,tentative,1.0,0.0,4,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Low curved return,inner west junction,,,,,,,W22,can't tell,,,,Light rim around dark centre. Distinguish the outside of the roof from the inside edge.,WV03
+School - Wayback 12457,Long narrow wing,south west,160,175,159,175,160,175,W23,tentative,1.0,0.0,3,Long bright strip on the west of the court. Dark boundary on the outside. Inside edge runs into paving. Count once with W01.,WV03
+School - Wayback 12457,Long narrow wing,south east,173,178,174,178,175,177,W24,tentative,2.0,1.0,3,Long bright strip on the west of the court. Dark boundary on the outside. Inside edge runs into paving. Count once with W02.,WV03
+School - Wayback 12457,Long narrow wing,north west visible change,181,100,180,99,181,99,W25,tentative,1.0,1.0,5,Long bright strip on the west of the court. Dark boundary on the outside. Inside edge runs into paving.,WV03
+School - Wayback 12457,Long narrow wing,north east,,,,,,,W26,can't tell,,,,Long bright strip on the west of the court. Dark boundary on the outside. Inside edge runs into paving.,WV03
+School - Wayback 12457,Upper court east projection,north curved tip,234,120,235,120,234,121,W27,tentative,1.0,1.0,4,A small pale end and darker rectangular section. Ownership uncertain.,WV03
+School - Wayback 12457,Upper court east projection,east turn,242,127,242,129,242,128,W28,tentative,0.0,2.0,4,A small pale end and darker rectangular section. Ownership uncertain.,WV03
+School - Wayback 12457,Upper court east projection,south east,238,147,239,146,238,147,W29,tentative,1.0,1.0,4,A small pale end and darker rectangular section. Ownership uncertain.,WV03
+School - Wayback 12457,Upper court east projection,south west,222,144,223,144,222,145,W30,tentative,1.0,1.0,3,A small pale end and darker rectangular section. Ownership uncertain.,WV03
+School - Wayback 12457,Upper court east projection,north west inside turn,229,131,229,130,228,131,W31,tentative,1.0,1.0,3,A small pale end and darker rectangular section. Ownership uncertain.,WV03
+School - Wayback 12457,North court rectangle,north west,212,77,211,78,212,77,W32,tentative,1.0,1.0,3,Grey roof on far side of yard. Compare bright covering in GE01. Use as a separate candidate.,WV03
+School - Wayback 12457,North court rectangle,north east,234,83,234,83,234,84,W33,tentative,0.0,1.0,3,Grey roof on far side of yard. Compare bright covering in GE01. Use as a separate candidate.,WV03
+School - Wayback 12457,North court rectangle,south east,229,98,229,98,229,98,W34,tentative,0.0,0.0,3,Grey roof on far side of yard. Compare bright covering in GE01. Use as a separate candidate.,WV03
+School - Wayback 12457,North court rectangle,south west,208,92,208,92,208,92,W35,tentative,0.0,0.0,3,Grey roof on far side of yard. Compare bright covering in GE01. Use as a separate candidate.,WV03
+School - Wayback 12457,Beyond north court,link to main range,,,,,,,W36,can't tell,,,,Two detached pale round parts beyond a dark break. Building identity unverified.,WV03
+School - Wayback 12457,Beyond north court,school roof continuation,,,,,,,W37,can't tell,,,,Two detached pale round parts beyond a dark break. Building identity unverified.,WV03
+North of yard - possible annex,Two northern curves,west face south corner,193,44,194,43,195,44,W38,tentative,2.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,west face north turn,201,16,200,17,200,17,W39,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,north rounded part top return,220,10,220,11,221,10,W40,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,north part east rim,238,30,237,31,238,30,W41,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,junction between curves,229,44,229,42,230,44,W42,tentative,1.0,2.0,5,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,southern part east rim,232,53,232,53,232,52,W43,tentative,0.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,southern part low turn,222,68,223,67,222,67,W44,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+North of yard - possible annex,Two northern curves,south west recess,207,64,206,63,207,64,W45,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,WV03
+School - World Imagery,Front high block,north west end by long wing,157,178,158,178,159,179,G01,tentative,2.0,1.0,3,High roof line and its visible returns beside red vaults. Count once with G23.,GE01
+School - World Imagery,Front high block,north junction above vaults,174,182,175,181,175,182,G02,tentative,1.0,1.0,3,High roof line and its visible returns beside red vaults.,GE01
+School - World Imagery,Front high block,north east corner,219,193,219,192,219,193,G03,tentative,0.0,1.0,3,High roof line and its visible returns beside red vaults.,GE01
+School - World Imagery,Front high block,east return at pale step,216,205,216,206,216,205,G04,tentative,0.0,1.0,3,High roof line and its visible returns beside red vaults.,GE01
+School - World Imagery,Front high block,inside corner of raised return,183,197,184,196,183,197,G05,tentative,1.0,1.0,3,High roof line and its visible returns beside red vaults.,GE01
+School - World Imagery,Front high block,short return at vaults,180,209,180,208,180,208,G06,tentative,0.0,1.0,3,High roof line and its visible returns beside red vaults. Count once with G11.,GE01
+School - World Imagery,High stair end,westmost visible rim,146,185,147,185,147,184,G07,tentative,1.0,1.0,4,Soft west curve against trees. No radius inferred.,GE01
+School - World Imagery,High stair end,north shoulder,152,180,153,180,153,180,G08,tentative,1.0,0.0,4,Soft west curve against trees. No radius inferred.,GE01
+School - World Imagery,High stair end,turn back into wall,154,193,154,195,155,194,G09,tentative,1.0,2.0,4,Soft west curve against trees. No radius inferred.,GE01
+School - World Imagery,Open block roof,west back,153,202,154,202,154,202,G10,tentative,1.0,0.0,3,Ends of the warm field. Individual arch heads must come from close views.,GE01
+School - World Imagery,Open block roof,east back,179,208,179,208,180,208,G11,tentative,1.0,0.0,3,Ends of the warm field. Individual arch heads must come from close views. Count once with G06.,GE01
+School - World Imagery,Open block roof,west front,153,210,154,210,154,209,G12,tentative,1.0,1.0,4,Ends of the warm field. Individual arch heads must come from close views.,GE01
+School - World Imagery,Open block roof,east front,177,215,177,215,178,215,G13,tentative,1.0,0.0,4,Ends of the warm field. Individual arch heads must come from close views.,GE01
+School - World Imagery,Open block roof,individual vault boundaries,,,,,,,G14,can't tell,,,,Ends of the warm field. Individual arch heads must come from close views.,GE01
+School - World Imagery,Low curved return,outer west shoulder,177,222,177,222,176,222,G15,tentative,1.0,0.0,3,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,outer south turn,189,239,191,240,192,239,G16,tentative,3.0,1.0,4,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,outer east shoulder,211,224,211,224,211,225,G17,tentative,0.0,1.0,4,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,junction east,215,211,214,211,215,211,G18,tentative,1.0,0.0,4,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,inner rim north west,188,214,188,213,188,213,G19,tentative,0.0,1.0,4,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,inner rim north east,204,218,205,218,204,218,G20,tentative,1.0,0.0,3,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,inner rim south east turn,196,232,197,232,197,232,G21,tentative,1.0,0.0,4,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Low curved return,inner west junction,,,,,,,G22,can't tell,,,,Low bright outer rim with inner court. Shaded edge is separate.,GE01
+School - World Imagery,Long narrow wing,south west,158,178,159,178,159,179,G23,tentative,1.0,1.0,3,Bright western strip. Identify the roof junction and the inner edge separately. Count once with G01.,GE01
+School - World Imagery,Long narrow wing,south east,171,180,172,179,171,179,G24,tentative,1.0,1.0,4,Bright western strip. Identify the roof junction and the inner edge separately.,GE01
+School - World Imagery,Long narrow wing,north west,178,104,178,103,177,104,G25,tentative,1.0,1.0,3,Bright western strip. Identify the roof junction and the inner edge separately.,GE01
+School - World Imagery,Long narrow wing,north east,189,107,188,107,188,107,G26,tentative,1.0,0.0,3,Bright western strip. Identify the roof junction and the inner edge separately.,GE01
+School - World Imagery,Upper court east projection,north curved tip,234,114,236,114,235,114,G27,tentative,2.0,0.0,4,Short white projection beside vegetation. Not enough definition for a whole roof.,GE01
+School - World Imagery,Upper court east projection,east turn,242,122,243,122,243,123,G28,tentative,1.0,1.0,4,Short white projection beside vegetation. Not enough definition for a whole roof.,GE01
+School - World Imagery,Upper court east projection,south east,239,144,240,144,240,143,G29,tentative,1.0,1.0,4,Short white projection beside vegetation. Not enough definition for a whole roof.,GE01
+School - World Imagery,Upper court east projection,south west,221,140,222,139,222,139,G30,tentative,1.0,1.0,4,Short white projection beside vegetation. Not enough definition for a whole roof.,GE01
+School - World Imagery,Upper court east projection,north west inside turn,225,125,225,125,225,125,G31,tentative,0.0,0.0,4,Short white projection beside vegetation. Not enough definition for a whole roof.,GE01
+School - World Imagery,North court rectangle,north west,213,77,212,76,213,77,G32,tentative,1.0,1.0,3,Bright roof on far side of yard. Compare the grey patch in WV03. Ownership open.,GE01
+School - World Imagery,North court rectangle,north east,235,81,234,81,235,82,G33,tentative,1.0,1.0,3,Bright roof on far side of yard. Compare the grey patch in WV03. Ownership open.,GE01
+School - World Imagery,North court rectangle,south east,230,100,230,99,230,100,G34,tentative,0.0,1.0,4,Bright roof on far side of yard. Compare the grey patch in WV03. Ownership open.,GE01
+School - World Imagery,North court rectangle,south west,209,94,208,94,209,94,G35,tentative,1.0,0.0,3,Bright roof on far side of yard. Compare the grey patch in WV03. Ownership open.,GE01
+School - World Imagery,Beyond north court,link to main range,,,,,,,G36,can't tell,,,,Two pale round parts beyond a dark break. Building identity unverified.,GE01
+School - World Imagery,Beyond north court,school roof continuation,,,,,,,G37,can't tell,,,,Two pale round parts beyond a dark break. Building identity unverified.,GE01
+North of yard - possible annex,Two northern curves,west face south corner,194,44,195,44,196,45,G38,tentative,2.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,west face north turn,201,14,202,15,201,15,G39,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,north rounded part top return,222,8,222,8,222,8,G40,tentative,0.0,0.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,north part east rim,238,26,238,26,239,25,G41,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,junction between curves,229,42,229,41,229,41,G42,tentative,0.0,1.0,5,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,southern part east rim,232,53,232,52,231,52,G43,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,southern part low turn,223,66,222,65,224,65,G44,tentative,2.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+North of yard - possible annex,Two northern curves,south west recess,206,64,205,63,205,63,G45,tentative,1.0,1.0,4,Candidate only. A transverse break prevents a secure link to the school yard.,GE01
+School - street,Open arch 1,outer roof crown,1017,311,1016,311,1016,311,D01,tentative,1.0,0.0,5,broad cream lip over red vault,S05
+School - street,Open arch 1,aperture crown,1020,365,1019,365,1019,364,D02,read,1.0,1.0,4,first dark return below pale bead,S05
+School - street,Open arch 1,trim crown,1019,361,1019,361,1018,361,D03,read,1.0,0.0,4,thin dark line above bead,S05
+School - street,Open arch 1,left jamb at y540,982,540,982,540,982,540,D04,read,0.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 1,right jamb at y540,1079,540,1080,540,1080,540,D05,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 1,left jamb at y700,983,700,983,700,984,700,D06,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 1,right jamb at y700,1082,700,1082,700,1084,700,D07,read,2.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 1,left jamb at y790,985,790,985,790,986,790,D08,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 1,right jamb at y790,1084,790,1085,790,1086,790,D09,read,2.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 1,left foot,,,,,,,D10,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 1,right foot,,,,,,,D11,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 2,outer roof crown,1157,344,1155,344,1154,344,D12,tentative,3.0,0.0,5,broad cream lip over red vault,S05
+School - street,Open arch 2,aperture crown,1159,396,1160,396,1161,395,D13,read,2.0,1.0,4,first dark return below pale bead,S05
+School - street,Open arch 2,trim crown,1159,392,1160,392,1161,392,D14,read,2.0,0.0,4,thin dark line above bead,S05
+School - street,Open arch 2,left jamb at y540,1128,540,1129,540,1129,540,D15,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 2,right jamb at y540,1214,540,1215,540,1215,540,D16,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 2,left jamb at y700,1132,700,1132,700,1133,700,D17,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 2,right jamb at y700,1220,700,1221,700,1220,700,D18,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 2,left jamb at y790,1135,790,1135,790,1135,790,D19,read,0.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 2,right jamb at y790,1223,790,1223,790,1222,790,D20,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 2,left foot,,,,,,,D21,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 2,right foot,,,,,,,D22,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 3,outer roof crown,1277,376,1279,376,1279,375,D23,tentative,2.0,1.0,5,broad cream lip over red vault,S05
+School - street,Open arch 3,aperture crown,1283,423,1284,422,1284,422,D24,read,1.0,1.0,4,first dark return below pale bead,S05
+School - street,Open arch 3,trim crown,1283,420,1283,420,1284,420,D25,read,1.0,0.0,4,thin dark line above bead,S05
+School - street,Open arch 3,left jamb at y540,1257,540,1257,540,1258,540,D26,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 3,right jamb at y540,1332,540,1332,540,1335,540,D27,tentative,3.0,0.0,4,edge of dark aperture,S05
+School - street,Open arch 3,left jamb at y700,1262,700,1263,700,1263,700,D28,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 3,right jamb at y700,1338,700,1339,700,1339,700,D29,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 3,left jamb at y790,1265,790,1265,790,1266,790,D30,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 3,right jamb at y790,1342,790,1342,790,1342,790,D31,read,0.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 3,left foot,,,,,,,D32,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 3,right foot,,,,,,,D33,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 4,outer roof crown,1393,402,1391,402,1392,402,D34,tentative,2.0,0.0,5,broad cream lip over red vault,S05
+School - street,Open arch 4,aperture crown,1396,446,1396,447,1395,446,D35,read,1.0,1.0,4,first dark return below pale bead,S05
+School - street,Open arch 4,trim crown,1396,443,1395,443,1394,443,D36,read,2.0,0.0,4,thin dark line above bead,S05
+School - street,Open arch 4,left jamb at y540,1370,540,1370,540,1371,540,D37,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 4,right jamb at y540,1438,540,1439,540,1440,540,D38,read,2.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 4,left jamb at y700,1376,700,1376,700,1377,700,D39,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 4,right jamb at y700,1446,700,1447,700,1446,700,D40,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 4,left jamb at y790,1380,790,1380,790,1381,790,D41,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 4,right jamb at y790,1451,790,1450,790,1450,790,D42,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 4,left foot,,,,,,,D43,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 4,right foot,,,,,,,D44,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 5,outer roof crown,1490,427,1491,427,1489,427,D45,tentative,2.0,0.0,5,broad cream lip over red vault,S05
+School - street,Open arch 5,aperture crown,1494,471,1495,471,1496,470,D46,read,2.0,1.0,4,first dark return below pale bead,S05
+School - street,Open arch 5,trim crown,1494,468,1494,468,1495,468,D47,read,1.0,0.0,4,thin dark line above bead,S05
+School - street,Open arch 5,left jamb at y540,1471,540,1472,540,1472,540,D48,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 5,right jamb at y540,1533,540,1533,540,1533,540,D49,read,0.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 5,left jamb at y700,1479,700,1479,700,1480,700,D50,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 5,right jamb at y700,1543,700,1543,700,1542,700,D51,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 5,left jamb at y790,1484,790,1484,790,1485,790,D52,read,1.0,0.0,3,edge of dark aperture,S05
+School - street,Open arch 5,right jamb at y790,1548,790,1548,790,1547,790,D53,tentative,1.0,0.0,5,narrow dark seam beside low wall may be a shadow,S05
+School - street,Open arch 5,left foot,,,,,,,D54,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Open arch 5,right foot,,,,,,,D55,can't tell,,,,hedge and fencing cover feet,S05
+School - street,Vault roof,bay 1 left lip end,940,404,941,405,940,405,D56,tentative,1.0,1.0,4,near the spout attachment where the cream vault lip ends,S05
+School - street,Vault roof,valley 1 to 2,1103,374,1101,374,1101,374,D57,tentative,2.0,0.0,4,near the spout attachment where the cream vault lip ends,S05
+School - street,Vault roof,valley 2 to 3,1233,404,1233,403,1233,404,D58,tentative,0.0,1.0,4,near the spout attachment where the cream vault lip ends,S05
+School - street,Vault roof,valley 3 to 4,1349,432,1348,431,1348,432,D59,tentative,1.0,1.0,4,near the spout attachment where the cream vault lip ends,S05
+School - street,Vault roof,valley 4 to 5,1453,453,1452,452,1453,453,D60,tentative,1.0,1.0,4,near the spout attachment where the cream vault lip ends,S05
+School - street,Vault roof,bay 5 right lip end,1557,524,1557,525,1557,525,D61,tentative,0.0,1.0,4,near the spout attachment where the cream vault lip ends,S05
+School - street,Side arch,outer line crown,848,548,846,548,847,548,D62,tentative,2.0,0.0,4,dark bead,S05
+School - street,Side arch,opening crown,847,551,846,551,846,550,D63,tentative,1.0,1.0,4,shallow transition into reveal,S05
+School - street,Side arch,left jamb at y650,803,650,803,650,803,650,D64,tentative,0.0,0.0,3,bead beside lost plaster,S05
+School - street,Side arch,right jamb at y650,885,650,885,650,886,650,D65,read,1.0,0.0,3,return to wall,S05
+School - street,Side arch,left jamb at y700,804,700,804,700,804,700,D66,read,0.0,0.0,3,inside bead,S05
+School - street,Side arch,right jamb at y700,886,700,886,700,887,700,D67,read,1.0,0.0,3,return to wall,S05
+School - street,Side arch,left jamb at y790,805,790,804,790,805,790,D68,read,1.0,0.0,3,inside bead,S05
+School - street,Side arch,right jamb at y790,887,790,886,790,887,790,D69,tentative,1.0,0.0,3,return beside lettering,S05
+School - street,Side arch,left foot,,,,,,,D70,can't tell,,,,hedge and fencing,S05
+School - street,Side arch,right foot,,,,,,,D71,can't tell,,,,hedge and fencing,S05
+School - street,Stepped roof upper lip,left end of round block,235,366,235,367,235,367,D72,tentative,0.0,1.0,4,extreme silhouette,S05
+School - street,Stepped roof upper lip,round block at x360,360,333,360,333,360,333,D73,read,0.0,0.0,2,fixed column across broad crest,S05
+School - street,Stepped roof upper lip,first notch,515,352,516,352,517,353,D74,read,2.0,1.0,3,pale sky edge,S05
+School - street,Stepped roof upper lip,first outward corner,545,337,545,338,546,337,D75,read,1.0,1.0,2,pale sky edge,S05
+School - street,Stepped roof upper lip,notch at drainpipe,631,353,631,352,631,352,D76,tentative,0.0,1.0,3,dark pipe,S05
+School - street,Stepped roof upper lip,highest outward corner,792,278,792,278,792,278,D77,read,0.0,0.0,2,sky edge,S05
+School - street,Stepped roof upper lip,disappears behind first vault,972,322,972,321,972,321,D78,tentative,0.0,1.0,4,overlap only,S05
+School - street,Stepped roof underside,left end of round block,242,382,242,382,242,383,D79,tentative,0.0,1.0,4,wall silhouette below lip,S05
+School - street,Stepped roof underside,round block at x360,360,349,360,350,360,350,D80,read,0.0,1.0,2,under band,S05
+School - street,Stepped roof underside,first notch,517,369,518,369,517,368,D81,tentative,1.0,1.0,3,dark fold,S05
+School - street,Stepped roof underside,first outward corner,548,355,548,355,548,354,D82,read,0.0,1.0,3,face break,S05
+School - street,Stepped roof underside,notch at drainpipe,634,369,634,370,634,370,D83,tentative,0.0,1.0,4,pipe obscures precise corner,S05
+School - street,Stepped roof underside,highest outward corner,793,298,793,298,793,297,D84,read,0.0,1.0,3,face break,S05
+School - street,Tall curved end,left wall at y525,240,525,240,525,238,525,D85,read,2.0,0.0,3,silhouette,S05
+School - street,Tall curved end,left wall at y650,234,650,234,650,234,650,D86,tentative,0.0,0.0,3,branch nearby,S05
+School - street,Tall curved end,left low roof top join,231,703,231,702,231,702,D87,read,0.0,1.0,3,white roof against dark wall,S05
+School - street,Tall curved end,last wall by sign,229,778,228,781,228,781,D88,tentative,1.0,3.0,5,weak tone change above blue sign,S05
+School - street,Tall curved end,round feature top,255,417,254,416,254,416,D89,tentative,1.0,1.0,4,rim only,S05
+School - street,Tall curved end,round feature right,273,452,274,453,274,452,D90,tentative,1.0,1.0,4,rim only,S05
+School - street,Tall curved end,round feature bottom,243,514,244,514,244,515,D91,tentative,1.0,1.0,4,rim only,S05
+School - street,Tall curved end,round feature left,,,,,,,D92,can't tell,,,,compressed against silhouette,S05
+School - street,Tall curved end,exact nearest point of crest,,,,,,,D93,can't tell,,,,broad skyline gives no unique depth mark,S05
+School - street,Tall curved end,foot,,,,,,,D94,can't tell,,,,sign and rail,S05
+School - street,Side arcade,upper join to tall block,794,431,794,432,794,432,D95,read,0.0,1.0,3,top of white wall,S05
+School - street,Side arcade,forward roof turn,926,391,925,391,925,391,D96,tentative,1.0,0.0,4,chipped lip,S05
+School - street,Side arcade,drain top,926,409,927,409,927,409,D97,tentative,1.0,0.0,5,staining and pipe,S05
+School - street,Side arcade,front corner at y790,932,790,932,790,928,790,D98,tentative,4.0,0.0,5,pipe beside wall edge,S05
+School - street,Side arcade,red vault lower visible end,809,426,808,426,808,426,D99,read,1.0,0.0,3,red meets white wall,S05
+School - street,Side arcade,lower join to tall block,,,,,,,D100,can't tell,,,,hedge or fence,S05
+School - street,Side arcade,front corner foot,,,,,,,D101,can't tell,,,,hedge or fence,S05
+School - street,High rear block,top corner above second bay,1192,314,1194,313,1194,313,D102,read,2.0,1.0,3,upper lip,S05
+School - street,High rear block,underside below top corner,1191,331,1192,331,1191,331,D103,tentative,1.0,0.0,4,pipe obscures fold,S05
+School - street,High rear block,far right top,1425,374,1424,374,1424,374,D104,read,1.0,0.0,3,end of pale lip,S05
+School - street,High rear block,far right underside,1418,385,1417,386,1417,386,D105,read,1.0,1.0,3,turn onto wall,S05
+School - street,High rear block,right wall behind fourth vault,1418,410,1417,410,1417,410,D106,read,1.0,0.0,3,overlap only,S05
+School - street,High rear block,cross tip,1334,325,1334,324,1334,324,D107,tentative,0.0,1.0,3,behind coping with unknown depth,S05
+School - street,High rear block,roof appears behind first vault,1089,348,1090,349,1090,348,D108,tentative,1.0,1.0,4,overlap only,S05
+School - street,High rear block,rear outline,,,,,,,D109,can't tell,,,,concealed beyond nearer roofs and walls,S05
+School - street,High rear block,left roof end,,,,,,,D110,can't tell,,,,concealed beyond nearer roofs and walls,S05
+School - street,High rear block,foot,,,,,,,D111,can't tell,,,,concealed beyond nearer roofs and walls,S05
+School - street,Low right roofs,top behind last vault,1557,516,1557,515,1557,514,D112,read,0.0,2.0,3,overlap,S05
+School - street,Low right roofs,top at right end,1616,527,1616,526,1616,526,D113,read,0.0,1.0,3,pale lip,S05
+School - street,Low right roofs,underside at right end,1611,534,1611,534,1611,534,D114,read,0.0,0.0,3,turn onto wall,S05
+School - street,Low right roofs,right wall behind low roof,1617,630,1617,630,1617,630,D115,read,0.0,0.0,3,overlap,S05
+School - street,Low right roofs,low roof left corner,1551,642,1550,642,1550,642,D116,read,1.0,0.0,3,light to dark edge,S05
+School - street,Low right roofs,low roof at x1700,1700,621,1700,621,1700,620,D117,read,0.0,1.0,2,upper lip,S05
+School - street,Low right roofs,low roof at x1919,1919,600,1919,599,1919,599,D118,read,0.0,1.0,2,frame edge,S05
+School - street,Low right roofs,far corner,,,,,,,D119,can't tell,,,,cropped or screened,S05
+School - street,Low right roofs,foot,,,,,,,D120,can't tell,,,,cropped or screened,S05
+School - street,Low left roof,upper lip at x180,180,716,180,716,180,715,D121,tentative,0.0,1.0,4,foliage nearby,S05
+School - street,Low left roof,upper lip at x211,211,707,211,706,211,706,D122,read,0.0,1.0,3,pale edge,S05
+School - street,Low left roof,underside meets round block,231,711,230,711,230,711,D123,tentative,1.0,0.0,3,dark underside,S05
+School - street,Low left roof,far left end,,,,,,,D124,can't tell,,,,behind tree,S05
+School - street,Tall curved end,upper lip at x267,267,344,267,344,267,344,D125,read,0.0,0.0,3,fixed column,S05
+School - street,Tall curved end,underside at x267,267,361,267,362,267,361,D126,read,0.0,1.0,3,fixed column,S05
+School - street,Tall curved end,upper lip at x470,470,342,470,343,470,343,D127,read,0.0,1.0,2,fixed column,S05
+School - street,Tall curved end,underside at x470,470,359,470,359,470,360,D128,read,0.0,1.0,3,fixed column,S05
+School - playground,Arch 1,vault crest,40,190,41,190,40,190,A01,read,1.0,0.0,4,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 1,opening crown,39,218,39,218,38,217,A02,read,1.0,1.0,3,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 1,shoulder left at y230,23,230,22,230,23,230,A03,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 1,shoulder right at y230,55,230,55,230,54,230,A04,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 1,jamb left at y300,16,300,16,300,17,300,A05,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 1,jamb right at y300,58,300,58,300,58,300,A06,read,0.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 1,foot left,,,,,,,A07,can't tell,,,,Shrubs across base,S01
+School - playground,Arch 1,foot right,,,,,,,A08,can't tell,,,,Shrubs across base,S01
+School - playground,Arch 2,vault crest,107,180,106,180,107,180,A09,read,1.0,0.0,3,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 2,opening crown,106,210,107,210,106,210,A10,read,1.0,0.0,3,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 2,shoulder left at y224,88,224,87,224,88,224,A11,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 2,shoulder right at y224,122,224,124,224,123,224,A12,read,2.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 2,jamb left at y300,82,300,83,300,82,300,A13,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 2,jamb right at y300,127,300,127,300,127,300,A14,read,0.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 2,foot left,,,,,,,A15,can't tell,,,,Shrubs across base,S01
+School - playground,Arch 2,foot right,,,,,,,A16,can't tell,,,,Shrubs across base,S01
+School - playground,Arch 3,vault crest,178,171,179,171,179,171,A17,read,1.0,0.0,4,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 3,opening crown,177,202,177,203,178,203,A18,read,1.0,1.0,3,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 3,shoulder left at y218,156,218,157,218,157,218,A19,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 3,shoulder right at y218,197,218,197,218,198,218,A20,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 3,jamb left at y300,152,300,153,300,153,300,A21,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 3,jamb right at y300,,,,,,,A22,can't tell,,,,Right edge at this row belongs to round wing,S01
+School - playground,Arch 3,foot left,,,,,,,A23,can't tell,,,,Shrubs and round wing,S01
+School - playground,Arch 3,foot right,,,,,,,A24,can't tell,,,,Shrubs and round wing,S01
+School - playground,Arch 4,vault crest,259,162,258,162,258,161,A25,read,1.0,1.0,4,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 4,opening crown,257,193,257,192,256,193,A26,read,1.0,1.0,3,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 4,shoulder left at y208,235,208,235,208,236,208,A27,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 4,shoulder right at y208,277,208,277,208,277,208,A28,read,0.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 4,jamb left at y250,229,250,229,250,229,250,A29,read,0.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 4,jamb right at y250,282,250,282,250,281,250,A30,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 4,foot left,,,,,,,A31,can't tell,,,,Round wing,S01
+School - playground,Arch 4,foot right,,,,,,,A32,can't tell,,,,Round wing,S01
+School - playground,Arch 5,vault crest,344,152,343,151,342,151,A33,read,2.0,1.0,4,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 5,opening crown,341,184,342,185,343,185,A34,read,2.0,1.0,4,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 5,shoulder left at y198,319,198,320,198,320,198,A35,read,1.0,0.0,3,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 5,shoulder right at y198,363,198,363,198,364,198,A36,read,1.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 5,jamb left at y240,311,240,311,240,311,240,A37,read,0.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 5,jamb right at y240,369,240,369,240,369,240,A38,read,0.0,0.0,2,Outer trim at vault and dark edge at opening,S01
+School - playground,Arch 5,foot left,,,,,,,A39,can't tell,,,,Round wing,S01
+School - playground,Arch 5,foot right,,,,,,,A40,can't tell,,,,Round wing,S01
+School - playground,Vaults,valley 1 to 2,70,211,70,211,70,211,A41,read,0.0,0.0,2,Outer white bead against red roof,S01
+School - playground,Vaults,valley 2 to 3,139,202,140,203,140,203,A42,read,1.0,1.0,2,Outer white bead against red roof,S01
+School - playground,Vaults,valley 3 to 4,214,195,214,196,213,196,A43,read,1.0,1.0,2,Outer white bead against red roof,S01
+School - playground,Vaults,valley 4 to 5,296,184,296,184,296,184,A44,read,0.0,0.0,2,Outer white bead against red roof,S01
+School - playground,Vaults,right front spring,394,212,394,211,394,211,A45,read,0.0,1.0,2,Outer white bead against red roof,S01
+School - playground,Vaults,right eave beside valley,402,205,402,204,402,205,A46,read,0.0,1.0,2,Outer white bead against red roof,S01
+School - playground,Vaults,right far stop,481,213,481,213,481,213,A47,read,0.0,0.0,3,Outer white bead against red roof,S01
+School - playground,Vaults,left front spring,,,,,,,A48,can't tell,,,,Cropped or hidden behind next vault,S01
+School - playground,Vaults,back of first,,,,,,,A49,can't tell,,,,Cropped or hidden behind next vault,S01
+School - playground,Vaults,back of second,,,,,,,A50,can't tell,,,,Cropped or hidden behind next vault,S01
+School - playground,Vaults,back of third,,,,,,,A51,can't tell,,,,Cropped or hidden behind next vault,S01
+School - playground,Vaults,back of fourth,,,,,,,A52,can't tell,,,,Cropped or hidden behind next vault,S01
+School - playground,Roof over arches,left lip,81,175,81,175,81,175,A53,read,0.0,0.0,2,Continuous narrow coping above vaults,S01
+School - playground,Roof over arches,right lip at corner,487,120,486,119,487,119,A54,read,1.0,1.0,2,Continuous narrow coping above vaults,S01
+School - playground,Roof over arches,left underside,87,184,87,185,86,184,A55,read,1.0,1.0,2,Continuous narrow coping above vaults,S01
+School - playground,Roof over arches,right underside,487,132,487,132,487,131,A56,read,0.0,1.0,2,Continuous narrow coping above vaults,S01
+School - playground,Roof over arches,return into next wall,514,128,513,127,514,127,A57,read,1.0,1.0,3,Continuous narrow coping above vaults. Count once with A64.,S01
+School - playground,High block,left lip,290,106,290,105,290,106,A58,read,0.0,1.0,2,Highest trim and against sky,S01
+School - playground,High block,right lip at front corner,489,73,489,73,489,73,A59,read,0.0,0.0,2,Highest trim and against sky,S01
+School - playground,High block,left underside,296,115,296,115,296,115,A60,read,0.0,0.0,2,Highest trim and against sky,S01
+School - playground,High block,right underside,487,86,487,86,487,86,A61,read,0.0,0.0,2,Highest trim and against sky,S01
+School - playground,High block,roof disappears on right,624,110,626,110,625,110,A62,tentative,2.0,0.0,5,Highest trim and against sky,S01
+School - playground,High block,far corner,,,,,,,A63,can't tell,,,,Near roof hides far end,S01
+School - playground,Projecting white bay,left coping join,514,126,515,127,515,126,A64,read,1.0,1.0,3,Coping before ladder. Count once with A57.,S01
+School - playground,Projecting white bay,outer corner,644,109,644,108,644,109,A65,read,0.0,1.0,2,Coping before ladder,S01
+School - playground,Projecting white bay,outer underside,644,121,644,120,644,121,A66,read,0.0,1.0,2,Coping before ladder,S01
+School - playground,Projecting white bay,right contact near ladder,763,139,762,139,761,139,A67,tentative,2.0,0.0,4,Coping before ladder,S01
+School - playground,Rear high wing,first visible lip,652,110,656,111,657,110,A68,tentative,5.0,1.0,6,Continuation behind lower return,S01
+School - playground,Rear high wing,last lip at x986,986,68,986,67,986,67,A69,read,0.0,1.0,2,Continuation behind lower return,S01
+School - playground,Rear high wing,underside at x986,986,80,986,80,986,80,A70,read,0.0,0.0,2,Continuation behind lower return,S01
+School - playground,Round part,leftmost nose,193,283,193,284,193,283,A71,read,0.0,1.0,2,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,underside at turn,199,291,199,292,199,292,A72,read,0.0,1.0,2,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,top at x300,300,255,300,254,300,254,A73,read,0.0,1.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,underside at x300,300,268,300,266,300,266,A74,read,0.0,2.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,top at x450,450,244,450,243,450,243,A75,read,0.0,1.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,underside at x450,450,258,450,257,450,257,A76,read,0.0,1.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,top at x600,600,237,600,236,600,236,A77,read,0.0,1.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,underside at x600,600,251,600,252,600,251,A78,read,0.0,1.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,top at x800,800,234,800,234,800,233,A79,read,0.0,1.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,underside at x800,800,248,800,250,800,249,A80,read,0.0,2.0,3,Bright top and dark lower bead of curved coping,S01
+School - playground,Round part,top at x986,986,236,986,232,986,234,A81,tentative,0.0,4.0,5,Deep shadow at cropped edge of round coping,S01
+School - playground,Round part,underside at x986,986,251,986,253,986,251,A82,tentative,0.0,2.0,5,Deep shadow at cropped edge of round coping,S01
+School - playground,Round part,left foot,,,,,,,A83,can't tell,,,,Vegetation or cropped,S01
+School - playground,Round part,right foot,,,,,,,A84,can't tell,,,,Vegetation or cropped,S01
+School - playground,Round part,right end of coping,,,,,,,A85,can't tell,,,,Vegetation or cropped,S01
+School - playground,Near porthole,outside left,532,378,531,376,531,375,A86,tentative,1.0,3.0,4,Outer wall cut around reveal Wider spread.,S01
+School - playground,Near porthole,outside crown,576,330,575,330,575,330,A87,read,1.0,0.0,3,Outer wall cut around reveal,S01
+School - playground,Near porthole,outside right,621,374,620,377,621,376,A88,tentative,1.0,3.0,4,Outer wall cut around reveal Wider spread.,S01
+School - playground,Near porthole,outside sill,576,421,577,421,576,421,A89,read,1.0,0.0,3,Outer wall cut around reveal,S01
+School - playground,Near porthole,glass left,543,377,544,377,544,376,A90,read,1.0,1.0,3,Opening cut and inner grille separate,S01
+School - playground,Near porthole,glass crown,580,341,579,340,580,340,A91,read,1.0,1.0,3,Opening cut and inner grille separate,S01
+School - playground,Near porthole,glass right,614,375,614,376,614,376,A92,read,0.0,1.0,3,Opening cut and inner grille separate,S01
+School - playground,Near porthole,glass sill,580,413,579,413,580,412,A93,read,1.0,1.0,3,Opening cut and inner grille separate,S01
+School - playground,Near porthole,grille cross,580,375,580,376,580,376,A94,read,0.0,1.0,2,Opening cut and inner grille separate,S01
+School - playground,Far porthole,outside left,229,372,229,374,229,375,A95,tentative,0.0,3.0,4,Left narrow foreshortened reveal,S01
+School - playground,Far porthole,outside crown,243,343,244,342,243,343,A96,tentative,1.0,1.0,3,Left narrow foreshortened reveal Weak tonal separation.,S01
+School - playground,Far porthole,outside right,259,373,259,374,259,373,A97,tentative,0.0,1.0,4,Left narrow foreshortened reveal Outer and inner limits nearly coincide here. Give the edge one weight.,S01
+School - playground,Far porthole,outside sill,,,,,,,A98,can't tell,,,,Flowers,S01
+School - playground,Far porthole,glass left,239,373,238,373,239,375,A99,tentative,1.0,2.0,3,Left narrow foreshortened reveal,S01
+School - playground,Far porthole,glass crown,252,351,251,351,251,351,A100,tentative,1.0,0.0,3,Left narrow foreshortened reveal,S01
+School - playground,Far porthole,glass right,258,373,258,374,258,373,A101,tentative,0.0,1.0,3,Left narrow foreshortened reveal Outer and inner limits nearly coincide here. Give the edge one weight.,S01
+School - playground,Far porthole,glass sill,,,,,,,A102,can't tell,,,,Flowers,S01
+School - playground,Upper windows,recess left head,559,224,558,222,559,223,A103,read,1.0,2.0,3,Dark frame inside recess,S01
+School - playground,Upper windows,recess right head,588,221,588,220,588,221,A104,read,0.0,1.0,3,Dark frame inside recess,S01
+School - playground,Upper windows,white bay left head,662,197,661,198,661,196,A105,read,1.0,2.0,2,Top outer opening edge only,S01
+School - playground,Upper windows,white bay right head,711,203,711,202,711,201,A106,read,0.0,2.0,2,Top outer opening edge only,S01
+School - playground,Upper windows,rear window left head,880,201,879,201,879,200,A107,read,1.0,1.0,3,Top outer opening edge only,S01
+School - playground,Upper windows,rear window right head,,,,,,,A108,can't tell,,,,Right limit outside photograph,S01
+School - playground,Upper windows,all lower corners,,,,,,,A109,can't tell,,,,Round coping,S01
+School - playground,Arch 3,jamb left at y260,152,260,153,260,153,260,A110,read,1.0,0.0,2,Both edges above curved wing,S01
+School - playground,Arch 3,jamb right at y260,201,260,201,260,200,260,A111,read,1.0,0.0,2,Both edges above curved wing,S01
+School - playground,Upper windows,dark slot by ladder left head,748,208,748,209,748,209,A112,tentative,0.0,1.0,3,Could be shadow beside ladder,S01
+School - playground,Upper windows,dark slot by ladder right head,753,209,753,210,753,210,A113,tentative,0.0,1.0,3,Could be shadow beside ladder,S01
+School - street,Arch 1 from left,Crown of clear opening at column 174,174,179.5,174,179.5,174,178.5,J01,read,0.0,1.0,2,Inside of arch.,S10
+School - street,Arch 2 from left,Crown of clear opening at column 235,235,184.5,235,184.5,235,183.5,J02,read,0.0,1.0,2,Inside of arch.,S10
+School - street,Arch 3 from left,Crown of clear opening at column 294,294,189.5,294,189.5,294,188.5,J03,read,0.0,1.0,2,Inside of arch.,S10
+School - street,Arch 4 from left,Crown of clear opening at column 347,347,193.5,347,193.5,347,192.5,J04,read,0.0,1.0,2,Inside of arch.,S10
+School - street,Arch 5 from left,Crown of clear opening at column 397,397,197.5,397,197.5,397,197.5,J05,read,0.0,0.0,2,Inside of arch.,S10
+School - street,Raised roof,Top profile at column 318,,,,,,,J06,can't tell,,,,Outline against sky. Double edge on fascia. No single stable transition.,S10
+School - street,Tall stair turn,Top profile at column 107,107,179.5,107,179.5,107,179.5,J07,tentative,0.0,0.0,3,Wire crosses front immediately beside the turn.,S10
+School - street,Low circular end,Upper edge at column 523,523,234.5,523,234.5,523,233.5,J08,tentative,0.0,1.0,3,Cream coping on pale wall.,S10
+School - street,First round light,Inside left edge at row 277,482.0,277,481.5,277,482.5,277,J09,tentative,1.0,0.0,2,Bright return before dark disc.,S10
+School - street,First round light,Inside right edge at row 277,501.0,277,501.5,277,500.5,277,J10,read,1.0,0.0,2,Dark disc against sunny plaster.,S10
+School - street,Second round light,Inside right edge,,,,,,,J11,can't tell,,,,Shrub in front.,S10
+School - street,Low end,Plinth,,,,,,,J12,can't tell,,,,Fence across entire frontage.,S10
+School - court from above,Farthest arch,Outer crown at column 8,8,142.5,8,142.5,8,143.5,B01,tentative,0.0,1.0,2,Small dark top against sky.,S03
+School - court from above,Fourth arch from near,Outer crown at column 25,25,137.5,25,137.5,25,138.5,B02,tentative,0.0,1.0,2,Shadowed coping.,S03
+School - court from above,Third arch from near,Outer crown at column 45,45,132.5,45,132.5,45,133.5,B03,tentative,0.0,1.0,2,Coping edge.,S03
+School - court from above,Second arch from near,Outer crown at column 69,69,124.5,69,124.5,69,125.5,B04,tentative,0.0,1.0,2,Dark top.,S03
+School - court from above,Nearest arch,Outer crown at column 99,99,116.5,99,116.5,99,117.5,B05,tentative,0.0,1.0,2,Vault from the side.,S03
+School - court from above,Nearest red vault,At back wall at column 152,152,120.5,152,120.5,152,120.5,B06,tentative,0.0,0.0,3,Top runs against shaded wall.,S03
+School - court from above,Curved wall,Coping underside at column 211,211,225.5,211,225.5,211,225.5,B07,tentative,0.0,0.0,3,Dark joint at court.,S03
+School - court from above,Curve,Floor foot,,,,,,,B08,can't tell,,,,Near wall masks lower part.,S03
+School - range,Low range,Coping end top,1519,490,1519,490,1520,491,L01,tentative,1.0,1.0,3,At high block,S06
+School - range,Low range,Coping end underside,1515,499,1516,500,1515,500,L02,tentative,1.0,1.0,3,At high block,S06
+School - range,Low range,Window hood outer tip top,1539,608,1541,609,1540,609,L03,tentative,2.0,1.0,3,At high block,S06
+School - range,Low range,Window hood outer tip underside,1537,621,1536,621,1537,620,L04,tentative,1.0,1.0,3,At high block,S06
+School - range,Low range,Sill band at upright,1519,693,1523,694,1522,695,L05,tentative,4.0,2.0,4,At high block,S06
+School - range,Rear roof steps,Left roof appears over range,1105,308,1104,307,1104,308,L06,tentative,1.0,1.0,4,Contacts in projection only,S06
+School - range,Rear roof steps,High corner,1133,303,1133,303,1134,303,L07,read,1.0,0.0,2,Contacts in projection only,S06
+School - range,Rear roof steps,Step down,1192,329,1193,330,1192,330,L08,tentative,1.0,1.0,4,Contacts in projection only,S06
+School - range,Rear roof steps,Step lost behind foreground,1190,343,1190,344,1190,344,L09,tentative,0.0,1.0,4,Contacts in projection only,S06
+School - range,Rear roof steps,Dark cap high tip,1200,335,1201,335,1200,335,L10,tentative,1.0,0.0,3,Contacts in projection only,S06
+School - range,Rear roof steps,Ledge disappears at high roof,1217,343,1219,343,1218,343,L11,tentative,2.0,0.0,3,Contacts in projection only,S06
+School - range,Rear roof steps,Low coping disappears behind range,1194,346,1195,347,1195,346,L12,tentative,1.0,1.0,4,Contacts in projection only,S06
+School - range,High block and round end,Straight coping outer tip,1589,294,1589,294,1589,294,L13,read,0.0,0.0,2,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Dark seam at top,1578,295,1579,295,1579,295,L14,read,1.0,0.0,2,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Step down to round coping,1597,303,1598,304,1598,304,L15,read,1.0,1.0,2,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Base of step at cable,1595,313,1596,313,1595,313,L16,tentative,1.0,0.0,4,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Broad crest,1718,292,1714,292,1713,292,L17,tentative,5.0,0.0,18,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Rightmost rim,1789,308,1789,309,1789,310,L18,tentative,0.0,2.0,3,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Return into wall,1785,316,1784,317,1784,319,L19,tentative,1.0,3.0,4,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Wall join last visible above hedge,1608,680,1608,679,1608,681,L20,tentative,0.0,2.0,6,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High block and round end,Right edge at dark base,1801,761,1800,760,1801,761,L21,tentative,1.0,1.0,4,Wire crosses under rim and hedge masks wall foot,S06
+School - range,High four-light window,head left,1398,401,1397,401,1397,401,L22,read,1.0,0.0,2,Low range hides left sill,S06
+School - range,High four-light window,head right,1531,386,1531,387,1531,386,L23,read,0.0,1.0,2,Low range hides left sill,S06
+School - range,High four-light window,sill left,,,,,,,L24,can't tell,,,,Low range hides left sill,S06
+School - range,High four-light window,sill right,1533,436,1532,435,1533,435,L25,read,1.0,1.0,2,Low range hides left sill,S06
+School - range,Round left recess,head left,1684,627,1683,627,1684,627,L26,tentative,1.0,0.0,3,Outer return above blue frame. Hedge covers base,S06
+School - range,Round left recess,head right,1750,626,1749,626,1749,626,L27,tentative,1.0,0.0,3,Outer return above blue frame. Hedge covers base,S06
+School - range,Round left recess,sill left,,,,,,,L28,can't tell,,,,Outer return above blue frame. Hedge covers base,S06
+School - range,Round left recess,sill right,,,,,,,L29,can't tell,,,,Outer return above blue frame. Hedge covers base,S06
+School - range,Round left glazing,head left,1688,651,1688,652,1689,652,L30,tentative,1.0,1.0,3,Blue frame below return. Hedge covers base,S06
+School - range,Round left glazing,head right,1741,651,1742,651,1741,651,L31,tentative,1.0,0.0,3,Blue frame below return. Hedge covers base,S06
+School - range,Round left glazing,sill left,,,,,,,L32,can't tell,,,,Blue frame below return. Hedge covers base,S06
+School - range,Round left glazing,sill right,,,,,,,L33,can't tell,,,,Blue frame below return. Hedge covers base,S06
+School - range,Round right recess,head left,1761,626,1760,625,1761,625,L34,tentative,1.0,1.0,3,Outer return at head. Blue sill below. Right edge foreshortened,S06
+School - range,Round right recess,head right,1796,627,1796,626,1795,626,L35,tentative,1.0,1.0,4,Outer return at head. Blue sill below. Right edge foreshortened,S06
+School - range,Round right recess,sill left,1764,706,1765,705,1765,705,L36,tentative,1.0,1.0,3,Outer return at head. Blue sill below. Right edge foreshortened,S06
+School - range,Round right recess,sill right,1794,705,1793,705,1793,705,L37,tentative,1.0,0.0,4,Outer return at head. Blue sill below. Right edge foreshortened,S06
+School - range,Round right glazing,head left,1763,651,1763,652,1763,651,L38,read,0.0,1.0,2,Blue frame inside return,S06
+School - range,Round right glazing,head right,1794,651,1792,652,1792,652,L39,tentative,2.0,1.0,4,Blue frame inside return,S06
+School - range,High range low dark opening,head left,,,,,,,L40,can't tell,,,,Hood crosses left head and hedge crosses right sill,S06
+School - range,High range low dark opening,head right,1563,605,1563,605,1563,605,L41,read,0.0,0.0,2,Hood crosses left head and hedge crosses right sill,S06
+School - range,High range low dark opening,sill left,1531,694,1530,693,1530,693,L42,tentative,1.0,1.0,3,Hood crosses left head and hedge crosses right sill,S06
+School - range,High range low dark opening,sill right,,,,,,,L43,can't tell,,,,Hood crosses left head and hedge crosses right sill,S06
+School - range,Low range blue lights,Group 1 head left,,,,,,,L44,can't tell,,,,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 1 head right,634,492,635,491,635,491,L45,tentative,1.0,1.0,3,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 2 head left,738,504,739,506,739,506,L46,read,1.0,2.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 2 head right,908,533,908,531,908,532,L47,tentative,0.0,2.0,3,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 3 head left,981,543,981,542,981,542,L48,read,0.0,1.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 3 head right,1093,559,1092,560,1093,559,L49,read,1.0,1.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 4 head left,1146,567,1146,566,1146,567,L50,read,0.0,1.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 4 head right,1221,579,1221,579,1221,579,L51,read,0.0,0.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 5 head left,1263,586,1263,585,1263,585,L52,read,0.0,1.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 5 head right,1317,595,1317,593,1317,593,L53,read,0.0,2.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 6 head left,1352,599,1352,598,1352,598,L54,read,0.0,1.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 6 head right,1392,605,1392,605,1392,605,L55,read,0.0,0.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 7 head left,1421,610,1420,608,1420,608,L56,read,1.0,2.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 7 head right,1452,614,1451,614,1451,614,L57,read,1.0,0.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 8 head left,1476,618,1476,618,1476,618,L58,read,0.0,0.0,2,Groups from x354 rightwards. Foliage masks first head,S06
+School - range,Low range blue lights,Group 8 head right,1499,622,1498,621,1499,621,L59,tentative,1.0,1.0,2,Groups from x354 rightwards. Foliage masks first head Weak tonal separation.,S06
+School - range,Low range blue lights,Group 4 sill left,1149,689,1149,690,1149,690,L60,tentative,0.0,1.0,3,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 4 sill right,1221,693,1222,692,1222,692,L61,tentative,1.0,1.0,3,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 5 sill left,1266,693,1265,692,1266,692,L62,tentative,1.0,1.0,4,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 5 sill right,,,,,,,L63,can't tell,,,,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 6 sill left,,,,,,,L64,can't tell,,,,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 6 sill right,,,,,,,L65,can't tell,,,,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 7 sill left,,,,,,,L66,can't tell,,,,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 7 sill right,,,,,,,L67,can't tell,,,,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 8 sill left,1478,694,1478,693,1478,693,L68,tentative,0.0,1.0,3,Hedge masks intervening sills,S06
+School - range,Low range blue lights,Group 8 sill right,1500,694,1500,693,1500,693,L69,tentative,0.0,1.0,3,Hedge masks intervening sills,S06
+School - range,Low range,Left coping end,,,,,,,L70,can't tell,,,,Off frame,S06
+School - range,Round end,Street foot at vertical join,,,,,,,L71,can't tell,,,,Behind hedge,S06
+School - range,High range,Left coping corner,,,,,,,L72,can't tell,,,,Low foreground roof,S06
+School - range,Long blue lights,Partial far left group limits,,,,,,,L73,can't tell,,,,Tree and left crop,S06
+School - court,Near round end,Outer rim leftmost,926,252,926,251,926,254,C01,tentative,0.0,3.0,6,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Lip underside meets wall left,950,307,949,308,949,308,C02,read,1.0,1.0,2,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Broad rim crest,1520,64,1518,64,1512,64,C03,tentative,8.0,0.0,35,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Lower moulding crest,1574,87,1568,87,1565,87,C04,tentative,9.0,0.0,48,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Soffit at wall crest,1552,121,1560,121,1550,121,C05,tentative,10.0,0.0,50,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Coping crosses skyline of range,1717,72,1718,72,1717,72,C06,read,1.0,0.0,2,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Top meets tall range,1833,85,1834,85,1834,85,C07,tentative,1.0,0.0,3,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Moulding below join,1830,107,1830,108,1830,107,C08,read,0.0,1.0,2,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Soffit meets range,1815,141,1814,139,1814,139,C09,tentative,1.0,2.0,3,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Return at base trim,1843,1229,1841,1231,1842,1230,C10,tentative,2.0,2.0,6,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Wall reaches base left,944,1117,945,1116,945,1115,C11,tentative,1.0,2.0,3,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near round end,Plinth outer turn left,925,1141,926,1140,926,1141,C12,tentative,1.0,1.0,5,Wide crest leaves horizontal position loose. Base trim above plinth,S07
+School - court,Near band opening,Left high shoulder,948,479,948,478,948,478,C13,tentative,0.0,1.0,4,Outer plaster reveal. Left glazing continues round corner,S07
+School - court,Near band opening,Underside at left silhouette,991,523,991,524,991,524,C14,read,0.0,1.0,2,Outer plaster reveal. Left glazing continues round corner,S07
+School - court,Near band opening,Outer head right,1737,390,1737,391,1737,390,C15,tentative,0.0,1.0,4,Outer plaster reveal. Left glazing continues round corner,S07
+School - court,Near band opening,Outer sill right,1745,629,1745,628,1745,628,C16,tentative,0.0,1.0,3,Outer plaster reveal. Left glazing continues round corner,S07
+School - court,Near band opening,Lower shoulder left,951,656,952,659,951,657,C17,tentative,1.0,3.0,4,Outer plaster reveal. Left glazing continues round corner,S07
+School - court,Near band opening,Sill touches blue frame left,990,625,990,624,991,624,C18,tentative,1.0,1.0,5,Outer plaster reveal. Left glazing continues round corner. Count once with C25.,S07
+School - court,Near blue strip,head left limit,999,492,999,492,999,491,C19,read,0.0,1.0,2,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,head joint 1,1063,467,1061,468,1062,467,C20,tentative,2.0,1.0,4,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,head joint 2,1174,446,1176,446,1175,446,C21,tentative,2.0,0.0,5,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,head joint 3,1332,430,1331,430,1330,430,C22,tentative,2.0,0.0,5,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,head joint 4,1513,426,1510,426,1511,425,C23,tentative,3.0,1.0,6,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,head right jamb,1671,430,1671,430,1670,430,C24,read,1.0,0.0,2,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,sill left limit,992,624,991,624,991,624,C25,tentative,1.0,0.0,3,Five blue lights. Internal positions at visible frame junctions. Count once with C18.,S07
+School - court,Near blue strip,sill joint 1,1061,611,1061,611,1059,611,C26,tentative,2.0,0.0,4,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,sill joint 2,1174,601,1175,600,1175,600,C27,tentative,1.0,1.0,5,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,sill joint 3,1334,592,1332,592,1333,593,C28,tentative,2.0,1.0,5,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,sill joint 4,1515,589,1511,590,1511,590,C29,tentative,4.0,1.0,6,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Near blue strip,sill right jamb,1674,593,1674,593,1673,592,C30,read,1.0,1.0,2,Five blue lights. Internal positions at visible frame junctions,S07
+School - court,Far end and connector,Left turn at lip,463,603,463,604,463,604,C31,tentative,0.0,1.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Lip underside at wall,466,611,466,611,466,611,C32,tentative,0.0,0.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Broad crest,590,591,585,591,586,591,C33,tentative,5.0,0.0,30,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Broad crest underside,591,603,587,602,586,603,C34,tentative,5.0,1.0,35,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Coping right top,903,603,904,603,904,603,C35,read,1.0,0.0,2,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Coping right underside,900,614,900,614,900,613,C36,read,0.0,1.0,2,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Rear coping contact left,901,645,901,644,901,644,C37,read,0.0,1.0,2,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Rear coping last visible right,960,647,962,647,962,647,C38,tentative,2.0,0.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Low coping contact left,867,672,867,671,867,671,C39,tentative,0.0,1.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Low coping outer corner,915,659,914,658,914,658,C40,read,1.0,1.0,2,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Low coping last visible right,951,660,952,660,951,660,C41,tentative,1.0,0.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Low coping corner underside,917,671,917,670,917,670,C42,read,0.0,1.0,2,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Low coping underside at wall,868,679,869,680,869,680,C43,tentative,1.0,1.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Small projection top at wall,901,619,901,619,900,619,C44,read,1.0,0.0,2,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end and connector,Small projection tip,917,624,916,622,916,622,C45,tentative,1.0,2.0,3,Near curve blocks continuation of both connecting roofs,S07
+School - court,Far end at ground,Left turn,460,917,461,918,461,918,C46,tentative,1.0,1.0,3,Shadow affects paving contact,S07
+School - court,Far end at ground,Broad foot nearest,667,940,680,940,668,940,C47,tentative,13.0,0.0,45,Shadow affects paving contact,S07
+School - court,Far end at ground,Inner angle with connector,864,937,863,936,865,936,C48,tentative,2.0,1.0,5,Shadow affects paving contact,S07
+School - court,Far end at ground,Outer corner at foot,916,948,915,949,916,948,C49,tentative,1.0,1.0,4,Shadow affects paving contact,S07
+School - court,Far end at ground,Last visible foot right,946,949,946,949,946,948,C50,tentative,0.0,1.0,3,Shadow affects paving contact,S07
+School - court,Far lower lights,Main reveal head left,504,781,505,781,505,781,C51,read,1.0,0.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Main reveal head right,604,781,604,781,604,781,C52,read,0.0,0.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Main reveal sill left,503,863,503,863,503,863,C53,read,0.0,0.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Main reveal sill right,604,863,604,863,604,863,C54,read,0.0,0.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Blue head left,522,782,522,782,522,782,C55,read,0.0,0.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Blue sill left,520,862,520,862,520,863,C56,read,0.0,1.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Left return visible head limit,469,783,470,783,470,783,C57,tentative,1.0,0.0,4,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Left return head right,486,782,486,782,486,782,C58,read,0.0,0.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Left return visible sill limit,469,862,469,863,469,863,C59,tentative,0.0,1.0,3,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far lower lights,Left return sill right,485,862,485,863,485,862,C60,read,0.0,1.0,2,Left return partially behind fence. Blue frame recessed on main light,S07
+School - court,Far hooded opening,Hood top left,769,765,769,765,769,765,C61,read,0.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Hood top right,871,766,870,766,870,766,C62,read,1.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Hood underside left,770,782,770,783,770,782,C63,read,0.0,1.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Hood underside right,870,783,870,783,870,783,C64,read,0.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Window head left,787,783,787,783,787,783,C65,read,0.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Window head right,857,784,856,784,856,784,C66,read,1.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Window sill left,785,865,785,865,785,865,C67,read,0.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Window sill right,856,864,856,864,856,864,C68,read,0.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Sill underside left,770,882,771,882,771,882,C69,read,1.0,0.0,2,Window between projecting hood and sill,S07
+School - court,Far hooded opening,Sill underside right,869,881,869,882,869,881,C70,read,0.0,1.0,2,Window between projecting hood and sill,S07
+School - court,Near end,Right return street contact,,,,,,,C71,can't tell,,,,Off bottom,S07
+School - court,Connector,Right end of low coping,,,,,,,C72,can't tell,,,,Near end in front,S07
+School - court,Connector,Right end of rear coping,,,,,,,C73,can't tell,,,,Near end in front,S07
+School - court,Tall range,Upper coping join,,,,,,,C74,can't tell,,,,Beyond crop,S07

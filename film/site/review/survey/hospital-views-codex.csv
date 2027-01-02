@@ -1,0 +1,568 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Hospital 1936 - main block,Front block left,crest,334,110,334.5,111.3,333.5,106.5,A01,tentative,1.0,4.8,5,Person and planting conceal foot.,49.webp
+Hospital 1936 - main block,Front block left,foot,,,,,,,A02,can't tell,,,,Person and planting conceal foot.,49.webp
+Hospital 1936 - main block,Front block right,crest,654,89,653.9,88.9,653.5,88.5,A03,read,0.5,0.5,2,Foot behind trees.,49.webp
+Hospital 1936 - main block,Front block right,foot,,,,,,,A04,can't tell,,,,Foot behind trees.,49.webp
+Hospital 1936 - main block,Main block,left under lip,337,115,336.9,112.3,336.5,115.5,A05,tentative,0.5,3.2,4,Lip may project. Feet hidden.,49.webp
+Hospital 1936 - main block,Main block,right under lip,652,93,654.2,91.8,653.5,91.5,A06,tentative,2.2,1.5,4,Lip may project. Feet hidden.,49.webp
+Hospital 1936 - main block,Main block,left last at person,338,242,338.2,242.9,338.5,243.5,A07,tentative,0.5,1.5,4,Lip may project. Feet hidden.,49.webp
+Hospital 1936 - main block,Main block,right last at tree,653,137,652.4,137.9,652.5,137.5,A08,tentative,0.6,0.9,4,Lip may project. Feet hidden.,49.webp
+Hospital 1936 - main block,Mast,crest,485,10,483,8.9,483.5,9.5,A09,tentative,2.0,1.1,3,Foot on roof line only.,49.webp
+Hospital 1936 - main block,Mast,foot,486,100,484.1,98.9,484.5,102.5,A10,tentative,1.9,3.6,4,Foot on roof line only.,49.webp
+Hospital 1936 - main block,Roof pipe 1,crest,596,74,593,72.3,593.5,73.5,A11,tentative,3.0,1.7,3,,49.webp
+Hospital 1936 - main block,Roof pipe 1,foot,597,92,596.8,92.3,597.5,92.5,A12,tentative,0.7,0.5,3,,49.webp
+Hospital 1936 - main block,Roof pipe 2,crest,638,78,637.3,78.1,639.5,80.5,A13,tentative,2.2,2.5,3,Broad cap.,49.webp
+Hospital 1936 - main block,Roof pipe 2,foot,638,89,638.4,90.8,635.5,90.5,A14,tentative,2.9,1.8,3,Broad cap.,49.webp
+Hospital 1936 - main block,Pale inscription extent,visible left,412,123,412,121.2,412,126.5,A15,tentative,0,5.3,6,Single light line. Ends indistinct.,49.webp
+Hospital 1936 - main block,Pale inscription extent,visible right,565,114,565,116.6,565,116.5,A16,tentative,0,2.6,5,Single light line. Ends indistinct.,49.webp
+Hospital 1936 - main block,White cross,top,485,166,488.5,166.6,487.5,165.5,A17,tentative,3.5,1.1,4,On panel between sill and canopy.,49.webp
+Hospital 1936 - main block,White cross,left,478,173,478.3,175.9,477.5,175.5,A18,tentative,0.8,2.9,3,On panel between sill and canopy.,49.webp
+Hospital 1936 - main block,White cross,right,492,173,492.1,175.5,492.5,175.5,A19,tentative,0.5,2.5,3,On panel between sill and canopy.,49.webp
+Hospital 1936 - main block,White cross,bottom,485,180,482.1,180.6,482.5,180.5,A20,tentative,2.9,0.6,3,On panel between sill and canopy.,49.webp
+Hospital 1936 - main block,White cross,centre,485,173,484.6,174.1,487.5,175.5,A21,tentative,2.9,2.5,3,On panel between sill and canopy.,49.webp
+Hospital 1936 - main block,Cross panel,head left,477,165,476.9,164.1,476.5,164.5,A22,tentative,0.5,0.9,4,Right edge crossed by tree.,49.webp
+Hospital 1936 - main block,Cross panel,head right,494,164,492.9,164.1,492.5,164.5,A23,tentative,1.5,0.5,4,Right edge crossed by tree.,49.webp
+Hospital 1936 - main block,Cross panel,foot left,477,181,476.5,180.5,476.5,179.5,A24,tentative,0.5,1.5,4,Right edge crossed by tree.,49.webp
+Hospital 1936 - main block,Cross panel,foot right,,,,,,,A25,can't tell,,,,Right edge crossed by tree.,49.webp
+Hospital 1936 - main upper lights,Upper group 1,head left,369,135,368.4,135.1,368.5,135.5,U01,read,0.6,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 1,head right,388,135,387.6,134.2,387.5,134.5,U02,read,0.5,0.8,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 1,foot left,369,163,369.3,162.1,368.5,162.5,U03,read,0.8,0.9,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 1,foot right,388,162,387.7,161.6,387.5,161.5,U04,read,0.5,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 2,head left,393,134,392.4,133.7,392.5,133.5,U05,read,0.6,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 2,head right,434,132,433.3,131.8,433.5,131.5,U06,read,0.7,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 2,foot left,393,162,392.1,164.8,392.5,164.5,U07,tentative,0.9,2.8,3,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 2,foot right,434,160,434.4,157,434.5,162.5,U08,tentative,0.5,5.5,6,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 3,head left,439,132,438.7,131.1,438.5,131.5,U09,read,0.5,0.9,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 3,head right,459,130,458.6,130.4,458.5,130.5,U10,read,0.5,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 3,foot left,439,160,438.7,159.7,438.5,162.5,U11,tentative,0.5,2.8,3,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 3,foot right,459,159,458.9,158.7,458.5,161.5,U12,tentative,0.5,2.8,3,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 4,head left,467,130,466.4,129.5,466.5,129.5,U13,read,0.6,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 4,head right,502,128,502.3,128,502.5,128.5,U14,read,0.5,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 4,foot left,467,159,466.3,157.6,466.5,161.5,U15,tentative,0.7,3.9,4,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 4,foot right,502,157,502.4,156.8,502.5,159.5,U16,tentative,0.5,2.7,3,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 5,head left,511,128,510.3,126.8,510.5,127.5,U17,read,0.7,1.2,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 5,head right,533,126,531.4,125.9,531.5,126.5,U18,read,1.6,0.6,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 5,foot left,511,157,511,155.9,510.5,155.5,U19,read,0.5,1.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 5,foot right,533,156,532.5,155.6,532.5,155.5,U20,read,0.5,0.5,2,Dark head and pale sill.,49.webp
+Hospital 1936 - main upper lights,Upper group 6,head left,538,126,536.9,125.3,537.5,125.5,U21,tentative,1.1,0.7,3,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 6,head right,584,123,583.5,122.7,583.5,123.5,U22,tentative,0.5,0.8,3,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 6,foot left,538,155,536.8,154.8,537.5,158.5,U23,tentative,1.2,3.7,4,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 6,foot right,,,,,,,U24,can't tell,,,,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 7,head left,589,123,588.6,122.2,588.5,122.5,U25,tentative,0.5,0.8,3,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 7,head right,613,122,611.8,121.3,611.5,121.5,U26,tentative,1.5,0.7,3,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 7,foot left,,,,,,,U27,can't tell,,,,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Upper group 7,foot right,,,,,,,U28,can't tell,,,,Tree obscures part of opening.,49.webp
+Hospital 1936 - main upper lights,Mullion 1,crest,404,134,401.4,133,407.5,133.5,U29,tentative,6.1,1.0,7,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 1,foot,404,161,406.8,164.8,405.5,164.5,U30,tentative,2.8,3.8,4,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 2,crest,414,133,415,132.6,415.5,132.5,U31,tentative,1.5,0.5,3,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 2,foot,414,161,415.5,158.8,412.5,163.5,U32,tentative,3.0,4.7,5,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 3,crest,424,133,424.3,131.8,424.5,132.5,U33,tentative,0.5,1.2,3,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 3,foot,424,160,422.4,163.6,422.5,163.5,U34,tentative,1.6,3.6,4,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 4,crest,550,125,551.3,124.5,551.5,125.5,U35,tentative,1.5,1.0,3,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 4,foot,550,155,547.1,158.7,551.5,157.5,U36,tentative,4.4,3.7,5,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 5,crest,561,125,560.2,123.6,561.5,124.5,U37,tentative,1.3,1.4,3,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 5,foot,561,154,560.4,157.9,562.5,157.5,U38,tentative,2.1,3.9,4,White divider. End estimated where meets sill.,49.webp
+Hospital 1936 - main upper lights,Mullion 6,crest,572,124,571.5,123.2,575.5,123.5,U39,tentative,4.0,0.8,4,Ends in leaves.,49.webp
+Hospital 1936 - main upper lights,Mullion 6,foot,,,,,,,U40,can't tell,,,,Ends in leaves.,49.webp
+Hospital 1936 - main upper lights,Upper ledge,visible left,368,165,368,166.5,368,165.5,U41,tentative,0,1.5,3,Rightmost legible station.,49.webp
+Hospital 1936 - main upper lights,Upper ledge,visible right,565,155,565,157,565,151.5,U42,tentative,0,5.5,6,Rightmost legible station.,49.webp
+Hospital 1936 - entry,Entrance canopy top,visible left,416,186,416,185.2,416,186.5,E01,tentative,0,1.3,3,Right corner under tree.,49.webp
+Hospital 1936 - entry,Entrance canopy top,visible right,541,183,541,182.3,541,183.5,E02,tentative,0,1.2,3,Right corner under tree.,49.webp
+Hospital 1936 - entry,Entrance canopy underside,visible left,430,193,430,193.8,430,194.5,E03,tentative,0,1.5,4,Limits of shade at facade.,49.webp
+Hospital 1936 - entry,Entrance canopy underside,visible right,548,189,548,188.8,548,189.5,E04,tentative,0,0.7,4,Limits of shade at facade.,49.webp
+Hospital 1936 - entry,Lower left 1,head left,369,196,368.8,194.8,369.5,195.5,E05,read,0.7,1.2,2,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 1,head right,389,195,386.8,194.2,387.5,194.5,E06,tentative,2.2,0.8,3,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 1,foot left,369,223,368.1,221.4,369.5,225.5,E07,tentative,1.4,4.1,5,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 1,foot right,389,222,388.6,221.4,388.5,225.5,E08,tentative,0.5,4.1,5,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 2,head left,393,195,392.6,193.8,392.5,194.5,E09,read,0.5,1.2,2,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 2,head right,434,194,433.8,193.7,433.5,194.5,E10,tentative,0.5,0.8,3,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 2,foot left,393,222,392.8,222.5,393.5,225.5,E11,tentative,0.7,3.5,4,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 2,foot right,434,222,434.2,221.6,434.5,224.5,E12,tentative,0.5,2.9,3,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 3,head left,439,193,439.2,191.7,439.5,192.5,E13,read,0.5,1.3,2,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 3,head right,459,193,459.1,192.3,459.5,192.5,E14,read,0.5,0.7,2,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 3,foot left,439,222,438.8,222.6,439.5,220.5,E15,read,0.7,2.1,3,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower left 3,foot right,459,221,459.9,222.8,459.5,221.5,E16,read,0.9,1.8,2,Recessed frame or blind.,49.webp
+Hospital 1936 - entry,Lower right 1,head left,512,191,510.7,188.6,511.5,187.5,E17,tentative,1.3,3.5,4,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 1,head right,533,190,532.7,189.3,532.5,190.5,E18,tentative,0.5,1.2,4,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 1,foot left,,,,,,,E19,can't tell,,,,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 1,foot right,533,220,533.4,220.8,533.5,219.5,E20,tentative,0.5,1.3,4,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 2,head left,539,190,538.1,189.4,538.5,189.5,E21,tentative,0.9,0.6,4,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 2,head right,,,,,,,E22,can't tell,,,,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 2,foot left,539,220,538.3,219.9,538.5,219.5,E23,tentative,0.7,0.5,4,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower right 2,foot right,,,,,,,E24,can't tell,,,,Under tree toward right.,49.webp
+Hospital 1936 - entry,Lower far right,head left,,,,,,,E25,can't tell,,,,View blocked. No count available.,49.webp
+Hospital 1936 - entry,Lower far right,head right,,,,,,,E26,can't tell,,,,View blocked. No count available.,49.webp
+Hospital 1936 - entry,Lower far right,foot left,,,,,,,E27,can't tell,,,,View blocked. No count available.,49.webp
+Hospital 1936 - entry,Lower far right,foot right,,,,,,,E28,can't tell,,,,View blocked. No count available.,49.webp
+Hospital 1936 - entry,Lower sill,visible left,368,225,368,225.8,368,225.5,E29,tentative,0,0.8,3,Lower lip at left of entry.,49.webp
+Hospital 1936 - entry,Lower sill,visible right,459,224,459,222,459,221.5,E30,tentative,0,2.5,3,Lower lip at left of entry.,49.webp
+Hospital 1936 - entry,Entry recess,head left,467,192,466,191,465.5,191.5,E31,tentative,1.5,1.0,4,Left edge under canopy. Tree in front of centre and right.,49.webp
+Hospital 1936 - entry,Entry recess,head right,,,,,,,E32,can't tell,,,,Left edge under canopy. Tree in front of centre and right.,49.webp
+Hospital 1936 - entry,Entry recess,foot left,468,242,466.5,238.5,467.5,238.5,E33,tentative,1.5,3.5,4,Left edge under canopy. Tree in front of centre and right.,49.webp
+Hospital 1936 - entry,Entry recess,foot right,,,,,,,E34,can't tell,,,,Left edge under canopy. Tree in front of centre and right.,49.webp
+Hospital 1936 - entry,Recessed glazing,head left,473,198,472.3,197.2,472.5,197.5,E35,tentative,0.7,0.8,4,Other edge entirely hidden.,49.webp
+Hospital 1936 - entry,Recessed glazing,head right,,,,,,,E36,can't tell,,,,Other edge entirely hidden.,49.webp
+Hospital 1936 - entry,Recessed glazing,foot left,473,229,473.3,228.4,473.5,228.5,E37,tentative,0.5,0.6,4,Other edge entirely hidden.,49.webp
+Hospital 1936 - entry,Recessed glazing,foot right,,,,,,,E38,can't tell,,,,Other edge entirely hidden.,49.webp
+Hospital 1936 - entry,Dark strip at step,crest,488,229,490.5,228.6,488.5,228.5,E39,tentative,2.5,0.5,4,Possible edge of door or rail.,49.webp
+Hospital 1936 - entry,Dark strip at step,foot,488,237,486.5,237.1,487.5,237.5,E40,tentative,1.5,0.5,4,Possible edge of door or rail.,49.webp
+Hospital 1936 - entry,Stair,high left visible,468,238,466.4,237.9,466.5,237.5,E41,tentative,1.6,0.5,5,Corners partly crossed by tree and bushes. High contacts on different treads.,49.webp
+Hospital 1936 - entry,Stair,high right visible,508,245,506.4,244.8,507.5,244.5,E42,tentative,1.6,0.5,5,Corners partly crossed by tree and bushes. High contacts on different treads.,49.webp
+Hospital 1936 - entry,Stair,base left,422,259,419.2,259.1,424.5,259.5,E43,tentative,5.3,0.5,6,Corners partly crossed by tree and bushes. High contacts on different treads.,49.webp
+Hospital 1936 - entry,Stair,base right,532,258,531.2,258.7,531.5,258.5,E44,tentative,0.8,0.7,5,Corners partly crossed by tree and bushes. High contacts on different treads.,49.webp
+Hospital 1936 - entry,Stair,horizontal break 1,481,238,481,235.4,481,234.5,E45,tentative,0,3.5,4,Faint parallel changes. No exact count.,49.webp
+Hospital 1936 - entry,Stair,horizontal break 2,477,242,477,238.9,477,239.5,E46,tentative,0,3.1,4,Faint parallel changes. No exact count.,49.webp
+Hospital 1936 - entry,Stair,horizontal break 3,470,247,470,248.5,470,249.5,E47,tentative,0,2.5,4,Faint parallel changes. No exact count.,49.webp
+Hospital 1936 - entry,Stair,horizontal break 4,467,252,467,251.2,467,253.5,E48,tentative,0,2.3,4,Faint parallel changes. No exact count.,49.webp
+Hospital 1936 - entry,Stair,horizontal break 5,472,255,472,253.7,472,254.5,E49,tentative,0,1.3,4,Faint parallel changes. No exact count.,49.webp
+Hospital 1936 - entry,Stair,horizontal break 6,471,259,471,261.6,471,261.5,E50,tentative,0,2.6,4,Faint parallel changes. No exact count.,49.webp
+Hospital 1936 - low lights,Left of broad vent,head left,,,,,,,V01,can't tell,,,,Obscured by objects. No count.,49.webp
+Hospital 1936 - low lights,Left of broad vent,head right,,,,,,,V02,can't tell,,,,Obscured by objects. No count.,49.webp
+Hospital 1936 - low lights,Left of broad vent,foot left,,,,,,,V03,can't tell,,,,Obscured by objects. No count.,49.webp
+Hospital 1936 - low lights,Left of broad vent,foot right,,,,,,,V04,can't tell,,,,Obscured by objects. No count.,49.webp
+Hospital 1936 - low lights,Basement group 1,head left,395,247,394.9,247.4,394.5,247.5,V05,tentative,0.5,0.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 1,head right,433,247,432.9,246.9,432.5,247.5,V06,tentative,0.5,0.6,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 1,foot left,395,257,394.9,256.5,394.5,256.5,V07,tentative,0.5,0.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 1,foot right,433,257,433,255.9,433.5,255.5,V08,tentative,0.5,1.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 2,head left,442,247,441.5,246.4,441.5,246.5,V09,tentative,0.5,0.6,4,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 2,head right,455,247,455.8,246.1,455.5,246.5,V10,tentative,0.8,0.9,4,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 2,foot left,,,,,,,V11,can't tell,,,,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 2,foot right,,,,,,,V12,can't tell,,,,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 3,head left,514,246,514.3,245.4,514.5,245.5,V13,tentative,0.5,0.6,4,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 3,head right,532,246,531.4,245.5,531.5,245.5,V14,tentative,0.6,0.5,4,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 3,foot left,,,,,,,V15,can't tell,,,,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 3,foot right,,,,,,,V16,can't tell,,,,Partial head exposed above steps. Not full width.,49.webp
+Hospital 1936 - low lights,Basement group 4,head left,541,246,541.6,245.5,543.5,245.5,V17,tentative,2.5,0.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 4,head right,585,246,584.4,245.3,584.5,245.5,V18,tentative,0.6,0.7,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 4,foot left,541,256,543.3,255.9,541.5,255.5,V19,tentative,2.3,0.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 4,foot right,585,256,584.5,254.8,584.5,254.5,V20,tentative,0.5,1.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 5,head left,594,245,594,245.1,594.5,245.5,V21,tentative,0.5,0.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 5,head right,613,245,610.8,244.7,610.5,244.5,V22,tentative,2.5,0.5,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 5,foot left,594,255,594.2,253.4,594.5,253.5,V23,tentative,0.5,1.6,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - low lights,Basement group 5,foot right,613,255,613,255.4,613.5,254.5,V24,tentative,0.5,0.9,3,Grille. Foliage across some edges.,49.webp
+Hospital 1936 - left link,Low block corner,crest,148,147,148.4,146.3,147.5,146.5,L01,tentative,0.9,0.7,4,Corner partly screened by tree.,49.webp
+Hospital 1936 - left link,Low block corner,foot,147,263,146.4,261.2,146.5,266.5,L02,tentative,0.6,5.3,6,Corner partly screened by tree.,49.webp
+Hospital 1936 - left link,Low block turn,crest,210,159,211,157.3,211.5,157.5,L03,tentative,1.5,1.7,4,Pale at ground.,49.webp
+Hospital 1936 - left link,Low block turn,foot,210,255,206.6,254.6,207.5,255.5,L04,tentative,3.4,0.9,4,Pale at ground.,49.webp
+Hospital 1936 - left link,Opening behind pole,head left,,,,,,,L05,can't tell,,,,Fragments behind pole and foliage. No count beyond one.,49.webp
+Hospital 1936 - left link,Opening behind pole,head right,185,186,184.2,185.4,184.5,185.5,L06,tentative,0.8,0.6,4,Fragments behind pole and foliage. No count beyond one.,49.webp
+Hospital 1936 - left link,Opening behind pole,foot left,,,,,,,L07,can't tell,,,,Fragments behind pole and foliage. No count beyond one.,49.webp
+Hospital 1936 - left link,Opening behind pole,foot right,,,,,,,L08,can't tell,,,,Fragments behind pole and foliage. No count beyond one.,49.webp
+Hospital 1936 - left link,Thin rod,crest,246,55,243,53.3,244.5,53.5,L09,tentative,3.0,1.7,3,Against sky. Lower point at roof only.,49.webp
+Hospital 1936 - left link,Thin rod,foot,246,128,247.8,124.8,248.5,125.5,L10,tentative,2.5,3.2,4,Against sky. Lower point at roof only.,49.webp
+Hospital 1936 - left link,Glazed link left,crest,232,130,231.5,128.7,231.5,129.5,L11,tentative,0.5,1.3,3,Slab cuts off bottom of upper wall.,49.webp
+Hospital 1936 - left link,Glazed link left,foot,,,,,,,L12,can't tell,,,,Slab cuts off bottom of upper wall.,49.webp
+Hospital 1936 - left link,Glazed link right,crest,337,123,337.2,122.2,337.5,122.5,L13,tentative,0.5,0.8,4,Junction behind main front.,49.webp
+Hospital 1936 - left link,Glazed link right,foot,,,,,,,L14,can't tell,,,,Junction behind main front.,49.webp
+Hospital 1936 - left link,Left upper 1,head left,240,138,240.2,137.3,240.5,137.5,L15,tentative,0.5,0.7,3,Narrow group.,49.webp
+Hospital 1936 - left link,Left upper 1,head right,264,137,264.1,136.5,263.5,136.5,L16,tentative,0.6,0.5,3,Narrow group.,49.webp
+Hospital 1936 - left link,Left upper 1,foot left,240,174,240.3,173.5,240.5,176.5,L17,tentative,0.5,3.0,3,Narrow group.,49.webp
+Hospital 1936 - left link,Left upper 1,foot right,264,173,264.2,176,260.5,175.5,L18,tentative,3.7,3.0,4,Narrow group.,49.webp
+Hospital 1936 - left link,Left upper 2,head left,272,137,271.3,135.5,271.5,135.5,L19,tentative,0.7,1.5,3,Wide group.,49.webp
+Hospital 1936 - left link,Left upper 2,head right,326,133,326.2,132.7,326.5,132.5,L20,tentative,0.5,0.5,3,Wide group.,49.webp
+Hospital 1936 - left link,Left upper 2,foot left,272,173,271.7,171.8,271.5,171.5,L21,tentative,0.5,1.5,3,Wide group.,49.webp
+Hospital 1936 - left link,Left upper 2,foot right,326,170,326,169.6,326.5,169.5,L22,tentative,0.5,0.5,3,Wide group.,49.webp
+Hospital 1936 - left link,Left upper edge,head left,334,133,333.1,131.8,333.5,132.5,L23,tentative,0.9,1.2,4,Thin sliver cut off at main front.,49.webp
+Hospital 1936 - left link,Left upper edge,head right,,,,,,,L24,can't tell,,,,Thin sliver cut off at main front.,49.webp
+Hospital 1936 - left link,Left upper edge,foot left,334,170,333.7,169.2,333.5,169.5,L25,tentative,0.5,0.8,4,Thin sliver cut off at main front.,49.webp
+Hospital 1936 - left link,Left upper edge,foot right,,,,,,,L26,can't tell,,,,Thin sliver cut off at main front.,49.webp
+Hospital 1936 - left link,Glazing divider 251,crest,251,138,247.5,137.3,247.5,137.5,L27,tentative,3.5,0.7,4,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 251,foot,251,174,252.6,173.2,252.5,172.5,L28,tentative,1.6,1.5,3,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 286,crest,286,136,284.5,134.7,287.5,134.5,L29,tentative,3.0,1.5,3,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 286,foot,286,172,288.6,171.4,287.5,171.5,L30,tentative,2.6,0.6,3,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 300,crest,300,135,298.5,133.7,297.5,134.5,L31,tentative,2.5,1.3,3,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 300,foot,300,172,300.4,170.5,300.5,170.5,L32,tentative,0.5,1.5,3,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 314,crest,314,134,312.5,133.1,312.5,133.5,L33,tentative,1.5,0.9,3,Within group.,49.webp
+Hospital 1936 - left link,Glazing divider 314,foot,314,171,314.2,170.3,314.5,173.5,L34,tentative,0.5,3.2,4,Within group.,49.webp
+Hospital 1936 - left link,Slab edge,visible left,194,194,194,192.3,194,192.5,L35,tentative,0,1.7,3,Over side entry.,49.webp
+Hospital 1936 - left link,Slab edge,visible right,356,192,356,191.4,356,191.5,L36,tentative,0,0.6,3,Over side entry.,49.webp
+Hospital 1936 - left link,Post 1,head left,234,201,233.5,201.9,233.5,201.5,L37,tentative,0.5,0.9,3,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 1,head right,242,201,240.2,204.8,239.5,204.5,L38,tentative,2.5,3.8,4,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 1,foot left,234,253,233.6,249.8,233.5,249.5,L39,tentative,0.5,3.5,4,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 1,foot right,242,253,239.9,249.5,241.5,250.5,L40,tentative,2.1,3.5,4,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 2,head left,302,200,302.1,202.6,302.5,203.5,L41,tentative,0.5,3.5,4,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 2,head right,310,200,309,202.7,309.5,202.5,L42,tentative,1.0,2.7,3,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 2,foot left,302,252,299.8,253,298.5,255.5,L43,tentative,3.5,3.5,4,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Post 2,foot right,310,252,308.2,255.5,307.5,255.5,L44,tentative,2.5,3.5,4,Bright interval. Ends at steps.,49.webp
+Hospital 1936 - left link,Behind slab 1,head left,210,202,208.9,200.5,209.5,200.5,L45,tentative,1.1,1.5,4,Shaded and possibly divided.,49.webp
+Hospital 1936 - left link,Behind slab 1,head right,223,202,222.4,201.4,222.5,201.5,L46,tentative,0.6,0.6,4,Shaded and possibly divided.,49.webp
+Hospital 1936 - left link,Behind slab 1,foot left,210,219,209,219.9,209.5,219.5,L47,tentative,1.0,0.9,4,Shaded and possibly divided.,49.webp
+Hospital 1936 - left link,Behind slab 1,foot right,223,219,222.4,218.8,222.5,218.5,L48,tentative,0.6,0.5,4,Shaded and possibly divided.,49.webp
+Hospital 1936 - left link,Behind slab 2,head left,228,207,228.5,207.4,228.5,207.5,L49,tentative,0.5,0.5,5,May be two. Post hides middle.,49.webp
+Hospital 1936 - left link,Behind slab 2,head right,252,207,255.2,207.4,250.5,210.5,L50,tentative,4.7,3.5,5,May be two. Post hides middle.,49.webp
+Hospital 1936 - left link,Behind slab 2,foot left,228,234,228,234.1,227.5,234.5,L51,tentative,0.5,0.5,5,May be two. Post hides middle.,49.webp
+Hospital 1936 - left link,Behind slab 2,foot right,252,234,252,233.9,251.5,233.5,L52,tentative,0.5,0.5,5,May be two. Post hides middle.,49.webp
+Hospital 1936 - left link,Behind slab 3,head left,,,,,,,L53,can't tell,,,,Fragments beneath tree.,49.webp
+Hospital 1936 - left link,Behind slab 3,head right,,,,,,,L54,can't tell,,,,Fragments beneath tree.,49.webp
+Hospital 1936 - left link,Behind slab 3,foot left,265,234,262.7,233.7,262.5,233.5,L55,tentative,2.5,0.5,5,Fragments beneath tree.,49.webp
+Hospital 1936 - left link,Behind slab 3,foot right,280,234,279.8,233.4,282.5,233.5,L56,tentative,2.7,0.6,5,Fragments beneath tree.,49.webp
+Hospital 1936 - left link,Behind slab 4,head left,311,204,309.6,204.4,310.5,204.5,L57,tentative,1.4,0.5,4,Fragment behind post.,49.webp
+Hospital 1936 - left link,Behind slab 4,head right,318,204,317.7,204.5,317.5,204.5,L58,tentative,0.5,0.5,4,Fragment behind post.,49.webp
+Hospital 1936 - left link,Behind slab 4,foot left,311,233,309.4,232.8,309.5,232.5,L59,tentative,1.6,0.5,4,Fragment behind post.,49.webp
+Hospital 1936 - left link,Behind slab 4,foot right,318,233,317.9,232.8,317.5,232.5,L60,tentative,0.5,0.5,4,Fragment behind post.,49.webp
+Hospital 1936 - left link,Behind slab 5,head left,324,204,323,203.6,327.5,204.5,L61,tentative,4.5,0.9,5,Possible door. Person in front.,49.webp
+Hospital 1936 - left link,Behind slab 5,head right,337,204,337.7,204.2,337.5,204.5,L62,tentative,0.7,0.5,5,Possible door. Person in front.,49.webp
+Hospital 1936 - left link,Behind slab 5,foot left,324,232,323.1,234.5,327.5,228.5,L63,tentative,4.4,6.0,6,Possible door. Person in front.,49.webp
+Hospital 1936 - left link,Behind slab 5,foot right,337,232,337.8,229.6,337.5,231.5,L64,tentative,0.8,2.4,5,Possible door. Person in front.,49.webp
+Hospital 1936 - left link,Link stair,top left visible,257,243,258.4,242.2,255.5,243.5,L65,tentative,2.9,1.3,5,Intermittent. Visible length only.,49.webp
+Hospital 1936 - left link,Link stair,top right visible,326,243,327.7,243.8,328.5,243.5,L66,tentative,2.5,0.8,5,Intermittent. Visible length only.,49.webp
+Hospital 1936 - left link,Link stair,low left,233,253,233.3,252.3,233.5,254.5,L67,tentative,0.5,2.2,5,Intermittent. Visible length only.,49.webp
+Hospital 1936 - left link,Link stair,low right,312,253,313.9,251.3,313.5,251.5,L68,tentative,1.9,1.7,5,Intermittent. Visible length only.,49.webp
+Hospital 1936 - left link,Link stair,faint break 1,265,256,265,255.8,265,258.5,L69,tentative,0,2.7,4,Closely spaced. Ground joins stair.,49.webp
+Hospital 1936 - left link,Link stair,faint break 2,265,259,265,258.2,265,258.5,L70,tentative,0,0.8,4,Closely spaced. Ground joins stair.,49.webp
+Hospital 1936 - left link,Link stair,faint break 3,265,262,265,263.6,265,264.5,L71,tentative,0,2.5,4,Closely spaced. Ground joins stair.,49.webp
+Hospital 1936 - right link,Right coping,visible left,655,103,655,101.8,655,101.5,R01,tentative,0,1.5,3,At crop.,49.webp
+Hospital 1936 - right link,Right coping,visible right,691,101,691,99.1,691,99.5,R02,tentative,0,1.9,3,At crop.,49.webp
+Hospital 1936 - right link,Glazing at right,head left,658,112,656.4,111.7,656.5,111.5,R03,tentative,1.6,0.5,4,Cut short by right border and trees.,49.webp
+Hospital 1936 - right link,Glazing at right,head right,689,111,692.7,109.9,692.5,109.5,R04,tentative,3.7,1.5,4,Cut short by right border and trees.,49.webp
+Hospital 1936 - right link,Glazing at right,foot left,,,,,,,R05,can't tell,,,,Cut short by right border and trees.,49.webp
+Hospital 1936 - right link,Glazing at right,foot right,,,,,,,R06,can't tell,,,,Cut short by right border and trees.,49.webp
+Hospital 1936 - right link,Right glazing divider,crest,673,112,674.5,110.5,674.5,110.5,R07,tentative,1.5,1.5,3,Lower edge behind tree.,49.webp
+Hospital 1936 - right link,Right glazing divider,foot,,,,,,,R08,can't tell,,,,Lower edge behind tree.,49.webp
+Hospital 1948 - signed front,Signed front left,crest,1098,193,1098.1,192.7,1098.5,192.5,M01,tentative,0.5,0.5,3,Other block masks left portion.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Signed front left,foot,,,,,,,M02,can't tell,,,,Other block masks left portion.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Signed front right,crest,1260,239,1260,236.9,1259.5,238.5,M03,tentative,0.5,2.1,3,Foot obscured by lower slab.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Signed front right,foot,,,,,,,M04,can't tell,,,,Foot obscured by lower slab.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Signed facade,left last at roof,1097,213,1096.7,212.5,1096.5,212.5,M05,tentative,0.5,0.5,3,Last visible arrises.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Signed facade,right under coping,1257,244,1257.1,243.8,1256.5,244.5,M06,tentative,0.6,0.7,3,Last visible arrises.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Signed facade,right at slab,1254,345,1256.2,345.5,1255.5,345.5,M07,tentative,2.2,0.5,3,Last visible arrises.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Thin staff,crest,1228,159,1225.5,159,1227.5,159.5,M08,tentative,2.5,0.5,3,Offset from sign. Depth unknown.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Thin staff,foot,1221,231,1218.2,228.3,1224.5,227.5,M09,tentative,6.3,3.5,7,Offset from sign. Depth unknown.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 1,crest,1110,186,1112.9,184.9,1113.5,186.5,M10,tentative,3.5,1.6,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 1,foot,1110,196,1111.9,195,1113.5,194.5,M11,tentative,3.5,1.5,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 2,crest,1174,204,1171.2,204.5,1171.5,204.5,M12,tentative,2.8,0.5,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 2,foot,1174,214,1175.8,214.1,1176.5,214.5,M13,tentative,2.5,0.5,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 3,crest,1236,227,1238.5,223.8,1237.5,224.5,M14,tentative,2.5,3.2,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 3,foot,1236,234,1237.6,232.8,1239.5,232.5,M15,tentative,3.5,1.5,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 4,crest,1244,221,1241.1,220.8,1241.5,220.5,M16,tentative,2.9,0.5,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Roof projection 4,foot,1244,236,1246.8,234.8,1247.5,234.5,M17,tentative,3.5,1.5,4,Short dark mark against sky.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Dark sign upper,visible left,1162,220,1162,223.4,1162,221.5,M18,tentative,0,3.4,4,Extent only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Dark sign upper,visible right,1208,232,1208,229.1,1208,229.5,M19,tentative,0,2.9,4,Extent only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Dark sign lower,visible left,1163,244,1163,246.8,1163,246.5,M20,tentative,0,2.8,4,Extent only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Dark sign lower,visible right,1208,254,1208,256.5,1208,256.5,M21,tentative,0,2.5,4,Extent only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Dark sign,cross-like mark,1186,239,1189.2,241.8,1188.5,241.5,M22,tentative,3.2,2.8,4,No letter transcription.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 1,head left,1161,254,1160.9,254.8,1160.5,254.5,M23,tentative,0.5,0.8,3,Five groups visible. Left edge at foreground wing.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 1,head right,1173,256,1171.2,255.9,1172.5,255.5,M24,tentative,1.8,0.5,3,Five groups visible. Left edge at foreground wing.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 1,foot left,1161,297,1160.6,297,1160.5,297.5,M25,tentative,0.5,0.5,3,Five groups visible. Left edge at foreground wing.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 1,foot right,1171,299,1169.9,298.4,1171.5,298.5,M26,tentative,1.6,0.6,3,Five groups visible. Left edge at foreground wing.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 2,head left,1177,259,1176.8,259.7,1176.5,258.5,M27,read,0.5,1.2,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 2,head right,1196,262,1192.2,261.9,1194.5,261.5,M28,tentative,3.8,0.5,4,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 2,foot left,1176,300,1176.3,298.9,1175.5,299.5,M29,read,0.8,1.1,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 2,foot right,1193,302,1193.1,301.6,1193.5,302.5,M30,read,0.5,0.9,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 3,head left,1199,263,1198.8,263.6,1198.5,263.5,M31,read,0.5,0.6,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 3,head right,1208,265,1205.6,263.9,1208.5,264.5,M32,tentative,2.9,1.1,3,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 3,foot left,1197,303,1198.3,302.8,1197.5,303.5,M33,read,1.3,0.7,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 3,foot right,1206,305,1205.2,304.3,1207.5,303.5,M34,read,2.3,1.5,3,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 4,head left,1211,266,1211.1,266.1,1210.5,265.5,M35,read,0.6,0.6,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 4,head right,1230,270,1226.9,269,1229.5,269.5,M36,tentative,3.1,1.0,4,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 4,foot left,1210,306,1210.4,305.8,1209.5,305.5,M37,read,0.9,0.5,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 4,foot right,1228,308,1225.8,307.6,1226.5,307.5,M38,read,2.2,0.5,3,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 5,head left,1233,271,1232.9,271.2,1232.5,270.5,M39,read,0.5,0.7,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 5,head right,1241,273,1240.7,271.4,1241.5,271.5,M40,read,0.8,1.6,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 5,foot left,1231,309,1231.8,309.1,1231.5,309.5,M41,read,0.8,0.5,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Visible upper 5,foot right,1239,310,1238.7,309.3,1237.5,309.5,M42,read,1.5,0.7,2,From left in later print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Upper 2 thin divider,crest,1184,260,1184.5,260.6,1183.5,259.5,M43,tentative,1.0,1.1,4,Within group.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Upper 2 thin divider,foot,1183,300,1183.7,300.1,1183.5,300.5,M44,tentative,0.7,0.5,4,Within group.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Upper ledge,visible left,1160,300,1160,302.3,1160,302.5,M45,tentative,0,2.5,3,Below sills.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - signed front,Upper ledge,visible right,1241,312,1241,314.2,1241,313.5,M46,tentative,0,2.2,3,Below sills.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Main slab,visible left,1160,342,1160,341.9,1160,342.5,S01,tentative,0,0.6,3,Left end behind block.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Main slab,visible right,1264,347,1264,350,1264,350.5,S02,tentative,0,3.5,4,Left end behind block.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Main slab,front turn,1199,342,1199,342.2,1199,341.5,S03,tentative,0,0.7,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Partial light,head left,,,,,,,S04,can't tell,,,,Near wall in front at x1160.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Partial light,head right,1170,350,1169.9,348.1,1173.5,348.5,S05,tentative,3.6,1.9,4,Near wall in front at x1160.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Partial light,foot left,,,,,,,S06,can't tell,,,,Near wall in front at x1160.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Partial light,foot right,1170,391,1167.2,390.7,1166.5,390.5,S07,tentative,3.5,0.5,4,Near wall in front at x1160.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Door in shade,head left,1181,351,1183.5,352.5,1181.5,349.5,S08,tentative,2.5,3.0,5,Possible door. Jambs merge into shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Door in shade,head right,1200,351,1199.1,348.6,1199.5,348.5,S09,tentative,0.9,2.5,5,Possible door. Jambs merge into shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Door in shade,foot left,1181,415,1180.3,415.5,1180.5,415.5,S10,tentative,0.7,0.5,5,Possible door. Jambs merge into shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Door in shade,foot right,1200,415,1199,416.5,1199.5,416.5,S11,tentative,1.0,1.5,5,Possible door. Jambs merge into shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Glazing to right,head left,1203,353,1203.1,354.5,1203.5,350.5,S12,tentative,0.5,4.0,4,Group under slab. Includes narrow light.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Glazing to right,head right,1239,354,1238.3,353.4,1239.5,353.5,S13,tentative,1.2,0.6,3,Group under slab. Includes narrow light.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Glazing to right,foot left,1203,392,1202,389.6,1202.5,395.5,S14,tentative,1.0,5.9,6,Group under slab. Includes narrow light.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Glazing to right,foot right,1239,392,1238.9,391.6,1238.5,391.5,S15,tentative,0.5,0.5,3,Group under slab. Includes narrow light.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Glazing division,crest,1229,354,1225.7,352.9,1227.5,352.5,S16,tentative,3.3,1.5,4,Beside projecting shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Glazing division,foot,1229,392,1231.4,391,1229.5,391.5,S17,tentative,2.4,1.0,3,Beside projecting shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Possible low light 1,head left,1218,425,1218.7,425.1,1218.5,425.5,S18,tentative,0.7,0.5,5,Visible above steps only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Possible low light 1,head right,1226,425,1226.2,424.9,1227.5,424.5,S19,tentative,1.5,0.5,5,Visible above steps only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Possible low light 1,foot left,,,,,,,S20,can't tell,,,,Visible above steps only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Possible low light 1,foot right,,,,,,,S21,can't tell,,,,Visible above steps only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Low light 2,head left,1231,425,1231.1,424.5,1230.5,424.5,S22,tentative,0.6,0.5,4,Shadow at stair.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Low light 2,head right,1238,425,1237.9,424.4,1238.5,424.5,S23,tentative,0.6,0.6,4,Shadow at stair.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Low light 2,foot left,1231,435,1230.8,432.8,1230.5,432.5,S24,tentative,0.5,2.5,4,Shadow at stair.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Low light 2,foot right,1238,435,1237.8,435,1238.5,432.5,S25,tentative,0.7,2.5,4,Shadow at stair.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Entrance stair,landing visible,1183,415,1183.2,415.1,1180.5,415.5,S26,tentative,2.7,0.5,5,Heavy shadow. No reliable count.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Entrance stair,drop 1 end,1202,422,1202,421.5,1200.5,421.5,S27,tentative,1.5,0.5,5,Heavy shadow. No reliable count.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Entrance stair,drop 2 end,1216,426,1218.5,425.5,1219.5,425.5,S28,tentative,3.5,0.5,5,Heavy shadow. No reliable count.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Entrance stair,lip visible left,1160,446,1160.4,448.8,1159.5,448.5,S29,tentative,0.9,2.8,5,Heavy shadow. No reliable count.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - steps below sign,Entrance stair,lip visible right,1225,446,1225.1,443.4,1224.5,448.5,S30,tentative,0.6,5.1,6,Heavy shadow. No reliable count.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Behind link,visible left,1255,320,1255,318.5,1255,318.5,Q01,tentative,0,1.5,3,Top behind canopy.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Behind link,visible right,1297,319,1297,319.2,1297,319.5,Q02,tentative,0,0.5,3,Top behind canopy.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link canopy,visible left,1246,350,1246,347.6,1246,348.5,Q03,tentative,0,2.4,3,Separate from main entrance.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link canopy,visible right,1332,356,1332,355.4,1332,355.5,Q04,tentative,0,0.6,3,Separate from main entrance.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 1,head left,1254,351,1256.5,348.5,1256.5,348.5,Q05,tentative,2.5,2.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 1,head right,1268,352,1269,348.5,1268.5,348.5,Q06,tentative,1.0,3.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 1,foot left,1253,428,1256.5,430.5,1256.5,430.5,Q07,tentative,3.5,2.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 1,foot right,1268,428,1268.2,427.9,1267.5,427.5,Q08,tentative,0.7,0.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 2,head left,1286,354,1287.2,350.5,1285.5,350.5,Q09,tentative,1.7,3.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 2,head right,1296,354,1295,350.5,1295.5,350.5,Q10,tentative,1.0,3.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 2,foot left,1286,428,1285.5,430,1285.5,425.5,Q11,tentative,0.5,4.5,5,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link support 2,foot right,1296,428,1296,426,1295.5,425.5,Q12,tentative,0.5,2.5,4,Vertical interval. Heavy shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link recess,head left,1268,357,1269.1,358,1268.5,358.5,Q13,tentative,1.1,1.5,4,Shadowed door or passage.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link recess,head right,1286,357,1284.5,357.4,1285.5,357.5,Q14,tentative,1.5,0.5,4,Shadowed door or passage.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link recess,foot left,1268,426,1268.3,426.4,1267.5,423.5,Q15,tentative,0.8,2.9,4,Shadowed door or passage.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link recess,foot right,1286,426,1285,426.1,1283.5,426.5,Q16,tentative,2.5,0.5,4,Shadowed door or passage.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link stair,top visible,1284,426,1283.5,426.7,1285.5,426.5,Q17,tentative,2.0,0.7,4,Edges merge with shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link stair,bottom left visible,1253,438,1251.6,436.4,1249.5,440.5,Q18,tentative,3.5,4.1,5,Edges merge with shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Link stair,bottom right visible,1306,438,1304.1,435,1302.5,436.5,Q19,tentative,3.5,3.0,4,Edges merge with shadow.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing left,crest,1297,303,1295.8,303.5,1295.5,303.5,Q20,tentative,1.5,0.5,3,Foot lost behind canopy.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing left,foot,,,,,,,Q21,can't tell,,,,Foot lost behind canopy.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing visible crest,visible left,1297,303,1297,303.5,1297,303.5,Q22,tentative,0,0.5,3,Right end at image boundary.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing visible crest,visible right,1400,302,1400,302.6,1400,302.5,Q23,tentative,0,0.6,3,Right end at image boundary.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing tall light,head left,1351,344,1350.6,343.1,1351.5,343.5,Q24,tentative,0.9,0.9,3,Bars obscure lower frame.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing tall light,head right,1376,344,1375.3,342.5,1375.5,343.5,Q25,tentative,0.7,1.5,3,Bars obscure lower frame.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing tall light,foot left,1350,414,1348.5,415.1,1348.5,415.5,Q26,tentative,1.5,1.5,3,Bars obscure lower frame.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing tall light,foot right,1375,414,1376,415.1,1376.5,415.5,Q27,tentative,1.5,1.5,3,Bars obscure lower frame.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing rail,visible left,1346,394,1346,393.4,1346,393.5,Q28,tentative,0,0.6,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing rail,visible right,1377,394,1377,393,1377,393.5,Q29,tentative,0,1.0,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing sill,visible left,1347,415,1347,415.6,1347,414.5,Q30,tentative,0,1.1,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing sill,visible right,1377,415,1377,415.8,1377,414.5,Q31,tentative,0,1.3,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - far link,Last wing,ground below light,1364,438,1364,436.4,1364,435.5,Q32,tentative,0,2.5,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Near block left,crest,750,204,752.2,207,752.5,207.5,C01,tentative,2.5,3.5,4,Short projection above connector.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Near block left,foot,,,,,,,C02,can't tell,,,,Short projection above connector.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Near block left,roof junction,755,238,756.1,238,756.5,234.5,C03,tentative,1.5,3.5,4,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Outside arris,crest,1006,188,1004.5,188.9,1004.5,189.5,C04,read,1.5,1.5,2,Main turn. Ground at wall before paving lip.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Outside arris,foot,1003,481,1004,480.7,1003.5,480.5,C05,tentative,1.0,0.5,3,Main turn. Ground at wall before paving lip.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Outside arris,under coping,1003,197,1003.2,195.7,1003.5,195.5,C06,read,0.5,1.5,2,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Shaded return,crest,1161,230,1160.4,230.1,1164.5,230.5,C07,tentative,4.1,0.5,5,Roof junction beside signed entrance. Foot dark.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Shaded return,foot,1160,464,1162.9,462.5,1160.5,462.5,C08,tentative,2.9,1.5,3,Roof junction beside signed entrance. Foot dark.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Lip at foot,top,1033,489,1033,488.3,1033,488.5,C09,tentative,0,0.7,3,Pavement edge forward of foot.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Lip at foot,bottom,1033,496,1033,496.6,1033,496.5,C10,tentative,0,0.6,3,Pavement edge forward of foot.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 sunlit,head left,855,281,854.6,280.9,853.5,280.5,C11,tentative,1.5,0.5,3,Weak right jamb. Blind or shutter.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 sunlit,head right,898,280,898.3,279.5,898.5,279.5,C12,tentative,0.5,0.5,3,Weak right jamb. Blind or shutter.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 sunlit,foot left,855,427,854.7,426.7,853.5,426.5,C13,tentative,1.5,0.5,3,Weak right jamb. Blind or shutter.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 sunlit,foot right,898,427,900.5,427.5,900.5,427.5,C14,tentative,2.5,0.5,3,Weak right jamb. Blind or shutter.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 surround,visible left,850,264,850,263.1,850,263.5,C15,tentative,0,0.9,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 surround,visible right,901,263,901,264.9,901,263.5,C16,tentative,0,1.9,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 sill,visible left,846,431,846,432.6,846,431.5,C17,tentative,0,1.6,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 1 sill,visible right,902,431,902,433.9,902,432.5,C18,tentative,0,2.9,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 2 shaded,head left,1065,288,1065.3,287.4,1065.5,287.5,C19,tentative,0.5,0.6,3,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 2 shaded,head right,1084,290,1084.2,289.2,1084.5,289.5,C20,tentative,0.5,0.8,3,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 2 shaded,foot left,1064,427,1063.7,427.1,1063.5,427.5,C21,tentative,0.5,0.5,3,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 2 shaded,foot right,1082,427,1082.1,428.8,1082.5,430.5,C22,tentative,0.5,3.5,4,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 3 shaded,head left,1091,291,1090.9,291.2,1090.5,291.5,C23,tentative,0.5,0.5,3,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 3 shaded,head right,1109,294,1108.7,292.6,1109.5,292.5,C24,tentative,0.8,1.5,3,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 3 shaded,foot left,1090,426,1088.9,428.9,1089.5,425.5,C25,tentative,1.1,3.4,4,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Tall 3 shaded,foot right,1108,426,1110.1,429.5,1111.5,429.5,C26,tentative,3.5,3.5,4,Barred lower part.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Pair surround,visible left,1065,270,1065,272.6,1065,272.5,C27,tentative,0,2.6,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Pair surround,visible right,1114,278,1114,277.1,1114,277.5,C28,tentative,0,0.9,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Pair sill,visible left,1061,431,1061,431.2,1061,427.5,C29,tentative,0,3.7,4,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Pair sill,visible right,1116,428,1116,430.6,1116,429.5,C30,tentative,0,2.6,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Single guard,bar 1,875,391,875,388.6,875,389.5,C31,tentative,0,2.4,3,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Single guard,bar 2,875,401,875,400.3,875,397.5,C32,tentative,0,3.5,4,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Single guard,bar 3,875,410,875,410.3,875,410.5,C33,tentative,0,0.5,3,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Single guard,bar 4,875,420,875,421,875,420.5,C34,tentative,0,1.0,3,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Double guard,bar 1,1101,393,1101,391.1,1101,391.5,C35,tentative,0,1.9,3,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Double guard,bar 2,1101,402,1101,402.4,1101,402.5,C36,tentative,0,0.5,3,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Double guard,bar 3,1101,410,1101,412.6,1101,410.5,C37,tentative,0,2.6,3,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - near end,Double guard,bar 4,1101,419,1101,421.3,1101,416.5,C38,tentative,0,4.8,5,Station through guard.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector coping,visible left,650,246,650,242.6,650,242.5,K01,tentative,0,3.5,4,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector coping,visible right,757,239,757,238.8,757,235.5,K02,tentative,0,3.5,4,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 1,head left,644,319,643.5,318.5,641.5,318.5,K03,tentative,2.5,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 1,head right,667,319,667.3,318.1,667.5,318.5,K04,tentative,0.5,0.9,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 1,foot left,644,362,644.1,361.7,645.5,362.5,K05,tentative,1.5,0.8,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 1,foot right,667,362,667,359,666.5,358.5,K06,tentative,0.5,3.5,4,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 2,head left,674,318,673.9,317.8,673.5,317.5,K07,read,0.5,0.5,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 2,head right,730,318,729.4,316.2,729.5,316.5,K08,read,0.6,1.8,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 2,foot left,674,362,673.6,361.2,672.5,361.5,K09,read,1.5,0.8,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 2,foot right,730,362,728.7,362.5,730.5,362.5,K10,tentative,1.8,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 3,head left,737,317,736.1,316.5,735.5,316.5,K11,read,1.5,0.5,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 3,head right,757,317,756.5,316,756.5,316.5,K12,read,0.5,1.0,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 3,foot left,737,362,736.2,361.1,735.5,361.5,K13,read,1.5,0.9,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector opening 3,foot right,757,362,756.6,361.8,756.5,361.5,K14,tentative,0.5,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 1,head left,643,442,642.9,441.5,641.5,441.5,K15,tentative,1.5,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 1,head right,665,442,663.8,442.2,663.5,441.5,K16,tentative,1.5,0.7,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 1,foot left,643,460,643.2,459.3,644.5,459.5,K17,tentative,1.5,0.7,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 1,foot right,665,460,664.2,460.1,663.5,460.5,K18,tentative,1.5,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 2,head left,671,443,671.4,442.9,670.5,442.5,K19,tentative,0.9,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 2,head right,728,443,727.2,444.6,727.5,444.5,K20,tentative,0.8,1.6,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 2,foot left,671,463,671.2,460.9,669.5,460.5,K21,tentative,1.7,2.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 2,foot right,728,463,727.2,463.3,727.5,463.5,K22,tentative,0.8,0.5,3,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 3,head left,735,445,735.2,445.1,734.5,445.5,K23,read,0.7,0.5,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 3,head right,754,445,753.2,445.2,752.5,445.5,K24,read,1.5,0.5,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 3,foot left,735,464,735.4,464.1,734.5,464.5,K25,read,0.9,0.5,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Connector base 3,foot right,754,464,753.4,464.1,753.5,464.5,K26,read,0.6,0.5,2,Three groups. Shade at left and cutoff at right.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Central divider,crest,706,320,705.7,317.1,705.5,316.5,K27,tentative,0.5,3.5,4,One wide frame with two lights.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - short connector,Central divider,foot,706,362,703.6,364.4,704.5,364.5,K28,tentative,2.4,2.5,3,One wide frame with two lights.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glazed block left,crest,402,243,405.3,241.6,405.5,246.5,G01,tentative,3.5,4.9,5,Weak contact in shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glazed block left,foot,402,457,399.6,456.9,403.5,456.5,G02,tentative,3.9,0.5,4,Weak contact in shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glazed block turn,crest,605,222,603.5,221.9,601.5,221.5,G03,tentative,3.5,0.5,4,Above glazing at parapet turn.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glazed block turn,foot,602,469,600.8,468.4,601.5,468.5,G04,tentative,1.2,0.6,3,Above glazing at parapet turn.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glazed block right,crest,643,217,645.5,216.2,644.5,217.5,G05,tentative,2.5,1.3,3,Shadow crosses return.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glazed block right,foot,641,467,638.1,467.7,638.5,467.5,G06,tentative,2.9,0.7,3,Shadow crosses return.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 1,head left,407,242,406.7,241.8,406.5,241.5,G07,tentative,0.5,0.5,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 1,head right,438,240,438.4,239.5,438.5,239.5,G08,tentative,0.5,0.5,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 1,foot left,407,260,408,262,410.5,262.5,G09,tentative,3.5,2.5,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 1,foot right,438,257,438.3,260,438.5,259.5,G10,tentative,0.5,3.0,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 2,head left,450,238,449.9,237.5,449.5,237.5,G11,tentative,0.5,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 2,head right,485,235,484.2,234.6,484.5,234.5,G12,tentative,0.8,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 2,foot left,450,244,449.9,243.4,449.5,243.5,G13,tentative,0.5,0.6,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 2,foot right,485,241,484.2,240.4,484.5,240.5,G14,tentative,0.8,0.6,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 3,head left,497,233,496.5,232.6,496.5,232.5,G15,tentative,0.5,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 3,head right,534,229,533.1,229.5,533.5,229.5,G16,tentative,0.9,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 3,foot left,497,239,496.5,238.6,496.5,238.5,G17,tentative,0.5,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 3,foot right,534,235,533.1,235.7,533.5,235.5,G18,tentative,0.9,0.7,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 4,head left,547,227,546.4,227.4,545.5,227.5,G19,tentative,1.5,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 4,head right,586,224,585.9,224.1,585.5,223.5,G20,tentative,0.5,0.6,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 4,foot left,547,234,546.2,234.1,545.5,233.5,G21,tentative,1.5,0.6,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 4,foot right,586,230,585.9,230.3,585.5,230.5,G22,tentative,0.5,0.5,3,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 5,head left,600,223,599.5,222.1,599.5,222.5,G23,tentative,0.5,0.9,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 5,head right,643,217,642.5,218.3,642.5,218.5,G24,tentative,0.5,1.5,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 5,foot left,600,230,599.4,228.8,599.5,228.5,G25,tentative,0.6,1.5,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,High dark break 5,foot right,643,231,642.4,233.6,642.5,232.5,G26,tentative,0.6,2.6,4,Three certain slots. Dark end intervals differ.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 1,head left,406,327,405.3,327.8,403.5,327.5,G27,tentative,2.5,0.8,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 1,head right,422,327,421.9,327.5,422.5,327.5,G28,tentative,0.6,0.5,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 1,foot left,406,364,405.8,363.4,403.5,363.5,G29,tentative,2.5,0.6,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 1,foot right,422,364,421.6,362.7,421.5,363.5,G30,tentative,0.5,1.3,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 2,head left,427,327,427.2,327,426.5,326.5,G31,tentative,0.7,0.5,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 2,head right,456,327,455.6,325.9,455.5,326.5,G32,tentative,0.5,1.1,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 2,foot left,427,364,427.4,362.9,426.5,362.5,G33,tentative,0.9,1.5,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Low light 2,foot right,456,364,455.9,367.7,455.5,367.5,G34,tentative,0.5,3.7,4,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Upright window,head left,458,282,456.8,281.4,456.5,281.5,G35,tentative,1.5,0.6,3,Pale grid.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Upright window,head right,483,281,482.7,280.2,482.5,280.5,G36,tentative,0.5,0.8,3,Pale grid.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Upright window,foot left,459,360,458.5,357.7,458.5,357.5,G37,tentative,0.5,2.5,3,Pale grid.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Upright window,foot right,483,360,481.9,357.4,481.5,356.5,G38,tentative,1.5,3.5,4,Pale grid.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Front glass,head left,563,276,563.1,275.1,562.5,275.5,G39,read,0.6,0.9,2,Grid wraps corner.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Front glass,head right,603,273,600,272.6,600.5,272.5,G40,tentative,3.0,0.5,3,Grid wraps corner.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Front glass,foot left,563,363,562.6,360.8,561.5,360.5,G41,read,1.5,2.5,3,Grid wraps corner.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Front glass,foot right,602,362,598.5,361.5,598.5,361.5,G42,tentative,3.5,0.5,4,Grid wraps corner.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Return glass,head left,605,273,606.7,274.5,606.5,275.5,G43,tentative,1.7,2.5,3,Return in shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Return glass,head right,638,275,638.2,275.1,639.5,274.5,G44,tentative,1.5,0.6,3,Return in shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Return glass,foot left,604,362,603,361.3,602.5,361.5,G45,tentative,1.5,0.7,3,Return in shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Return glass,foot right,636,362,634.2,362.3,634.5,362.5,G46,tentative,1.8,0.5,3,Return in shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass divider 1,crest,585,275,585.6,273.7,586.5,273.5,G47,tentative,1.5,1.5,3,Two large lanes.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass divider 1,foot,585,361,583.1,364,583.5,364.5,G48,tentative,1.9,3.5,4,Two large lanes.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 1,bar 1,578,292,578,288.9,578,291.5,G49,tentative,0,3.1,4,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 1,bar 2,578,309,578,312.5,578,309.5,G50,tentative,0,3.5,4,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 1,bar 3,578,325,578,328.4,578,326.5,G51,tentative,0,3.4,4,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 1,bar 4,578,343,578,343.5,578,342.5,G52,tentative,0,1.0,3,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass divider 2,crest,621,275,622.6,274.8,622.5,274.5,G53,tentative,1.6,0.5,3,Two large lanes.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass divider 2,foot,621,361,623.2,361.9,618.5,362.5,G54,tentative,4.7,1.5,5,Two large lanes.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 2,bar 1,614,292,614,288.8,614,290.5,G55,tentative,0,3.2,4,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 2,bar 2,614,309,614,305.3,614,306.5,G56,tentative,0,3.7,4,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 2,bar 3,614,325,614,321.5,614,323.5,G57,tentative,0,3.5,4,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Glass 2,bar 4,614,343,614,343.4,614,342.5,G58,tentative,0,0.9,3,Transverse bars. Five tiers.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 1,head left,404,431,404,431,403.5,431.5,G59,tentative,0.5,0.5,4,Shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 1,head right,420,431,419.4,431.8,418.5,431.5,G60,tentative,1.5,0.8,4,Shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 1,foot left,404,455,403,456.5,401.5,457.5,G61,tentative,2.5,2.5,4,Shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 1,foot right,420,455,417.7,456.6,423.5,457.5,G62,tentative,5.8,2.5,6,Shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 2,head left,424,431,425.3,432,425.5,431.5,G63,tentative,1.5,1.0,4,Objects in front.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 2,head right,441,431,439.8,432,438.5,432.5,G64,tentative,2.5,1.5,4,Objects in front.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 2,foot left,,,,,,,G65,can't tell,,,,Objects in front.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - glazed turn,Base light 2,foot right,,,,,,,G66,can't tell,,,,Objects in front.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door canopy top,visible left,462,365,462,364.7,462,365.5,D01,tentative,0,0.8,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door canopy top,visible right,584,364,584,364.2,584,364.5,D02,tentative,0,0.5,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door canopy underside,visible left,465,370,465,369.1,465,368.5,D03,tentative,0,1.5,3,Short end in dark shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door canopy underside,visible right,557,370,557,369.2,557,369.5,D04,tentative,0,0.8,3,Short end in dark shade.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Recess,head left,490,370,493.5,368.9,493.5,366.5,D05,tentative,3.5,3.5,4,Outer return edges.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Recess,head right,558,370,560.8,369.4,560.5,369.5,D06,tentative,2.8,0.6,4,Outer return edges.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Recess,foot left,490,454,490.1,457.5,491.5,457.5,D07,tentative,1.5,3.5,4,Outer return edges.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Recess,foot right,558,454,557.8,455.7,557.5,455.5,D08,tentative,0.5,1.7,4,Outer return edges.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door dark limits,head left,501,371,501.9,370.1,502.5,370.5,D09,tentative,1.5,0.9,3,Glazing within.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door dark limits,head right,539,371,536,369.4,537.5,370.5,D10,tentative,3.0,1.6,3,Glazing within.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door dark limits,foot left,501,454,500.4,451.9,501.5,452.5,D11,tentative,1.1,2.1,3,Glazing within.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door dark limits,foot right,539,454,537.6,453.4,537.5,453.5,D12,tentative,1.5,0.6,3,Glazing within.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door light frame,head left,510,392,511.1,392.6,511.5,392.5,D13,tentative,1.5,0.6,4,Bright grid within opening.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door light frame,head right,527,392,528.1,393.1,526.5,392.5,D14,tentative,1.6,1.1,4,Bright grid within opening.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door light frame,foot left,510,454,507.8,453.4,507.5,453.5,D15,tentative,2.5,0.6,4,Bright grid within opening.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Door light frame,foot right,527,454,525.7,452.3,525.5,452.5,D16,tentative,1.5,1.7,4,Bright grid within opening.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Threshold,visible left,488,454,488,453.8,488,453.5,D17,tentative,0,0.5,4,Visible ends. Left end faint.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Threshold,visible right,556,455,556,452.5,556,458.5,D18,tentative,0,6.0,6,Visible ends. Left end faint.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Step 1,visible left,478,455,478,453.2,478,454.5,D19,tentative,0,1.8,4,Visible ends. Left end faint.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Step 1,visible right,559,460,559,459.9,559,463.5,D20,tentative,0,3.6,4,Visible ends. Left end faint.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Step 2,visible left,462,460,462,458.3,462,458.5,D21,tentative,0,1.7,4,Visible ends. Left end faint.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Step 2,visible right,565,466,565,463,565,464.5,D22,tentative,0,3.0,4,Visible ends. Left end faint.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Walk forward edge,visible left,452,465,452,465.4,452,466.5,D23,tentative,0,1.5,4,Separate from step.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - flank entry,Walk forward edge,visible right,602,474,602,475.3,602,475.5,D24,tentative,0,1.5,4,Separate from step.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear block left,crest,134,159,133.7,157.1,133.5,160.5,H01,tentative,0.5,3.4,4,Tree and low work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear block left,foot,,,,,,,H02,can't tell,,,,Tree and low work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear block end,crest,339,184,338.8,182.1,338.5,183.5,H03,tentative,0.5,1.9,3,Lower overlap.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear block end,foot,,,,,,,H04,can't tell,,,,Lower overlap.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear block,last left,135,236,132.4,233.5,131.5,232.5,H05,tentative,3.5,3.5,4,Last fragments above canopy and tree.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear block,last right,331,251,331.2,252.9,328.5,253.5,H06,tentative,2.7,2.5,4,Last fragments above canopy and tree.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear small light,head left,170,243,167.1,239.5,167.5,241.5,H07,tentative,2.9,3.5,4,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear small light,head right,197,245,197,243.9,196.5,243.5,H08,tentative,0.5,1.5,4,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear small light,foot left,,,,,,,H09,can't tell,,,,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear small light,foot right,,,,,,,H10,can't tell,,,,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear dark opening,head left,221,211,220.4,211.4,220.5,211.5,H11,tentative,0.6,0.5,3,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear dark opening,head right,260,215,259.3,214.3,259.5,214.5,H12,tentative,0.7,0.7,3,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear dark opening,foot left,,,,,,,H13,can't tell,,,,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear dark opening,foot right,,,,,,,H14,can't tell,,,,Cut off below.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear dark opening last,visible left,221,264,221,263.8,221,263.5,H15,tentative,0,0.5,4,Intersection with foreground coping.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Rear dark opening last,visible right,259,261,259,260.2,259,260.5,H16,tentative,0,0.8,4,Intersection with foreground coping.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 1,crest,338,191,337.3,193.2,337.5,192.5,H17,tentative,0.7,2.2,3,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 1,foot,,,,,,,H18,can't tell,,,,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 2,crest,706,134,705,133.6,705.5,133.5,H19,tentative,1.0,0.5,3,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 2,foot,,,,,,,H20,can't tell,,,,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 3,crest,759,147,758.7,144.1,758.5,146.5,H21,tentative,0.5,2.9,3,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 3,foot,,,,,,,H22,can't tell,,,,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 4,crest,706,171,705.2,171.5,705.5,171.5,H23,tentative,0.8,0.5,3,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 4,foot,,,,,,,H24,can't tell,,,,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 5,crest,843,163,843.3,165,843.5,164.5,H25,tentative,0.5,2.0,3,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof 5,foot,,,,,,,H26,can't tell,,,,Foot behind foreground work.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof ends,behind intermediate roof,754,168,753.3,168.1,754.5,168.5,H27,tentative,1.2,0.5,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Upper roof ends,above stepped wing,843,197,842.4,196.4,841.5,196.5,H28,tentative,1.5,0.6,3,,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Roof ladder left,crest,707,145,705.9,145.8,705.5,144.5,H29,tentative,1.5,1.3,4,Stops behind coping.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Roof ladder left,foot,708,237,705.4,237.8,705.5,238.5,H30,tentative,2.6,1.5,4,Stops behind coping.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Roof ladder right,crest,727,144,726.8,141.9,727.5,140.5,H31,tentative,0.7,3.5,4,Stops behind coping.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Roof ladder right,foot,727,237,725.2,235,725.5,239.5,H32,tentative,1.8,4.5,5,Stops behind coping.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Vertical staff,crest,,,,,,,H33,can't tell,,,,Head beyond print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - rear roofs,Vertical staff,foot,837,163,838.8,162.8,837.5,162.5,H34,tentative,1.8,0.5,3,Head beyond print.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Low range coping,visible left,164,270,164,268.1,164,269.5,F01,tentative,0,1.9,4,Left hidden by tree.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Low range coping,visible right,401,245,401,247.1,401,247.5,F02,tentative,0,2.5,4,Left hidden by tree.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Low range joint,crest,,,,,,,F03,can't tell,,,,Visible vertical joint below tree. Actual crest hidden.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Low range joint,foot,151,411,150.6,413.7,150.5,414.5,F04,tentative,0.5,3.5,5,Visible vertical joint below tree. Actual crest hidden.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Low range joint,upper visible edge,151,315,153.3,315,152.5,315,F05,tentative,2.3,0,4,First visible fragment only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 1,head left,169,314,169.3,314.2,169.5,313.5,F06,tentative,0.5,0.7,3,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 1,head right,188,313,188,313.4,188.5,313.5,F07,tentative,0.5,0.5,3,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 1,foot left,169,409,169.4,408.5,169.5,408.5,F08,tentative,0.5,0.5,3,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 1,foot right,188,409,188.7,405.4,188.5,408.5,F09,tentative,0.7,3.6,4,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 2,head left,203,312,203.4,312.3,203.5,312.5,F10,tentative,0.5,0.5,3,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 2,head right,224,311,223.5,310,222.5,310.5,F11,tentative,1.5,1.0,3,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 2,foot left,203,410,203.8,411.4,204.5,410.5,F12,tentative,1.5,1.4,3,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 2,foot right,224,410,222.4,413.7,222.5,413.5,F13,tentative,1.6,3.7,4,Transom near top.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 3,head left,240,310,240,310,240.5,310.5,F14,tentative,0.5,0.5,4,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 3,head right,261,309,260.8,309.1,261.5,309.5,F15,tentative,0.7,0.5,4,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 3,foot left,,,,,,,F16,can't tell,,,,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 3,foot right,,,,,,,F17,can't tell,,,,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 4,head left,279,308,279.4,308.5,279.5,308.5,F18,tentative,0.5,0.5,4,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 4,head right,302,307,300.9,307.6,300.5,307.5,F19,tentative,1.5,0.6,4,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 4,foot left,,,,,,,F20,can't tell,,,,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 4,foot right,,,,,,,F21,can't tell,,,,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 5,head left,321,305,320.2,305.7,319.5,305.5,F22,tentative,1.5,0.7,4,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 5,head right,345,304,345.7,303.6,346.5,304.5,F23,tentative,1.5,0.9,4,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 5,foot left,,,,,,,F24,can't tell,,,,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Tall slot 5,foot right,,,,,,,F25,can't tell,,,,Shade and growth conceal lower contacts.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 1,head left,,,,,,,F26,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 1,head right,,,,,,,F27,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 1,foot left,7,386,5.4,386.2,6.5,385.5,F28,tentative,1.6,0.7,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 1,foot right,19,386,19.1,386.1,19.5,384.5,F29,tentative,0.5,1.6,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 1,left at y370,7,370,5.3,370,5.5,370,F30,tentative,1.7,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 1,right at y370,19,370,19,370,19.5,370,F31,tentative,0.5,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 2,head left,,,,,,,F32,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 2,head right,,,,,,,F33,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 2,foot left,32,389,31.3,391.8,31.5,385.5,F34,tentative,0.7,6.3,7,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 2,foot right,45,389,45.3,385.5,45.5,385.5,F35,tentative,0.5,3.5,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 2,left at y370,32,370,30.8,370,31.5,370,F36,tentative,1.2,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 2,right at y370,45,370,45.2,370,45.5,370,F37,tentative,0.5,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 3,head left,,,,,,,F38,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 3,head right,,,,,,,F39,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 3,foot left,59,390,57.9,388.1,58.5,389.5,F40,tentative,1.1,1.9,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 3,foot right,73,390,73.1,388.7,72.5,389.5,F41,tentative,0.6,1.3,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 3,left at y370,59,370,57.6,370,58.5,370,F42,tentative,1.4,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 3,right at y370,73,370,73,370,72.5,370,F43,tentative,0.5,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 4,head left,,,,,,,F44,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 4,head right,,,,,,,F45,can't tell,,,,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 4,foot left,87,391,86.5,389.2,86.5,389.5,F46,tentative,0.5,1.8,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 4,foot right,103,391,102.5,389.1,102.5,389.5,F47,tentative,0.5,1.9,5,Head behind tree. Lower limit faint. Shutter or shade uncertain.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 4,left at y370,87,370,86.3,370,86.5,370,F48,tentative,0.7,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg
+Hospital 1948 - left range,Pale field 4,right at y370,103,370,102.5,370,102.5,370,F49,tentative,0.5,0,4,Visible interval only.,11_ospedale.croce_.rossa_.gr_.1948.jpg

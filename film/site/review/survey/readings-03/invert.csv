@@ -1,0 +1,9 @@
+id,reading,pdf_u,pdf_v,jpg_u,jpg_v,doubt_px,locator,note
+L,fondo fogn. + 1.28,841,646.5,833,638.5,2,hollow junction centre,tentative digits at 858–897 by 626–637
+R,fondo fogn. + 0.60,1424,643.5,1416,635.5,2,hollow junction centre,digits at 1442–1482 by 623–635
+D1,Ø = 0.50,540,636,532,628,5,main diameter label,left of L
+D2,Ø = 0.50,1107,635,1099,627,5,main diameter label,between L and R
+D3,Ø = 0.50,1591,631,1583,623,5,main diameter label,right of R
+B1,Ø = 0.30,837,545,829,537,6,branch diameter label,above L
+B2,Ø = 0.30,1418,541,1410,533,6,branch diameter label,above R
+A,→,1763,640.5,1755,632.5,3,right arrow tip,no destination shown

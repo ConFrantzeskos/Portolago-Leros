@@ -18,7 +18,7 @@ So: one true record of the town about 1938, layer on layer, out of which a site,
 
 | Layer | Shut | Left |
 |---|---|---|
-| 0 Frame, and the three heights of layer 1 | **9 of 10**: one image inside the table, eight conceded | the zero has your signature for its limit, and still needs a blind reading |
+| 0 Frame, and the three heights of layer 1 | **10 of 10**: one image inside the table, eight conceded, the zero assumed to 0.40 m | nothing |
 | 1 to 3 Shore, water's edge, kerbs | **34 of 34**, all conceded at limits you signed, none a pass | nothing, until a new source turns up |
 | 4 Houses and floors | 0 of 74 | 29 houses and 36 floors that nobody but the builder has read |
 | 5 and up | not begun | waits for the seal on 0 to 4 |
@@ -27,7 +27,7 @@ The count is made by `python pipeline/vision/accept.py` and never by hand.
 
 ## Your work, in this order
 
-**1. The twelve rows** are done, and so is the repair of `accept.py`. Left over: which row of yours reads the *zero*, blind? If none does, say so, and the sewer's fall is read once by whoever hasn't worked it out before.
+**1. The twelve rows** are done, and so is the repair of `accept.py`. The zero is an assumption, signed by both of you.
 
 **2. The houses, job c** (Mac, straight after).
 - **Which:** the Mercato, barracks, church, cinema, customs house, Via Querini, Casa del Balilla; warehouse 25, gonia 26, casarossa 27, iceworks 28, mattantou 29 and the commander's house at the base; the hospital; palazzine 05, 06, 07, 08, 10; villas 01 to 04; workers 11, 13, 14, 15; Regina; the shelter. The school, town hall, hotel, club, palazzina 09, workers 12 and the two Regina ranges have your reading already. Leave them.

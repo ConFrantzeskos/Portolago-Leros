@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercato · The 1940 aerial</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--sea:#055b59;--ink:#132828;--line:#cdd3ce;--paper:#f5f5f0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1630px;margin:auto;padding:clamp(14px,2.3vw,36px)}
+header,.controls,.modes,.tools{display:flex;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;gap:10px 25px;margin-bottom:19px}
+h1{font:400 clamp(32px,3vw,48px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+h1 span{font:500 .45em system-ui;letter-spacing:0;color:#586b66;margin-left:.6em}
+button,label{cursor:pointer;font:inherit;white-space:nowrap}
+button{background:none;padding:9px 14px;color:inherit;border:0;min-height:42px}
+button:focus-visible,input:focus-visible{outline:3px solid #ab491b;outline-offset:2px}
+button:hover{background:#e0e5e0}
+button[aria-pressed=true]{background:var(--sea);color:white}
+.modes{border:1px solid var(--line)}
+.modes button+button{border-left:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,25%);gap:clamp(18px,2.4vw,38px)}
+figure{margin:0;min-width:0}
+#stage{display:block;width:100%;height:auto;background:#deded8;cursor:crosshair;touch-action:pan-y pinch-zoom;user-select:none}
+.view,.note,.back,.foot,#picks,.peek #overlay{display:none}
+body[data-mode="local"] :is(#local,.local),body[data-mode="rim"] :is(#rim,.rim),
+body[data-mode="town"] :is(#town,.town),body[data-mode="survey"] :is(#survey,.survey),body[data-mode="kerb"] :is(#kerb,.kerb),body[data-mode="photo"] .photo{display:block}
+body[data-mode="local"] .col-local,body[data-mode="rim"] .col-rim,body[data-mode="town"] .col-town,body[data-mode="survey"] .col-survey,body[data-mode="kerb"] .col-kerb{background:#d8e6e1;color:#004945;font-weight:650}
+body.bases .foot,body.backs .back:not(.foot),body.bases.backs .back,body.marks #picks{display:inline}
+body.bases:not(.backs) .back.foot,body[data-mode="photo"] #overlay{display:none}
+polyline,circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+polyline{stroke-width:1.35px;stroke:#103438}
+.foot{stroke-width:1px}
+.back{stroke-dasharray:4 5;opacity:.85}
+#picks{stroke:#b42d00;stroke-width:1.9px}
+#builder,caption,.other-copy,body.other .wide-copy,body.other .tools label{display:none}
+body.other caption{text-align:left;display:table-caption;font-size:14px;margin-bottom:6px;font-weight:600}
+body.other .other-copy{display:block}body.other .tools{justify-content:flex-start}body.other .tools button{margin-left:0}
+body.proof[data-mode="kerb"]:not(.peek) #builder{display:block}
+.proof-controls{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.proof-controls small{margin-block:6px 10px}
+.stations{display:flex;flex-wrap:wrap;gap:4px}
+.stations button{font-size:13px;min-height:35px;padding:5px 9px;border:1px solid var(--line)}
+#overlay{fill:none;filter:drop-shadow(0 0 1px white)}
+.tools{gap:3px 19px;min-height:50px;border-bottom:1px solid var(--line)}
+.tools label{padding:9px 0}
+.tools button{padding-inline:8px}
+#detail{margin-left:auto}
+#corner,.detail-copy,body.detail #picks,body.detail .wide-copy{display:none}
+body.detail #corner,body.detail .detail-copy{display:block}
+#corner path,#corner .guide{stroke-width:1.75px;vector-effect:non-scaling-stroke}
+#corner .reader{stroke:#a0300e}
+#corner .second{stroke:#482680}
+#corner .check{stroke:#00746c}
+#corner .guide{stroke-dasharray:3 3}
+#corner text{font:600 2.55px system-ui;fill:#0a1e24;stroke:#f8f5ec;stroke-width:.65px;paint-order:stroke}
+[data-mode=photo] .detail-copy{display:none!important}
+[data-mode=photo].detail .wide-copy{display:block}
+input{margin:0 6px 0 0;vertical-align:-1px;accent-color:var(--sea);width:15px;height:15px}
+aside{border-top:2px solid var(--ink)}
+h2{font:400 26px/1.15 Georgia,serif;letter-spacing:-.02em;margin:15px 0 8px}
+p{margin:7px 0 15px}
+small,figcaption{display:block;font-size:13px;color:#475954;line-height:1.5}
+figcaption{margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:22px 0 10px}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);font-weight:450}
+th:first-child{padding-left:0;text-align:left}
+thead th{font-weight:650}
+a{color:var(--sea);text-underline-offset:.15em}
+aside footer{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;font-size:14px}
+@media(min-width:931px){.layout{grid-template-columns:minmax(0, min(73%, 112vh)) minmax(360px,1fr)}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}main{max-width:820px}.note h2{margin-top:12px}.layout{gap:14px}}
+@media(max-width:580px){.modes{display:grid;width:100%;grid-template-columns:repeat(6,auto)}.modes button{font-size:12px;padding:6px 2px}.long{display:none}
+  table{font-size:12px}th,td{padding:7px 2px}
+  header{margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:0 10px}.tools button,#detail{margin:0;text-align:left;padding:6px 4px}}
+body:not(.inspect) :is([data-view=rim],[data-view=town],[data-view=survey],[data-view=kerb],.col-town,.col-rim,.col-survey,.col-kerb,.rejected,#whole-link){display:none}
+body:not(.inspect) .modes{grid-template-columns:1fr 1fr}
+#inspect{padding:6px 0;color:#96351d;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.rejected{color:#8d3016;font-weight:600;border-left:3px solid #96351d;padding-left:10px}
+tbody tr:nth-child(-n+2) th::after{content:" · fitted";color:#586b66;font-size:12px}
+body.inspect tbody tr:nth-child(-n+2) th::after{content:none}
+body:not(.inspect) tbody tr:nth-child(3) th,body:not(.inspect) tbody tr:nth-child(3) td{border-top:2px solid #828e88}
+</style>
+<body data-mode="local">
+<main>
+<header>
+<h1>Mercato<span>Lakki · 1940 print</span></h1>
+<div class="modes" id="modes" role="group" aria-label="Comparison">
+<button data-view="local" aria-pressed="true">Local<span class="long"> fit</span></button>
+<button data-view="rim" aria-pressed="false">Rim<span class="long"> only</span></button>
+<button data-view="town" aria-pressed="false">Town<span class="long"> camera</span></button>
+<button data-view="survey" aria-pressed="false"><span class="long">Square </span>Survey</button>
+<button data-view="kerb" aria-pressed="false">Kerbs</button>
+<button data-view="photo" aria-pressed="false">Photo</button>
+</div>
+</header>
+<div class="layout">
+<figure>
+<svg id="stage" viewBox="747.5 16.5 394 301" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Mercato tower and concentric roof edges on the photograph printed in 1940">
+<image x="-.5" y="-.5" width="1610" height="1064" href="$photo"/>
+$proof_image
+<g id="overlay">$paths<g id="picks">$marks</g>
+<g id="corner" aria-label="Two readings of the northwest corner and the intersection measured on the photograph">
+<path class="guide check" d="M820 56.71 L873.39 47.44 L893.34 59"/>
+<path class="second" d="M852 37 L862 47.3 M860.5 49 L862 47.5 L863.5 49 L862 50.5 Z"/>
+<text x="851" y="36" text-anchor="middle">862</text>
+<path class="reader" d="M876.8 46.3 L886 36"/>
+<circle class="reader" cx="876" cy="47.5" r="1.3"/>
+<text x="887" y="35" text-anchor="middle">876</text>
+<path class="check" d="M873.39 30 L873.39 45.4 M872.3 47.44 h2.18 M873.39 46.35 v2.18"/>
+<text x="873.39" y="28" text-anchor="middle">Edges · 873.4</text>
+</g>
+</g>
+</svg>
+<div class="tools">
+<label><input type="checkbox" id="marks">Photo marks</label>
+<label><input type="checkbox" id="bases">Lower edges</label>
+<label><input type="checkbox" id="backs">Back arcs</label>
+<button id="detail" aria-pressed="false">Tower detail</button>
+<button id="zoom" aria-pressed="false">Full photograph</button>
+</div>
+<figcaption class="wide-copy">Hold the picture to hide the lines. Red circles mark the corners and heights read on the print. Dashed arcs complete the circles behind the roof.</figcaption>
+<figcaption class="other-copy">Hold the photograph to see the original. Each red line comes from the same camera.</figcaption>
+<figcaption class="detail-copy">The purple diamond and red circle show where two readers placed the corner. The dashed lines follow the measured roof edges. They meet at x873.4, y47.4. Hold the photograph to hide all marks.</figcaption>
+</figure>
+<aside>
+<div aria-live="polite">
+<p class="rejected">Failed alignments · These comparisons show where the outlines miss. No building has been signed off.</p>
+<section class="note local">
+<h2>Local shape comparison</h2>
+<p>Four tower corners and the outside rim set the fit. The steps, opening and lower edges test it. Look at the right side of the opening.</p>
+<small>All outlines move together at $local_scale × and $local_turn° clockwise. This view cannot establish the building’s position or size.</small>
+</section>
+<section class="note rim">
+<h2>Rim alone · tower misses</h2>
+<p>Only the left, right and front edges of the largest ring set the fit. The tower is free to miss. Its outline falls a little left and low.</p>
+<small>The whole drawing shifts and scales to $rim_scale × without turning. The palm partly covers the left edge.</small>
+</section>
+<section class="note town">
+<h2>Town camera · failed</h2>
+<p>The camera uses 16 points on other buildings. Every part of the Mercato was left out. The tower outline falls left and low.</p>
+<small>Compare Survey to see what changes when other photographs help locate the camera and the buildings.</small>
+</section>
+<section class="note survey">
+<h2>Square survey · failed</h2>
+<p>The tower lands about four pixels left and four too high. Look along the near edge of each ring. The whole roof sits high too.</p>
+<small>Nine photographs, two satellite views, the plan and architectural drawings set the position. All six Mercato marks on this print were withheld. No outlines were shifted to fit.</small>
+</section>
+<section class="note kerb">
+<h2>Harbour wall · failed</h2>
+<p>This camera uses the sea wall, street kerbs and other rooftops. It puts the tower three pixels right and five high. The outer ring falls farther right.</p>
+<small>The market building was left out. The street beside it helped set the camera. The photograph and drawing have no local adjustment.</small>
+<div class="proof-controls" $proof_controls>
+<label><input type="checkbox" id="proof">Show Claude’s model in red</label>
+<small id="inspection">Compare the model with the dark outlines of the Mercato. Hold the photograph to see the original.</small>
+<div class="stations" role="group" aria-label="Check another roof">
+<button data-station="market" aria-pressed="true">Mercato</button>
+<button data-station="cinema" aria-pressed="false">Cinema</button>
+<button data-station="shops" aria-pressed="false">Shops</button>
+<button data-station="customs" aria-pressed="false">Customs</button>
+</div>
+</div>
+</section>
+<section class="note photo">
+<h2>The original photograph</h2>
+<p>The unmarked print shows a palm in front of the drum and a white band inside the dark oval. Both make the edges harder to read.</p>
+<small>Source image · 1,610 × 1,064 pixels. The year refers to publication.</small>
+</section>
+</div>
+<table id="errors" aria-label="Mercato errors in pixels of the original photograph">
+<caption>Mercato measurements</caption>
+<thead><tr><th>Miss in px</th><th class="col-local">Local</th><th class="col-rim">Rim</th><th class="col-town">Town</th><th class="col-survey">Survey</th><th class="col-kerb">Kerbs</th></tr></thead>
+<tbody>$table</tbody>
+</table>
+<small>Tower readings give the root mean square distance across four corners. Other rows give the largest error along either measured axis, in original pixels.</small>
+<footer><strong>Town placement failed.</strong> The tower and rim were fitted to this print in Local. A camera set from elsewhere puts them visibly off the building.
+<br><button id="inspect" aria-expanded="false" aria-controls="errors modes">Inspect failed alignments</button>
+<br><a href="$photo">View the source print</a><span id="whole-link" $proof_controls> · <a href="#view-kerb" id="whole">Inspect town errors</a></span></footer>
+</aside>
+</div>
+</main>
+<script>
+const body=document.body, svg=document.getElementById('stage'), zoom=document.getElementById('zoom')
+const crop=svg.getAttribute('viewBox')
+const views=document.querySelectorAll('[data-view]')
+const switches=document.querySelectorAll('input')
+const proof=document.getElementById('proof'), info=document.getElementById('inspection')
+const stations=document.querySelectorAll('[data-station]'), guide=info.textContent
+const places={
+  cinema:['292.5 147.5 443 285','The red lines fall below the roof on both long edges. Follow them from the round end towards the rear.'],
+  shops:['615.5 596.5 417 245','The roofline sits about seven pixels high. Compare the base of the shops and the street kerb, which are much closer.'],
+  customs:['-.5 768.5 380 295','The red line runs about eight pixels above the front edge of the white roof band.'],
+}
+let active='market'
+const inspect=document.getElementById('inspect')
+function changeView(view) {
+  if(!body.classList.contains('inspect') && view!=='photo') view='local'
+  if(view!=='kerb' && places[active])frame('market')
+  body.dataset.mode=view
+  views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)))
+  switches.forEach(box=>box.disabled=view==='photo'||(box.id==='marks'&&body.classList.contains('detail')))
+}
+function fromHash(){
+  const target=location.hash.replace(/^#view-/,'')
+  const known=Array.from(views).some(button=>button.dataset.view===target)
+  changeView(known?target:'local')
+  if(known && target!==body.dataset.mode) location.replace('#view-local')
+}
+views.forEach(button=>button.onclick=()=>{
+  const target=button.dataset.view
+  if(target!==body.dataset.mode){
+    changeView(target)
+    location.replace('#view-'+target)
+  }
+})
+window.addEventListener('hashchange',fromHash)
+fromHash()
+switches.forEach(box=>{
+  box.onchange=()=>body.classList.toggle(box.id,box.checked)
+  box.onchange()
+})
+const detail=document.getElementById('detail')
+function frame(view){
+  const full=view==='full', tower=view==='tower'
+  body.classList.toggle('detail',tower)
+  zoom.setAttribute('aria-pressed',String(full))
+  detail.setAttribute('aria-pressed',String(tower))
+  zoom.textContent=full?'Mercato close-up':'Full photograph'
+  detail.textContent=tower?'Show market':'Tower detail'
+  body.classList.toggle('other',Boolean(places[view]))
+  active=view
+  stations.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===view)))
+  if(places[view]){
+    proof.checked=true
+    proof.onchange()
+  }
+  info.textContent=places[view]?.[1]||guide
+  svg.setAttribute('viewBox',places[view]?.[0]||(full?'-.5 -.5 1610 1064':tower?'799.5 18.5 110 78':crop))
+  document.getElementById('marks').disabled=tower||body.dataset.mode==='photo'
+}
+inspect.onclick=()=>{
+  const show=body.classList.toggle('inspect')
+  inspect.setAttribute('aria-expanded',String(show))
+  inspect.textContent=show?'Close failed alignments':'Inspect failed alignments'
+  if(!show){
+    proof.checked=false
+    proof.onchange()
+    frame('market')
+    changeView('local')
+    location.replace('#view-local')
+  }
+  document.querySelector('header').scrollIntoView()
+}
+stations.forEach(b=>b.onclick=()=>frame(b.dataset.station))
+zoom.onclick=()=>frame(zoom.getAttribute('aria-pressed')==='true'?'market':'full')
+detail.onclick=()=>frame(body.classList.contains('detail')?'market':'tower')
+document.getElementById('whole').onclick=()=>{
+  changeView('kerb')
+  frame('full')
+  proof.checked=true
+  proof.onchange()
+  document.querySelector('header').scrollIntoView()
+}
+function release(){body.classList.remove('peek')}
+svg.onpointerdown=e=>{
+  svg.setPointerCapture(e.pointerId)
+  body.classList.add('peek')
+}
+svg.onlostpointercapture=release
+svg.onpointercancel=release
+svg.onpointerup=release
+window.onblur=release
+</script>
+</body>
+</html>

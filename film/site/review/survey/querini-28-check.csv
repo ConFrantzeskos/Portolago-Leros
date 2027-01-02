@@ -1,0 +1,284 @@
+id,point,edge,original_reading,print_x,print_y,allow_print_px,tested_axis,sheet_x,sheet_y,delta_x_print_px,delta_y_print_px,comparison,ink_in_expanded_box,note
+R01,Right pier 1 under canopy,front left,read,1093.5,520.0,2.0,x,2202,1040,7.5,,possible outside,red nearby,Outer far end upright
+R02,Right pier 1 under canopy,front right,read,1105.0,520.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R03,Right pier 1 low section,left limit,tentative,1091.0,640.0,4.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R04,Right pier 1 low section,front right,tentative,1105.0,640.0,5.0,x,2210,1280,0.0,,possible within,red nearby,Outer far end upright
+R05,Right pier 1 low section,outer right,read,1117.0,640.0,2.0,x,2240,1280,3.0,,possible outside,red nearby,Inside of lit return against opening
+R06,Right pier 2 under canopy,front left,read,1152.0,517.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R07,Right pier 2 under canopy,front right,read,1172.0,517.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R08,Right pier 2 low section,left limit,tentative,1147.5,646.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R09,Right pier 2 low section,front right,tentative,1173.0,646.0,4.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R10,Right pier 2 low section,outer right,read,1186.0,646.0,2.0,x,2394,1292,11.0,,possible outside,red nearby,Inside opening line. The outer reveal is at 2373
+R11,Right pier 3 under canopy,front left,tentative,1219.5,511.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R12,Right pier 3 under canopy,front right,tentative,1241.5,511.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R13,Right pier 3 low section,left limit,read,1215.5,649.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R14,Right pier 3 low section,front right,tentative,1241.0,649.0,4.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R15,Right pier 3 low section,outer right,read,1254.5,649.0,2.0,x,2519,1298,5.0,,possible outside,red nearby,Inside opening line. The outer reveal is at 2497
+R16,Right pier 4 under canopy,front left,read,1286.0,505.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R17,Right pier 4 under canopy,front right,read,1308.5,505.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R18,Right pier 4 low section,left limit,tentative,1283.0,651.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R19,Right pier 4 low section,front right,tentative,1309.0,651.0,4.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R20,Right pier 4 low section,outer right,read,1321.5,651.0,2.0,x,2649,1302,3.0,,possible outside,red nearby,Inside opening line. The outer reveal is at 2625
+R21,Right pier 5 under canopy,front left,read,1352.0,500.0,2.0,,,,,,unpaired,weak red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R22,Right pier 5 under canopy,front right,read,1373.5,500.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R23,Right pier 5 low section,left limit,read,1349.0,655.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R24,Right pier 5 low section,front right,tentative,1374.0,655.0,3.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R25,Right pier 5 low section,outer right,read,1388.5,655.0,2.0,x,2789,1310,6.0,,possible outside,weak red,Inside opening line. The outer reveal is at 2763
+R26,Right pier 6 under canopy,front left,tentative,1416.5,490.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R27,Right pier 6 under canopy,front right,read,1438.5,490.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R28,Right pier 6 low section,left limit,read,1413.0,663.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R29,Right pier 6 low section,front right,tentative,1436.0,663.0,3.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R30,Right pier 6 low section,outer right,read,1453.5,663.0,2.0,x,2919,1326,6.0,,possible outside,red nearby,Inside opening line. The outer reveal is at 2902
+R31,Right pier 7 under canopy,front left,read,1481.0,480.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R32,Right pier 7 under canopy,front right,read,1502.0,480.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R33,Right pier 7 low section,left limit,tentative,1476.5,674.0,4.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R34,Right pier 7 low section,front right,tentative,1501.5,674.0,3.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R35,Right pier 7 low section,outer right,read,1517.0,674.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R36,Right pier 8 under canopy,front left,tentative,1539.5,477.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R37,Right pier 8 under canopy,front right,read,1560.5,477.0,2.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R38,Right pier 8 low section,left limit,read,1537.0,679.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R39,Right pier 8 low section,front right,tentative,1556.0,679.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R40,Right pier 8 low section,outer right,read,1578.0,679.0,2.0,x,3184,1358,14.0,,possible outside,clear of red,"Bottom corner of ninth opening, near end of reveal"
+R41,Right pier 9 under canopy,front left,tentative,1599.0,452.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R42,Right pier 9 under canopy,front right,read,1618.5,452.0,2.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R43,Right pier 9 low section,left limit,read,1598.0,672.0,2.0,x,3183,1344,-6.5,,possible outside,clear of red,Near opening edge. Check reveal depth
+R44,Right pier 9 low section,front right,tentative,1616.0,672.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R45,Right pier 9 low section,outer right,read,1638.0,672.0,2.0,x,3305,1344,14.5,,possible outside,clear of red,Near opening edge. Check reveal depth
+R46,Right pier 10 under canopy,front left,can't tell,,,,,,,,,unread,,Dark shop and shaded face merge. The bright upright near x1691 belongs to the sign side.
+R47,Right pier 10 under canopy,front right,tentative,1668.0,495.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R48,Right pier 10 low section,left limit,tentative,1650.5,672.0,4.0,x,3305,1344,2.0,,possible within,red nearby,Near opening edge. Check reveal depth
+R49,Right pier 10 low section,front right,tentative,1664.0,672.0,3.0,,,,,,unpaired,clear of red,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R50,Right pier 10 low section,outer right,tentative,1687.0,672.0,3.0,x,3397,1344,11.5,,possible outside,clear of red,Upright near sign. Different depths possible
+R51,Right canopy far tip,top,can't tell,,,,,,,,,unread,,The white face merges with the wall. The dark line behind it is continuous with the other building.
+R52,Right canopy far tip,underside,tentative,1032.0,492.5,5.0,xy,2073,993,4.5,4.0,within,red nearby,Extreme end of canopy
+R53,Right canopy pier 1,top,can't tell,,,,,,,,,unread,,Pale fascia blends into the wall.
+R54,Right canopy pier 1,underside,read,1100.0,483.5,2.0,y,2200,972,,2.5,outside,red nearby,Lower red edge
+R55,Right canopy pier 2,top,can't tell,,,,,,,,,unread,,Pale fascia blends into the wall.
+R56,Right canopy pier 2,underside,read,1162.0,475.5,2.0,y,2324,953,,1.0,within,red nearby,Lower red edge
+R57,Right canopy pier 3,top,can't tell,,,,,,,,,unread,,Pale fascia blends into the wall.
+R58,Right canopy pier 3,underside,tentative,1228.0,464.5,3.0,y,2456,928,,-0.5,within,red nearby,Lower edge then upper and lower
+R59,Right canopy pier 4,top,tentative,1296.0,443.0,2.0,y,2592,889,,1.5,possible within,red nearby,Lower edge then upper and lower
+R60,Right canopy pier 4,underside,tentative,1296.0,450.0,4.0,y,2592,898,,-1.0,within,red nearby,Lower edge then upper and lower
+R61,Right canopy pier 5,top,can't tell,,,,,,,,,unread,,A vertical seam interrupts the pale edge. The top cannot be separated.
+R62,Right canopy pier 5,underside,read,1362.0,432.0,2.0,y,2724,861,,-1.5,within,red nearby,Lower red edge
+R63,Right canopy pier 6,top,tentative,1426.0,402.0,4.0,y,2852,800,,-2.0,possible within,red nearby,"Possible upper fascia, lower line broken here"
+R64,Right canopy pier 6,underside,read,1426.0,408.5,2.0,,,,,,unpaired,clear of red,"Broken lower stroke beside upper opening, the upper continuous line is not the underside."
+R65,Right canopy before turn,top,tentative,1450.0,388.5,2.0,y,2900,768,,-4.5,possible outside,red nearby,Two edges on approach to turn
+R66,Right canopy before turn,underside,tentative,1450.0,395.0,3.0,y,2900,780,,-5.0,outside,red nearby,Two edges on approach to turn
+R67,Right canopy turn,top,tentative,1482.0,324.5,2.0,xy,2956,630,-4.0,-9.5,possible outside,red nearby,Turn. Stripe may be a separate edge
+R68,Right canopy turn,underside,tentative,1483.0,332.0,3.0,xy,2964,661,-1.0,-1.5,within,red nearby,Turn. Stripe may be a separate edge
+R69,Right canopy pier 7,top,tentative,1491.0,324.0,2.0,y,2982,630,,-9.0,possible outside,red nearby,Upper stripe attribution uncertain. Lower limits measure dark underside
+R70,Right canopy pier 7,underside,read,1491.0,331.0,2.0,y,2982,653,,-4.5,outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R71,Right canopy pier 8,top,tentative,1550.0,321.0,2.0,y,3100,626,,-8.0,possible outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R72,Right canopy pier 8,underside,read,1550.0,342.5,2.0,y,3100,679,,-3.0,outside,red nearby,Upper stripe attribution uncertain. Lower limits measure dark underside
+R73,Right canopy pier 9,top,tentative,1608.0,319.0,2.0,y,3216,623,,-7.5,possible outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R74,Right canopy pier 9,underside,read,1608.0,354.0,2.0,y,3216,704,,-2.0,border,red nearby,Upper stripe attribution uncertain. Lower limits measure dark underside
+R75,Right canopy pier 10,top,tentative,1678.0,317.0,2.0,y,3356,618,,-8.0,possible outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R76,Right canopy pier 10,underside,tentative,1678.0,376.0,3.0,y,3356,737,,-7.5,outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R77,Right canopy near sign,top,tentative,1689.0,316.0,2.0,y,3378,617,,-7.5,possible outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R78,Right canopy near sign,underside,tentative,1689.0,392.0,3.0,y,3378,748,,-18.0,outside,clear of red,Upper stripe attribution uncertain. Lower limits measure dark underside
+R79,Right canopy at sign,top stripe end,tentative,1695.0,315.5,4.0,xy,3387,615,-1.5,-8.0,possible outside,red nearby,Where canopy meets sign. Slit in print
+R80,Right canopy at sign,underside turn,tentative,1691.0,394.0,4.0,xy,3393,762,5.5,-13.0,outside,red nearby,Where canopy meets sign. Slit in print
+R81,Right canopy at right border,top,can't tell,,,,,,,,,unread,,Sign and nearer building intervene.
+R82,Right canopy at right border,underside,can't tell,,,,,,,,,unread,,Sign and nearer building intervene.
+R83,Separate high overhang at right border,upper silhouette,read,1787.0,34.0,2.0,y,3574,65,,-1.5,within,red nearby,Separate high projection
+R84,Separate high overhang at right border,lower shadow,read,1787.0,227.0,2.0,,,,,,unpaired,clear of red,No corresponding lower silhouette at the right crop.
+R85,Right pier 1 lower limit,band below front,tentative,1103.0,656.0,5.0,y,2206,1323,,5.5,possible outside,red nearby,Continuous wall foot. Dark band may be paving or shade
+R86,Right pier 2 lower limit,band below front,tentative,1173.0,658.5,4.0,y,2346,1337,,10.0,possible outside,clear of red,Continuous wall foot. Dark band may be paving or shade
+R87,Right pier 3 lower limit,band below front,tentative,1240.0,665.5,4.0,y,2480,1345,,7.0,possible outside,red nearby,Continuous wall foot. Dark band may be paving or shade
+R88,Right pier 4 lower limit,band below front,tentative,1309.0,667.5,5.0,y,2618,1353,,9.0,possible outside,clear of red,Continuous wall foot. Dark band may be paving or shade
+R89,Right pier 5 lower limit,band below front,tentative,1374.0,671.0,3.0,y,2748,1363,,10.5,possible outside,clear of red,Continuous wall foot. Dark band may be paving or shade
+R90,Right pier 6 lower limit,band below front,tentative,1436.0,681.0,3.0,y,2872,1375,,6.5,possible outside,clear of red,Continuous wall foot. Dark band may be paving or shade
+R91,Right pier 7 lower limit,band below front,tentative,1500.0,687.5,3.0,y,3000,1389,,7.0,possible outside,clear of red,Continuous wall foot. Dark band may be paving or shade
+R92,Right pier 8 lower limit,band below front,tentative,1556.0,696.5,3.0,y,3112,1405,,6.0,possible outside,weak red,Continuous wall foot. Dark band may be paving or shade
+R93,Right pier 9 lower limit,left of front,tentative,1598.0,707.0,4.0,y,3196,1420,,3.0,possible within,red nearby,Continuous wall foot. Dark band may be paving or shade
+R94,Right pier 9 lower limit,right of front,tentative,1614.0,713.5,3.0,y,3228,1427,,0.0,possible within,red nearby,Continuous wall foot. Dark band may be paving or shade
+R95,Right pier 10 lower limit,right of front,tentative,1663.0,730.0,4.0,y,3326,1453,,-3.5,possible within,red nearby,Continuous wall foot. Dark band may be paving or shade
+R96,Right pier 10 lower section,left limit,tentative,1651.5,689.0,3.0,,,,,,unpaired,red nearby,"Pier corner, opening or shadow cannot be distinguished in red at this section."
+R97,Right pier 10 lower limit,left of front,can't tell,,,,,,,,,unread,,Dark gap ends above pavement. No separate corner visible.
+K01,Shop kerb - far run,Pavement side of pale strip at x800,can't tell,,,,,,,,,unread,,Person and end of building mask the turn.
+K02,Shop kerb - far run,Pavement side of pale strip at x900,can't tell,,,,,,,,,unread,,The dark margin is the street shadow.
+K03,Shop kerb - far run,Pavement side of pale strip at x1000,can't tell,,,,,,,,,unread,,Pale paving merges with wall foot.
+K04,Shop kerb - far run,Pavement side of pale strip at x1100,tentative,1100.0,661.5,5.0,,,,,,unpaired,red nearby,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K05,Shop kerb - far run,Pavement side of pale strip at x1200,tentative,1200.0,670.5,4.0,,,,,,unpaired,red nearby,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K06,Shop kerb - far run,Pavement side of pale strip at x1300,tentative,1300.0,680.5,3.0,,,,,,unpaired,red nearby,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K07,Shop kerb - far run,Pavement side of pale strip at x1400,can't tell,,,,,,,,,unread,,Band spreads at the far turn. Grain. The three-column cut has several crossings. The two wider cuts give 698.5 and 699.5 along y.
+K08,Shop kerb - far run,Pavement side of pale strip at x1450,tentative,1450.0,708.5,3.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K09,Shop kerb - far run,Pavement side of pale strip at x1500,can't tell,,,,,,,,,unread,,Column grazes the turn. See the horizontal cut at row 750.
+K10,Shop kerb - bend,Pavement side at row 750,read,1499.5,750.0,2.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K11,Shop kerb - bend,Pavement side at row 850,can't tell,,,,,,,,,unread,,"Oblique crossing in grain, falls over several pixels. The three-column cut has several crossings. The two wider cuts give 1371.5 and 1378.5 along x."
+K12,Shop kerb - bend,Pavement side at row 940,tentative,1231.5,940.0,8.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K13,Shop kerb - bend,Pavement side of pale strip at x1400,tentative,1400.0,831.5,5.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K14,Shop kerb - bend,Pavement side of pale strip at x1300,can't tell,,,,,,,,,unread,,Oblique crossing through coarse grain. The three-column cut has several crossings. The two wider cuts give 893.5 and 894.5 along y.
+K15,Shop kerb - bend,Pavement side of pale strip at x1200,can't tell,,,,,,,,,unread,,The stripe bends back before reaching this column.
+K16,Shop kerb - foreground return,Pavement side of pale strip at x1300,can't tell,,,,,,,,,unread,,Weak first rise blends with a brighter streak. The three-column cut has several crossings. The two wider cuts give 966.5 and 977.5 along y.
+K17,Shop kerb - foreground return,Pavement side of pale strip at x1400,tentative,1400.0,987.5,5.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K18,Shop kerb - foreground return,Pavement side of pale strip at x1500,tentative,1500.0,995.5,4.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K19,Shop kerb - foreground return,Pavement side of pale strip at x1600,tentative,1600.0,1000.5,4.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K20,Shop kerb - foreground return,Pavement side of pale strip at x1700,tentative,1700.0,1000.5,6.0,,,,,,unpaired,red nearby,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K21,Shop kerb - foreground return,Pavement side of pale strip at x1784,tentative,1784.0,1007.5,6.0,,,,,,unpaired,red nearby,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K22,Shop kerb - foreground return,Street side of lower pale streak at x1300,tentative,1300.0,998.5,6.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K23,Shop kerb - foreground return,Street side of lower pale streak at x1400,tentative,1400.0,1007.5,4.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K24,Shop kerb - foreground return,Street side of lower pale streak at x1500,tentative,1500.0,1015.5,5.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K25,Shop kerb - foreground return,Street side of lower pale streak at x1600,tentative,1600.0,1022.5,5.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K26,Shop kerb - foreground return,Street side of lower pale streak at x1700,tentative,1700.0,1025.5,5.0,,,,,,unpaired,clear of red,Kerb is not outlined here. Continuous line farther back runs along shop feet.
+K27,Shop kerb - foreground return,Street side of lower pale streak at x1784,can't tell,,,,,,,,,unread,,Faint stripe. Cannot distinguish a kerb face from a pavement joint. The three-column cut has several crossings. The two wider cuts give 1028.5 and 1029.5 along y.
+L01,House corner,Roof top,can't tell,,,,,,,,,unread,,Top cropped. No roof edge in frame.
+L02,House corner,First visible outer edge,tentative,479.5,3.0,2.0,x,939,6,-10.0,,outside,clear of red,Upper dark corner
+L03,House corner at y 120,Outside,read,481.5,120.0,1.0,x,945,240,-9.0,,outside,clear of red,Upper dark corner
+L04,House corner at y 260,Outside,read,485.0,260.0,1.0,x,953,520,-8.5,,outside,clear of red,Upper dark corner
+L05,House corner at y 350,Outside,can't tell,,,,,,,,,unread,,Frond crosses the edge.
+L06,House corner at y 440,Outside,read,490.0,440.0,1.5,x,963,880,-8.5,,outside,clear of red,Dark corner above step
+L07,House corner at y 550,Outside,read,493.0,550.0,1.5,x,999,1100,6.5,,possible outside,red nearby,Outer return. Inner strokes 983 and 987
+L08,House corner at y 620,Outside,read,494.5,620.0,1.5,x,1003,1240,7.0,,possible outside,red nearby,Outer return. Inner strokes 983 and 987
+L09,House panel,Pale panel bottom right,tentative,464.0,614.0,3.0,y,928,1247,,9.5,possible outside,red nearby,Short red panel end
+L10,House corner,Plinth step above,tentative,496.0,683.0,3.0,x,990,1366,-1.0,,within,red nearby,Inner return above plinth
+L11,House plinth,Outer edge just below step,tentative,500.5,689.0,3.0,x,1007,1378,3.0,,border,red nearby,Outer return
+L12,House corner,Foot,tentative,502.0,756.5,5.0,xy,1011,1540,3.5,13.5,possible outside,red nearby,End of return at pavement
+L13,House corner,Street shadow end,can't tell,,,,,,,,,unread,,House shade joins other shadows.
+L14,Left canopy at house,Band top,tentative,489.0,364.0,3.0,y,978,736,,4.0,outside,red nearby,Canopy at house
+L15,Left canopy at house,Band underside,read,489.0,378.0,2.0,y,978,752,,-2.0,border,red nearby,Canopy at house
+L16,Left canopy at x 660,Band top,read,660.0,360.5,1.5,y,1320,721,,0.0,within,red nearby,Canopy through clear stretch
+L17,Left canopy at x 660,Band underside,read,660.0,374.0,1.5,y,1320,742,,-3.0,outside,red nearby,Canopy through clear stretch
+L18,Left canopy at turn,Exterior top,read,811.5,357.5,2.0,xy,1628,711,2.5,-2.0,outside,red nearby,Turn at end of top band
+L19,Left canopy at turn,End of pale gap,tentative,780.0,372.0,5.0,y,1560,734,,-5.0,possible border,red nearby,Bottom of fascia before turn. The pale gap itself ends against soffit
+L20,Left canopy beside gate,Near end above post,read,629.0,436.5,3.0,x,1261,873,1.5,,within,red nearby,Near support. Corner merges with curved underside
+L21,Left canopy far tip,Farthest right silhouette,tentative,909.0,431.0,3.0,x,1801,862,-8.5,,outside,clear of red,Maximum right reach
+L22,Left canopy far tip,Separate lip underside,can't tell,,,,,,,,,unread,,One silhouette only at the nose.
+L23,Left canopy far end,Soffit meets upright,read,784.5,487.0,2.0,xy,1549,988,-10.0,7.0,outside,red nearby,Soffit at upright
+L24,Left canopy far end,Upper edge above upright,can't tell,,,,,,,,,unread,,Foreshortened underside. No separate top visible there.
+L26,Gate left side,Cap apex,can't tell,,,,,,,,,unread,,Pale pier loses definition above the left bar.
+L27,Gate left side,Post foot at leaf,tentative,520.0,753.0,5.0,x,1062,1506,11.0,,outside,clear of red,Visible gate leaf near foot
+L28,Gate left edge,Bar top,read,521.0,514.0,2.0,xy,1047,1036,2.5,4.0,outside,red nearby,Gate upper bar
+L29,Gate left edge,Dark panel top,read,521.0,530.5,2.0,xy,1050,1075,4.0,7.0,outside,red nearby,Bar below lights
+L30,Gate centre post,Point,tentative,549.0,493.0,3.0,xy,1091,983,-3.5,-1.5,outside,red nearby,Left point
+L31,Gate centre post,At top bar,read,547.5,516.0,2.0,x,1093,1032,-1.0,,possible within,red nearby,Middle of pointed bar
+L32,Gate centre post,Foot,can't tell,,,,,,,,,unread,,Dark metal merges with panel and shade.
+L33,Gate right post,Point,read,587.0,505.0,2.0,xy,1161,987,-6.5,-11.5,outside,red nearby,Right point
+L34,Gate right edge,Bar top,read,590.0,518.0,2.0,xy,1172,1041,-4.0,2.5,outside,clear of red,Upper bar at right
+L35,Gate right edge,Dark panel top,read,590.5,533.0,2.0,xy,1173,1080,-4.0,7.0,outside,red nearby,Bar below lights
+L36,Gate right edge,Foot at pier,can't tell,,,,,,,,,unread,,Lower dark metal and shaded threshold merge.
+L37,Gate right pier,Cap apex,tentative,593.0,444.0,5.0,xy,1188,875,1.0,-6.5,possible outside,red nearby,Lamp tip
+L38,Gate right pier,Cap line left,tentative,566.0,465.0,3.0,xy,1136,932,2.0,1.0,within,red nearby,Lamp shade ends
+L39,Gate right pier,Cap line right,tentative,618.0,466.0,3.0,xy,1239,929,1.5,-1.5,within,red nearby,Lamp shade ends
+L40,Gate right pier,Foot by canopy post,tentative,629.0,739.0,5.0,x,1275,1478,8.5,,possible outside,red nearby,Canopy post near foot
+L41,Balcony left frame cut,Parapet top,read,0.0,122.5,1.5,y,0,271,,13.0,outside,clear of red,Coping at left cut
+L42,Balcony left return,Top at dark recess,tentative,186.0,172.0,3.0,y,372,364,,10.0,possible outside,red nearby,Near side top. Do not substitute raking line behind
+L43,Balcony solid side,Right coping tip,read,288.5,172.5,2.0,xy,569,356,-4.0,5.5,outside,red nearby,Coping tip
+L44,Balcony solid side,Coping underside,read,286.0,185.0,2.0,xy,568,378,-2.0,4.0,outside,red nearby,Coping tip
+L45,Balcony front rail,Top left,tentative,282.5,191.0,3.0,xy,564,386,-0.5,2.0,within,red nearby,Upper rail
+L46,Balcony front rail,Top right,read,330.0,205.0,2.0,xy,657,412,-1.5,1.0,within,red nearby,Upper rail
+L47,Balcony front rail,Bottom left,tentative,281.0,273.0,3.0,xy,566,548,2.0,1.0,within,red nearby,Lower rail
+L48,Balcony front rail,Bottom right,tentative,336.0,285.0,3.0,xy,660,568,-6.0,-1.0,outside,red nearby,Lower rail
+L49,Balcony right post,Cap top left,read,328.5,194.0,2.0,xy,629,390,-14.0,1.0,outside,red nearby,Post cap
+L50,Balcony right post,Cap top right,read,373.0,197.0,2.0,xy,731,401,-7.5,3.5,outside,clear of red,Post cap
+L51,Balcony right post,Cap underside right,read,372.0,207.0,2.0,xy,730,422,-7.0,4.0,outside,clear of red,Post cap
+L52,Balcony right post,Base right,read,365.5,313.0,2.0,xy,727,630,-2.0,2.0,border,red nearby,Right base
+L53,Balcony slab,Top at break,tentative,283.0,294.0,3.0,xy,566,610,0.0,11.0,possible outside,red nearby,Visible upper and lower red steps. Lower moulding may have no equivalent
+L54,Balcony slab,Lower moulding at break,tentative,284.0,313.0,5.0,xy,545,649,-11.5,11.5,possible outside,red nearby,Visible upper and lower red steps. Lower moulding may have no equivalent
+L55,Balcony slab,Outer tip top,read,383.5,315.75,1.5,xy,758,634,-4.5,1.25,outside,clear of red,Outer slab tip. The underside turns inward
+L56,Balcony slab,Outer tip bottom,read,384.0,338.0,1.5,xy,738,683,-15.0,3.5,outside,clear of red,Outer slab tip. The underside turns inward
+L57,Balcony slab,Dark underside meets wall,read,300.5,343.5,2.0,y,601,693,,3.0,outside,red nearby,Underside by wall
+L58,Balcony slab,Left return in shade,can't tell,,,,,,,,,unread,,Left end merges with facade in shade.
+L59,Balcony slab,Cast shadow end,can't tell,,,,,,,,,unread,,No distinct end of cast shadow.
+L60,Gate left pier,Dark dash end,tentative,504.0,497.0,3.0,,,,,,unpaired,clear of red,No separate red seam or mark identifiable.
+L61,Gate right pier,Dark dash at canopy,tentative,623.0,503.5,3.0,,,,,,unpaired,red nearby,No separate red seam or mark identifiable.
+L62,Gate at y 600,Left outer edge,read,521.5,600.0,1.5,x,1054,1200,5.5,,outside,clear of red,Outer drawn limit at stated height
+L63,Gate at y 600,Right outer edge,read,591.0,600.0,1.5,x,1179,1200,-1.5,,border,red nearby,Outer drawn limit at stated height
+L64,Gate at y 700,Left outer edge,read,522.0,700.0,1.5,x,1060,1400,8.0,,outside,clear of red,Outer drawn limit at stated height
+L65,Gate at y 700,Right outer edge,read,592.5,700.0,1.5,x,1185,1400,0.0,,within,red nearby,Outer drawn limit at stated height
+L66,Gate right pier at y 600,Vertical seam,tentative,609.5,600.0,3.0,,,,,,unpaired,clear of red,No separate red seam or mark identifiable.
+L67,Canopy near support,Right shoulder at sign,read,647.0,441.0,1.5,x,1302,882,4.0,,possible outside,red nearby,Start of sign face
+L68,Canopy near support,Right foot,can't tell,,,,,,,,,unread,,Foot and dark shopfront blend.
+L69,Canopy far support,Foot,can't tell,,,,,,,,,unread,,Figure and shade obscure contact.
+L70,House corner at y 335,Outside,tentative,487.0,335.0,2.0,x,957,670,-8.5,,outside,clear of red,High corner
+B01,Highest sloping band,left end top,tentative,925.0,350.0,2.0,xy,1848,695,-1.0,-2.5,outside,red nearby,Highest sloping band
+B02,Highest sloping band,left end underside,tentative,926.0,353.5,2.0,xy,1851,708,-0.5,0.5,within,red nearby,Highest sloping band
+B03,Highest sloping band,right end top,tentative,1020.0,323.0,2.5,xy,2033,642,-3.5,-2.0,outside,red nearby,Highest sloping band
+B04,Highest sloping band,right end underside,tentative,1020.0,329.0,2.5,xy,2035,654,-2.5,-2.0,border,red nearby,Highest sloping band
+B05,Middle sloping band,left end top,read,925.0,372.0,1.5,xy,1851,748,0.5,2.0,outside,red nearby,Middle band. Thin red single edge at right
+B06,Middle sloping band,left end underside,read,925.5,376.0,1.5,xy,1853,752,1.0,0.0,within,red nearby,Middle band. Thin red single edge at right
+B07,Middle sloping band,right end top,tentative,1022.0,351.0,2.0,xy,2038,705,-3.0,1.5,outside,red nearby,Middle band. Thin red single edge at right
+B08,Middle sloping band,right end underside,tentative,1022.0,354.0,2.0,xy,2038,707,-3.0,-0.5,outside,red nearby,Middle band. Thin red single edge at right
+B09,Lowest sloping band,left end top,tentative,925.0,395.0,2.0,xy,1852,792,1.0,1.0,within,red nearby,Lowest band
+B10,Lowest sloping band,left end underside,tentative,926.0,400.0,2.0,xy,1854,798,1.0,-1.0,within,red nearby,Lowest band
+B11,Lowest sloping band,right end top,tentative,1022.0,376.0,2.0,xy,2039,754,-2.5,1.0,outside,red nearby,Lowest band
+B12,Lowest sloping band,right end underside,tentative,1022.0,380.0,2.0,xy,2039,758,-2.5,-1.0,outside,red nearby,Lowest band
+B13,Stepped face,left edge at row 441,tentative,924.0,441.0,3.0,x,1859,882,5.5,,outside,weak red,Uprights at row 441
+B14,Stepped face,right edge at row 441,tentative,1024.0,441.0,2.0,x,2043,882,-2.5,,outside,red nearby,Uprights at row 441
+B15,Ledge below upper windows,upper line at left corner,tentative,924.0,498.0,2.0,y,1848,981,,-7.5,possible outside,red nearby,Balcony slab at left return
+B16,Ledge below upper windows,upper line at right corner,tentative,1020.0,490.0,2.0,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B17,Ledge below upper windows,lower line at left corner,tentative,923.0,506.0,2.0,y,1846,997,,-7.5,possible outside,weak red,Balcony slab at left return
+B18,Ledge below upper windows,lower line at right corner,tentative,1021.0,499.0,2.0,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B19,Ledge below upper windows,lower line at projecting left end,tentative,889.0,506.0,3.0,xy,1789,1006,5.5,-3.0,outside,clear of red,Projecting balcony
+B20,Broad dark band to left,top right corner,tentative,923.0,513.5,1.5,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B21,Broad dark band to left,lower right corner,read,921.0,559.0,1.5,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B22,Broad dark band to left,right edge at row 540,read,922.0,540.0,1.0,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B23,Stepped face,foot below left corner,can't tell,,,,,,,,,unread,,Light pavement and plaster merge.
+B24,Stepped face,foot below right corner,can't tell,,,,,,,,,unread,,Light pavement and plaster merge.
+B25,Upper left opening,head at column 944,read,944.0,401.5,1.0,y,1888,804,,0.5,within,red nearby,Upper left head
+B26,Upper left opening,left end of head at row 406,read,936.5,406.0,1.0,x,1876,812,1.5,,outside,red nearby,Jamb
+B27,Upper left opening,right end of head at row 406,read,948.5,406.0,1.5,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B28,Upper left opening,sill,can't tell,,,,,,,,,unread,,A vertical mark runs into the ledge with no distinct sill.
+B29,Upper middle opening,head near centre,tentative,971.0,396.0,1.5,y,1942,793,,0.5,within,red nearby,Upper middle head
+B30,Upper middle opening,left end of head at row 399,read,967.0,399.0,1.0,x,1934,798,0.0,,within,red nearby,Visible upper middle limits
+B31,Upper middle opening,right end of head at row 399,read,975.0,399.0,1.0,x,1945,798,-2.5,,outside,red nearby,Visible upper middle limits
+B32,Upper middle opening,bottom of sill mark,tentative,973.0,466.0,2.0,y,1946,933,,0.5,within,red nearby,Sill
+B33,Upper right opening,head at column 1002,read,1002.0,390.0,1.0,y,2004,779,,-0.5,within,red nearby,Upper right head
+B34,Upper right opening,left end of head at row 394,read,993.5,394.0,1.5,x,1985,788,-1.0,,within,red nearby,Upper right jamb
+B35,Upper right opening,right end of head at row 394,read,1009.0,394.0,1.0,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B36,Upper right opening,bottom of sill at column 1002,tentative,1002.0,462.0,2.0,y,2004,925,,0.5,within,red nearby,Sill
+B37,Lower left opening,head at column 951,read,951.0,542.5,1.0,y,1902,1087,,1.0,border,red nearby,Lower left head
+B38,Lower left opening,left jamb at row 585,read,939.5,585.0,1.0,x,1885,1170,3.0,,outside,clear of red,Left jamb
+B39,Lower left opening,right jamb at row 585,read,961.0,585.0,1.0,,,,,,unpaired,clear of red,No unambiguous red counterpart. See stepped block and rear wall notes.
+B40,Lower left opening,bottom at column 951,read,951.0,646.0,1.5,y,1902,1292,,0.0,within,red nearby,Low sill
+B41,Lower right opening,head at column 1007,read,1007.0,540.0,1.0,y,2014,1080,,0.0,within,red nearby,Right head
+B42,Lower right opening,left jamb at row 585,read,994.5,585.0,1.0,x,1992,1170,1.5,,outside,red nearby,Lower right jambs
+B43,Lower right opening,right jamb at row 585,read,1017.5,585.0,1.0,x,2027,1170,-4.0,,outside,clear of red,Lower right jambs
+B44,Lower right opening,bottom at column 1007,read,1007.0,649.5,1.5,y,2014,1296,,-1.5,border,red nearby,Lower right step
+B45,Lower opening on right return,head at column 1062,tentative,1062.0,556.0,2.0,y,2124,1108,,-2.0,border,red nearby,Dashed return head
+B46,Lower opening on right return,left jamb at row 585,tentative,1048.5,585.0,1.5,,,,,,unpaired,clear of red,"Broken stroke. x2096 at y1176, 6 sheet px below this row."
+B47,Lower opening on right return,right jamb at row 585,tentative,1077.0,585.0,1.0,x,2147,1170,-3.5,,outside,clear of red,Right jamb of dashed return
+B48,Lower opening on right return,bottom at column 1062,tentative,1062.0,652.5,2.0,y,2124,1291,,-7.0,outside,red nearby,Low sill
+B49,Wide opening on left return,true head,can't tell,,,,,,,,,unread,,The broad dark band masks the head.
+B50,Wide opening on left return,dark change above opening at column 850,tentative,850.0,559.0,2.0,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B51,Wide opening on left return,left jamb at row 585,read,824.5,585.0,1.0,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B52,Wide opening on left return,right jamb at row 585,read,872.5,585.0,1.5,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B53,Wide opening on left return,bottom at column 850,read,850.0,639.0,1.5,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B54,Strip below wide opening,right end by lower left frame,tentative,942.0,649.0,2.0,,,,,,unpaired,red nearby,The dark canopy and wide opening are not drawn.
+B55,Strip below wide opening,left visible limit,tentative,809.0,652.0,2.5,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B56,Left return,outer foot,can't tell,,,,,,,,,unread,,The near shop and a figure hide the corner.
+B57,Upper left opening,vertical streak centre at row 480,tentative,938.0,480.0,2.0,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B58,Highest sloping band,dark spot centre,tentative,1022.0,341.0,1.5,,,,,,unpaired,weak red,No unambiguous red counterpart. See stepped block and rear wall notes.
+B59,Long roof behind,extreme left end,can't tell,,,,,,,,,unread,,Palm leaves hide the end.
+B60,Long roof behind,top at column 589,read,589.0,307.25,1.0,,,,,,unpaired,clear of red,Long skyline has no matching red at this section.
+B61,Long roof behind,underside at column 589,read,589.0,312.0,1.0,,,,,,unpaired,clear of red,Long skyline has no matching red at this section.
+B62,Long roof behind,top at column 950,read,950.0,311.0,1.0,,,,,,unpaired,clear of red,Long skyline has no matching red at this section.
+B63,Long roof behind,underside at column 950,read,950.0,317.0,1.0,,,,,,unpaired,clear of red,Long skyline has no matching red at this section.
+B64,Long roof behind,right end top,read,1358.5,312.5,1.5,y,2717,640,,7.5,possible outside,clear of red,Red band at this column. It continues across the upright
+B65,Long roof behind,right end underside,read,1356.0,317.5,1.5,y,2712,646,,5.5,possible outside,red nearby,Red band at this column. It continues across the upright
+B66,Long roof right return,top of dark upright,tentative,1364.0,323.5,1.5,x,2701,647,-13.5,,possible outside,red nearby,Return line behind canopy
+B67,Long roof right return,last visible grey before canopy,tentative,1364.0,424.0,3.0,x,2709,848,-9.5,,possible outside,red nearby,Return line behind canopy
+B68,Long roof right return,foot,can't tell,,,,,,,,,unread,,The shop canopy cuts across the wall.
+B69,Rear window left of upright,head at column 1298,read,1298.0,383.5,1.0,y,2596,789,,11.0,outside,clear of red,Rear window head
+B70,Rear window left of upright,left jamb at row 413,read,1281.5,413.0,1.0,x,2567,826,2.0,,outside,red nearby,Opening limits at shutter hinges
+B71,Rear window left of upright,right jamb at row 413,tentative,1317.0,413.0,3.0,x,2632,826,-1.0,,within,red nearby,Opening limits at shutter hinges
+B72,Rear window left of upright,lowest dark edge at column 1298,tentative,1298.0,443.0,1.5,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B73,First rear opening beyond upright,head at column 1394,tentative,1394.0,386.0,1.0,y,2788,772,,0.0,within,red nearby,First opening beyond upright
+B74,First rear opening beyond upright,left end at row 390,tentative,1381.5,390.0,1.5,,,,,,unpaired,red nearby,Left line breaks at this row. Starts by x2753 on adjacent rows.
+B75,First rear opening beyond upright,right end at row 390,tentative,1404.5,390.0,1.0,x,2799,780,-5.0,,outside,clear of red,First opening
+B76,First rear opening beyond upright,sill,can't tell,,,,,,,,,unread,,Hidden by the canopy.
+B77,Second rear opening beyond upright,head at column 1433,tentative,1433.0,386.0,1.0,y,2866,782,,5.0,outside,clear of red,Second head
+B78,Second rear opening beyond upright,left end at row 390,tentative,1428.5,390.0,1.0,x,2837,780,-10.0,,outside,red nearby,Second opening left
+B79,Second rear opening beyond upright,right visible end at row 390,tentative,1441.0,390.0,1.5,,,,,,unpaired,red nearby,No unambiguous red counterpart. See stepped block and rear wall notes.
+B80,Second rear opening beyond upright,sill,can't tell,,,,,,,,,unread,,Hidden by the canopy.
+B82,Far right roof strip,underside at left visible end,tentative,1482.0,329.0,2.0,y,2964,648,,-5.0,possible outside,red nearby,At turn. Upper dark stripe may be a different roof
+B83,Far right roof strip,right end,can't tell,,,,,,,,,unread,,The vertical sign covers the end.
+B84,Small patch below long roof at left,top at column 609,tentative,609.0,324.0,2.0,,,,,,unpaired,clear of red,No unambiguous red counterpart. See stepped block and rear wall notes.
+B85,Small patch below long roof at left,bottom at column 609,tentative,609.0,332.0,2.0,,,,,,unpaired,clear of red,No unambiguous red counterpart. See stepped block and rear wall notes.
+B86,Stepped face,right edge at row 601,tentative,1024.5,601.0,3.0,x,2053,1202,2.0,,within,red nearby,Right edge
+B87,Stepped face,left corner below lowest band,tentative,923.0,401.0,2.5,x,1855,802,4.5,,possible outside,red nearby,Short uprights below band
+B88,Stepped face,right corner below lowest band,tentative,1024.0,382.0,2.0,x,2039,764,-4.5,,possible outside,weak red,Short uprights below band
+B89,Ledge below upper windows,upper line at projecting left end,tentative,889.0,499.0,3.0,xy,1786,991,4.0,-3.5,outside,red nearby,Balcony slab
+B90,Broad dark band to left,top at first visible point,tentative,785.0,513.0,2.0,,,,,,unpaired,clear of red,The dark canopy and wide opening are not drawn.
+B91,Broad dark band to left,underside at extreme left,can't tell,,,,,,,,,unread,,The band merges into the shop and figure.

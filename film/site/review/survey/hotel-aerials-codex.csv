@@ -1,0 +1,385 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Hotel - south-west,Tower coping outside,left upper turn,1284,1761,1283,1762,1284,1762,A01,tentative,1.0,1.0,5,White corner against similar roof,K02
+Hotel - south-west,Tower coping outside,nearest upper turn,1363,1802,1363,1800,1363,1801,A02,read,0.0,2.0,4,Bright angle above dark underside,K02
+Hotel - south-west,Tower coping outside,right upper turn,1506,1762,1507,1762,1506,1763,A03,read,1.0,1.0,4,Bright point against darker roof,K02
+Hotel - south-west,Tower coping outside,far upper turn,1428,1735,1438,1733,1436,1734,A04,tentative,10.0,2.0,13,Bright bands overlap and the rear point is uncertain,K02
+Hotel - south-west,Tower coping underside,left turn,1286,1768,1286,1769,1287,1769,A05,tentative,1.0,1.0,6,Overexposed below corner,K02
+Hotel - south-west,Tower coping underside,nearest turn,1364,1807,1364,1807,1364,1807,A06,read,0.0,0.0,3,Change to grey face at arris,K02
+Hotel - south-west,Tower coping underside,right turn,1506,1767,1506,1768,1506,1768,A07,read,0.0,1.0,3,Outer end of shaded face,K02
+Hotel - south-west,Tower coping underside,far turn,,,,,,,A08,can't tell,,,,Hidden by roof,K02
+Hotel - south-west,Tower roof inner border,left turn,1305,1764,1306,1764,1306,1764,A09,tentative,1.0,0.0,5,Grey seam,K02
+Hotel - south-west,Tower roof inner border,near turn,,,,,,,A10,can't tell,,,,Fades into textured roof,K02
+Hotel - south-west,Tower roof inner border,right turn,1483,1765,1481,1764,1483,1763,A11,tentative,2.0,2.0,7,Bright diagonal against roof,K02
+Hotel - south-west,Tower roof inner border,far turn,,,,,,,A12,can't tell,,,,Patches on roof merge with pale edge,K02
+Hotel - south-west,Tower wall,left meeting with lower roof,1289,1809,1288,1809,1288,1808,A13,tentative,1.0,1.0,5,Bright junction shared with left wing,K02
+Hotel - south-west,Tower wall,right meeting with lower roof,1509,1814,1509,1812,1509,1812,A14,read,0.0,2.0,4,Visible end of dark wedge Shared feature or contact with L01. Count once.,K02
+Hotel - south-west,Tower wall,near corner at narrow band,1377,1971,1377,1971,1378,1971,A15,tentative,1.0,0.0,6,Soft bend just below balconies,K02
+Hotel - south-west,Tower wall,nearest outside corner at paving,1381,2049,1385,2049,1384,2049,A16,tentative,4.0,0.0,6,Pale foot above dark strip,K02
+Hotel - south-west,Left shared pier,foot by left portal,1313,2006,1313,2005,1313,2004,A17,tentative,0.0,2.0,5,Local edge visible at paving Shared feature or contact with L52. Count once.,K02
+Hotel - south-west,Right shared pier,foot by first arcade bay,1525,2003,1526,2003,1525,2003,A18,read,1.0,0.0,4,White edge meets dark ground,K02
+Hotel - south-west,Tower wall,far foot,,,,,,,A19,can't tell,,,,Hidden by building,K02
+Hotel - south-west,Tower wall,right foot of tower alone,,,,,,,A20,can't tell,,,,Wall continues into adjoining wing,K02
+Hotel - south-west,Right upper portal frame,upper left outside,1396,1830,1397,1830,1397,1830,A21,read,1.0,0.0,4,Tan inset against grey,K02
+Hotel - south-west,Right upper portal frame,upper right outside,1478,1805,1478,1806,1478,1806,A22,read,0.0,1.0,4,Tan inset against grey,K02
+Hotel - south-west,Right upper portal frame,left exposed limit over balcony,1403,1937,1403,1935,1404,1935,A23,tentative,1.0,2.0,5,Base partly hidden by balcony Shared feature or contact with A33. Count once.,K02
+Hotel - south-west,Right upper portal frame,right exposed limit over balcony,1486,1913,1487,1912,1486,1912,A24,tentative,1.0,1.0,5,Base partly hidden by balcony,K02
+Hotel - south-west,Right upper light,upper left,1427,1849,1427,1850,1427,1850,A25,read,0.0,1.0,4,Pale rectangle begins,K02
+Hotel - south-west,Right upper light,upper right,1452,1842,1452,1843,1452,1843,A26,read,0.0,1.0,4,Pale rectangle begins,K02
+Hotel - south-west,Right upper light,lower left,1430,1883,1431,1881,1430,1880,A27,tentative,1.0,3.0,5,Pale patch merges with crossbar,K02
+Hotel - south-west,Right upper light,lower right,1454,1878,1454,1877,1454,1877,A28,tentative,0.0,1.0,4,Pale patch merges with crossbar,K02
+Hotel - south-west,Right upper dark opening,left head,1433,1885,1433,1884,1433,1885,A29,read,0.0,1.0,3,Dark edge under pale light,K02
+Hotel - south-west,Right upper dark opening,right head,1454,1880,1454,1879,1454,1879,A30,read,0.0,1.0,3,Dark edge under pale light,K02
+Hotel - south-west,Right upper dark opening,left visible base,1437,1931,1437,1930,1437,1930,A31,read,0.0,1.0,4,At balcony,K02
+Hotel - south-west,Right upper dark opening,right visible base,1456,1926,1456,1926,1456,1925,A32,read,0.0,1.0,4,At balcony,K02
+Hotel - south-west,Right balcony,left end of upper brown band,1403,1937,1404,1934,1403,1935,A33,tentative,1.0,3.0,5,Merges with inset Shared feature or contact with A23. Count once.,K02
+Hotel - south-west,Right balcony,right end of upper brown band,1495,1909,1495,1908,1495,1908,A34,tentative,0.0,1.0,4,Faint squared tip,K02
+Hotel - south-west,Right balcony,upper brown band at x1448,1448,1931,1448,1929,1448,1928,A35,tentative,0.0,3.0,4,Meets dark opening,K02
+Hotel - south-west,Right balcony,left end of white lip top,1403,1950,1403,1950,1403,1951,A36,read,0.0,1.0,4,Brown to white,K02
+Hotel - south-west,Right balcony,right end of white lip top,1495,1921,1495,1921,1495,1921,A37,read,0.0,0.0,4,Brown to white,K02
+Hotel - south-west,Right balcony,white lip top at x1448,1448,1939,1448,1943,1448,1942,A38,tentative,0.0,4.0,5,Brown to white Spread over 2 px.,K02
+Hotel - south-west,Right balcony,left end of white lip underside,1403,1956,1403,1956,1403,1956,A39,read,0.0,0.0,4,White to brown,K02
+Hotel - south-west,Right balcony,right end of white lip underside,1495,1927,1495,1927,1495,1928,A40,read,0.0,1.0,4,White to brown,K02
+Hotel - south-west,Right balcony,white lip underside at x1448,1448,1946,1448,1948,1448,1948,A41,read,0.0,2.0,4,White to brown,K02
+Hotel - south-west,Right ground portal frame,upper left outside,1403,1957,1402,1956,1402,1956,A42,read,1.0,1.0,4,Under projecting lip,K02
+Hotel - south-west,Right ground portal frame,upper right outside,1498,1930,1498,1930,1499,1930,A43,tentative,1.0,0.0,5,Warm trim interrupted by wing band,K02
+Hotel - south-west,Right ground portal frame,left foot outside,1408,2041,1408,2042,1408,2041,A44,tentative,0.0,1.0,5,Paving shadow,K02
+Hotel - south-west,Right ground portal frame,right foot outside,1504,2012,1503,2013,1504,2011,A45,tentative,1.0,2.0,5,Paving shadow,K02
+Hotel - south-west,Right ground portal,upper left of dark,1421,1967,1420,1966,1421,1967,A46,read,1.0,1.0,4,Inside warm frame,K02
+Hotel - south-west,Right ground portal,upper right of dark,1480,1949,1480,1949,1480,1948,A47,tentative,0.0,1.0,5,Deep shade reaches frame,K02
+Hotel - south-west,Right ground portal,left visible threshold,1426,2035,1425,2036,1426,2034,A48,tentative,1.0,2.0,5,Inside warm frame,K02
+Hotel - south-west,Right ground portal,right visible threshold,1484,2018,1485,2018,1485,2018,A49,tentative,1.0,0.0,5,Inside warm frame,K02
+Hotel - south-west,Left upper portal frame,upper left outside,1307,1810,1307,1811,1307,1811,A50,tentative,0.0,1.0,5,Pale yellow inset in sun,K02
+Hotel - south-west,Left upper portal frame,upper right outside,1350,1828,1350,1828,1350,1830,A51,tentative,0.0,2.0,7,Nearly white,K02
+Hotel - south-west,Left upper portal frame,left exposed limit over balcony,1313,1911,1313,1909,1313,1909,A52,tentative,0.0,2.0,6,Balcony hides lower corner,K02
+Hotel - south-west,Left upper portal frame,right exposed limit over balcony,1357,1920,1356,1920,1356,1919,A53,tentative,1.0,1.0,6,Balcony hides lower corner,K02
+Hotel - south-west,Left upper light,upper left of pale patch,1325,1840,1326,1843,1326,1844,A54,tentative,1.0,4.0,8,Glare obscures joinery,K02
+Hotel - south-west,Left upper light,upper right of pale patch,1338,1847,1338,1851,1338,1850,A55,tentative,0.0,4.0,8,Glare obscures joinery,K02
+Hotel - south-west,Left upper light,lower left of pale patch,1327,1876,1327,1876,1328,1876,A56,tentative,1.0,0.0,6,Pale patch above dark opening,K02
+Hotel - south-west,Left upper light,lower right of pale patch,1340,1883,1340,1882,1340,1881,A57,tentative,0.0,2.0,6,Pale patch above dark opening,K02
+Hotel - south-west,Left upper dark opening,left head,1326,1882,1326,1883,1327,1883,A58,tentative,1.0,1.0,4,Light bleeds into dark,K02
+Hotel - south-west,Left upper dark opening,right head,1337,1887,1336,1887,1336,1886,A59,tentative,1.0,1.0,4,Narrow dark margin,K02
+Hotel - south-west,Left upper dark opening,left visible base,1330,1931,1330,1930,1331,1931,A60,tentative,1.0,1.0,4,Dark reaches balcony,K02
+Hotel - south-west,Left upper dark opening,right visible base,1341,1932,1340,1932,1340,1932,A61,tentative,1.0,0.0,4,Dark reaches balcony,K02
+Hotel - south-west,Left balcony,left return upper brown limit,1309,1909,1310,1909,1310,1909,A62,tentative,1.0,0.0,6,Partly lost in glare,K02
+Hotel - south-west,Left balcony,right return upper brown limit,1357,1922,1357,1921,1357,1921,A63,tentative,0.0,1.0,6,Fades to cream,K02
+Hotel - south-west,Left balcony,upper brown band at x1335,1335,1932,1335,1933,1335,1932,A64,tentative,0.0,1.0,4,Below dark slit,K02
+Hotel - south-west,Left balcony,left end of white lip top,1310,1935,1310,1935,1311,1936,A65,tentative,1.0,1.0,4,Merges with pier,K02
+Hotel - south-west,Left balcony,right end of white lip top,1359,1950,1359,1950,1359,1950,A66,read,0.0,0.0,4,Brown to white,K02
+Hotel - south-west,Left balcony,white lip top at x1335,1335,1946,1335,1949,1335,1947,A67,tentative,0.0,3.0,5,Brown to white Spread over 2 px.,K02
+Hotel - south-west,Left balcony,left end of white lip underside,1312,1942,1312,1942,1313,1943,A68,tentative,1.0,1.0,4,Beside bright pier,K02
+Hotel - south-west,Left balcony,right end of white lip underside,1360,1957,1361,1957,1360,1957,A69,read,1.0,0.0,4,White to brown,K02
+Hotel - south-west,Left balcony,white lip underside at x1335,1335,1951,1335,1953,1335,1953,A70,read,0.0,2.0,4,White to brown,K02
+Hotel - south-west,Left ground frame,upper left outside,1312,1942,1311,1942,1311,1942,A71,tentative,1.0,0.0,4,At balcony underside,K02
+Hotel - south-west,Left ground frame,upper right outside,1361,1958,1362,1959,1362,1958,A72,tentative,1.0,1.0,4,At balcony underside,K02
+Hotel - south-west,Left ground frame,left foot outside,1316,2007,1316,2007,1316,2006,A73,tentative,0.0,1.0,5,Along shared pier,K02
+Hotel - south-west,Left ground frame,right foot outside,1365,2039,1366,2041,1366,2040,A74,tentative,1.0,2.0,6,At darkening above pavement,K02
+Hotel - south-west,Left ground portal,upper left of dark,1321,1954,1322,1952,1322,1952,A75,tentative,1.0,2.0,6,Dark corner in deep shade,K02
+Hotel - south-west,Left ground portal,upper right of dark,1353,1967,1353,1967,1352,1967,A76,tentative,1.0,0.0,5,Inside warm frame,K02
+Hotel - south-west,Left ground portal,left visible threshold,1326,2017,1326,2019,1326,2019,A77,tentative,0.0,2.0,6,Dark merges into pavement,K02
+Hotel - south-west,Left ground portal,right visible threshold,1357,2029,1357,2030,1357,2029,A78,tentative,0.0,1.0,5,Abrupt dark end above paving,K02
+Hotel - south-west,Tower roof,centre of small dark dash,1401,1784,1402,1784,1400,1783,A79,read,2.0,1.0,4,Identity unknown,K02
+Hotel - south-west,Left upper portal frame,left outside at y1860,1310,1860,1310,1860,1309,1860,A80,tentative,1.0,0.0,4,Warm colour starts,K02
+Hotel - south-west,Left upper light,left limit at y1860,1326,1860,1327,1860,1327,1860,A81,tentative,1.0,0.0,5,White patch in glare,K02
+Hotel - south-west,Left upper light,right limit at y1860,1340,1860,1340,1860,1340,1860,A82,tentative,0.0,0.0,5,White patch in glare,K02
+Hotel - south-west,Left upper portal frame,right outside at y1860,1352,1860,1351,1860,1351,1860,A83,tentative,1.0,0.0,5,Warm colour ends,K02
+Hotel - south-west,Tower wall,near arris at y1860,1369,1860,1368,1860,1368,1860,A84,read,1.0,0.0,3,White against grey,K02
+Hotel - south-west,Right upper portal frame,left outside at y1860,1399,1860,1398,1860,1397,1860,A85,read,2.0,0.0,4,Grey to tan,K02
+Hotel - south-west,Right upper light,left limit at y1860,1429,1860,1428,1860,1427,1860,A86,read,2.0,0.0,4,Tan to pale,K02
+Hotel - south-west,Right upper light,right limit at y1860,1453,1860,1453,1860,1452,1860,A87,read,1.0,0.0,4,Pale to tan,K02
+Hotel - south-west,Right upper portal frame,right outside at y1860,1482,1860,1483,1860,1484,1860,A88,read,2.0,0.0,4,Tan to grey,K02
+Hotel - south-west,Left ground portal,left dark jamb at y1990,1324,1990,1326,1990,1328,1990,A89,tentative,4.0,0.0,6,Dark return and possible glazing merge,K02
+Hotel - south-west,Left ground portal,right dark jamb at y1990,1355,1990,1354,1990,1353,1990,A90,read,2.0,0.0,4,Dark against frame,K02
+Hotel - south-west,Right ground portal,left dark jamb at y1990,1424,1990,1423,1990,1422,1990,A91,read,2.0,0.0,4,Dark against frame,K02
+Hotel - south-west,Right ground portal,right dark jamb at y1990,1483,1990,1481,1990,1479,1990,A92,tentative,4.0,0.0,6,Two possible margins in shade,K02
+Hotel - south-west,Right ground frame,left outside at y1990,1406,1990,1405,1990,1404,1990,A93,read,2.0,0.0,4,Pale pier meets warm frame,K02
+Hotel - south-west,Right ground frame,right outside at y1990,1502,1990,1503,1990,1506,1990,A94,tentative,4.0,0.0,6,Possible projecting strip,K02
+Hotel - south-west,Left ground frame,left outside at y1990,1314,1990,1312,1990,1313,1990,A95,read,2.0,0.0,4,Pale pier meets warm frame,K02
+Hotel - south-west,Left ground frame,right outside at y1990,1365,1990,1365,1990,1365,1990,A96,read,0.0,0.0,4,Warm frame meets pale corner,K02
+Hotel - south-west,Tower wall,left foot of tower alone,,,,,,,A97,can't tell,,,,Blends with left wing,K02
+Hotel - south-west,Rear walls,unseen openings,,,,,,,A98,can't tell,,,,Roof masks both back faces,K02
+Hotel - south-west,Sea wing front,tower contact top,1509,1811,1509,1810,1510,1811,L01,tentative,1.0,1.0,4,Visible contact with tower in shadow Shared feature or contact with A14. Count once.,K02
+Hotel - south-west,Sea wing front,tower contact under cap,,,,,,,L02,can't tell,,,,Lower cap edge fades at tall wall,K02
+Hotel - south-west,Sea wing front,top near left,1580,1789,1580,1790,1580,1789,L03,tentative,0.0,1.0,3,Shadowed upper edge,K02
+Hotel - south-west,Sea wing front,under cap near left,1580,1794,1580,1795,1580,1798,L04,tentative,0.0,4.0,5,Inside shadow and weak colour break,K02
+Hotel - south-west,Sea wing front,top near right,1860,1710,1860,1709,1860,1706,L05,tentative,0.0,4.0,5,Start of bright lip,K02
+Hotel - south-west,Sea wing front,under cap near right,1860,1716,1860,1716,1860,1713,L06,tentative,0.0,3.0,4,Tan edge below lip,K02
+Hotel - south-west,Sea wing front,far top at cinema,1992,1673,1992,1672,1994,1673,L07,tentative,2.0,1.0,5,High wall and rim both in sun,K02
+Hotel - south-west,Sea wing front,far underside at cinema,1993,1679,1995,1679,1994,1678,L08,tentative,2.0,1.0,5,Shadow below lip at wall joint,K02
+Hotel - south-west,Sea wing front,far vertical,,,,,,,L09,can't tell,,,,No distinct vertical at row 1732,K02
+Hotel - south-west,Sea wing front,roof of arcade far corner,1998,1768,1999,1768,1998,1767,L10,tentative,1.0,1.0,3,Dark spot at meeting of walls and arcade roof,K02
+Hotel - south-west,Sea wing front,arcade roof near first opening,1518,1910,1518,1911,1518,1912,L11,tentative,0.0,2.0,3,Top of arcade roof against wall,K02
+Hotel - south-west,Sea wing front,arcade roof near last opening,1940,1785,1940,1785,1940,1781,L12,tentative,0.0,4.0,5,Top of arcade roof against wall,K02
+Hotel - south-west,Sea wing front,border upper left,1514,1841,1514,1840,1514,1841,L13,tentative,0.0,1.0,3,Narrow tan band along upper facade,K02
+Hotel - south-west,Sea wing front,border lower left,1519,1911,1519,1912,1519,1913,L14,tentative,0.0,2.0,3,Tan band meets lower shadow,K02
+Hotel - south-west,Sea wing front,border upper right,1930,1716,1930,1717,1930,1718,L15,tentative,0.0,2.0,3,Narrow tan band along upper facade,K02
+Hotel - south-west,Sea wing front,border lower right,1934,1783,1933,1783,1934,1782,L16,tentative,1.0,1.0,4,Faint termination at arcade roof,K02
+Hotel - south-west,Sea wing front,pier foot beside tower,1506,2009,1504,2007,1505,2009,L17,tentative,2.0,2.0,4,Close to tower base,K02
+Hotel - south-west,Sea wing front,far arcade pier foot,1943,1858,1945,1860,1945,1857,L18,tentative,2.0,3.0,7,Shadow at last post. Actual wall foot deeper in shade,K02
+Hotel - south-west,Sea wing rear,near first visible top,1490,1740,1490,1740,1490,1738,L19,tentative,0.0,2.0,4,Nearest clear piece of pale rear cap,K02
+Hotel - south-west,Sea wing rear,near first visible underside,1490,1747,1490,1745,1490,1744,L20,tentative,0.0,3.0,4,Inside shadow at near end,K02
+Hotel - south-west,Sea wing rear,top beside palm,1630,1703,1630,1704,1630,1702,L21,read,0.0,2.0,3,Against dark foliage,K02
+Hotel - south-west,Sea wing rear,underside beside palm,1630,1709,1630,1709,1630,1706,L22,tentative,0.0,3.0,3,Near edge of pale strip Spread over 2 px.,K02
+Hotel - south-west,Sea wing rear,top far run,1820,1650,1820,1650,1820,1649,L23,read,0.0,1.0,3,Against foliage,K02
+Hotel - south-west,Sea wing rear,underside far run,1820,1656,1820,1655,1820,1655,L24,read,0.0,1.0,3,Near edge of pale strip,K02
+Hotel - south-west,Sea wing rear,outer far corner,1877,1635,1878,1634,1877,1633,L25,tentative,1.0,2.0,3,Turn towards plant,K02
+Hotel - south-west,Sea wing rear,below far cap,1877,1644,1877,1643,1877,1639,L26,tentative,0.0,5.0,6,Shadow overlaps parapet,K02
+Hotel - south-west,Sea wing rear,visible return beside rooftop equipment,1892,1648,1891,1648,1891,1648,L27,tentative,1.0,0.0,5,Last turn beside plant. No wall behind plant measured,K02
+Hotel - south-west,Round light one,top,1586,1849,1586,1849,1586,1848,L28,read,0.0,1.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light one,bottom,1586,1862,1586,1862,1586,1861,L29,read,0.0,1.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light one,left,1580,1855,1580,1855,1580,1855,L30,read,0.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light one,right,1592,1855,1592,1855,1592,1855,L31,read,0.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light two,top,1661,1825,1662,1825,1662,1825,L32,read,1.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light two,bottom,1661,1840,1662,1840,1662,1838,L33,read,1.0,2.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light two,left,1655,1832,1656,1832,1656,1832,L34,read,1.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light two,right,1667,1832,1668,1832,1666,1832,L35,read,2.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light three,top,1803,1782,1803,1781,1803,1782,L36,read,0.0,1.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light three,bottom,1803,1796,1803,1796,1803,1795,L37,read,0.0,1.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light three,left,1797,1789,1797,1789,1798,1789,L38,read,1.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light three,right,1809,1789,1809,1789,1807,1789,L39,read,2.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light four,top,1871,1761,1871,1761,1871,1761,L40,read,0.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light four,bottom,1871,1775,1871,1775,1871,1774,L41,read,0.0,1.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light four,left,1865,1768,1866,1768,1866,1768,L42,read,1.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,Round light four,right,1877,1768,1877,1768,1875,1768,L43,read,2.0,0.0,2,Dark opening against pale wall,K02
+Hotel - south-west,West flank,near tower roof edge,1288,1807,1287,1806,1287,1802,L44,tentative,1.0,5.0,6,Last dark edge at tower overlap,K02
+Hotel - south-west,West flank,near tower below cap,1289,1816,1288,1813,1287,1810,L45,tentative,2.0,6.0,7,Washed out face beneath cap,K02
+Hotel - south-west,West flank,outer coping corner,1142,1748,1142,1747,1142,1747,L46,read,0.0,1.0,2,Roof tip beyond bright wall,K02
+Hotel - south-west,West flank,outer corner under cap,1144,1753,1144,1754,1144,1753,L47,tentative,0.0,1.0,3,Narrow return below corner,K02
+Hotel - south-west,West flank,outer wall edge,1149,1800,1148,1800,1149,1800,L48,read,1.0,0.0,2,Against trees and street,K02
+Hotel - south-west,West flank,outer base,1161,1908,1162,1907,1162,1908,L49,tentative,1.0,1.0,4,Pale foot against light pavement,K02
+Hotel - south-west,West flank,outer arcade band at corner,1155,1855,1155,1854,1156,1854,L50,tentative,1.0,1.0,4,Bright front and pale arcade pier,K02
+Hotel - south-west,West flank,arcade corner near tower,1309,1927,1307,1928,1306,1932,L51,tentative,3.0,5.0,6,Approximate junction below overexposed windows,K02
+Hotel - south-west,West flank,base near tower,1312,2004,1311,2005,1311,2005,L52,tentative,1.0,1.0,5,Front pier at tower end of flank Shared feature or contact with A17. Count once.,K02
+Hotel - south-west,West rear,outer lip approaching short bend,1208,1730,1211,1729,1208,1729,L53,tentative,3.0,1.0,4,End of lower lip,K02
+Hotel - south-west,West rear,start of raised lip,1211,1724,1212,1724,1211,1724,L54,tentative,1.0,0.0,3,Small change in level,K02
+Hotel - south-west,West rear,upper side of short bend,1224,1716,1223,1716,1224,1715,L55,tentative,1.0,1.0,4,Upper side of short bend,K02
+Hotel - south-west,West rear,top sample,1310,1695,1310,1695,1310,1694,L56,tentative,0.0,1.0,3,Bright ridge,K02
+Hotel - south-west,West rear,shade under cap,1310,1701,1310,1701,1310,1699,L57,tentative,0.0,2.0,3,Inside shadow under ridge,K02
+Hotel - south-west,West rear,far top corner,1407,1672,1407,1672,1407,1671,L58,tentative,0.0,1.0,4,Pale cap against darker wall beyond,K02
+Hotel - south-west,West rear,far turn below cap,1408,1677,1408,1678,1407,1677,L59,tentative,1.0,1.0,3,Dark corner below cap,K02
+Hotel - south-west,Court west return,return far end,1455,1691,1455,1690,1455,1689,L60,tentative,0.0,2.0,4,Turn towards inner wall,K02
+Hotel - south-west,Court west return,far corner under cap,1455,1696,1455,1695,1455,1696,L61,tentative,0.0,1.0,4,Grey strip under bright return,K02
+Hotel - south-west,Court west return,far wall against court,1458,1720,1457,1720,1457,1720,L62,read,1.0,0.0,2,Against ochre wall beyond,K02
+Hotel - south-west,Court west return,last visible point on return,1458,1738,1458,1737,1458,1738,L63,tentative,0.0,1.0,4,Last clear vertical before foreground roof,K02
+Hotel - south-west,Court west return,inner turn towards tower,1376,1711,1378,1711,1378,1712,L64,tentative,2.0,1.0,6,Inner corner on bright strip,K02
+Hotel - south-west,Court west return,near strip by tower at x1424,,,,,,,L65,can't tell,,,,No definite continuation at tower,K02
+Hotel - south-west,West rear,top before rounded break,1190,1735,1190,1735,1190,1734,L66,read,0.0,1.0,3,Against dark tree,K02
+Hotel - south-west,West rear,under cap before rounded break,1190,1740,1190,1739,1190,1739,L67,read,0.0,1.0,3,Start of inside shadow,K02
+Hotel - south-west,West rear,upper lip after rounded break,1234,1712,1234,1711,1234,1710,L68,tentative,0.0,2.0,3,Similar pale background,K02
+Hotel - south-west,West rear,under cap after rounded break,1234,1717,1234,1716,1234,1715,L69,tentative,0.0,2.0,3,Thin shadow,K02
+Hotel - south-west,West rear,upper lip approaching turn,1285,1701,1285,1700,1285,1699,L70,tentative,0.0,2.0,3,Small step in tone behind,K02
+Hotel - south-west,West rear,under cap approaching turn,1285,1705,1285,1704,1285,1703,L71,tentative,0.0,2.0,3,Start of inside shadow,K02
+Hotel - south-west,Court west return,far strip upper lip,1400,1697,1400,1697,1400,1696,L72,tentative,0.0,1.0,4,Bright strip toward inside corner,K02
+Hotel - south-west,Court west return,far strip under cap,1400,1709,1400,1708,1400,1708,L73,tentative,0.0,1.0,4,Dark edge against pale wall,K02
+Hotel - south-west,Court west return,far strip upper lip,1410,1696,1410,1695,1410,1695,L74,tentative,0.0,1.0,4,Bright strip,K02
+Hotel - south-west,Court west return,far strip under cap,1410,1706,1410,1705,1410,1705,L75,tentative,0.0,1.0,3,Dark edge against pale wall,K02
+Hotel - south-west,Court west return,far strip under cap,1430,1700,1430,1699,1430,1701,L76,tentative,0.0,2.0,3,Dark edge against pale wall,K02
+Hotel - south-west,Court west return,near strip top,1390,1718,1390,1717,1390,1717,L77,tentative,0.0,1.0,4,Nearer bright edge,K02
+Hotel - south-west,Court west return,near strip underside,1390,1726,1390,1725,1390,1725,L78,tentative,0.0,1.0,4,Shadow edge on roof side,K02
+Hotel - south-west,Court west return,near strip top,1400,1722,1400,1722,1400,1721,L79,tentative,0.0,1.0,4,Nearer bright edge,K02
+Hotel - south-west,Court west return,near strip underside,1400,1731,1400,1730,1400,1730,L80,tentative,0.0,1.0,4,Shadow edge on roof side,K02
+Hotel - south-west,Court west return,near strip top near overlap,1410,1727,1410,1726,1410,1725,L81,tentative,0.0,2.0,5,Bright run loses definition at tower roof,K02
+Hotel - south-west,Court sea side,top after overlap,1500,1738,1500,1738,1500,1737,L82,read,0.0,1.0,3,Against dark surface behind,K02
+Hotel - south-west,Court sea side,under cap after overlap,1500,1743,1500,1742,1500,1742,L83,read,0.0,1.0,3,Shadow just below pale edge,K02
+Hotel - south-west,Sea wing front,top by first light,1600,1784,1600,1784,1600,1784,L84,tentative,0.0,0.0,3,Under tower shadow,K02
+Hotel - south-west,Sea wing front,under cap by first light,1600,1791,1600,1791,1600,1789,L85,tentative,0.0,2.0,3,Soft break on wall,K02
+Hotel - south-west,Sea wing front,top near right frame,1930,1688,1930,1687,1930,1687,L86,tentative,0.0,1.0,3,Bright rim,K02
+Hotel - south-west,Sea wing front,under cap near right frame,1930,1695,1930,1694,1930,1693,L87,tentative,0.0,2.0,3,Tan below bright rim,K02
+Hotel - south-west,Court,near curve west transition,,,,,,,L88,can't tell,,,,Foreground roof and similar bright coping overlap,K02
+Hotel - south-west,Court,near curve apex top,,,,,,,L89,can't tell,,,,Behind tower roof,K02
+Hotel - south-west,Court,near curve apex underside,,,,,,,L90,can't tell,,,,Behind tower roof,K02
+Hotel - south-west,Court,near curve sea transition,,,,,,,L91,can't tell,,,,Indistinct overlap before L19,K02
+Hotel - south-west,Court,full far side of curve,,,,,,,L92,can't tell,,,,Rear walls and foliage interrupt view,K02
+Hotel - south-west,Court,base,,,,,,,L93,can't tell,,,,Walls block view to ground,K02
+Hotel - south-west,Sea wing rear,actual near end of cap,,,,,,,L94,can't tell,,,,Pale edges merge behind tower,K02
+Hotel - south-west,Sea wing rear,far return behind rooftop equipment,,,,,,,L95,can't tell,,,,Equipment blocks edge,K02
+Hotel - south-west,Sea wing front,far wall ground corner,,,,,,,L96,can't tell,,,,Arcade and deep shade,K02
+Hotel - south-west,West rear,wall foot,,,,,,,L97,can't tell,,,,Behind high flank,K02
+Hotel - south-west,Round lights,separate outer frame contours,,,,,,,L98,can't tell,,,,Only one dark boundary per light is clear,K02
+Hotel - south-east,Tower coping,outer corner on left,705,694,705,694,705,694,D01,read,0.0,0.0,2,cream point against dark structure behind,H06
+Hotel - south-east,Tower coping,outer corner highest,757,659,757,659,757,659,D02,read,0.0,0.0,2,cream point against dark ground,H06
+Hotel - south-east,Tower coping,outer corner on right,794,677,793,678,794,677,D03,tentative,1.0,1.0,3,junction with roof behind before short return D112,H06
+Hotel - south-east,Tower coping,outer corner nearest,755,717,755,717,755,717,D04,read,0.0,0.0,2,broad near turn of pale band,H06
+Hotel - south-east,Tower coping,left underside,708,697,708,697,707,697,D05,tentative,1.0,0.0,3,white edge merges into blue facade,H06
+Hotel - south-east,Tower coping,highest underside,,,,,,,D06,can't tell,,,,concealed by roof,H06
+Hotel - south-east,Tower coping,right underside,,,,,,,D07,can't tell,,,,cannot separate rear underside from adjacent building,H06
+Hotel - south-east,Tower coping,near underside,755,719,755,719,755,719,D08,tentative,0.0,0.0,2,pale band to pale wall,H06
+Hotel - south-east,Terrace back parapet,inner summit at upper turn,757,664,757,664,757,664,D09,read,0.0,0.0,2,cream to grey inside rim,H06
+Hotel - south-east,Terrace back parapet,foot at upper turn,757,667,757,667,757,667,D10,read,0.0,0.0,2,blue grey to roof surface,H06
+Hotel - south-east,Terrace back parapet,inner edge near right,789,679,789,679,788,679,D11,tentative,1.0,0.0,3,fades at short return,H06
+Hotel - south-east,Terrace back parapet,left foot by raised block,731,685,731,686,731,685,D12,tentative,0.0,1.0,3,raised area interrupts rim,H06
+Hotel - south-east,Terrace deck,near turn inside coping,754,712,754,711,755,711,D13,tentative,1.0,1.0,3,weak change in paving colour,H06
+Hotel - south-east,Terrace deck,left turn,,,,,,,D14,can't tell,,,,merges with raised block,H06
+Hotel - south-east,Terrace deck,right limit at y685,789,685,789,685,789,685,D15,tentative,0.0,0.0,3,cream tone change along return,H06
+Hotel - south-east,Terrace block,highest corner,734,685,732,686,734,686,D16,tentative,2.0,1.0,4,pale raised patch,H06
+Hotel - south-east,Terrace block,right corner,738,692,737,691,736,691,D17,tentative,2.0,1.0,3,dark return meets light trim,H06
+Hotel - south-east,Terrace block,front corner,725,699,725,700,726,699,D18,tentative,1.0,1.0,3,end of blue grey strip,H06
+Hotel - south-east,Terrace block,left corner,,,,,,,D19,can't tell,,,,lost in light paving,H06
+Hotel - south-east,Terrace block,right foot,739,695,737,694,738,694,D20,tentative,2.0,1.0,3,dark return meets deck,H06
+Hotel - south-east,Tower front,left corner at y710,711,710,711,710,711,710,D21,read,0.0,0.0,2,against street,H06
+Hotel - south-east,Tower front,left corner at y742,720,742,719,742,720,742,D22,read,1.0,0.0,2,against street,H06
+Hotel - south-east,Tower front,left corner at y770,727,770,726,770,727,770,D23,read,1.0,0.0,2,against street,H06
+Hotel - south-east,Tower front,left corner foot,729,779,729,780,729,781,D24,tentative,0.0,2.0,3,road marking close to foot,H06
+Hotel - south-east,Tower front,near corner at y730,757,730,758,730,759,730,D25,tentative,2.0,0.0,3,very weak change of blue only,H06
+Hotel - south-east,Tower front,near corner at y750,762,750,762,750,763,750,D26,tentative,1.0,0.0,3,very weak change of blue only,H06
+Hotel - south-east,Tower front,near corner at y788,773,788,774,788,774,788,D27,tentative,1.0,0.0,3,faint change of blue,H06
+Hotel - south-east,Tower front,near corner foot,777,804,777,805,777,805,D28,read,0.0,1.0,2,pale foot against dark paving,H06
+Hotel - south-east,Tower right face,far corner at y705,795,705,797,705,796,705,D29,tentative,2.0,0.0,3,right silhouette near window,H06
+Hotel - south-east,Tower right face,far corner at wing roof,800,718,799,718,798,718,D30,tentative,2.0,0.0,3,blends with wing roof,H06
+Hotel - south-east,Tower right face,far corner foot,,,,,,,D31,can't tell,,,,hidden by wing,H06
+Hotel - south-east,Tower back face,far corner foot,,,,,,,D32,can't tell,,,,hidden by tower,H06
+Hotel - south-east,Tower right face,junction with nearer wing,771,734,771,733,771,734,D33,read,0.0,1.0,2,point below left window Shared feature or contact with H01. Count once.,H06
+Hotel - south-east,Tower right face,cap of wing return,780,772,780,771,779,772,D34,tentative,1.0,1.0,3,brown band beside wing,H06
+Hotel - south-east,Tower right face,return at foot beside wing,787,799,786,798,786,798,D35,tentative,1.0,1.0,3,where light wall disappears at wing,H06
+Hotel - south-east,Tower side window left,outer opening upper left,765,718,765,718,766,718,D36,read,1.0,0.0,2,dark opening,H06
+Hotel - south-east,Tower side window left,outer opening upper right,770,715,770,715,770,715,D37,read,0.0,0.0,2,dark opening,H06
+Hotel - south-east,Tower side window left,outer opening lower left,769,731,769,731,769,730,D38,read,0.0,1.0,2,dark opening,H06
+Hotel - south-east,Tower side window left,outer opening lower right,774,728,773,727,773,727,D39,read,1.0,1.0,2,dark opening,H06
+Hotel - south-east,Tower side window left,left at y723,767,723,766,723,766,723,D40,read,1.0,0.0,2,dark boundary,H06
+Hotel - south-east,Tower side window left,right at y723,773,723,772,723,772,723,D41,tentative,1.0,0.0,2,light reveal,H06
+Hotel - south-east,Tower side window left,head at x769,769,716,769,715,769,715,D42,read,0.0,1.0,2,head,H06
+Hotel - south-east,Tower side window left,sill at x771,771,729,771,729,771,729,D43,read,0.0,0.0,2,sill,H06
+Hotel - south-east,Tower round light,top,782,707,782,707,782,707,D44,read,0.0,0.0,2,upper dark limit,H06
+Hotel - south-east,Tower round light,bottom,781,713,781,713,781,713,D45,read,0.0,0.0,2,lower dark limit,H06
+Hotel - south-east,Tower round light,left at y710,779,710,779,710,779,710,D46,read,0.0,0.0,2,left dark limit,H06
+Hotel - south-east,Tower round light,right at y710,783,710,783,710,783,710,D47,read,0.0,0.0,2,right dark limit,H06
+Hotel - south-east,Further tower round light,top,,,,,,,D48,can't tell,,,,no second light resolved on tower,H06
+Hotel - south-east,Further tower round light,bottom,,,,,,,D49,can't tell,,,,no second light resolved on tower,H06
+Hotel - south-east,Further tower round light,left,,,,,,,D50,can't tell,,,,no second light resolved on tower,H06
+Hotel - south-east,Further tower round light,right,,,,,,,D51,can't tell,,,,no second light resolved on tower,H06
+Hotel - south-east,Tower side window right,outer opening upper left,786,703,786,703,786,703,D52,read,0.0,0.0,2,dark opening,H06
+Hotel - south-east,Tower side window right,outer opening upper right,791,700,790,701,790,701,D53,read,1.0,1.0,2,dark opening,H06
+Hotel - south-east,Tower side window right,outer opening lower left,789,717,789,716,789,716,D54,read,0.0,1.0,2,dark opening,H06
+Hotel - south-east,Tower side window right,outer opening lower right,794,714,794,713,793,714,D55,read,1.0,1.0,2,dark opening,H06
+Hotel - south-east,Tower side window right,left at y710,788,710,787,710,788,710,D56,read,1.0,0.0,2,dark boundary,H06
+Hotel - south-east,Tower side window right,right at y710,793,710,793,710,793,710,D57,read,0.0,0.0,2,dark boundary,H06
+Hotel - south-east,Tower side window right,head at x789,789,701,789,701,789,701,D58,read,0.0,0.0,2,head,H06
+Hotel - south-east,Tower side window right,sill at x792,792,715,792,714,792,714,D59,read,0.0,1.0,2,sill,H06
+Hotel - south-east,Ochre frame,outer top left,721,713,721,713,721,713,D60,tentative,0.0,0.0,3,blue to muted ochre,H06
+Hotel - south-east,Ochre frame,outer top right,749,726,748,726,748,725,D61,tentative,1.0,1.0,2,blue to ochre Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Ochre frame,outer head at x736,736,720,736,719,736,720,D62,tentative,0.0,1.0,2,blue to ochre Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Ochre frame,outer left at y735,725,735,726,735,726,735,D63,tentative,1.0,0.0,2,blue to ochre Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Ochre frame,outer right at y735,750,735,750,735,751,735,D64,tentative,1.0,0.0,2,ochre to blue Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Ochre frame,outer left at y750,730,750,730,750,730,750,D65,tentative,0.0,0.0,3,balcony shadow,H06
+Hotel - south-east,Ochre frame,outer right at y750,754,750,755,750,755,750,D66,tentative,1.0,0.0,2,ochre to blue Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Ochre frame,left at balcony,731,752,731,752,731,752,D67,tentative,0.0,0.0,3,railing in front,H06
+Hotel - south-east,Ochre frame,right at balcony,757,763,757,764,757,763,D68,tentative,0.0,1.0,3,railing in front,H06
+Hotel - south-east,Pale inset over door,top left,733,727,734,728,734,728,D69,tentative,1.0,1.0,2,colour boundary only,H06
+Hotel - south-east,Pale inset over door,top right,742,730,742,730,742,731,D70,tentative,0.0,1.0,2,colour boundary only,H06
+Hotel - south-east,Pale inset over door,bottom left,736,738,736,738,736,738,D71,tentative,0.0,0.0,2,colour boundary only,H06
+Hotel - south-east,Pale inset over door,bottom right,744,741,744,741,744,741,D72,tentative,0.0,0.0,2,colour boundary only,H06
+Hotel - south-east,Pale inset over door,left at y734,735,734,735,734,735,734,D73,read,0.0,0.0,2,ochre to pale fill,H06
+Hotel - south-east,Pale inset over door,right at y734,743,734,743,734,743,734,D74,tentative,0.0,0.0,2,pale fill to ochre Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Pale inset over door,head at x738,738,728,738,728,738,729,D75,tentative,0.0,1.0,2,pale fill begins Weak in luminance. Use the colour transition.,H06
+Hotel - south-east,Pale inset over door,sill at x738,738,739,738,739,738,739,D76,tentative,0.0,0.0,2,pale fill ends above dark opening,H06
+Hotel - south-east,Upper doorway,top left,737,742,738,742,738,742,D77,read,1.0,0.0,2,dark limit,H06
+Hotel - south-east,Upper doorway,top right,743,744,743,744,743,744,D78,read,0.0,0.0,2,dark limit,H06
+Hotel - south-east,Upper doorway,left lower limit,742,759,742,758,742,759,D79,tentative,0.0,1.0,3,goes behind rail,H06
+Hotel - south-east,Upper doorway,right lower limit,747,760,747,759,747,760,D80,tentative,0.0,1.0,2,goes behind rail,H06
+Hotel - south-east,Upper doorway,left at y750,740,750,740,750,740,750,D81,read,0.0,0.0,2,dark opening,H06
+Hotel - south-east,Upper doorway,right at y750,745,750,745,750,745,750,D82,read,0.0,0.0,2,dark opening,H06
+Hotel - south-east,Upper doorway,head at x741,741,743,741,743,741,743,D83,read,0.0,0.0,2,dark opening,H06
+Hotel - south-east,Balcony,top rail left return,728,749,728,751,728,750,D84,tentative,0.0,2.0,3,dark end of parapet,H06
+Hotel - south-east,Balcony,top rail right return,758,764,758,765,758,764,D85,tentative,0.0,1.0,3,brown band merges into ochre,H06
+Hotel - south-east,Balcony,rail top at x744,744,758,744,759,744,759,D86,tentative,0.0,1.0,3,crosses dark doorway,H06
+Hotel - south-east,Balcony,left tip slab top,725,754,725,754,726,754,D87,tentative,1.0,0.0,3,faint projecting pale edge,H06
+Hotel - south-east,Balcony,left tip slab bottom,726,756,727,756,727,756,D88,tentative,1.0,0.0,3,faint projecting pale edge,H06
+Hotel - south-east,Balcony,right slab top,761,769,761,770,760,770,D89,read,1.0,1.0,2,light slab,H06
+Hotel - south-east,Balcony,right slab bottom,761,772,761,772,761,772,D90,read,0.0,0.0,2,slab above stone pier,H06
+Hotel - south-east,Balcony,slab top at x736,736,764,736,764,736,764,D91,read,0.0,0.0,2,pale strip,H06
+Hotel - south-east,Balcony,slab underside at x736,736,766,736,766,736,766,D92,read,0.0,0.0,2,pale strip to shadow,H06
+Hotel - south-east,Balcony,slab top at x751,751,770,751,770,751,769,D93,read,0.0,1.0,2,pale strip,H06
+Hotel - south-east,Balcony,slab underside at x751,751,772,751,771,751,771,D94,read,0.0,1.0,2,pale strip to shadow,H06
+Hotel - south-east,Ground portal frame,left outer at y777,734,777,735,777,734,777,D95,read,1.0,0.0,2,wall to stone,H06
+Hotel - south-east,Ground portal frame,left inner at y777,744,777,745,777,745,777,D96,tentative,1.0,0.0,2,inner reveal to deep shade,H06
+Hotel - south-east,Ground portal frame,right inner at y777,759,777,758,777,758,777,D97,read,1.0,0.0,2,dark to stone,H06
+Hotel - south-east,Ground portal frame,right outer at y777,764,777,763,777,763,777,D98,read,1.0,0.0,2,stone to wall,H06
+Hotel - south-east,Ground portal frame,left outer foot,737,788,737,789,737,789,D99,tentative,0.0,1.0,3,blended base,H06
+Hotel - south-east,Ground portal frame,left inner foot,743,790,743,790,743,789,D100,tentative,0.0,1.0,3,stone end shares shadow,H06
+Hotel - south-east,Ground portal frame,right inner foot,763,801,763,800,763,801,D101,tentative,0.0,1.0,3,pale threshold at dark side of stone,H06
+Hotel - south-east,Ground portal frame,right outer foot,769,803,768,803,768,802,D102,tentative,1.0,1.0,3,stone ends in paving,H06
+Hotel - south-east,Ground portal,left head corner,,,,,,,D103,can't tell,,,,slab hides left head,H06
+Hotel - south-east,Ground portal,right head corner,757,773,757,774,757,774,D104,tentative,0.0,1.0,3,end of dark triangle below slab Shared feature or contact with D126. Count once.,H06
+Hotel - south-east,Ground portal,visible head under slab at x750,750,772,750,771,750,771,D105,tentative,0.0,1.0,2,visible shade only,H06
+Hotel - south-east,Ground portal,left reveal to dark at y782,745,782,746,782,746,782,D106,tentative,1.0,0.0,2,dark strip meets opening,H06
+Hotel - south-east,Ground portal,right reveal to dark at y782,760,782,759,782,759,782,D107,read,1.0,0.0,2,dark to stone,H06
+Hotel - south-east,Ground portal,threshold at x750,750,795,750,795,750,794,D108,tentative,0.0,1.0,3,pale edge in paving,H06
+Hotel - south-east,Ground portal,rear door or grille,,,,,,,D109,can't tell,,,,dark recess,H06
+Hotel - south-east,Tower front,horizontal band turns onto side,770,778,770,777,770,778,D110,read,0.0,1.0,2,short brown band,H06
+Hotel - south-east,Tower right coping,notch against roof behind,787,673,788,674,788,674,D111,read,1.0,1.0,2,angle of dark wedge above parapet Shared feature or contact with H12. Count once.,H06
+Hotel - south-east,Tower right coping,right end of sloping front edge,795,688,795,689,795,688,D112,tentative,0.0,1.0,3,front band runs into another wall,H06
+Hotel - south-east,Tower right coping,underside at break,795,692,796,692,796,692,D113,tentative,1.0,0.0,3,break in shade against adjacent wall,H06
+Hotel - south-east,Tower right coping,short end edge at y684,794,684,794,684,794,684,D114,read,0.0,0.0,2,narrow edge by neighbouring wall,H06
+Hotel - south-east,Tower right coping,sloping top at x778,778,697,778,698,778,696,D115,tentative,0.0,2.0,3,weakly luminous coping,H06
+Hotel - south-east,Tower right coping,lower side at x778,778,702,778,702,778,702,D116,read,0.0,0.0,2,bright band meets grey wall,H06
+Hotel - south-east,Tower left coping,outer top at x735,735,675,735,675,735,673,D117,tentative,0.0,2.0,3,adjacent building close,H06
+Hotel - south-east,Tower left coping,parapet foot at x735,735,682,735,683,735,683,D118,tentative,0.0,1.0,3,blue grey into grey paving,H06
+Hotel - south-east,Ground portal frame,stone turns into left reveal at y777,740,777,740,777,741,777,D119,tentative,1.0,0.0,2,shallow stone front to shaded side,H06
+Hotel - south-east,Ground portal frame,stone turns into left reveal at y783,741,783,741,783,742,783,D120,tentative,1.0,0.0,2,shallow stone front to shaded side,H06
+Hotel - south-east,Ground portal frame,left edge of pier on right at y792,761,792,761,792,762,792,D121,read,1.0,0.0,2,deep opening to warm stone,H06
+Hotel - south-east,Ground portal frame,right edge of pier on right at y792,767,792,767,792,767,792,D122,read,0.0,0.0,2,stone to blue plaster,H06
+Hotel - south-east,Ground portal frame,left pier below balcony at y770,732,770,733,770,733,770,D123,read,1.0,0.0,2,pale wall to stone,H06
+Hotel - south-east,Ground portal frame,left return below balcony at y770,738,770,739,770,739,770,D124,tentative,1.0,0.0,2,shadow on stone,H06
+Hotel - south-east,Ground portal frame,left stone to paving front corner,741,790,741,789,741,790,D125,tentative,0.0,1.0,3,base merges with threshold,H06
+Hotel - south-east,Ground portal frame,pier on right at dark inner head,758,775,757,774,757,774,D126,tentative,1.0,1.0,3,dark limit also D104 Count once with D104. Shared feature or contact with D104. Count once.,H06
+Hotel - south-east,Ground portal frame,pier on right at upper outer corner,762,772,762,772,762,772,D127,tentative,0.0,0.0,2,just below slab,H06
+Hotel - south-east,Sea front,top by tower,772,733,771,733,771,733,H01,tentative,1.0,0.0,5,Light coping meets dark slope beneath tower slot. Shared feature or contact with D33. Count once.,H06
+Hotel - south-east,Sea front,visible limit at cinema,972,833,972,834,971,834,H02,tentative,1.0,1.0,5,Last visible limit at crossing white roof.,H06
+Hotel - south-east,Sea front,upper frame at tower,778,746,780,749,780,748,H03,tentative,2.0,3.0,5,Fine warm trim. Weak against the wall.,H06
+Hotel - south-east,Sea front,upper frame far turn,951,832,951,832,951,832,H04,tentative,0.0,0.0,5,Upper part of trim near the last balcony.,H06
+Hotel - south-east,Sea rear parapet,top at first visible bend,874,704,874,705,874,705,H05,tentative,0.0,1.0,5,Visible inner parapet bend.,H06
+Hotel - south-east,Sea rear parapet,top by cinema,1028,776,1028,776,1028,775,H06,tentative,0.0,1.0,5,Last stretch before equipment obscures the parapet.,H06
+Hotel - south-east,Court front edge,short turn of court roof,875,695,876,695,876,695,H07,tentative,1.0,0.0,5,End of short turn seen from above. Not a tangent.,H06
+Hotel - south-east,Court front edge,visible limit near first court opening,894,710,894,710,894,709,H08,tentative,0.0,1.0,5,Visible face near court opening. Roof hides actual sill. H08 and H52 are the same visible limit.,H06
+Hotel - south-east,Court rear wing,inside step near right end,924,662,923,662,924,662,H09,tentative,1.0,0.0,5,Roof to inside face.,H06
+Hotel - south-east,Court rear wing,inside elbow by right return,950,674,950,673,950,674,H10,tentative,0.0,1.0,5,Short return above right slit.,H06
+Hotel - south-east,Court rear wing,outer right corner at street,979,653,979,653,978,653,H11,tentative,1.0,0.0,5,Warm edge meets shadowed side.,H06
+Hotel - south-east,Hotel rear edge,left visible end by tower,789,675,788,675,788,676,H12,tentative,1.0,1.0,5,Abuts tower roof. Shared feature or contact with D111. Count once.,H06
+Hotel - south-east,Hotel rear edge,back corner,867,616,866,615,867,615,H13,tentative,1.0,1.0,5,Rear pale crest.,H06
+Hotel - south-east,Hotel rear edge,short return,893,625,894,625,893,626,H14,tentative,1.0,1.0,5,Rightward kink behind court.,H06
+Hotel - south-east,Hotel rear edge,turn begins to level,903,621,903,621,904,622,H15,tentative,1.0,1.0,5,Short arc of outer rim.,H06
+Hotel - south-east,Hotel rear edge,turn ends,915,622,914,622,913,622,H16,tentative,2.0,0.0,5,Short arc of outer rim. No sharp seam.,H06
+Hotel - south-east,Court upper light,dark core,904,692,904,691,903,691,H17,tentative,1.0,1.0,3,Visible dark core. Shape not assumed.,H06
+Hotel - south-east,Court lower left light,dark core,906,701,905,700,905,700,H18,tentative,1.0,1.0,3,Visible dark core. Shape not assumed.,H06
+Hotel - south-east,Court lower right light,dark core,912,696,912,695,912,695,H19,tentative,0.0,1.0,3,Visible dark core. Shape not assumed.,H06
+Hotel - south-east,Court right light,dark core,924,687,924,687,923,687,H20,tentative,1.0,0.0,3,Visible dark core. Shape not assumed.,H06
+Hotel - south-east,Court left light,dark core,895,708,894,708,894,708,H21,tentative,1.0,0.0,3,Visible dark core. Shape not assumed.,H06
+Hotel - south-east,Front light 1,centre,808,773,807,773,808,773,H22,read,1.0,0.0,3,Small oblique opening. Bright reveal excluded.,H06
+Hotel - south-east,Front light 2,centre,837,788,836,788,837,787,H23,read,1.0,1.0,3,Small oblique opening. Bright reveal excluded.,H06
+Hotel - south-east,Front light 3,centre,895,817,895,817,895,816,H24,read,0.0,1.0,3,Small oblique opening. Bright reveal excluded.,H06
+Hotel - south-east,Front light 4,centre,925,831,925,831,926,831,H25,read,1.0,0.0,3,Small oblique opening. Bright reveal excluded.,H06
+Hotel - south-east,Front balcony door 1,dark centre,793,770,794,770,794,770,H26,tentative,1.0,0.0,3,Dark centre only. Lower edge merges with balcony.,H06
+Hotel - south-east,Front balcony door 2,dark centre,822,785,822,784,823,784,H27,tentative,1.0,1.0,3,Dark centre only. Lower edge merges with balcony.,H06
+Hotel - south-east,Front balcony door 3,dark centre,851,801,851,799,852,799,H28,tentative,1.0,2.0,3,Dark centre only. Lower edge merges with balcony.,H06
+Hotel - south-east,Front balcony door 4,dark centre,881,815,881,812,882,814,H29,tentative,1.0,3.0,3,Dark centre only. Lower edge merges with balcony.,H06
+Hotel - south-east,Front balcony door 5,dark centre,910,831,911,828,912,829,H30,tentative,2.0,3.0,3,Dark centre only. Lower edge merges with balcony.,H06
+Hotel - south-east,Front balcony door 6,dark centre,941,845,942,844,942,844,H31,tentative,1.0,1.0,3,Dark centre only. Lower edge merges with balcony.,H06
+Hotel - south-east,Front light 1,upper margin at x807,807,770,807,770.5,807,770.5,H32,tentative,0.0,0.5,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 1,lower margin at x807,807,775,807,772.5,807,775.5,H33,tentative,0.0,3.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 1,left margin at y773,806,773,807.5,773,805.5,773,H34,tentative,2.0,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 1,right margin at y773,810,773,809.5,773,809.5,773,H35,tentative,0.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 2,upper margin at x836,836,785,836,785.5,836,784.5,H36,tentative,0.0,1.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 2,lower margin at x836,836,790,836,787.5,836,789.5,H37,tentative,0.0,2.5,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 2,left margin at y788,835,788,836.5,788,835.5,788,H38,tentative,1.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 2,right margin at y788,839,788,838.5,788,837.5,788,H39,tentative,1.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 3,upper margin at x895,895,814,895,814.5,895,814.5,H40,tentative,0.0,0.5,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 3,lower margin at x895,895,819,895,817.5,895,818.5,H41,tentative,0.0,1.5,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 3,left margin at y817,893,817,893.5,817,893.5,817,H42,tentative,0.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 3,right margin at y817,897,817,896.5,817,896.5,817,H43,tentative,0.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 4,upper margin at x925,925,829,925,829.5,925,829.5,H44,tentative,0.0,0.5,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 4,lower margin at x925,925,834,925,831.5,925,833.5,H45,tentative,0.0,2.5,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 4,left margin at y831,923,831,924.5,831,923.5,831,H46,tentative,1.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Front light 4,right margin at y831,928,831,926.5,831,926.5,831,H47,tentative,1.5,0.0,3,Dark opening at this section. Rim merges into reveal. Centre is safer.,H06
+Hotel - south-east,Sea front,exact far coping corner,,,,,,,H48,can't tell,,,,Cinema roof crosses the end. H02 is a limit.,H06
+Hotel - south-east,Court turn,exact tangent at either end,,,,,,,H49,can't tell,,,,Soft return and no marked seam. H05 and H07 are the two bends.,H06
+Hotel - south-east,Court corner,first opening sill,,,,,,,H50,can't tell,,,,The inner parapet intervenes. H08 is only a visible limit.,H06
+Hotel - south-east,Court left light,dark top at x894,894,705,894,704.5,894,704.5,H51,tentative,0.0,0.5,3,Peripheral aperture beside parapet. Outer shape unclear.,H06
+Hotel - south-east,Court left light,dark bottom at x894,894,710,894,710.5,894,710.5,H52,tentative,0.0,0.5,3,Peripheral aperture beside parapet. Outer shape unclear. H08 and H52 are the same visible limit.,H06
+Hotel - south-east,Court left light,dark left at y707,892,707,892.5,707,892.5,707,H53,tentative,0.5,0.0,3,Peripheral aperture beside parapet. Outer shape unclear.,H06
+Hotel - south-east,Court left light,dark right at y707,897,707,896.5,707,896.5,707,H54,tentative,0.5,0.0,3,Peripheral aperture beside parapet. Outer shape unclear.,H06
+Hotel - south-east,Court right light,dark top at x923,923,684,923,684.5,923,683.5,H55,tentative,0.0,1.0,3,Peripheral aperture against shaded wall. Outer shape unclear.,H06
+Hotel - south-east,Court right light,dark bottom at x923,923,689,923,689.5,923,689.5,H56,tentative,0.0,0.5,3,Peripheral aperture against shaded wall. Outer shape unclear.,H06
+Hotel - south-east,Court right light,dark left at y687,921,687,921.5,687,921.5,687,H57,tentative,0.5,0.0,3,Peripheral aperture against shaded wall. Outer shape unclear.,H06
+Hotel - south-east,Court right light,dark right at y687,926,687,924.5,687,924.5,687,H58,tentative,1.5,0.0,3,Peripheral aperture against shaded wall. Outer shape unclear.,H06
+Hotel - south-east,Court coping,warm top to court face at x883,883,691,883,690.5,883,690.5,H59,tentative,0.0,0.5,4,Near the short bend.,H06
+Hotel - south-east,Court coping,warm top to court face at x888,888,687,888,687.5,888,687.5,H60,tentative,0.0,0.5,4,Just beyond the bend.,H06
+Hotel - south-east,Court coping,inside lower edge at x875,875,707,875,707.5,875,707.5,H61,tentative,0.0,0.5,4,At the elbow of the parapet.,H06

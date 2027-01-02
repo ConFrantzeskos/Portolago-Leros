@@ -1,0 +1,772 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Town hall - south-west,Drum crest,left outer turn,746,1907,747,1906,746,1906,A01,tentative,1.0,1.0,6,Broad luminous edge around the roof,K02
+Town hall - south-west,Drum crest,nearest rim,803,1927,806,1928,815,1927,A02,tentative,12.0,1.0,18,Broad luminous edge around the roof,K02
+Town hall - south-west,Drum crest,right outer turn,937,1878,936,1881,937,1880,A03,tentative,1.0,3.0,8,Broad luminous edge around the roof,K02
+Town hall - south-west,Drum crest,far lip,,,,,,,A04,can't tell,,,,Far band merges with wall beyond,K02
+Town hall - south-west,Drum foot,left end on roof,756,1985,756,1987,757,1986,A05,tentative,1.0,2.0,7,Base where it meets the near roof,K02
+Town hall - south-west,Drum foot,nearest roof contact,807,2001,800,2000,810,2000,A06,tentative,10.0,1.0,16,Base where it meets the near roof,K02
+Town hall - south-west,Drum foot,right visible stop,895,1988,897,1988,897,1989,A07,tentative,2.0,1.0,6,Base where it meets the near roof,K02
+Town hall - south-west,Drum foot,rightmost on lower terrace,,,,,,,A08,can't tell,,,,Wall runs down behind balcony parapet,K02
+Town hall - south-west,Drum front dark opening,head left,878,1933,879,1935,878,1935,A09,read,1.0,2.0,4,Top shoulders on dark reveal,K02
+Town hall - south-west,Drum front dark opening,head right,899,1928,898,1929,899,1928,A10,read,1.0,1.0,4,Top shoulders on dark reveal,K02
+Town hall - south-west,Drum front dark opening,foot left,881,1966,881,1966,881,1966,A11,read,0.0,0.0,4,Top shoulders on dark reveal,K02
+Town hall - south-west,Drum front dark opening,foot right,901,1959,900,1959,902,1958,A12,read,2.0,1.0,4,Top shoulders on dark reveal,K02
+Town hall - south-west,Drum left pale patch,head left,787,1941,787,1940,788,1940,A13,tentative,1.0,1.0,6,Buff square on bright wall. Uncertain closure,K02
+Town hall - south-west,Drum left pale patch,head right,806,1940,806,1940,806,1941,A14,tentative,0.0,1.0,6,Buff square on bright wall. Uncertain closure,K02
+Town hall - south-west,Drum left pale patch,foot left,787,1961,786,1962,786,1960,A15,tentative,1.0,2.0,6,Buff square on bright wall. Uncertain closure,K02
+Town hall - south-west,Drum left pale patch,foot right,808,1963,808,1962,809,1963,A16,tentative,1.0,1.0,6,Buff square on bright wall. Uncertain closure,K02
+Town hall - south-west,Drum narrow right opening,head left,931,1911,930,1911,931,1910,A17,tentative,1.0,1.0,5,Very oblique dark patch,K02
+Town hall - south-west,Drum narrow right opening,head right,935,1907,935,1908,935,1908,A18,tentative,0.0,1.0,5,Very oblique dark patch,K02
+Town hall - south-west,Drum narrow right opening,foot left,931,1926,930,1924,930,1925,A19,tentative,1.0,2.0,5,Very oblique dark patch,K02
+Town hall - south-west,Drum narrow right opening,foot right,936,1922,935,1922,935,1923,A20,tentative,1.0,1.0,5,Very oblique dark patch,K02
+Town hall - south-west,Drum narrow right opening,dark centre,933,1917,933,1916,933,1916,A21,read,0.0,1.0,3,Small oval against bright wall,K02
+Town hall - south-west,Drum base left terrace doorway,head left,922,2012,922,2011,922,2012,A22,tentative,0.0,1.0,5,Dark vertical to roof behind front,K02
+Town hall - south-west,Drum base left terrace doorway,head right,933,2006,933,2006,933,2007,A23,tentative,0.0,1.0,4,Dark vertical to roof behind front,K02
+Town hall - south-west,Drum base left terrace doorway,foot left,927,2055,928,2057,927,2057,A24,tentative,1.0,2.0,6,Dark vertical to roof behind front,K02
+Town hall - south-west,Drum base left terrace doorway,foot right,938,2050,939,2050,938,2051,A25,tentative,1.0,1.0,6,Dark vertical to roof behind front,K02
+Town hall - south-west,Drum base right terrace doorway,head left,939,2003,940,2003,939,2004,A26,tentative,1.0,1.0,5,Paler narrow strip at turn,K02
+Town hall - south-west,Drum base right terrace doorway,head right,948,1997,947,1997,948,1996,A27,tentative,1.0,1.0,5,Paler narrow strip at turn,K02
+Town hall - south-west,Drum base right terrace doorway,foot left,942,2042,944,2040,942,2040,A28,tentative,2.0,2.0,5,Paler narrow strip at turn,K02
+Town hall - south-west,Drum base right terrace doorway,foot right,951,2037,951,2037,951,2038,A29,tentative,0.0,1.0,5,Paler narrow strip at turn,K02
+Town hall - south-west,Right upper return,coping by drum,942,1926,944,1930,943,1928,A30,tentative,2.0,4.0,7,Far end of upper terrace,K02
+Town hall - south-west,Right upper return,coping outer corner,1002,1906,1002,1908,1003,1908,A31,read,1.0,2.0,4,Far end of upper terrace,K02
+Town hall - south-west,Right upper return,foot on terrace by drum,954,2024,955,2022,955,2024,A32,tentative,1.0,2.0,6,Far end of upper terrace,K02
+Town hall - south-west,Right upper return,foot on terrace outer corner,1009,2002,1008,2001,1008,2004,A33,tentative,1.0,3.0,5,Far end of upper terrace,K02
+Town hall - south-west,Right upper return window,head left,966,1965,966,1966,967,1967,A34,tentative,1.0,2.0,4,Dark head over pale shutters,K02
+Town hall - south-west,Right upper return window,head right,982,1960,982,1962,983,1963,A35,tentative,1.0,3.0,4,Dark head over pale shutters,K02
+Town hall - south-west,Right upper return window,foot left,969,1995,970,1994,969,1995,A36,tentative,1.0,1.0,5,Dark head over pale shutters,K02
+Town hall - south-west,Right upper return window,foot right,985,1990,985,1990,985,1991,A37,tentative,0.0,1.0,5,Dark head over pale shutters,K02
+Town hall - south-west,Right upper return window,head crown,978,1960,978,1960,978,1961,A38,tentative,0.0,1.0,4,Rounded top,K02
+Town hall - south-west,Right terrace,left coping junction,914,2081,917,2080,919,2078,A39,tentative,5.0,3.0,8,Coping facing cars,K02
+Town hall - south-west,Right terrace,far coping junction,1009,1980,1008,1981,1009,1981,A40,tentative,1.0,1.0,5,Coping facing cars,K02
+Town hall - south-west,Right terrace,rightmost curve,1057,2021,1055,2018,1058,2017,A41,tentative,3.0,4.0,6,Coping facing cars,K02
+Town hall - south-west,Right terrace,visible front turn at banner,1041,2041,1043,2039,1040,2040,A42,tentative,3.0,2.0,7,Coping facing cars,K02
+Town hall - south-west,Right terrace,pavement contact left,,,,,,,A43,can't tell,,,,Cars and awnings hide both,K02
+Town hall - south-west,Right terrace,pavement contact round end,,,,,,,A44,can't tell,,,,Cars and awnings hide both,K02
+Town hall - south-west,Seaward block,coping rear left,335,2074,334,2076,335,2075,A45,read,1.0,2.0,3,Narrow rim on sunlit block,K02
+Town hall - south-west,Seaward block,coping front left,398,2145,396,2147,397,2146,A46,read,2.0,2.0,5,Narrow rim on sunlit block,K02
+Town hall - south-west,Seaward block,coping front right,913,1992,914,1994,914,1993,A47,tentative,1.0,2.0,5,Narrow rim on sunlit block,K02
+Town hall - south-west,Seaward block,coping by drum,900,1974,898,1975,897,1974,A48,tentative,3.0,1.0,6,Narrow rim on sunlit block,K02
+Town hall - south-west,Seaward block,foot rear left,,,,,,,A49,can't tell,,,,Roofs and awnings obscure ground,K02
+Town hall - south-west,Seaward block,foot front left,445,2342,444,2341,446,2339,A50,tentative,2.0,3.0,8,Bright corner disappears next to first shop,K02
+Town hall - south-west,Seaward block,foot front right,,,,,,,A51,can't tell,,,,Roofs and awnings obscure ground,K02
+Town hall - south-west,Seaward block,foot at drum,,,,,,,A52,can't tell,,,,Roofs and awnings obscure ground,K02
+Town hall - south-west,Seaward block and front low wing,rear roof meet,354,2162,354,2167,353,2165,A53,tentative,1.0,5.0,7,Where the low roof hits the block,K02
+Town hall - south-west,Seaward block and front low wing,front roof meet,411,2240,410,2241,411,2240,A54,read,1.0,1.0,4,Where the low roof hits the block,K02
+Town hall - south-west,Seaward block and front low wing,foot of join,,,,,,,A55,can't tell,,,,Canopy over single storey,K02
+Town hall - south-west,Seaward block and right terrace,parapet shoulder at joint,902,2096,901,2092,900,2093,A56,tentative,2.0,4.0,7,Joint behind balcony end,K02
+Town hall - south-west,Seaward block and right terrace,foot of joint,,,,,,,A57,can't tell,,,,Tree and awning,K02
+Town hall - south-west,Seaward block left end first,head left,359,2146,360,2148,360,2148,A58,tentative,1.0,2.0,6,First dim vertical patch on white return,K02
+Town hall - south-west,Seaward block left end first,head right,364,2152,365,2153,365,2152,A59,tentative,1.0,1.0,6,First dim vertical patch on white return,K02
+Town hall - south-west,Seaward block left end first,foot left,363,2167,364,2172,364,2170,A60,tentative,1.0,5.0,7,First dim vertical patch on white return,K02
+Town hall - south-west,Seaward block left end first,foot right,368,2175,369,2177,369,2176,A61,tentative,1.0,2.0,7,First dim vertical patch on white return,K02
+Town hall - south-west,Seaward block left end second,head left,371,2164,371,2163,372,2164,A62,tentative,1.0,1.0,5,Thin mid patch on white return,K02
+Town hall - south-west,Seaward block left end second,head right,376,2170,376,2170,376,2171,A63,tentative,0.0,1.0,5,Thin mid patch on white return,K02
+Town hall - south-west,Seaward block left end second,foot left,376,2192,378,2197,378,2198,A64,tentative,2.0,6.0,7,Thin mid patch on white return,K02
+Town hall - south-west,Seaward block left end second,foot right,381,2197,381,2203,382,2203,A65,tentative,1.0,6.0,7,Thin mid patch on white return,K02
+Town hall - south-west,Seaward block left end third,head left,383,2179,384,2181,384,2178,A66,tentative,1.0,3.0,5,Broad buff patch on white return,K02
+Town hall - south-west,Seaward block left end third,head right,394,2189,394,2190,395,2189,A67,tentative,1.0,1.0,5,Broad buff patch on white return,K02
+Town hall - south-west,Seaward block left end third,foot left,387,2209,387,2206,388,2207,A68,tentative,1.0,3.0,6,Broad buff patch on white return,K02
+Town hall - south-west,Seaward block left end third,foot right,398,2217,398,2217,398,2216,A69,tentative,0.0,1.0,6,Broad buff patch on white return,K02
+Town hall - south-west,Seaward upper screen,head left,426,2174,427,2175,427,2175,A70,tentative,1.0,1.0,7,Edges of large sign only. No visible opening margin beneath,K02
+Town hall - south-west,Seaward upper screen,head right,526,2145,526,2146,527,2147,A71,tentative,1.0,2.0,6,Edges of large sign only. No visible opening margin beneath,K02
+Town hall - south-west,Seaward upper screen,foot left,432,2212,433,2210,432,2209,A72,tentative,1.0,3.0,6,Edges of large sign only. No visible opening margin beneath,K02
+Town hall - south-west,Seaward upper screen,foot right,531,2182,530,2183,530,2183,A73,tentative,1.0,1.0,6,Edges of large sign only. No visible opening margin beneath,K02
+Town hall - south-west,Seaward blank bay,head left,,,,,,,A74,can't tell,,,,No opening limits show between sign and balcony,K02
+Town hall - south-west,Seaward blank bay,head right,,,,,,,A75,can't tell,,,,No opening limits show between sign and balcony,K02
+Town hall - south-west,Seaward blank bay,foot left,,,,,,,A76,can't tell,,,,No opening limits show between sign and balcony,K02
+Town hall - south-west,Seaward blank bay,foot right,,,,,,,A77,can't tell,,,,No opening limits show between sign and balcony,K02
+Town hall - south-west,Seaward upper balcony left,head left,721,2104,720,2106,722,2107,A78,tentative,2.0,3.0,5,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony left,head right,748,2098,748,2098,747,2099,A79,tentative,1.0,1.0,5,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony left,foot left,727,2145,726,2145,726,2144,A80,tentative,1.0,1.0,6,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony left,foot right,752,2138,751,2139,751,2137,A81,tentative,1.0,2.0,6,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony middle,head left,778,2088,779,2089,779,2089,A82,tentative,1.0,1.0,5,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony middle,head right,802,2081,803,2082,804,2082,A83,tentative,2.0,1.0,5,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony middle,foot left,783,2125,782,2127,782,2125,A84,tentative,1.0,2.0,6,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony middle,foot right,806,2118,806,2120,806,2119,A85,tentative,0.0,2.0,6,Pale closure. Lower corners fade at rail,K02
+Town hall - south-west,Seaward upper balcony right,head left,835,2070,835,2070,835,2069,A86,read,0.0,1.0,3,Dark double leaf ends near rail,K02
+Town hall - south-west,Seaward upper balcony right,head right,859,2064,858,2065,859,2064,A87,read,1.0,1.0,4,Dark double leaf ends near rail,K02
+Town hall - south-west,Seaward upper balcony right,foot left,841,2113,840,2113,841,2113,A88,tentative,1.0,0.0,4,Dark double leaf ends near rail,K02
+Town hall - south-west,Seaward upper balcony right,foot right,863,2105,863,2105,862,2105,A89,tentative,1.0,0.0,4,Dark double leaf ends near rail,K02
+Town hall - south-west,Seaward balcony,outer ledge left,727,2158,728,2159,728,2159,A90,tentative,1.0,1.0,5,Black rail above narrow pale slab,K02
+Town hall - south-west,Seaward balcony,outer ledge right,886,2109,886,2109,886,2110,A91,tentative,0.0,1.0,5,Black rail above narrow pale slab,K02
+Town hall - south-west,Seaward balcony,left underside,729,2170,730,2169,729,2168,A92,tentative,1.0,2.0,5,Black rail above narrow pale slab,K02
+Town hall - south-west,Seaward balcony,right underside,889,2119,887,2120,887,2120,A93,tentative,2.0,1.0,5,Black rail above narrow pale slab,K02
+Town hall - south-west,Seaward lowest left shop,head left,461,2266,461,2265,461,2266,A94,read,0.0,1.0,3,Outer wood and dark glass,K02
+Town hall - south-west,Seaward lowest left shop,head right,523,2245,524,2246,523,2245,A95,read,1.0,1.0,4,Outer wood and dark glass,K02
+Town hall - south-west,Seaward lowest left shop,foot left,466,2333,467,2332,467,2332,A96,tentative,1.0,1.0,4,Outer wood and dark glass,K02
+Town hall - south-west,Seaward lowest left shop,foot right,531,2310,532,2307,532,2308,A97,tentative,1.0,3.0,4,Outer wood and dark glass,K02
+Town hall - south-west,Seaward lowest left shop centre,head left,483,2275,484,2276,483,2275,A98,tentative,1.0,1.0,4,Dark centre field below transom,K02
+Town hall - south-west,Seaward lowest left shop centre,head right,504,2268,504,2268,505,2267,A99,tentative,1.0,1.0,4,Dark centre field below transom,K02
+Town hall - south-west,Seaward lowest left shop centre,foot left,488,2319,489,2317,489,2317,A100,tentative,1.0,2.0,5,Dark centre field below transom,K02
+Town hall - south-west,Seaward lowest left shop centre,foot right,513,2312,513,2312,513,2312,A101,tentative,0.0,0.0,5,Dark centre field below transom,K02
+Town hall - south-west,Seaward low blue panel,head left,538,2240,538,2241,538,2242,A102,tentative,0.0,2.0,4,Blue panel on pier. No proof of opening,K02
+Town hall - south-west,Seaward low blue panel,head right,562,2233,562,2233,562,2233,A103,tentative,0.0,0.0,4,Blue panel on pier. No proof of opening,K02
+Town hall - south-west,Seaward low blue panel,foot left,545,2290,545,2289,545,2289,A104,tentative,0.0,1.0,4,Blue panel on pier. No proof of opening,K02
+Town hall - south-west,Seaward low blue panel,foot right,569,2284,569,2284,568,2284,A105,tentative,1.0,0.0,4,Blue panel on pier. No proof of opening,K02
+Town hall - south-west,Seaward arcade west passage,head left,575,2214,575,2215,575,2214,A106,read,0.0,1.0,3,Front edge. Threshold in deep shade,K02
+Town hall - south-west,Seaward arcade west passage,head right,652,2190,652,2190,653,2190,A107,read,1.0,0.0,3,Front edge. Threshold in deep shade,K02
+Town hall - south-west,Seaward arcade west passage,foot left,584,2289,584,2289,585,2289,A108,tentative,1.0,0.0,5,Front edge. Threshold in deep shade,K02
+Town hall - south-west,Seaward arcade west passage,foot right,656,2266,655,2265,655,2265,A109,tentative,1.0,1.0,6,Front edge. Threshold in deep shade,K02
+Town hall - south-west,Seaward arcade behind yellow canopy,head left,702,2191,702,2190,702,2190,A110,read,0.0,1.0,4,Left jamb and shadow at lintel,K02
+Town hall - south-west,Seaward arcade behind yellow canopy,head right,,,,,,,A111,can't tell,,,,Canopy and tree hide limits,K02
+Town hall - south-west,Seaward arcade behind yellow canopy,foot left,,,,,,,A112,can't tell,,,,Canopy and tree hide limits,K02
+Town hall - south-west,Seaward arcade behind yellow canopy,foot right,,,,,,,A113,can't tell,,,,Canopy and tree hide limits,K02
+Town hall - south-west,Seaward arcade behind trees,head left,,,,,,,A114,can't tell,,,,Continuous mask. Bay count unknown,K02
+Town hall - south-west,Seaward arcade behind trees,head right,,,,,,,A115,can't tell,,,,Continuous mask. Bay count unknown,K02
+Town hall - south-west,Seaward arcade behind trees,foot left,,,,,,,A116,can't tell,,,,Continuous mask. Bay count unknown,K02
+Town hall - south-west,Seaward arcade behind trees,foot right,,,,,,,A117,can't tell,,,,Continuous mask. Bay count unknown,K02
+Town hall - south-west,Seaward arcade under terrace,head left,918,2121,917,2121,917,2121,A118,read,1.0,0.0,3,Clear dark head under white terrace,K02
+Town hall - south-west,Seaward arcade under terrace,head right,991,2097,991,2098,991,2098,A119,read,0.0,1.0,3,Clear dark head under white terrace,K02
+Town hall - south-west,Seaward arcade under terrace,foot left,,,,,,,A120,can't tell,,,,Awnings over both feet,K02
+Town hall - south-west,Seaward arcade under terrace,foot right,,,,,,,A121,can't tell,,,,Awnings over both feet,K02
+Town hall - south-west,Seaward arcade around end,head left,1035,2081,1036,2080,1035,2079,A122,tentative,1.0,2.0,5,Dark patch by turn. May be shade,K02
+Town hall - south-west,Seaward arcade around end,head right,1056,2065,1057,2065,1057,2064,A123,tentative,1.0,1.0,6,Dark patch by turn. May be shade,K02
+Town hall - south-west,Seaward arcade around end,foot left,,,,,,,A124,can't tell,,,,Awnings and vehicles,K02
+Town hall - south-west,Seaward arcade around end,foot right,,,,,,,A125,can't tell,,,,Awnings and vehicles,K02
+Town hall - south-west,Back block,coping far left,304,1944,305,1945,304,1944,A126,read,1.0,1.0,3,Inland long court face,K02
+Town hall - south-west,Back block,coping near left,355,1993,356,1991,356,1993,A127,tentative,1.0,2.0,5,Inland long court face,K02
+Town hall - south-west,Back block,coping far right,737,1845,738,1846,738,1845,A128,tentative,1.0,1.0,6,Inland long court face,K02
+Town hall - south-west,Back block,coping near right,,,,,,,A129,can't tell,,,,Drum overlaps,K02
+Town hall - south-west,Back block,foot far left,,,,,,,A130,can't tell,,,,Ground not visible beyond roofs,K02
+Town hall - south-west,Back block,foot near left,,,,,,,A131,can't tell,,,,Ground not visible beyond roofs,K02
+Town hall - south-west,Back block,foot far right,,,,,,,A132,can't tell,,,,Ground not visible beyond roofs,K02
+Town hall - south-west,Back block,foot near right,,,,,,,A133,can't tell,,,,Ground not visible beyond roofs,K02
+Town hall - south-west,Back block and rear low wing,far coping joint,321,2014,319,2015,320,2015,A134,tentative,2.0,1.0,8,Height at junction. Pale and indistinct,K02
+Town hall - south-west,Back block,near left meets roof,363,2066,363,2068,362,2069,A135,tentative,1.0,3.0,6,Height at junction. Pale and indistinct,K02
+Town hall - south-west,Back block and white cross wall,coping junction,671,1917,670,1918,671,1919,A136,tentative,1.0,2.0,7,Height at junction. Pale and indistinct,K02
+Town hall - south-west,Back block high window 1,head left,419,2031,418,2031,418,2032,A137,tentative,1.0,1.0,4,First buff rectangle,K02
+Town hall - south-west,Back block high window 1,head right,439,2027,440,2027,439,2027,A138,tentative,1.0,0.0,4,First buff rectangle,K02
+Town hall - south-west,Back block high window 1,foot left,421,2052,421,2051,420,2051,A139,tentative,1.0,1.0,5,First buff rectangle,K02
+Town hall - south-west,Back block high window 1,foot right,441,2047,441,2047,441,2046,A140,tentative,0.0,1.0,5,First buff rectangle,K02
+Town hall - south-west,Back block high window 2,head left,452,2021,452,2020,452,2021,A141,tentative,0.0,1.0,5,Second buff rectangle,K02
+Town hall - south-west,Back block high window 2,head right,474,2016,473,2017,473,2017,A142,tentative,1.0,1.0,5,Second buff rectangle,K02
+Town hall - south-west,Back block high window 2,foot left,454,2043,454,2042,454,2042,A143,tentative,0.0,1.0,5,Second buff rectangle,K02
+Town hall - south-west,Back block high window 2,foot right,,,,,,,A144,can't tell,,,,Curved part in foreground,K02
+Town hall - south-west,Back block hidden middle,head left,,,,,,,A145,can't tell,,,,No distinct corners behind curved roof element,K02
+Town hall - south-west,Back block hidden middle,head right,,,,,,,A146,can't tell,,,,No distinct corners behind curved roof element,K02
+Town hall - south-west,Back block hidden middle,foot left,,,,,,,A147,can't tell,,,,No distinct corners behind curved roof element,K02
+Town hall - south-west,Back block hidden middle,foot right,,,,,,,A148,can't tell,,,,No distinct corners behind curved roof element,K02
+Town hall - south-west,Back block high window 3,head left,575,1991,574,1992,575,1992,A149,read,1.0,1.0,3,Narrow dark slit numbered among visible marks,K02
+Town hall - south-west,Back block high window 3,head right,586,1989,586,1989,586,1989,A150,read,0.0,0.0,3,Narrow dark slit numbered among visible marks,K02
+Town hall - south-west,Back block high window 3,foot left,,,,,,,A151,can't tell,,,,Pale roof edge in front of lower corner,K02
+Town hall - south-west,Back block high window 3,foot right,589,2006,588,2006,587,2006,A152,tentative,2.0,0.0,4,Narrow dark slit numbered among visible marks,K02
+Town hall - south-west,Back block high window 4,head left,607,1983,607,1983,607,1983,A153,read,0.0,0.0,3,Dark window clear of foreground,K02
+Town hall - south-west,Back block high window 4,head right,628,1978,628,1978,628,1978,A154,read,0.0,0.0,3,Dark window clear of foreground,K02
+Town hall - south-west,Back block high window 4,foot left,610,2001,610,2000,609,2000,A155,read,1.0,1.0,3,Dark window clear of foreground,K02
+Town hall - south-west,Back block high window 4,foot right,630,1997,630,1997,630,1996,A156,read,0.0,1.0,3,Dark window clear of foreground,K02
+Town hall - south-west,Back block high window 5,head left,681,1964,682,1965,682,1965,A157,tentative,1.0,1.0,5,Dark notch on return. Identity uncertain,K02
+Town hall - south-west,Back block high window 5,head right,,,,,,,A158,can't tell,,,,Shadow at wall junction,K02
+Town hall - south-west,Back block high window 5,foot left,684,1980,682,1979,683,1979,A159,tentative,2.0,1.0,5,Dark notch on return. Identity uncertain,K02
+Town hall - south-west,Back block high window 5,foot right,694,1978,694,1978,694,1978,A160,tentative,0.0,0.0,5,Dark notch on return. Identity uncertain,K02
+Town hall - south-west,Back block high vent,centre,647,1939,647,1938,647,1938,A161,tentative,0.0,1.0,4,Isolated small dark spot,K02
+Town hall - south-west,Back block left end,head left,334,2014,333,2013,333,2014,A162,tentative,1.0,1.0,5,Narrow dark patch,K02
+Town hall - south-west,Back block left end,head right,,,,,,,A163,can't tell,,,,Nearly edge on and washed out,K02
+Town hall - south-west,Back block left end,foot left,,,,,,,A164,can't tell,,,,Nearly edge on and washed out,K02
+Town hall - south-west,Back block left end,foot right,,,,,,,A165,can't tell,,,,Nearly edge on and washed out,K02
+Town hall - south-west,Court high white return,left coping corner,698,1886,699,1887,700,1886,A166,tentative,2.0,1.0,5,White walls partly burned out,K02
+Town hall - south-west,Court high white return,right coping corner,729,1897,730,1896,730,1898,A167,tentative,1.0,2.0,6,White walls partly burned out,K02
+Town hall - south-west,Court high white return,junction left at mid wall,704,1930,704,1930,705,1931,A168,tentative,1.0,1.0,6,White walls partly burned out,K02
+Town hall - south-west,Court high white return,junction right on drum wall,748,1965,748,1965,747,1965,A169,tentative,1.0,0.0,6,White walls partly burned out,K02
+Town hall - south-west,Court return high opening 1,head left,708,1914,707,1914,707,1915,A170,tentative,1.0,1.0,4,Left slit on sunlit return,K02
+Town hall - south-west,Court return high opening 1,head right,711,1918,711,1917,711,1916,A171,tentative,0.0,2.0,4,Left slit on sunlit return,K02
+Town hall - south-west,Court return high opening 1,foot left,711,1933,710,1935,710,1935,A172,tentative,1.0,2.0,5,Left slit on sunlit return,K02
+Town hall - south-west,Court return high opening 1,foot right,714,1936,714,1937,714,1936,A173,tentative,0.0,1.0,5,Left slit on sunlit return,K02
+Town hall - south-west,Court return high opening 2,head left,728,1922,728,1923,728,1922,A174,tentative,0.0,1.0,4,Right slit on sunlit return,K02
+Town hall - south-west,Court return high opening 2,head right,731,1924,731,1924,731,1924,A175,tentative,0.0,0.0,4,Right slit on sunlit return,K02
+Town hall - south-west,Court return high opening 2,foot left,731,1933,731,1933,730,1934,A176,tentative,1.0,1.0,5,Right slit on sunlit return,K02
+Town hall - south-west,Court return high opening 2,foot right,734,1936,735,1936,734,1936,A177,tentative,1.0,0.0,5,Right slit on sunlit return,K02
+Town hall - south-west,Court cross wall,coping right by drum,719,1972,718,1972,718,1971,A178,tentative,1.0,1.0,6,Oblique white arris over dark notch,K02
+Town hall - south-west,Court cross wall,foot left,,,,,,,A179,can't tell,,,,Rooftop hides wall below,K02
+Town hall - south-west,Court cross wall,foot right,,,,,,,A180,can't tell,,,,Rooftop hides wall below,K02
+Town hall - south-west,Rear roof to right,far corner over drum,852,1829,853,1830,853,1829,A181,tentative,1.0,1.0,4,Back coping beyond drum. Junction uncertain,K02
+Town hall - south-west,Rear roof to right,outer coping turn at right,980,1893,980,1894,979,1893,A182,tentative,1.0,1.0,7,Back coping beyond drum. Junction uncertain,K02
+Town hall - south-west,Rear roof to right,near coping corner,,,,,,,A183,can't tell,,,,Drum occludes,K02
+Town hall - south-west,Rear roof to right,other hidden corner,,,,,,,A184,can't tell,,,,Drum occludes,K02
+Town hall - south-west,Rear low wing,far left coping at image,5,2108,7,2109,5,2111,A185,tentative,2.0,3.0,8,Pale and dark roof limits by left edge. Far left extent uncertain,K02
+Town hall - south-west,Rear low wing,near left coping at image,7,2182,8,2181,6,2181,A186,tentative,2.0,1.0,7,Pale and dark roof limits by left edge. Far left extent uncertain,K02
+Town hall - south-west,Rear low wing,near right coping at tall block,336,2077,338,2077,335,2077,A187,tentative,3.0,0.0,5,Pale and dark roof limits by left edge. Far left extent uncertain,K02
+Town hall - south-west,Rear low wing,far left foot,,,,,,,A188,can't tell,,,,Trees and other roofs,K02
+Town hall - south-west,Rear low wing,far right foot,,,,,,,A189,can't tell,,,,Trees and other roofs,K02
+Town hall - south-west,Rear low wing,near left foot,,,,,,,A190,can't tell,,,,Trees and other roofs,K02
+Town hall - south-west,Rear low wing,near right foot,,,,,,,A191,can't tell,,,,Trees and other roofs,K02
+Town hall - south-west,Rear low wing right opening,head left,307,2142,307,2141,307,2141,A192,tentative,0.0,1.0,4,Dark slit with horizontal divider,K02
+Town hall - south-west,Rear low wing right opening,head right,335,2133,335,2134,335,2134,A193,tentative,0.0,1.0,4,Dark slit with horizontal divider,K02
+Town hall - south-west,Rear low wing right opening,foot left,309,2163,310,2163,309,2162,A194,tentative,1.0,1.0,5,Dark slit with horizontal divider,K02
+Town hall - south-west,Rear low wing right opening,foot right,337,2155,337,2156,335,2156,A195,tentative,2.0,1.0,5,Dark slit with horizontal divider,K02
+Town hall - south-west,Rear low wing middle,head left,,,,,,,A196,can't tell,,,,Broad dark patch at centre could be roof shadow,K02
+Town hall - south-west,Rear low wing middle,head right,,,,,,,A197,can't tell,,,,Broad dark patch at centre could be roof shadow,K02
+Town hall - south-west,Rear low wing middle,foot left,,,,,,,A198,can't tell,,,,Broad dark patch at centre could be roof shadow,K02
+Town hall - south-west,Rear low wing middle,foot right,,,,,,,A199,can't tell,,,,Broad dark patch at centre could be roof shadow,K02
+Town hall - south-west,Front low wing,far left coping,6,2208,6,2209,5,2209,A200,tentative,1.0,1.0,8,Near low white roof. Right points shared with front block joint,K02
+Town hall - south-west,Front low wing,near left coping,151,2328,152,2328,152,2328,A201,read,1.0,0.0,4,Near low white roof. Right points shared with front block joint,K02
+Town hall - south-west,Front low wing,far left foot,,,,,,,A202,can't tell,,,,Cut by image or behind trees and adjacent roofs,K02
+Town hall - south-west,Front low wing,far right foot,,,,,,,A203,can't tell,,,,Cut by image or behind trees and adjacent roofs,K02
+Town hall - south-west,Front low wing,near left foot,,,,,,,A204,can't tell,,,,Cut by image or behind trees and adjacent roofs,K02
+Town hall - south-west,Front low wing,near right foot,,,,,,,A205,can't tell,,,,Cut by image or behind trees and adjacent roofs,K02
+Town hall - south-west,Front low wing end patch,head left,115,2329,115,2328,115,2328,A206,tentative,0.0,1.0,6,Pale end panel. Uncertain whether an opening,K02
+Town hall - south-west,Front low wing end patch,head right,129,2337,130,2337,129,2336,A207,tentative,1.0,1.0,6,Pale end panel. Uncertain whether an opening,K02
+Town hall - south-west,Front low wing end patch,foot left,118,2346,117,2345,118,2344,A208,tentative,1.0,2.0,6,Pale end panel. Uncertain whether an opening,K02
+Town hall - south-west,Front low wing end patch,foot right,133,2356,133,2356,132,2355,A209,tentative,1.0,1.0,6,Pale end panel. Uncertain whether an opening,K02
+Town hall - south-west,Front low wing end slit,head left,141,2342,141,2343,141,2344,A210,tentative,0.0,2.0,5,Dark vertical near corner,K02
+Town hall - south-west,Front low wing end slit,head right,145,2348,144,2347,145,2348,A211,tentative,1.0,1.0,5,Dark vertical near corner,K02
+Town hall - south-west,Front low wing end slit,foot left,,,,,,,A212,can't tell,,,,Branches obscure bottom,K02
+Town hall - south-west,Front low wing end slit,foot right,,,,,,,A213,can't tell,,,,Branches obscure bottom,K02
+Town hall - south-west,Front low wing long side,head left,,,,,,,A214,can't tell,,,,Adjacent roof and trees hide lower wall. No count defensible,K02
+Town hall - south-west,Front low wing long side,head right,,,,,,,A215,can't tell,,,,Adjacent roof and trees hide lower wall. No count defensible,K02
+Town hall - south-west,Front low wing long side,foot left,,,,,,,A216,can't tell,,,,Adjacent roof and trees hide lower wall. No count defensible,K02
+Town hall - south-west,Front low wing long side,foot right,,,,,,,A217,can't tell,,,,Adjacent roof and trees hide lower wall. No count defensible,K02
+Town hall - south-west,Front low wing roof turn,parapet break on left return,76,2254,75,2254,76,2255,A218,tentative,1.0,1.0,8,Foreground cream roof inner rim and small stack,K02
+Town hall - south-west,Front low wing roof turn,centre box left,196,2193,196,2193,196,2194,A219,tentative,0.0,1.0,5,Foreground cream roof inner rim and small stack,K02
+Town hall - south-west,Front low wing roof turn,centre box right,222,2186,222,2187,222,2188,A220,tentative,0.0,2.0,5,Foreground cream roof inner rim and small stack,K02
+Town hall - south-west,Back block rooftop curve,left shoulder,469,2034,470,2032,470,2034,A221,tentative,1.0,2.0,7,Lower curved projection between the two long walls,K02
+Town hall - south-west,Back block rooftop curve,far visible crest,538,2005,541,2006,542,2006,A222,tentative,4.0,1.0,7,Lower curved projection between the two long walls,K02
+Town hall - south-west,Back block rooftop curve,right shoulder,,,,,,,A223,can't tell,,,,Distinct bright lip and dark shoulder disagree by about 19 px across passes,K02
+Town hall - south-west,Drum arch,Left dark edge at row 1944,878.5,1944,878.5,1944,879.5,1944,B01,read,1.0,0.0,3,Broad dark arch below the crest.,K02
+Town hall - south-west,Drum arch,Right dark edge at row 1944,896.5,1944,896.5,1944,895.5,1944,B02,tentative,1.0,0.0,4,Return lies in shade.,K02
+Town hall - south-west,Drum arch,Top of dark field at column 887,887,1930.0,887,1930.5,887,1930.5,B03,read,0.0,0.5,3,Inside the surround.,K02
+Town hall - south-west,Drum arch,Lower limit at column 887,887,1962.5,887,1962.5,887,1962.5,B04,tentative,0.0,0.0,3,Return and sill blend.,K02
+Town hall - south-west,Drum side light,Left limit at row 1915,929.5,1915,930.5,1915,930.5,1915,B05,tentative,1.0,0.0,2,Foreshortened. No ellipse inferred.,K02
+Town hall - south-west,Drum side light,Right limit at row 1915,935.5,1915,935.5,1915,935.5,1915,B06,tentative,0.0,0.0,2,Narrow dark patch by edge.,K02
+Town hall - south-west,Pale patch left of arch,Left margin at row 1944,787.5,1944,787.5,1944,788.5,1944,B07,tentative,1.0,0.0,4,Tonal difference on overexposed wall.,K02
+Town hall - south-west,Pale patch left of arch,Right margin at row 1944,807.0,1944,807.5,1944,808.5,1944,B08,tentative,1.5,0.0,4,Blocked or discoloured surface.,K02
+Town hall - south-west,Court high narrow opening,Left jamb at row 2002,577.0,2002,576.5,2002,576.5,2002,B09,read,0.5,0.0,3,Window behind nearer roof.,K02
+Town hall - south-west,Court high narrow opening,Right jamb at row 2002,586.0,2002,586.5,2002,586.5,2002,B10,read,0.5,0.0,2,Head visible above coping.,K02
+Town hall - south-west,Court high larger opening,Left jamb at row 1989,609.0,1989,608.5,1989,609.5,1989,B11,read,1.0,0.0,3,Clear upper part.,K02
+Town hall - south-west,Court high larger opening,Right jamb at row 1989,629.0,1989,629.5,1989,628.5,1989,B12,read,1.0,0.0,3,Pale wall before the return.,K02
+Town hall - south-west,Seaward balcony dark leaf,Left jamb at row 2112,833.5,2112,833.5,2112,835.5,2112,B13,tentative,2.0,0.0,5,Behind railing.,K02
+Town hall - south-west,Seaward balcony dark leaf,Right jamb,,,,,,,B14,can't tell,,,,Rail end crosses this row.,K02
+Town hall - south-west,Square arcade to left of balcony,Right reveal at row 2208,650.5,2208,649.5,2208,650.5,2208,B15,tentative,1.0,0.0,4,Opening and shaded pier.,K02
+Town hall - south-west,Lower wing,Full western limit,,,,,,,B16,can't tell,,,,Part of the lower roof leaves the frame.,K02
+Town hall - south-east,Drum,Crest left,1244,829,1243,827,1244,828,L01,tentative,1.0,2.0,7,Outside of shaded rim where roof blurs into background,K04
+Town hall - south-east,Drum,Crest nearest,1295,860,1292,861,1293,861,L02,tentative,3.0,1.0,10,Bottommost stretch of outer lip broad and flat,K04
+Town hall - south-east,Drum,Crest right,1379,817,1379,820,1378,818,L03,tentative,1.0,3.0,7,Pale turn below metal frame,K04
+Town hall - south-east,Drum,Column foot beneath terraces,,,,,,,L04,can't tell,,,,No vertical run reaches street in view,K04
+Town hall - south-east,Drum roof,Contact of raised object,1316,820,1316,821,1316,820,L05,tentative,0.0,1.0,4,Contact near shadow. Identity uncertain.,K04
+Town hall - south-east,Drum,Left wall meets main roof,1268,901,1269,904,1268,902,L06,tentative,1.0,3.0,6,Small projecting slab muddies return,K04
+Town hall - south-east,Drum,Right wall meets main roof,1377,890,1376,889,1377,889,L07,tentative,1.0,1.0,6,Contact in shade within parapet,K04
+Town hall - south-east,Drum High left opening,head left,1265,867,1264,866,1265,867,L08,read,1.0,1.0,3,Dark aperture seen obliquely,K04
+Town hall - south-east,Drum High left opening,head right,1275,871,1274,870,1274,871,L09,read,1.0,1.0,3,Dark aperture seen obliquely,K04
+Town hall - south-east,Drum High left opening,foot left,1272,886,1272,888,1272,887,L10,read,0.0,2.0,3,Dark aperture seen obliquely,K04
+Town hall - south-east,Drum High left opening,foot right,1281,890,1281,892,1281,891,L11,read,0.0,2.0,3,Dark aperture seen obliquely,K04
+Town hall - south-east,Drum High middle box,head left,1305,871,1305,870,1305,871,L12,tentative,0.0,1.0,6,Outer edges of projecting box with dark centre not a sure opening,K04
+Town hall - south-east,Drum High middle box,head right,1324,869,1324,869,1324,869,L13,tentative,0.0,0.0,6,Outer edges of projecting box with dark centre not a sure opening,K04
+Town hall - south-east,Drum High middle box,foot left,1309,884,1309,884,1309,883,L14,tentative,0.0,1.0,6,Outer edges of projecting box with dark centre not a sure opening,K04
+Town hall - south-east,Drum High middle box,foot right,1326,883,1326,882,1326,882,L15,tentative,0.0,1.0,6,Outer edges of projecting box with dark centre not a sure opening,K04
+Town hall - south-east,Drum High right pale panel,head left,1352,861,1352,863,1352,862,L16,tentative,0.0,2.0,6,Covered or blind,K04
+Town hall - south-east,Drum High right pale panel,head right,1366,854,1366,853,1366,854,L17,tentative,0.0,1.0,6,Covered or blind,K04
+Town hall - south-east,Drum High right pale panel,foot left,1359,885,1359,884,1359,885,L18,tentative,0.0,1.0,6,Covered or blind,K04
+Town hall - south-east,Drum High right pale panel,foot right,1372,877,1371,876,1372,877,L19,tentative,1.0,1.0,6,Covered or blind,K04
+Town hall - south-east,Drum Terrace glazing left bay,head left,1304,935,1303,934,1302,935,L20,tentative,2.0,1.0,6,Head under pale trim and dark foot,K04
+Town hall - south-east,Drum Terrace glazing left bay,head right,1317,935,1317,935,1316,935,L21,tentative,1.0,0.0,6,Head under pale trim and dark foot,K04
+Town hall - south-east,Drum Terrace glazing left bay,foot left,1310,963,1310,962,1310,963,L22,tentative,0.0,1.0,6,Head under pale trim and dark foot,K04
+Town hall - south-east,Drum Terrace glazing left bay,foot right,1322,961,1322,961,1322,961,L23,tentative,0.0,0.0,6,Head under pale trim and dark foot,K04
+Town hall - south-east,Drum Terrace glazing centre pair,head left,1325,934,1325,935,1326,935,L24,read,1.0,1.0,3,Pair either side of white upright,K04
+Town hall - south-east,Drum Terrace glazing centre pair,head right,1340,933,1340,933,1339,933,L25,read,1.0,0.0,3,Pair either side of white upright,K04
+Town hall - south-east,Drum Terrace glazing centre pair,foot left,1333,959,1334,958,1334,958,L26,read,1.0,1.0,3,Pair either side of white upright,K04
+Town hall - south-east,Drum Terrace glazing centre pair,foot right,1347,958,1346,957,1346,957,L27,read,1.0,1.0,3,Pair either side of white upright,K04
+Town hall - south-east,Drum Terrace glazing right bay,head left,1348,932,1349,930,1348,931,L28,read,1.0,2.0,3,Dark glazing before angled return,K04
+Town hall - south-east,Drum Terrace glazing right bay,head right,1364,927,1364,926,1364,927,L29,read,0.0,1.0,3,Dark glazing before angled return,K04
+Town hall - south-east,Drum Terrace glazing right bay,foot left,1356,956,1356,955,1356,956,L30,read,0.0,1.0,3,Dark glazing before angled return,K04
+Town hall - south-east,Drum Terrace glazing right bay,foot right,1371,950,1371,950,1371,950,L31,read,0.0,0.0,3,Dark glazing before angled return,K04
+Town hall - south-east,Drum,Drum left terrace contact,1301,963,1301,961,1301,962,L32,tentative,0.0,2.0,4,Foot on upper terrace only,K04
+Town hall - south-east,Drum,Drum right terrace contact,1383,954,1382,952,1382,953,L33,tentative,1.0,2.0,4,At projecting wing,K04
+Town hall - south-east,Drum shop plaque,head left,1320,1010,1319,1011,1320,1010,L34,tentative,1.0,1.0,4,Sign face above shop,K04
+Town hall - south-east,Drum shop plaque,head right,1354,1005,1353,1005,1353,1005,L35,tentative,1.0,0.0,4,Sign face above shop,K04
+Town hall - south-east,Drum shop plaque,foot left,1324,1023,1324,1022,1324,1023,L36,tentative,0.0,1.0,4,Sign face above shop,K04
+Town hall - south-east,Drum shop plaque,foot right,1358,1018,1357,1017,1357,1017,L37,tentative,1.0,1.0,4,Sign face above shop,K04
+Town hall - south-east,Drum shop below plaque,head left,1316,1028,1317,1028,1317,1028,L38,tentative,1.0,0.0,4,Tables awnings and pole obscure foot,K04
+Town hall - south-east,Drum shop below plaque,head right,1369,1022,1368,1022,1368,1022,L39,tentative,1.0,0.0,4,Tables awnings and pole obscure foot,K04
+Town hall - south-east,Drum shop below plaque,foot left,,,,,,,L40,can't tell,,,,Tables awnings and pole obscure foot,K04
+Town hall - south-east,Drum shop below plaque,foot right,,,,,,,L41,can't tell,,,,Tables awnings and pole obscure foot,K04
+Town hall - south-east,Drum,Drum terrace parapet nearest,1312,1001,1315,1001,1316,1001,L42,tentative,4.0,0.0,6,Front lip of broad curve faint,K04
+Town hall - south-east,Drum,Terrace fascia nearest underside,1323,1027,1324,1027,1323,1027,L43,tentative,1.0,0.0,4,Above dark shop,K04
+Town hall - south-east,Hotel side Upper light 1,head left,1465,900,1466,900,1466,901,L44,read,1.0,1.0,3,Light to first white mullion,K04
+Town hall - south-east,Hotel side Upper light 1,head right,1473,895,1473,895,1472,895,L45,read,1.0,0.0,3,Light to first white mullion,K04
+Town hall - south-east,Hotel side Upper light 1,foot left,1472,925,1472,924,1472,924,L46,read,0.0,1.0,3,Light to first white mullion,K04
+Town hall - south-east,Hotel side Upper light 1,foot right,1479,920,1479,919,1479,919,L47,read,0.0,1.0,3,Light to first white mullion,K04
+Town hall - south-east,Hotel side Upper light 2,head left,1476,892,1476,893,1475,893,L48,read,1.0,1.0,3,First pair right,K04
+Town hall - south-east,Hotel side Upper light 2,head right,1487,885,1487,885,1487,885,L49,read,0.0,0.0,3,First pair right,K04
+Town hall - south-east,Hotel side Upper light 2,foot left,1481,917,1481,917,1482,917,L50,read,1.0,0.0,3,First pair right,K04
+Town hall - south-east,Hotel side Upper light 2,foot right,1494,909,1493,909,1493,909,L51,read,1.0,0.0,3,First pair right,K04
+Town hall - south-east,Hotel side Upper light 3,head left,1496,880,1496,880,1496,879,L52,read,0.0,1.0,3,Centre group left,K04
+Town hall - south-east,Hotel side Upper light 3,head right,1504,874,1503,874,1504,874,L53,read,1.0,0.0,3,Centre group left,K04
+Town hall - south-east,Hotel side Upper light 3,foot left,1502,901,1502,902,1502,901,L54,read,0.0,1.0,3,Centre group left,K04
+Town hall - south-east,Hotel side Upper light 3,foot right,1510,897,1509,897,1509,897,L55,read,1.0,0.0,3,Centre group left,K04
+Town hall - south-east,Hotel side Upper light 4,head left,1507,872,1507,871,1507,871,L56,read,0.0,1.0,3,Centre group inner left,K04
+Town hall - south-east,Hotel side Upper light 4,head right,1517,865,1516,864,1517,864,L57,read,1.0,1.0,3,Centre group inner left,K04
+Town hall - south-east,Hotel side Upper light 4,foot left,1513,895,1513,894,1513,894,L58,read,0.0,1.0,3,Centre group inner left,K04
+Town hall - south-east,Hotel side Upper light 4,foot right,1523,887,1522,887,1523,887,L59,read,1.0,0.0,3,Centre group inner left,K04
+Town hall - south-east,Hotel side Upper light 5,head left,1520,862,1520,862,1519,862,L60,read,1.0,0.0,3,Centre group inner right,K04
+Town hall - south-east,Hotel side Upper light 5,head right,1530,855,1529,855,1529,855,L61,read,1.0,0.0,3,Centre group inner right,K04
+Town hall - south-east,Hotel side Upper light 5,foot left,1526,886,1526,885,1525,885,L62,read,1.0,1.0,3,Centre group inner right,K04
+Town hall - south-east,Hotel side Upper light 5,foot right,1535,878,1535,878,1535,878,L63,read,0.0,0.0,3,Centre group inner right,K04
+Town hall - south-east,Hotel side Upper light 6,head left,1533,852,1533,853,1533,852,L64,read,0.0,1.0,3,Centre group right,K04
+Town hall - south-east,Hotel side Upper light 6,head right,1539,848,1538,848,1538,848,L65,read,1.0,0.0,3,Centre group right,K04
+Town hall - south-east,Hotel side Upper light 6,foot left,1539,876,1539,875,1539,875,L66,read,0.0,1.0,3,Centre group right,K04
+Town hall - south-east,Hotel side Upper light 6,foot right,1545,871,1544,871,1544,871,L67,read,1.0,0.0,3,Centre group right,K04
+Town hall - south-east,Hotel side Upper light 7,head left,1549,841,1549,841,1549,841,L68,read,0.0,0.0,3,Last pair left,K04
+Town hall - south-east,Hotel side Upper light 7,head right,1560,833,1560,834,1559,833,L69,read,1.0,1.0,3,Last pair left,K04
+Town hall - south-east,Hotel side Upper light 7,foot left,1555,864,1555,864,1555,864,L70,read,0.0,0.0,3,Last pair left,K04
+Town hall - south-east,Hotel side Upper light 7,foot right,1566,857,1565,857,1566,856,L71,read,1.0,1.0,3,Last pair left,K04
+Town hall - south-east,Hotel side Upper light 8,head left,1563,831,1563,831,1563,830,L72,read,0.0,1.0,3,Last pair right,K04
+Town hall - south-east,Hotel side Upper light 8,head right,1569,826,1568,827,1568,827,L73,read,1.0,1.0,3,Last pair right,K04
+Town hall - south-east,Hotel side Upper light 8,foot left,1569,855,1569,853,1569,854,L74,read,0.0,2.0,3,Last pair right,K04
+Town hall - south-east,Hotel side Upper light 8,foot right,1575,850,1575,849,1574,850,L75,read,1.0,1.0,3,Last pair right,K04
+Town hall - south-east,Hotel side,Balcony left return,1454,930,1455,930,1455,930,L76,read,1.0,0.0,3,End at wall,K04
+Town hall - south-east,Hotel side,Balcony right return,1593,829,1592,830,1592,829,L77,tentative,1.0,1.0,4,End at wall,K04
+Town hall - south-east,Hotel side,Balcony left outer top,1464,935,1465,935,1466,935,L78,read,2.0,0.0,3,Railing,K04
+Town hall - south-east,Hotel side,Balcony right outer top,1605,835,1604,836,1605,835,L79,tentative,1.0,1.0,4,Railing,K04
+Town hall - south-east,Hotel side,Balcony left outer bottom,1469,945,1469,944,1469,944,L80,read,0.0,1.0,3,Dark strip over white slab,K04
+Town hall - south-east,Hotel side,Balcony right outer bottom,1607,843,1606,844,1606,843,L81,tentative,1.0,1.0,4,Dark strip over white slab,K04
+Town hall - south-east,Hotel side Arcade 1 by drum,head left,1404,1003,1405,1003,1404,1002,L82,tentative,1.0,1.0,4,Outer jamb to head above rolled shade and foot left of white roof,K04
+Town hall - south-east,Hotel side Arcade 1 by drum,head right,1445,973,1445,973,1445,972,L83,tentative,0.0,1.0,4,Outer jamb to head above rolled shade and foot left of white roof,K04
+Town hall - south-east,Hotel side Arcade 1 by drum,foot left,1415,1036,1415,1035,1415,1035,L84,tentative,0.0,1.0,4,Outer jamb to head above rolled shade and foot left of white roof,K04
+Town hall - south-east,Hotel side Arcade 1 by drum,foot right,,,,,,,L85,can't tell,,,,Outer jamb to head above rolled shade and foot left of white roof,K04
+Town hall - south-east,Hotel side,Arcade 1 shade underside left,1409,1009,1408,1009,1409,1009,L86,read,1.0,0.0,3,Bright shade to bay,K04
+Town hall - south-east,Hotel side,Arcade 1 shade underside right,1445,984,1444,984,1444,984,L87,read,1.0,0.0,3,Bright shade to bay,K04
+Town hall - south-east,Hotel side Arcade 2,head left,1459,962,1459,963,1459,962,L88,tentative,0.0,1.0,4,White roof hides base,K04
+Town hall - south-east,Hotel side Arcade 2,head right,1499,933,1498,933,1499,932,L89,tentative,1.0,1.0,4,White roof hides base,K04
+Town hall - south-east,Hotel side Arcade 2,foot left,,,,,,,L90,can't tell,,,,White roof hides base,K04
+Town hall - south-east,Hotel side Arcade 2,foot right,,,,,,,L91,can't tell,,,,White roof hides base,K04
+Town hall - south-east,Hotel side,Arcade 2 shade underside left,1463,968,1463,969,1463,969,L92,read,0.0,1.0,3,Bright shade to bay,K04
+Town hall - south-east,Hotel side,Arcade 2 shade underside right,1497,944,1497,945,1497,945,L93,read,0.0,1.0,3,Bright shade to bay,K04
+Town hall - south-east,Hotel side Arcade 3,head left,1512,924,1513,924,1512,923,L94,read,1.0,1.0,4,Near roof masks left and paving blurred at right,K04
+Town hall - south-east,Hotel side Arcade 3,head right,1551,896,1550,896,1551,895,L95,read,1.0,1.0,4,Near roof masks left and paving blurred at right,K04
+Town hall - south-east,Hotel side Arcade 3,foot left,,,,,,,L96,can't tell,,,,Near roof masks left and paving blurred at right,K04
+Town hall - south-east,Hotel side Arcade 3,foot right,1559,926,1559,929,1558,928,L97,tentative,1.0,3.0,6,Near roof masks left and paving blurred at right,K04
+Town hall - south-east,Hotel side Arcade 4,head left,1562,888,1562,887,1562,887,L98,read,0.0,1.0,4,Dark opening path merges at foot,K04
+Town hall - south-east,Hotel side Arcade 4,head right,1600,859,1600,860,1599,861,L99,read,1.0,2.0,4,Dark opening path merges at foot,K04
+Town hall - south-east,Hotel side Arcade 4,foot left,1571,920,1571,921,1571,921,L100,tentative,0.0,1.0,6,Dark opening path merges at foot,K04
+Town hall - south-east,Hotel side Arcade 4,foot right,1608,891,1609,890,1609,892,L101,tentative,1.0,2.0,6,Dark opening path merges at foot,K04
+Town hall - south-east,Hotel side Small return above drum terrace,head left,1385,922,1386,922,1385,922,L102,tentative,1.0,0.0,4,Pale inset below dark head,K04
+Town hall - south-east,Hotel side Small return above drum terrace,head right,1394,927,1395,927,1394,927,L103,tentative,1.0,0.0,4,Pale inset below dark head,K04
+Town hall - south-east,Hotel side Small return above drum terrace,foot left,1390,942,1390,942,1390,942,L104,tentative,0.0,0.0,4,Pale inset below dark head,K04
+Town hall - south-east,Hotel side Small return above drum terrace,foot right,1399,946,1399,945,1399,946,L105,tentative,0.0,1.0,4,Pale inset below dark head,K04
+Town hall - south-east,Hotel side,Hotel side far corner crest,1598,769,1597,770,1598,770,L106,tentative,1.0,1.0,4,Corner against road,K04
+Town hall - south-east,Hotel side,Hotel side far corner foot,1620,889,1620,886,1621,885,L107,tentative,1.0,4.0,8,Outer pier beside car and road,K04
+Town hall - south-east,Hotel side,Hotel side meets drum wing coping,1433,879,1435,879,1436,880,L108,tentative,3.0,1.0,6,Bright dot on coping end,K04
+Town hall - south-east,Hotel side,Hotel side curve nearest,1398,897,1397,898,1398,898,L109,tentative,1.0,1.0,8,Shallow parapet return,K04
+Town hall - south-east,Hotel side,Hotel side terrace inside foot,1409,963,1408,963,1407,964,L110,tentative,2.0,1.0,4,Dark angle where wall meets terrace,K04
+Town hall - south-east,Hotel side,Hotel side near street foot,,,,,,,L111,can't tell,,,,Pole crosses the proposed foot and the pavement.,K04
+Town hall - south-east,Sea front,Main roof left outer coping,1005,815,1006,815,1006,814,L112,tentative,1.0,1.0,4,High wall steps up from lower wing,K04
+Town hall - south-east,Sea front,Main roof left rear coping,1125,745,1124,746,1125,747,L113,tentative,1.0,2.0,4,Above dark patch of roof,K04
+Town hall - south-east,Sea front,Main roof near rounded corner,1229,915,1230,913,1229,914,L114,tentative,1.0,2.0,6,Soft crest blends with roof,K04
+Town hall - south-east,Sea front,Main wall left foot,1040,930,1039,929,1040,930,L115,tentative,1.0,1.0,6,Bench and return,K04
+Town hall - south-east,Sea front,Main wall near foot,,,,,,,L116,can't tell,,,,Car and tree cross wall,K04
+Town hall - south-east,Sea front Upper green sign or dark panel,head left,1023,847,1026,846,1025,846,L117,tentative,3.0,1.0,6,Patterned field. Masonry jamb not clear,K04
+Town hall - south-east,Sea front Upper green sign or dark panel,head right,1054,862,1054,861,1054,862,L118,tentative,0.0,1.0,6,Patterned field. Masonry jamb not clear,K04
+Town hall - south-east,Sea front Upper green sign or dark panel,foot left,1028,862,1030,861,1029,861,L119,tentative,2.0,1.0,6,Patterned field. Masonry jamb not clear,K04
+Town hall - south-east,Sea front Upper green sign or dark panel,foot right,1059,875,1057,875,1058,875,L120,tentative,2.0,0.0,6,Patterned field. Masonry jamb not clear,K04
+Town hall - south-east,Sea front high patch A,head left,1128,895,1128,897,1128,896,L121,tentative,0.0,2.0,6,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch A,head right,1143,903,1141,902,1142,903,L122,tentative,2.0,1.0,6,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch A,foot left,,,,,,,L123,can't tell,,,,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch A,foot right,,,,,,,L124,can't tell,,,,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch B,head left,1178,922,1179,923,1178,923,L125,tentative,1.0,1.0,6,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch B,head right,1204,938,1205,938,1204,938,L126,tentative,1.0,0.0,6,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch B,foot left,,,,,,,L127,can't tell,,,,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front high patch B,foot right,,,,,,,L128,can't tell,,,,May include fittings or shade. Do not assign to a particular shutter.,K04
+Town hall - south-east,Sea front Upper narrow return,head left,1271,938,1270,939,1271,938,L129,read,1.0,1.0,3,Brown opening beside drum. Head appears rounded,K04
+Town hall - south-east,Sea front Upper narrow return,head right,1277,940,1276,938,1276,940,L130,read,1.0,2.0,3,Brown opening beside drum. Head appears rounded,K04
+Town hall - south-east,Sea front Upper narrow return,foot left,1274,962,1274,961,1274,962,L131,read,0.0,1.0,3,Brown opening beside drum. Head appears rounded,K04
+Town hall - south-east,Sea front Upper narrow return,foot right,1282,958,1282,957,1282,957,L132,read,0.0,1.0,3,Brown opening beside drum. Head appears rounded,K04
+Town hall - south-east,Sea front Below sign left dark bay,head left,1046,902,1047,903,1047,902,L133,read,1.0,1.0,3,Foot partly concealed by bench and furniture,K04
+Town hall - south-east,Sea front Below sign left dark bay,head right,1070,912,1069,912,1069,912,L134,read,1.0,0.0,3,Foot partly concealed by bench and furniture,K04
+Town hall - south-east,Sea front Below sign left dark bay,foot left,,,,,,,L135,can't tell,,,,Foot partly concealed by bench and furniture,K04
+Town hall - south-east,Sea front Below sign left dark bay,foot right,1079,941,1080,942,1080,943,L136,tentative,1.0,2.0,4,Foot partly concealed by bench and furniture,K04
+Town hall - south-east,Sea front Below sign blue panel,head left,1076,916,1076,916,1076,916,L137,tentative,0.0,0.0,4,Display rather than certain aperture,K04
+Town hall - south-east,Sea front Below sign blue panel,head right,1086,920,1084,918,1085,920,L138,tentative,2.0,2.0,4,Display rather than certain aperture,K04
+Town hall - south-east,Sea front Below sign blue panel,foot left,1087,944,1087,943,1087,944,L139,tentative,0.0,1.0,4,Display rather than certain aperture,K04
+Town hall - south-east,Sea front Below sign blue panel,foot right,1095,948,1095,947,1095,948,L140,tentative,0.0,1.0,4,Display rather than certain aperture,K04
+Town hall - south-east,Sea front Below sign right bay,head left,1090,915,1091,915,1090,915,L141,read,1.0,0.0,3,Dark entrance at reveal,K04
+Town hall - south-east,Sea front Below sign right bay,head right,1122,931,1121,930,1122,930,L142,read,1.0,1.0,3,Dark entrance at reveal,K04
+Town hall - south-east,Sea front Below sign right bay,foot left,1104,959,1104,958,1104,958,L143,tentative,0.0,1.0,4,Dark entrance at reveal,K04
+Town hall - south-east,Sea front Below sign right bay,foot right,,,,,,,L144,can't tell,,,,Dark entrance at reveal,K04
+Town hall - south-east,Sea front Below balcony left,head left,,,,,,,L145,can't tell,,,,Tree conceals ground floor,K04
+Town hall - south-east,Sea front Below balcony left,head right,,,,,,,L146,can't tell,,,,Tree conceals ground floor,K04
+Town hall - south-east,Sea front Below balcony left,foot left,,,,,,,L147,can't tell,,,,Tree conceals ground floor,K04
+Town hall - south-east,Sea front Below balcony left,foot right,,,,,,,L148,can't tell,,,,Tree conceals ground floor,K04
+Town hall - south-east,Sea front Below balcony right,head left,,,,,,,L149,can't tell,,,,Tree and car conceal opening count,K04
+Town hall - south-east,Sea front Below balcony right,head right,,,,,,,L150,can't tell,,,,Tree and car conceal opening count,K04
+Town hall - south-east,Sea front Below balcony right,foot left,,,,,,,L151,can't tell,,,,Tree and car conceal opening count,K04
+Town hall - south-east,Sea front Below balcony right,foot right,,,,,,,L152,can't tell,,,,Tree and car conceal opening count,K04
+Town hall - south-east,Sea front Below terrace dark bay,head left,1248,1002,1249,1003,1248,1002,L153,tentative,1.0,1.0,4,Awnings hide base,K04
+Town hall - south-east,Sea front Below terrace dark bay,head right,1283,1019,1283,1018,1283,1019,L154,tentative,0.0,1.0,4,Awnings hide base,K04
+Town hall - south-east,Sea front Below terrace dark bay,foot left,,,,,,,L155,can't tell,,,,Awnings hide base,K04
+Town hall - south-east,Sea front Below terrace dark bay,foot right,,,,,,,L156,can't tell,,,,Awnings hide base,K04
+Town hall - south-east,Sea front,Balcony at left wall,1147,928,1145,928,1146,928,L157,tentative,2.0,0.0,4,Upper rail return,K04
+Town hall - south-east,Sea front,Balcony at right wall,1219,962,1218,963,1220,963,L158,tentative,2.0,1.0,4,Upper rail return,K04
+Town hall - south-east,Sea front,Balcony front top left,1132,934,1133,934,1133,934,L159,read,1.0,0.0,3,Outside top,K04
+Town hall - south-east,Sea front,Balcony front top right,1209,970,1210,971,1210,971,L160,tentative,1.0,1.0,4,Outside top,K04
+Town hall - south-east,Sea front,Balcony lower left,1134,948,1135,948,1135,949,L161,tentative,1.0,1.0,4,Slab lower edge over leaves,K04
+Town hall - south-east,Sea front,Balcony lower right,1210,986,1211,984,1210,985,L162,read,1.0,2.0,3,Slab lower edge,K04
+Town hall - south-east,Sea front,Left terrace angle on return,1269,984,1267,984,1268,984,L163,tentative,2.0,0.0,4,At foot of wall before drum,K04
+Town hall - south-east,Sea front,Terrace outer left coping,1234,973,1235,976,1233,974,L164,tentative,2.0,3.0,6,Above covered forecourt,K04
+Town hall - south-east,Sea front,Terrace outer left foot,,,,,,,L165,can't tell,,,,Trees car and awnings,K04
+Town hall - south-east,Sea wing,Long low coping near end,919,827,920,826,920,826,L166,read,1.0,1.0,3,Light corner by tree,K04
+Town hall - south-east,Sea wing,Long low coping far end,1097,703,1096,703,1096,703,L167,read,1.0,0.0,3,Highest point of this ledge,K04
+Town hall - south-east,Sea wing,Long low return step,1116,714,1117,715,1116,714,L168,tentative,1.0,1.0,4,Short shoulder,K04
+Town hall - south-east,Sea wing,Low coping to tall left wall,1020,867,1021,867,1020,867,L169,tentative,1.0,0.0,4,Over white triangle,K04
+Town hall - south-east,Sea wing,Low wing near end foot,,,,,,,L170,can't tell,,,,Lower roof of small shops masks wall,K04
+Town hall - south-east,Sea wing,Low wing far end foot,,,,,,,L171,can't tell,,,,Rear of block,K04
+Town hall - south-east,Sea wing,Low wing at main wall foot,,,,,,,L172,can't tell,,,,Counter and projecting return,K04
+Town hall - south-east,Sea wing,Intermediate roof against wing left,992,877,993,878,992,879,L173,tentative,1.0,2.0,4,Above dark arch on visible return,K04
+Town hall - south-east,Sea wing,Intermediate roof against main right,1018,891,1018,892,1018,892,L174,tentative,0.0,1.0,4,Light edge,K04
+Town hall - south-east,Sea wing,Intermediate roof front right,983,916,981,917,983,916,L175,tentative,2.0,1.0,4,Corner at canopy,K04
+Town hall - south-east,Sea wing,Intermediate roof front left,956,906,957,906,957,906,L176,tentative,1.0,0.0,4,Over dark arch,K04
+Town hall - south-east,Sea wing,Intermediate return visible foot,997,960,996,959,997,960,L177,tentative,1.0,1.0,6,Point on paving,K04
+Town hall - south-east,Sea wing Intermediate return arch,head left,966,928,968,929,968,931,L178,tentative,2.0,3.0,6,Head shoulders of dark gap under return,K04
+Town hall - south-east,Sea wing Intermediate return arch,head right,978,926,980,927,981,928,L179,tentative,3.0,2.0,6,Head shoulders of dark gap under return,K04
+Town hall - south-east,Sea wing Intermediate return arch,foot left,,,,,,,L180,can't tell,,,,Head shoulders of dark gap under return,K04
+Town hall - south-east,Sea wing Intermediate return arch,foot right,994,954,993,954,993,953,L181,tentative,1.0,1.0,6,Head shoulders of dark gap under return,K04
+Town hall - south-east,Sea wing,Intermediate return arch crown,976,924,976,924,977,925,L182,tentative,1.0,1.0,4,Opening or shadow under hood,K04
+Town hall - south-east,Sea wing,Pale canopy joins return,964,881,965,883,965,885,L183,tentative,1.0,4.0,6,Rear at wall,K04
+Town hall - south-east,Sea wing,Outer sea strip back break,886,895,886,893,886,894,L184,tentative,0.0,2.0,4,Bright parapet under tree,K04
+Town hall - south-east,Sea wing,Outer sea strip lower rear tip,751,1005,749,1007,750,1006,L185,tentative,2.0,2.0,4,Above end panels,K04
+Town hall - south-east,Sea wing,Outer sea strip front tip,791,1025,792,1025,792,1025,L186,tentative,1.0,0.0,4,Corner above yellow banner. Count once with L190.,K04
+Town hall - south-east,Sea wing,Outer sea strip canopy step,838,990,839,989,840,990,L187,read,2.0,1.0,3,Small return at projection. Count once with L197.,K04
+Town hall - south-east,Sea wing,Outer sea strip projecting corner,862,992,862,992,862,992,L188,read,0.0,0.0,3,"Over green panel. Count once with L198, L201.",K04
+Town hall - south-east,Sea wing Outer strip end panels,head left,757,1010,754,1010,753,1009,L189,tentative,4.0,1.0,4,Display surfaces across end. No reliable masonry jamb,K04
+Town hall - south-east,Sea wing Outer strip end panels,head right,792,1023,792,1024,792,1024,L190,tentative,0.0,1.0,4,Display surfaces across end. No reliable masonry jamb. Count once with L186.,K04
+Town hall - south-east,Sea wing Outer strip end panels,foot left,762,1033,763,1032,762,1032,L191,tentative,1.0,1.0,4,Display surfaces across end. No reliable masonry jamb,K04
+Town hall - south-east,Sea wing Outer strip end panels,foot right,801,1049,801,1049,802,1048,L192,tentative,1.0,1.0,4,Display surfaces across end. No reliable masonry jamb,K04
+Town hall - south-east,Sea wing Outer strip blue panel,head left,813,1011,813,1011,813,1011,L193,tentative,0.0,0.0,4,Between banner and green panel,K04
+Town hall - south-east,Sea wing Outer strip blue panel,head right,836,995,837,994,837,994,L194,tentative,1.0,1.0,4,Between banner and green panel,K04
+Town hall - south-east,Sea wing Outer strip blue panel,foot left,823,1036,825,1034,824,1034,L195,tentative,2.0,2.0,4,Between banner and green panel,K04
+Town hall - south-east,Sea wing Outer strip blue panel,foot right,846,1019,847,1020,847,1021,L196,tentative,1.0,2.0,4,Between banner and green panel,K04
+Town hall - south-east,Sea wing Outer strip green return,head left,838,991,839,990,840,990,L197,tentative,2.0,1.0,4,Painted face around corner. Count once with L187.,K04
+Town hall - south-east,Sea wing Outer strip green return,head right,861,993,862,992,862,992,L198,tentative,1.0,1.0,4,"Painted face around corner. Count once with L188, L201.",K04
+Town hall - south-east,Sea wing Outer strip green return,foot left,,,,,,,L199,can't tell,,,,Painted face around corner,K04
+Town hall - south-east,Sea wing Outer strip green return,foot right,875,1022,875,1022,875,1022,L200,tentative,0.0,0.0,4,Painted face around corner. Count once with L203.,K04
+Town hall - south-east,Sea wing Outer strip front panels,head left,863,993,863,992,863,992,L201,tentative,0.0,1.0,4,"Limits of display run. Internal divisions may be posters. Count once with L188, L198.",K04
+Town hall - south-east,Sea wing Outer strip front panels,head right,943,935,942,935,942,935,L202,tentative,1.0,0.0,4,Limits of display run. Internal divisions may be posters,K04
+Town hall - south-east,Sea wing Outer strip front panels,foot left,875,1022,875,1021,875,1022,L203,tentative,0.0,1.0,4,Limits of display run. Internal divisions may be posters. Count once with L200.,K04
+Town hall - south-east,Sea wing Outer strip front panels,foot right,954,964,954,964,954,964,L204,tentative,0.0,0.0,4,Limits of display run. Internal divisions may be posters,K04
+Town hall - south-east,Court and rear,Far left low return coping,1128,683,1127,683,1127,683,L205,read,1.0,0.0,3,Bright mitre next to thin pole,K04
+Town hall - south-east,Court and rear,Far left low outer corner,1226,625,1227,625,1226,625,L206,read,1.0,0.0,3,Rear over alley,K04
+Town hall - south-east,Court and rear,Rear lower return meets tall block,1311,662,1309,663,1311,662,L207,tentative,2.0,1.0,4,Angle of coping at taller wall,K04
+Town hall - south-east,Court and rear,Rear high block inner corner,1254,692,1255,692,1255,691,L208,tentative,1.0,1.0,4,On return above shaded court,K04
+Town hall - south-east,Court and rear,Rear high block far corner,1366,631,1366,631,1366,631,L209,read,0.0,0.0,3,High corner adjoining road,K04
+Town hall - south-east,Court and rear,Rear high block right corner,1568,732,1568,733,1569,731,L210,tentative,1.0,2.0,4,Backing sunlit return,K04
+Town hall - south-east,Court and rear,Rear high block stepped return,1542,754,1540,756,1540,756,L211,tentative,2.0,2.0,6,Pale notch,K04
+Town hall - south-east,Court and rear,Inner court curved parapet left,1178,766,1178,766,1179,766,L212,tentative,1.0,0.0,6,Inner bend into small projection,K04
+Town hall - south-east,Court and rear,Inner court curved parapet outer,1232,765,1234,767,1234,767,L213,tentative,2.0,2.0,6,Pale half round,K04
+Town hall - south-east,Court and rear,Court shaded slot nearest,1433,879,1434,878,1431,879,L214,tentative,3.0,1.0,4,Dark slot meets front parapet,K04
+Town hall - south-east,Court and rear,Low return rear left foot,,,,,,,L215,can't tell,,,,Under ledge beyond court,K04
+Town hall - south-east,Court and rear,Low return rear right foot,,,,,,,L216,can't tell,,,,Beyond parapet,K04
+Town hall - south-east,Court and rear,Rear high block far foot,,,,,,,L217,can't tell,,,,Roof masks street contact,K04
+Town hall - south-east,Court and rear,Rear high block right foot,,,,,,,L218,can't tell,,,,Terminal wing covers base,K04
+Town hall - south-east,Court and rear,Inner corner of high block foot,,,,,,,L219,can't tell,,,,Behind forward roofs,K04
+Town hall - south-east,Court and rear Court opening 1,head left,1151,719,1152,720,1152,720,L220,tentative,1.0,1.0,4,Black slit into shadow,K04
+Town hall - south-east,Court and rear Court opening 1,head right,1160,724,1159,725,1158,724,L221,tentative,2.0,1.0,4,Black slit into shadow,K04
+Town hall - south-east,Court and rear Court opening 1,foot left,,,,,,,L222,can't tell,,,,Black slit into shadow,K04
+Town hall - south-east,Court and rear Court opening 1,foot right,,,,,,,L223,can't tell,,,,Black slit into shadow,K04
+Town hall - south-east,Court and rear Court opening 2,head left,1173,731,1173,732,1172,731,L224,tentative,1.0,1.0,6,Inside shade,K04
+Town hall - south-east,Court and rear Court opening 2,head right,1179,734,1180,735,1179,733,L225,tentative,1.0,2.0,6,Inside shade,K04
+Town hall - south-east,Court and rear Court opening 2,foot left,,,,,,,L226,can't tell,,,,Inside shade,K04
+Town hall - south-east,Court and rear Court opening 2,foot right,,,,,,,L227,can't tell,,,,Inside shade,K04
+Town hall - south-east,Court and rear Court opening 3,head left,1198,738,1199,738,1198,737,L228,tentative,1.0,1.0,6,Weak darker upright,K04
+Town hall - south-east,Court and rear Court opening 3,head right,1204,742,1205,741,1205,742,L229,tentative,1.0,1.0,6,Weak darker upright,K04
+Town hall - south-east,Court and rear Court opening 3,foot left,,,,,,,L230,can't tell,,,,Weak darker upright,K04
+Town hall - south-east,Court and rear Court opening 3,foot right,,,,,,,L231,can't tell,,,,Weak darker upright,K04
+Town hall - south-east,Court and rear Court opening 4,head left,1216,749,1216,749,1216,750,L232,tentative,0.0,1.0,6,Possible reveal next to rounded parapet,K04
+Town hall - south-east,Court and rear Court opening 4,head right,1225,753,1225,755,1225,754,L233,tentative,0.0,2.0,6,Possible reveal next to rounded parapet,K04
+Town hall - south-east,Court and rear Court opening 4,foot left,,,,,,,L234,can't tell,,,,Possible reveal next to rounded parapet,K04
+Town hall - south-east,Court and rear Court opening 4,foot right,,,,,,,L235,can't tell,,,,Possible reveal next to rounded parapet,K04
+Town hall - south-east,Court and rear Court opening 5,head left,1250,760,1251,760,1251,760,L236,tentative,1.0,0.0,4,Dark slot behind ochre partition,K04
+Town hall - south-east,Court and rear Court opening 5,head right,1271,769,1270,770,1271,769,L237,tentative,1.0,1.0,4,Dark slot behind ochre partition,K04
+Town hall - south-east,Court and rear Court opening 5,foot left,,,,,,,L238,can't tell,,,,Dark slot behind ochre partition,K04
+Town hall - south-east,Court and rear Court opening 5,foot right,,,,,,,L239,can't tell,,,,Dark slot behind ochre partition,K04
+Town hall - south-east,Court and rear Court high face opening 1,head left,1292,739,1292,738,1292,738,L240,tentative,0.0,1.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 1,head right,1298,741,1297,740,1298,741,L241,tentative,1.0,1.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 1,foot left,1300,759,1300,760,1299,759,L242,tentative,1.0,1.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 1,foot right,1305,761,1305,762,1305,761,L243,tentative,0.0,1.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 2,head left,1306,745,1306,745,1306,745,L244,tentative,0.0,0.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 2,head right,1313,748,1313,748,1313,748,L245,tentative,0.0,0.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 2,foot left,1316,767,1315,766,1315,766,L246,tentative,1.0,1.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face opening 2,foot right,1320,769,1320,769,1320,769,L247,tentative,0.0,0.0,4,Ochre inset,K04
+Town hall - south-east,Court and rear Court high face small dark mark,head left,1326,754,1326,754,1326,754,L248,tentative,0.0,0.0,6,Possible vent,K04
+Town hall - south-east,Court and rear Court high face small dark mark,head right,1330,756,1330,756,1330,756,L249,tentative,0.0,0.0,6,Possible vent,K04
+Town hall - south-east,Court and rear Court high face small dark mark,foot left,1329,760,1329,761,1329,760,L250,tentative,0.0,1.0,6,Possible vent,K04
+Town hall - south-east,Court and rear Court high face small dark mark,foot right,1333,762,1333,763,1332,762,L251,tentative,1.0,1.0,6,Possible vent,K04
+Town hall - south-east,Sea wing,Outer strip raised back coping left,773,968,773,969,773,969,L252,read,0.0,1.0,3,Projecting tip against tree,K04
+Town hall - south-east,Sea wing,Strip roof to long low wing,928,855,928,854,928,854,L253,tentative,0.0,1.0,4,Roof meets upright under bright coping,K04
+Town hall - south-east,Sea wing,Long low rear step base,1118,725,1118,726,1117,726,L254,tentative,1.0,1.0,4,Kink at short pale return,K04
+Town hall - south-east,Sea wing,Long low rear ledge next step,1151,744,1150,743,1151,743,L255,tentative,1.0,1.0,4,Junction by court shadow,K04
+Town hall - south-east,Sea wing,Low strip outer wall at join foot,,,,,,,L256,can't tell,,,,Covered by projecting shop,K04
+Town hall - south-east,Drum arch,Left edge at row 875,1269.5,875,1269.5,875,1270.5,875,N01,tentative,1.0,0.0,3,Oblique return in shade.,K04
+Town hall - south-east,Drum arch,Right edge at row 875,1275.5,875,1275.5,875,1275.5,875,N02,tentative,0.0,0.0,3,Inside edge.,K04
+Town hall - south-east,Drum round light,Left edge at row 875,1314.5,875,1314.5,875,1315.5,875,N03,tentative,1.0,0.0,3,Dark middle of a wider patch.,K04
+Town hall - south-east,Drum round light,Right edge at row 875,1321.5,875,1321.5,875,1321.5,875,N04,tentative,0.0,0.0,2,Dark middle of a wider patch.,K04
+Town hall - south-east,Drum round light,Upper edge at column 1318,1318,872.5,1318,872.5,1318,872.5,N05,tentative,0.0,0.0,3,Oblique angle on head.,K04
+Town hall - south-east,Drum round light,Lower edge at column 1318,1318,881.5,1318,881.5,1318,881.5,N06,tentative,0.0,0.0,4,Light and shadow merge below sill.,K04
+Town hall - south-east,Drum lower left,Left edge at row 943,1307.5,943,1306.5,943,1310.5,943,N07,tentative,4.0,0.0,4,Shaded opening behind terrace.,K04
+Town hall - south-east,Drum lower left,Right edge at row 943,1317.5,943,1318.5,943,1317.5,943,N08,tentative,1.0,0.0,3,Pale surround beside paired narrow panes.,K04
+Town hall - south-east,Central pair left light,Left edge at row 943,1329.5,943,1328.5,943,1328.5,943,N09,tentative,1.0,0.0,2,Dark pane between white members.,K04
+Town hall - south-east,Central pair left light,Right edge at row 943,1333.0,943,1333.5,943,1333.5,943,N10,tentative,0.5,0.0,2,Narrow margin.,K04
+Town hall - south-east,Central pair right light,Left edge at row 943,1338.0,943,1337.5,943,1337.5,943,N11,tentative,0.5,0.0,2,Narrow margin.,K04
+Town hall - south-east,Central pair right light,Right edge at row 943,1342.5,943,1342.5,943,1342.5,943,N12,tentative,0.0,0.0,2,Dark pane between white members.,K04
+Town hall - south-east,Drum lower right,Left jamb at row 943,1351.0,943,1351.5,943,1350.5,943,N13,read,1.0,0.0,3,Beyond central pair.,K04
+Town hall - south-east,Drum lower right,Right jamb at row 943,1367.0,943,1367.5,943,1368.5,943,N14,read,1.5,0.0,3,Before terrace turns away.,K04
+Town hall - street,Drum coping,left skyline turn,487,334,486,333,487,334,D01,read,1.0,1.0,2,rim against sky,T04
+Town hall - street,Drum coping,crest at x575,575,315,575,314,575,314,D02,read,0.0,1.0,2,near broad top of visible rim,T04
+Town hall - street,Drum coping,right skyline turn,705,338,705,339,705,339,D03,read,0.0,1.0,2,exclude small projections,T04
+Town hall - street,Drum coping,left underside,489,338,488,338,488,338,D04,read,1.0,0.0,2,wall below lip,T04
+Town hall - street,Drum coping,underside at x575,575,319,575,319,575,319,D05,read,0.0,0.0,2,same column as crest,T04
+Town hall - street,Drum coping,right underside,703,343,703,344,703,343,D06,read,0.0,1.0,2,wall below projections,T04
+Town hall - street,Drum coping,exact nearest station,,,,,,,D07,can't tell,,,,broad flat crown offers no unique station,T04
+Town hall - street,Drum and roofs,left wall disappears behind return,487,393,487,393,487,393,D08,tentative,0.0,0.0,3,similar light wall and sky,T04
+Town hall - street,Drum and roofs,right wall disappears behind return,704,400,703,400,703,400,D09,read,1.0,0.0,2,dark upright at edge,T04
+Town hall - street,Drum and roofs,left return meets cylinder,531,400,531,400,532,400,D10,tentative,1.0,0.0,3,soft shadow turn,T04
+Town hall - street,Drum and roofs,right return meets cylinder,668,403,668,403,668,403,D11,tentative,0.0,0.0,3,stained edge near wires,T04
+Town hall - street,Drum base,true left foot,,,,,,,D12,can't tell,,,,roofs and front arcade mask the base,T04
+Town hall - street,Drum base,true right foot,,,,,,,D13,can't tell,,,,roofs and front arcade mask the base,T04
+Town hall - street,Drum base,nearest ground foot,,,,,,,D14,can't tell,,,,roofs and front arcade mask the base,T04
+Town hall - street,Drum left slot outer recess,upper left,517,342,517,342,517,342,D15,read,0.0,0.0,2,outer rectangle around arched opening,T04
+Town hall - street,Drum left slot outer recess,upper right,542,341,542,340,542,341,D16,read,0.0,1.0,2,outer rectangle around arched opening,T04
+Town hall - street,Drum left slot outer recess,lower right,540,389,540,388,539,388,D17,read,1.0,1.0,2,outer sill,T04
+Town hall - street,Drum left slot outer recess,lower left,515,392,515,392,515,392,D18,read,0.0,0.0,2,outer sill,T04
+Town hall - street,Drum left arched aperture,crown,528,344,526,344,527,344,D19,tentative,2.0,0.0,3,broad dark head,T04
+Town hall - street,Drum left arched aperture,inner left foot,520,387,520,387,521,387,D20,tentative,1.0,0.0,3,shadow blends with reveal,T04
+Town hall - street,Drum left arched aperture,inner right foot,535,386,534,386,534,386,D21,read,1.0,0.0,2,thin light at jamb,T04
+Town hall - street,Drum left arched aperture,left at y353,520,353,522,353,522,353,D22,tentative,2.0,0.0,3,dark opening at shoulder height. Count once with T05.,T04
+Town hall - street,Drum left arched aperture,right at y353,536,353,536,353,536,353,D23,read,0.0,0.0,2,dark opening at shoulder height. Count once with T06.,T04
+Town hall - street,Drum oculus outer recess,upper left,589,337,588,337,588,337,D24,read,1.0,0.0,2,square field around hole,T04
+Town hall - street,Drum oculus outer recess,upper right,621,339,621,338,621,338,D25,read,0.0,1.0,2,square field around hole,T04
+Town hall - street,Drum oculus outer recess,lower right,620,368,620,368,620,367,D26,read,0.0,1.0,2,square field around hole,T04
+Town hall - street,Drum oculus outer recess,lower left,587,368,587,367,587,367,D27,read,0.0,1.0,2,square field around hole,T04
+Town hall - street,Drum oculus,top,602,342,602,342,602,342,D28,read,0.0,0.0,2,dark opening. Count once with T10.,T04
+Town hall - street,Drum oculus,right,615,354,614,354,614,354,D29,read,1.0,0.0,2,dark opening. Count once with T09.,T04
+Town hall - street,Drum oculus,bottom,603,366,602,366,603,366,D30,read,1.0,0.0,2,dark opening. Count once with T11.,T04
+Town hall - street,Drum oculus,left,590,354,590,353,590,354,D31,read,0.0,1.0,2,dark opening. Count once with T08.,T04
+Town hall - street,Drum right panel,upper left,661,345,661,345,661,345,D32,tentative,0.0,0.0,3,pale closed rectangle with horizontal seams,T04
+Town hall - street,Drum right panel,upper right,684,349,683,349,683,349,D33,tentative,1.0,0.0,3,pale closed rectangle with horizontal seams,T04
+Town hall - street,Drum right panel,lower right,683,397,682,396,682,396,D34,tentative,1.0,1.0,3,visible patch ends above right roof,T04
+Town hall - street,Drum right panel,lower left,661,395,661,395,661,395,D35,tentative,0.0,0.0,3,visible patch ends above right roof,T04
+Town hall - street,Drum right panel,clear arch or slot inside,,,,,,,D36,can't tell,,,,no aperture visible in patch,T04
+Town hall - street,Left return small arched window,left shoulder at y464,494,464,494,464,494,464,D37,tentative,0.0,0.0,2,round head,T04
+Town hall - street,Left return small arched window,right shoulder at y464,508,464,509,464,509,464,D38,tentative,1.0,0.0,2,round head,T04
+Town hall - street,Left return small arched window,lower right,507,504,508,503,508,503,D39,tentative,1.0,1.0,2,visible at projecting lip,T04
+Town hall - street,Left return small arched window,lower left,493,503,493,503,493,502,D40,tentative,0.0,1.0,2,faint sill,T04
+Town hall - street,Left return small arched window,crown,501,456,501,456,501,456,D41,read,0.0,0.0,2,dark curve against wall,T04
+Town hall - street,Left return small arched window,left at y483,493,483,493,483,493,483,D42,read,0.0,0.0,2,jamb below spring,T04
+Town hall - street,Left return small arched window,right at y483,508,483,508,483,508,483,D43,tentative,0.0,0.0,2,jamb below spring,T04
+Town hall - street,Drum lower opening 1,upper left,543,464,542,464,543,464,D44,read,1.0,0.0,2,wall to recess,T04
+Town hall - street,Drum lower opening 1,upper right,574,464,574,464,573,464,D45,read,1.0,0.0,2,wall to recess,T04
+Town hall - street,Drum lower opening 1,lower right,574,503,573,503,573,503,D46,tentative,1.0,0.0,2,visible end against curved lip,T04
+Town hall - street,Drum lower opening 1,lower left,544,503,543,503,543,503,D47,tentative,1.0,0.0,2,visible end against curved lip,T04
+Town hall - street,Drum lower opening 2,upper left,584,464,584,464,584,464,D48,read,0.0,0.0,2,wall to recess,T04
+Town hall - street,Drum lower opening 2,upper right,616,464,616,464,616,464,D49,read,0.0,0.0,2,wall to recess,T04
+Town hall - street,Drum lower opening 2,lower right,616,504,616,503,615,503,D50,tentative,1.0,1.0,2,visible end against curved lip,T04
+Town hall - street,Drum lower opening 2,lower left,584,504,584,503,584,503,D51,tentative,0.0,1.0,2,visible end against curved lip,T04
+Town hall - street,Drum lower opening 3,upper left,626,466,626,466,626,465,D52,read,0.0,1.0,2,wall to recess,T04
+Town hall - street,Drum lower opening 3,upper right,655,467,655,466,655,466,D53,read,0.0,1.0,2,wall to recess,T04
+Town hall - street,Drum lower opening 3,lower right,655,505,655,505,654,505,D54,tentative,1.0,0.0,2,visible end against curved lip,T04
+Town hall - street,Drum lower opening 3,lower left,625,504,625,504,625,504,D55,tentative,0.0,0.0,2,visible end against curved lip,T04
+Town hall - street,Right return small window,upper left,,,,,,,D56,can't tell,,,,diagonal pole across corner,T04
+Town hall - street,Right return small window,upper right,708,478,708,479,708,478,D57,tentative,0.0,1.0,3,head below darker patch,T04
+Town hall - street,Right return small window,lower right,708,505,708,504,708,505,D58,tentative,0.0,1.0,3,sill by lip,T04
+Town hall - street,Right return small window,lower left,689,505,689,506,689,506,D59,tentative,0.0,1.0,3,sill beside pole,T04
+Town hall - street,Right return small window,left at y502,689,502,689,502,688,502,D60,tentative,1.0,0.0,2,clear of diagonal pole,T04
+Town hall - street,Right return small window,right at y494,708,494,708,494,708,494,D61,read,0.0,0.0,2,clear of diagonal pole,T04
+Town hall - street,Right return patch above window,upper left,,,,,,,D62,can't tell,,,,lamp and pole,T04
+Town hall - street,Right return patch above window,upper right,712,455,712,455,711,455,D63,tentative,1.0,0.0,3,dark rectangle on wall,T04
+Town hall - street,Right return patch above window,lower right,711,478,711,478,711,477,D64,tentative,0.0,1.0,3,dark rectangle on wall,T04
+Town hall - street,Right return patch above window,lower left,,,,,,,D65,can't tell,,,,lamp and pole,T04
+Town hall - street,Drum lower facade,left shadow meets lip,529,503,529,503,529,503,D66,tentative,0.0,0.0,4,broad junction on left,T04
+Town hall - street,Drum lower facade,right shadow meets lip,665,505,664,505,665,505,D67,tentative,1.0,0.0,4,faint seam below right return,T04
+Town hall - street,Drum lower facade,lower limit at x602,602,503,602,503,602,503,D68,tentative,0.0,0.0,2,wall hidden below projecting lip,T04
+Town hall - street,Left front,last crest beside pole,101,429,101,429,101,429,D69,tentative,0.0,0.0,3,pole hides actual end,T04
+Town hall - street,Left front,end of gold coping,420,391,421,391,421,391,D70,read,1.0,0.0,2,gold to grey transition,T04
+Town hall - street,Left front,underside at gold end,420,396,421,396,420,396,D71,read,1.0,0.0,2,end of lower dark line,T04
+Town hall - street,Left front,crest at x431,431,390,431,390,431,390,D72,tentative,0.0,0.0,3,rounded turn lacks sharp vertex,T04
+Town hall - street,Left front,wall stain above lip,431,505,433,504,433,503,D73,tentative,2.0,2.0,4,soft shadow gives no sure corner,T04
+Town hall - street,Left front,left balcony recess at y504,251,504,251,504,250,504,D74,tentative,1.0,0.0,3,recess in blank wall,T04
+Town hall - street,Left front,left balcony recess at y525,251,525,251,525,250,525,D75,tentative,1.0,0.0,3,foliage interrupts base,T04
+Town hall - street,Left front,far coping corner,,,,,,,D76,can't tell,,,,flagstaff and foreground objects obscure actual corners,T04
+Town hall - street,Left front,far ground corner,,,,,,,D77,can't tell,,,,flagstaff and foreground objects obscure actual corners,T04
+Town hall - street,Left front,near ground corner,,,,,,,D78,can't tell,,,,flagstaff and foreground objects obscure actual corners,T04
+Town hall - street,Left balcony door 1,upper left,284,469,284,469,285,469,D79,tentative,1.0,0.0,3,head by air conditioner,T04
+Town hall - street,Left balcony door 1,upper right,303,468,303,468,303,468,D80,tentative,0.0,0.0,3,head by air conditioner,T04
+Town hall - street,Left balcony door 1,lower right,302,520,302,520,302,520,D81,tentative,0.0,0.0,3,lowest visible limit through railing at balcony,T04
+Town hall - street,Left balcony door 1,lower left,284,520,284,520,284,520,D82,tentative,0.0,0.0,3,lowest visible limit through railing at balcony,T04
+Town hall - street,Left balcony door 2,upper left,326,465,326,465,326,465,D83,tentative,0.0,0.0,3,white shutters,T04
+Town hall - street,Left balcony door 2,upper right,345,464,345,464,345,464,D84,tentative,0.0,0.0,3,white shutters,T04
+Town hall - street,Left balcony door 2,lower right,,,,,,,D85,can't tell,,,,sign and railing hide lower corners,T04
+Town hall - street,Left balcony door 2,lower left,,,,,,,D86,can't tell,,,,sign and railing hide lower corners,T04
+Town hall - street,Left balcony door 3,upper left,371,462,370,462,370,461,D87,tentative,1.0,1.0,3,head by air conditioner,T04
+Town hall - street,Left balcony door 3,upper right,390,461,391,461,390,461,D88,tentative,1.0,0.0,3,head by air conditioner,T04
+Town hall - street,Left balcony door 3,lower right,389,518,389,518,389,518,D89,tentative,0.0,0.0,3,lowest visible limit through railing at balcony,T04
+Town hall - street,Left balcony door 3,lower left,370,517,369,518,369,517,D90,tentative,1.0,1.0,3,lowest visible limit through railing at balcony,T04
+Town hall - street,Left balcony,left rail end,253,504,254,505,254,505,D91,tentative,1.0,1.0,3,projecting balcony,T04
+Town hall - street,Left balcony,front rail turn,375,498,375,498,375,498,D92,tentative,0.0,0.0,3,projecting balcony,T04
+Town hall - street,Left balcony,right rail end,399,500,400,500,400,500,D93,read,1.0,0.0,2,projecting balcony,T04
+Town hall - street,Left balcony,right slab end below,399,532,399,532,399,532,D94,tentative,0.0,0.0,3,projecting balcony,T04
+Town hall - street,Left balcony,front slab turn below,375,530,375,530,375,530,D95,tentative,0.0,0.0,3,projecting balcony,T04
+Town hall - street,Left ground side,low roof at x86,86,526,86,525,86,524,D96,tentative,0.0,2.0,2,strip behind flag,T04
+Town hall - street,Left ground side,last roof by pole,95,525,94,525,93,524,D97,tentative,2.0,1.0,3,last visible point only,T04
+Town hall - street,Left ground side,line below left wall,101,549,102,549,103,549,D98,tentative,2.0,0.0,4,faint edge and cable,T04
+Town hall - street,Left ground side,jamb below awning at y576,229,576,229,576,229,576,D99,tentative,0.0,0.0,3,head masked by tree,T04
+Town hall - street,Left ground side,jamb below tree at y565,320,565,320,565,320,565,D100,tentative,0.0,0.0,3,head masked by tree,T04
+Town hall - street,Left low wing,low crest at x65,65,526,65,526,65,526,D101,tentative,0.0,0.0,2,small white wall beyond tall block,T04
+Town hall - street,Left low wing,outer coping end,,,,,,,D102,can't tell,,,,trees and flagstaff hide the endpoints of the small rear strip,T04
+Town hall - street,Left low wing,outer ground end,,,,,,,D103,can't tell,,,,trees and flagstaff hide the endpoints of the small rear strip,T04
+Town hall - street,Left low wing,upper join with tall block,,,,,,,D104,can't tell,,,,trees and flagstaff hide the endpoints of the small rear strip,T04
+Town hall - street,Left low wing,lower join with tall block,,,,,,,D105,can't tell,,,,trees and flagstaff hide the endpoints of the small rear strip,T04
+Town hall - street,Left ground beneath striped awning,upper left,,,,,,,D106,can't tell,,,,trees and monument obscure openings and count,T04
+Town hall - street,Left ground beneath striped awning,upper right,,,,,,,D107,can't tell,,,,trees and monument obscure openings and count,T04
+Town hall - street,Left ground beneath striped awning,lower right,,,,,,,D108,can't tell,,,,trees and monument obscure openings and count,T04
+Town hall - street,Left ground beneath striped awning,lower left,,,,,,,D109,can't tell,,,,trees and monument obscure openings and count,T04
+Town hall - street,Left arcade below awning,head visible left,181,549,181,549,181,549,D110,tentative,0.0,0.0,3,dark slot above striped awning,T04
+Town hall - street,Left arcade below awning,upper right,,,,,,,D111,can't tell,,,,tree and monument cover opening,T04
+Town hall - street,Left arcade below awning,lower right,,,,,,,D112,can't tell,,,,tree and monument cover opening,T04
+Town hall - street,Left arcade below awning,lower left,,,,,,,D113,can't tell,,,,tree and monument cover opening,T04
+Town hall - street,Left arcade below awning,inner left at y587,199,587,199,587,199,587,D114,tentative,0.0,0.0,3,dark recess below awning,T04
+Town hall - street,Left arcade below awning,right at y587,228,587,228,587,228,587,D115,read,0.0,0.0,2,dark recess below awning,T04
+Town hall - street,Left arcade under tree,upper left,,,,,,,D116,can't tell,,,,canopy of tree and foreground planting,T04
+Town hall - street,Left arcade under tree,upper right,,,,,,,D117,can't tell,,,,canopy of tree and foreground planting,T04
+Town hall - street,Left arcade under tree,lower right,,,,,,,D118,can't tell,,,,canopy of tree and foreground planting,T04
+Town hall - street,Left arcade under tree,lower left,,,,,,,D119,can't tell,,,,canopy of tree and foreground planting,T04
+Town hall - street,Left arcade under tree,right at y587,320,587,320,587,319,587,D120,read,1.0,0.0,2,clear jamb below leaves,T04
+Town hall - street,Left arcade closest to centre,upper left,339,562,339,562,339,561,D121,tentative,0.0,1.0,3,underside of lintel above car,T04
+Town hall - street,Left arcade closest to centre,upper right,404,561,404,561,404,561,D122,read,0.0,0.0,2,underside of lintel above car,T04
+Town hall - street,Left arcade closest to centre,lower right,,,,,,,D123,can't tell,,,,car and plants,T04
+Town hall - street,Left arcade closest to centre,lower left,,,,,,,D124,can't tell,,,,car and plants,T04
+Town hall - street,Left arcade closest bay rear opening 1,upper left,351,566,351,564,352,564,D125,tentative,1.0,2.0,4,possible opening in deep shade,T04
+Town hall - street,Left arcade closest bay rear opening 1,upper right,373,566,373,564,374,565,D126,tentative,1.0,2.0,4,possible opening in deep shade,T04
+Town hall - street,Left arcade closest bay rear opening 1,lower right,,,,,,,D127,can't tell,,,,car,T04
+Town hall - street,Left arcade closest bay rear opening 1,lower left,,,,,,,D128,can't tell,,,,car,T04
+Town hall - street,Left arcade closest bay rear opening 2,upper left,381,566,381,565,381,565,D129,tentative,0.0,1.0,4,possible opening in deep shade,T04
+Town hall - street,Left arcade closest bay rear opening 2,upper right,400,565,400,565,400,565,D130,tentative,0.0,0.0,4,possible opening in deep shade,T04
+Town hall - street,Left arcade closest bay rear opening 2,lower right,,,,,,,D131,can't tell,,,,car,T04
+Town hall - street,Left arcade closest bay rear opening 2,lower left,,,,,,,D132,can't tell,,,,car,T04
+Town hall - street,Curved arcade coping,left end top,429,509,428,508,429,508,D133,tentative,1.0,1.0,3,gold strip crossing front,T04
+Town hall - street,Curved arcade coping,top at x581,581,502,581,503,581,503,D134,tentative,0.0,1.0,2,gold strip crossing front,T04
+Town hall - street,Curved arcade coping,right end top,773,516,772,515,773,515,D135,tentative,1.0,1.0,3,gold strip crossing front,T04
+Town hall - street,Curved arcade coping,left end below,429,513,430,513,429,513,D136,tentative,1.0,0.0,3,gold strip crossing front,T04
+Town hall - street,Curved arcade coping,underside at x581,581,507,581,508,581,508,D137,read,0.0,1.0,2,gold strip crossing front,T04
+Town hall - street,Curved arcade coping,right end below,773,520,772,519,772,519,D138,tentative,1.0,1.0,3,gold strip crossing front,T04
+Town hall - street,Left arcade return,wall break top,411,515,411,515,411,515,D139,tentative,0.0,0.0,3,thin joint by balcony,T04
+Town hall - street,Left arcade return,wall break at lintel,410,556,409,556,408,556,D140,tentative,2.0,0.0,3,joint at lintel level,T04
+Town hall - street,Left arcade return,foot beside car,,,,,,,D141,can't tell,,,,pot and car,T04
+Town hall - street,Arcade plinth,left planter limit,,,,,,,D142,can't tell,,,,obscured by plants,T04
+Town hall - street,Arcade plinth,right planter limit,,,,,,,D143,can't tell,,,,obscured by plants,T04
+Town hall - street,Arcade plinth,plinth at x538,538,642,538,642,538,641,D144,tentative,0.0,1.0,3,light change behind planter,T04
+Town hall - street,Arcade plinth,base beside pole,,,,,,,D145,can't tell,,,,pole covers wall,T04
+Town hall - street,Arcade plinth,plinth at x688,688,644,688,643,688,643,D146,tentative,0.0,1.0,3,plaster to stone,T04
+Town hall - street,Arcade plinth,base beside sign,,,,,,,D147,can't tell,,,,flower troughs,T04
+Town hall - street,Curved arcade bay 1,upper left,429,560,429,560,429,560,D148,read,0.0,0.0,2,outer jamb at soffit,T04
+Town hall - street,Curved arcade bay 1,upper right,497,559,497,559,497,559,D149,read,0.0,0.0,2,outer jamb at soffit,T04
+Town hall - street,Curved arcade bay 1,lower right,,,,,,,D150,can't tell,,,,plants or cafe furniture,T04
+Town hall - street,Curved arcade bay 1,lower left,,,,,,,D151,can't tell,,,,plants or cafe furniture,T04
+Town hall - street,Curved arcade bay 2,upper left,555,559,555,558,555,558,D152,read,0.0,1.0,2,outer jamb at soffit,T04
+Town hall - street,Curved arcade bay 2,upper right,656,560,657,560,657,560,D153,read,1.0,0.0,2,outer jamb at soffit,T04
+Town hall - street,Curved arcade bay 2,lower right,,,,,,,D154,can't tell,,,,plants or cafe furniture,T04
+Town hall - street,Curved arcade bay 2,lower left,,,,,,,D155,can't tell,,,,plants or cafe furniture,T04
+Town hall - street,Curved arcade bay 3,upper left,,,,,,,D156,can't tell,,,,diagonal pole,T04
+Town hall - street,Curved arcade bay 3,upper right,769,569,769,570,769,570,D157,tentative,0.0,1.0,3,below awning,T04
+Town hall - street,Curved arcade bay 3,lower right,,,,,,,D158,can't tell,,,,plants or cafe furniture,T04
+Town hall - street,Curved arcade bay 3,lower left,,,,,,,D159,can't tell,,,,plants or cafe furniture,T04
+Town hall - street,Curved arcade bay 1 rear aperture,upper left,440,563,440,563,440,562,D160,tentative,0.0,1.0,4,possible opening in shade,T04
+Town hall - street,Curved arcade bay 1 rear aperture,upper right,460,563,460,563,460,563,D161,tentative,0.0,0.0,4,possible opening in shade,T04
+Town hall - street,Curved arcade bay 1 rear aperture,lower right,,,,,,,D162,can't tell,,,,cooler and plants,T04
+Town hall - street,Curved arcade bay 1 rear aperture,lower left,,,,,,,D163,can't tell,,,,cooler and plants,T04
+Town hall - street,Curved arcade bay 2 rear doorway,upper left,583,565,583,566,583,566,D164,tentative,0.0,1.0,2,dark doorway,T04
+Town hall - street,Curved arcade bay 2 rear doorway,upper right,611,566,611,566,611,566,D165,tentative,0.0,0.0,2,dark doorway,T04
+Town hall - street,Curved arcade bay 2 rear doorway,lower right,,,,,,,D166,can't tell,,,,chairs and tables,T04
+Town hall - street,Curved arcade bay 2 rear doorway,lower left,,,,,,,D167,can't tell,,,,chairs and tables,T04
+Town hall - street,Curved arcade bay 2 rear right aperture,upper left,637,567,637,567,637,567,D168,tentative,0.0,0.0,3,dark opening beside return,T04
+Town hall - street,Curved arcade bay 2 rear right aperture,upper right,655,568,655,567,655,568,D169,tentative,0.0,1.0,3,dark opening beside return,T04
+Town hall - street,Curved arcade bay 2 rear right aperture,lower right,,,,,,,D170,can't tell,,,,plants and tables,T04
+Town hall - street,Curved arcade bay 2 rear right aperture,lower left,,,,,,,D171,can't tell,,,,plants and tables,T04
+Town hall - street,Curved arcade bay 3,left jamb at y595,712,595,712,595,712,595,D172,read,0.0,0.0,2,clear below diagonal brace,T04
+Town hall - street,Foot of arcade,plinth at x413,413,639,413,639,413,639,D173,tentative,0.0,0.0,3,plaster to stone,T04
+Town hall - street,Foot of arcade,plinth at x511,,,,,,,D174,can't tell,,,,foreground monument,T04
+Town hall - street,Foot of arcade,pavement at x570,570,652,570,653,570,652,D175,tentative,0.0,1.0,3,light edge below chairs,T04
+Town hall - street,Foot of arcade,pavement at x610,610,653,610,653,610,653,D176,tentative,0.0,0.0,3,light edge below entrance,T04
+Town hall - street,Foot of arcade,pavement at x670,670,653,670,654,670,653,D177,tentative,0.0,1.0,3,light edge beside pole,T04
+Town hall - street,Foot of arcade,pavement at x706,,,,,,,D178,can't tell,,,,plants,T04
+Town hall - street,Foot of arcade,pavement at x820,820,651,820,651,820,651,D179,tentative,0.0,0.0,3,edge in front of planters,T04
+Town hall - street,Right front,crest at face change,756,399,757,399,758,399,D180,tentative,2.0,0.0,4,stain darkens at turn,T04
+Town hall - street,Right front,end of broad turn,774,400,774,400,774,400,D181,tentative,0.0,0.0,4,beginning of descending roof,T04
+Town hall - street,Right front,last visible crest,956,439,956,439,956,439,D182,read,0.0,0.0,2,foreground tower cuts it off,T04
+Town hall - street,Right front,face change over gold lip,761,512,764,512,763,512,D183,tentative,3.0,0.0,5,faint weathered corner,T04
+Town hall - street,Right front,far coping corner,,,,,,,D184,can't tell,,,,foreground tower and plants hide ends,T04
+Town hall - street,Right front,near ground corner,,,,,,,D185,can't tell,,,,foreground tower and plants hide ends,T04
+Town hall - street,Right front,far ground corner,,,,,,,D186,can't tell,,,,foreground tower and plants hide ends,T04
+Town hall - street,Right balcony common recess,upper left,813,469,813,469,813,469,D187,tentative,0.0,0.0,2,continuous darker header,T04
+Town hall - street,Right balcony common recess,upper right,939,489,939,490,939,490,D188,tentative,0.0,1.0,2,continuous darker header,T04
+Town hall - street,Right balcony common recess,lower right,939,536,939,536,939,536,D189,tentative,0.0,0.0,3,base meets railing or slab,T04
+Town hall - street,Right balcony common recess,lower left,813,524,813,524,813,524,D190,tentative,0.0,0.0,3,base meets railing or slab. Count once with D194.,T04
+Town hall - street,Right balcony glazed group 1,upper left,814,473,814,474,814,474,D191,read,0.0,1.0,2,glazing under common header,T04
+Town hall - street,Right balcony glazed group 1,upper right,843,475,843,475,843,476,D192,tentative,0.0,1.0,3,glazing under common header,T04
+Town hall - street,Right balcony glazed group 1,lower right,843,525,842,525,841,525,D193,tentative,2.0,0.0,3,visible limit at balcony edge,T04
+Town hall - street,Right balcony glazed group 1,lower left,814,524,814,524,814,524,D194,tentative,0.0,0.0,3,visible limit at balcony edge. Count once with D190.,T04
+Town hall - street,Right balcony glazed group 2,upper left,850,479,850,480,850,480,D195,read,0.0,1.0,2,glazing under common header,T04
+Town hall - street,Right balcony glazed group 2,upper right,905,486,905,486,904,486,D196,tentative,1.0,0.0,3,glazing under common header,T04
+Town hall - street,Right balcony glazed group 2,lower right,905,531,905,532,904,531,D197,tentative,1.0,1.0,3,visible limit at balcony edge,T04
+Town hall - street,Right balcony glazed group 2,lower left,850,527,850,527,850,527,D198,tentative,0.0,0.0,3,visible limit at balcony edge,T04
+Town hall - street,Right balcony glazed group 3,upper left,911,488,911,488,911,488,D199,read,0.0,0.0,2,glazing under common header,T04
+Town hall - street,Right balcony glazed group 3,upper right,937,492,937,492,937,492,D200,tentative,0.0,0.0,3,glazing under common header,T04
+Town hall - street,Right balcony glazed group 3,lower right,937,536,937,536,937,536,D201,tentative,0.0,0.0,3,visible limit at balcony edge,T04
+Town hall - street,Right balcony glazed group 3,lower left,911,533,911,533,911,533,D202,tentative,0.0,0.0,3,visible limit at balcony edge,T04
+Town hall - street,Right balcony,left rail end,793,506,793,505,793,505,D203,read,0.0,1.0,2,rail against plaster,T04
+Town hall - street,Right balcony,rail turn,819,505,820,505,819,505,D204,tentative,1.0,0.0,3,turn beside glazing,T04
+Town hall - street,Right balcony,last visible rail,952,520,952,520,952,520,D205,read,0.0,0.0,2,interrupted by foreground tower,T04
+Town hall - street,Right balcony,left slab underside,793,536,793,536,793,536,D206,read,0.0,0.0,2,slab against wall,T04
+Town hall - street,Right balcony,slab turn below,819,533,820,533,820,533,D207,tentative,1.0,0.0,3,turn below rail,T04
+Town hall - street,Right balcony,last visible slab underside,952,546,952,545,952,545,D208,read,0.0,1.0,2,interrupted by foreground tower,T04
+Town hall - street,Right arcade bay 1,upper left,789,573,789,573,789,572,D209,tentative,0.0,1.0,3,awning edge,T04
+Town hall - street,Right arcade bay 1,upper right,840,575,840,575,840,575,D210,tentative,0.0,0.0,3,soffit,T04
+Town hall - street,Right arcade bay 1,lower right,,,,,,,D211,can't tell,,,,plants and vehicles,T04
+Town hall - street,Right arcade bay 1,lower left,,,,,,,D212,can't tell,,,,plants and vehicles,T04
+Town hall - street,Right arcade bay 2,upper left,857,571,857,571,857,571,D213,read,0.0,0.0,2,soffit,T04
+Town hall - street,Right arcade bay 2,upper right,904,574,904,574,904,574,D214,read,0.0,0.0,2,soffit,T04
+Town hall - street,Right arcade bay 2,lower right,,,,,,,D215,can't tell,,,,plants and vehicles,T04
+Town hall - street,Right arcade bay 2,lower left,,,,,,,D216,can't tell,,,,plants and vehicles,T04
+Town hall - street,Right arcade bay 3,upper left,915,576,915,576,915,576,D217,read,0.0,0.0,2,soffit. Count once with T32.,T04
+Town hall - street,Right arcade bay 3,upper right,,,,,,,D218,can't tell,,,,tree and tower,T04
+Town hall - street,Right arcade bay 3,lower right,,,,,,,D219,can't tell,,,,plants and vehicles,T04
+Town hall - street,Right arcade bay 3,lower left,,,,,,,D220,can't tell,,,,plants and vehicles,T04
+Town hall - street,Right arcade bay 1,left jamb at y596,789,596,789,596,789,596,D221,read,0.0,0.0,2,wall to reveal,T04
+Town hall - street,Right arcade bay 1,right jamb at y596,840,596,840,596,839,596,D222,read,1.0,0.0,2,wall to reveal,T04
+Town hall - street,Right arcade bay 2,left jamb at y596,857,596,857,596,857,596,D223,read,0.0,0.0,2,wall to reveal,T04
+Town hall - street,Right arcade bay 2,right jamb at y581,904,581,904,581,904,581,D224,read,0.0,0.0,2,wall to reveal,T04
+Town hall - street,Right arcade,left jamb 1 last visible,789,634,789,633,789,633,D225,tentative,0.0,1.0,3,foliage starts here,T04
+Town hall - street,Right arcade,jamb 1 foot,,,,,,,D226,can't tell,,,,plants,T04
+Town hall - street,Right arcade,left jamb 2 last visible,856,629,857,629,857,628,D227,tentative,1.0,1.0,3,step partly behind scooter,T04
+Town hall - street,Right arcade,far pier foot,,,,,,,D228,can't tell,,,,plants,T04
+Town hall - street,Right arcade,far side foot,,,,,,,D229,can't tell,,,,car and tower,T04
+Town hall - street,Drum rim left,Crest at column 530,530,316.5,530,316.5,530,316.5,T01,read,0.0,0.0,2,Sky to lip.,T04
+Town hall - street,Drum rim high point,Crest at column 580,580,314.5,580,313.5,580,313.5,T02,read,0.0,1.0,2,Sky to lip.,T04
+Town hall - street,Drum rim right,Crest at column 650,650,319.0,650,319.5,650,318.5,T03,read,0.0,1.0,2,Sky to lip.,T04
+Town hall - street,Left recess,Left outer edge at row 354,517.0,354,517.5,354,517.5,354,T04,read,0.5,0.0,2,Wall to recess above the arch spring.,T04
+Town hall - street,Left arch,Inside left at row 354,522.0,354,521.5,354,522.5,354,T05,tentative,1.0,0.0,2,Reveal to dark interior. Count once with D22.,T04
+Town hall - street,Left arch,Inside right at row 354,536.5,354,536.5,354,536.5,354,T06,read,0.0,0.0,2,Interior to reveal. Count once with D23.,T04
+Town hall - street,Left recess,Right outer edge at row 354,541.5,354,541.5,354,541.5,354,T07,read,0.0,0.0,2,Reveal to face of wall.,T04
+Town hall - street,Round light,Inside left at row 354,589.5,354,589.5,354,590.5,354,T08,tentative,1.0,0.0,2,Side of dark disc. Recess has its own corners. Count once with D31.,T04
+Town hall - street,Round light,Inside right at row 354,614.5,354,613.5,354,613.5,354,T09,read,1.0,0.0,2,Rightmost dark to pale break. Count once with D29.,T04
+Town hall - street,Round light,Inside head at column 603,603,341.5,603,342.5,603,342.5,T10,read,0.0,1.0,2,Top of dark opening. Count once with D28.,T04
+Town hall - street,Round light,Inside sill at column 603,603,365.5,603,365.5,603,366.5,T11,tentative,0.0,1.0,2,Lower return. Count once with D30.,T04
+Town hall - street,Right panel,Outer left at row 354,660.5,354,660.5,354,660.5,354,T12,tentative,0.0,0.0,2,Faint edge of blocking.,T04
+Town hall - street,Right panel,Outer right at row 354,683.5,354,683.5,354,683.5,354,T13,tentative,0.0,0.0,2,Faint edge of blocking.,T04
+Town hall - street,Right panel,Top at column 671,671,345.5,671,345.5,671,345.5,T14,tentative,0.0,0.0,2,Surface patch above later cable.,T04
+Town hall - street,Small arch on left return,Left jamb at row 487,492.5,487,492.5,487,492.5,487,T15,tentative,0.0,0.0,2,Inside edge below spring.,T04
+Town hall - street,Small arch on left return,Right jamb at row 487,506.5,487,506.5,487,505.5,487,T16,tentative,1.0,0.0,3,Frame and reveal nearly coincide.,T04
+Town hall - street,Upper opening on drum left,Right jamb at row 487,573.5,487,573.5,487,573.5,487,T17,tentative,0.0,0.0,3,Pale strip before double light.,T04
+Town hall - street,Upper double light,Left margin at row 487,586.5,487,586.5,487,585.5,487,T18,read,1.0,0.0,2,Pale surround to dark joinery.,T04
+Town hall - street,Upper double light,Right margin at row 487,611.5,487,611.5,487,612.5,487,T19,read,1.0,0.0,2,Right edge of paired panes.,T04
+Town hall - street,Upper opening on drum right,Left margin at row 487,625.5,487,625.5,487,625.5,487,T20,read,0.0,0.0,2,Clear of overhead wire.,T04
+Town hall - street,Upper opening on drum right,Right margin at row 487,648.5,487,649.5,487,649.5,487,T21,tentative,1.0,0.0,2,Dark jamb against shade.,T04
+Town hall - street,Curved arcade bay 1,Outer left at row 583,427.5,583,427.5,583,427.5,583,T22,read,0.0,0.0,2,Deep reveal. Inner opening begins farther in.,T04
+Town hall - street,Curved arcade bay 1,Inner left at row 583,439.5,583,439.5,583,439.5,583,T23,read,0.0,0.0,2,Inside face under shade.,T04
+Town hall - street,Curved arcade bay 1,Right at row 583,496.5,583,496.5,583,496.5,583,T24,read,0.0,0.0,2,Opening to wall.,T04
+Town hall - street,Curved arcade bay 2,Left at row 583,554.5,583,554.5,583,554.5,583,T25,read,0.0,0.0,2,Light pier to dark opening.,T04
+Town hall - street,Curved arcade bay 2,Right at row 583,655.0,583,655.5,583,655.5,583,T26,read,0.5,0.0,3,Recess edge clear of pole.,T04
+Town hall - street,Curved arcade bay 3,Outer right at row 577,769.5,577,769.5,577,768.5,577,T27,read,1.0,0.0,2,Beyond the blind.,T04
+Town hall - street,Right arcade bay 1,Left at row 577,789.0,577,789.5,577,789.5,577,T28,read,0.5,0.0,2,Wall beside shadow.,T04
+Town hall - street,Right arcade bay 1,Right at row 577,839.0,577,838.5,577,838.5,577,T29,tentative,0.5,0.0,3,Wide return.,T04
+Town hall - street,Right arcade bay 2,Left at row 577,856.5,577,856.5,577,856.5,577,T30,read,0.0,0.0,2,Wall beside shadow.,T04
+Town hall - street,Right arcade bay 2,Right at row 577,903.0,577,903.5,577,903.5,577,T31,read,0.5,0.0,2,Darker pier.,T04
+Town hall - street,Right arcade bay 3,Left at row 577,915.5,577,915.5,577,914.5,577,T32,read,1.0,0.0,2,Last dark edge before the hotel. Count once with D217.,T04
+Town hall - street,Right arcade bay 3,Right,,,,,,,T33,can't tell,,,,Hotel wall in front of the right end.,T04

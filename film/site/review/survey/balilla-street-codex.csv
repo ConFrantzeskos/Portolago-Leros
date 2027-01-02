@@ -1,0 +1,218 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Balilla - arcade,Arch 1,opening crown,528,128,528,127.1,528,127.5,A01,tentative,0,0.9,4,Weak dark crescent against pale return.,AIAL-18
+Balilla - arcade,Arch 1,left spring,,,,,,,A02,can't tell,,,,Wall and rounded room merge.,AIAL-18
+Balilla - arcade,Arch 1,right spring,549,170,546.2,170,546.5,170,A03,tentative,2.8,0,6,Curve into upright. No inscribed spring line.,AIAL-18
+Balilla - arcade,Arch 1,left jamb foot at deck,,,,,,,A04,can't tell,,,,Back opening overlaps jamb.,AIAL-18
+Balilla - arcade,Arch 1,right jamb foot at deck,549,319,549.3,318.1,549.5,318.5,A05,tentative,0.5,0.9,3,Deck line. Not pavement.,AIAL-18
+Balilla - arcade,Arch 2,opening crown,582,140,582,140,582,140.5,A06,read,0,0.5,2,Top of dark aperture. Broad crest.,AIAL-18
+Balilla - arcade,Arch 2,left spring,566,179,565.6,179,565.5,179,A07,tentative,0.5,0,6,Curve into upright. No inscribed spring line.,AIAL-18
+Balilla - arcade,Arch 2,right spring,600,180,600,180,599.5,180,A08,tentative,0.5,0,6,Curve into upright. No inscribed spring line.,AIAL-18
+Balilla - arcade,Arch 2,left jamb foot at deck,565,319,564.6,317.9,564.5,318.5,A09,read,0.5,1.1,2,Deck line. Not pavement.,AIAL-18
+Balilla - arcade,Arch 2,right jamb foot at deck,600,319,600.8,318.6,600.5,318.5,A10,read,0.8,0.5,2,Deck line. Not pavement.,AIAL-18
+Balilla - arcade,Arch 3,opening crown,629,152,629,151.6,629,151.5,A11,read,0,0.5,2,Top of dark aperture. Broad crest.,AIAL-18
+Balilla - arcade,Arch 3,left spring,615,188,612.7,188,617.5,188,A12,tentative,4.8,0,6,Curve into upright. No inscribed spring line.,AIAL-18
+Balilla - arcade,Arch 3,right spring,644,190,644.8,190,644.5,190,A13,tentative,0.8,0,6,Curve into upright. No inscribed spring line.,AIAL-18
+Balilla - arcade,Arch 3,left jamb foot at deck,,,,,,,A14,can't tell,,,,Figures and rails interrupt this edge.,AIAL-18
+Balilla - arcade,Arch 3,right jamb foot at deck,,,,,,,A15,can't tell,,,,Figures and rails interrupt this edge.,AIAL-18
+Balilla - arcade,Arch 1 right,upright sample y200,549,200,549.6,200,549.5,200,A16,tentative,0.6,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 1 right,upright sample y272,549,272,549.3,272,549.5,272,A17,tentative,0.5,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 2 left,upright sample y204,566,204,565.8,204,566.5,204,A18,tentative,0.7,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 2 left,upright sample y278,566,278,565.4,278,565.5,278,A19,tentative,0.6,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 2 right,upright sample y204,600,204,599.7,204,600.5,204,A20,tentative,0.8,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 2 right,upright sample y278,600,278,600.1,278,600.5,278,A21,tentative,0.5,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 3 left,upright sample y202,615,202,614.3,202,614.5,202,A22,tentative,0.7,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 3 left,upright sample y217,615,217,614.5,217,614.5,217,A23,tentative,0.5,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 3 right,upright sample y210,644,210,643.4,210,644.5,210,A24,tentative,1.1,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 3 right,upright sample y287,644,287,644.3,287,644.5,287,A25,tentative,0.5,0,3,Station on visible jamb. Not a foot.,AIAL-18
+Balilla - arcade,Arch 3 left,last before pale return,615,220,616,219.5,615.5,219.5,A26,tentative,1.0,0.5,4,,AIAL-18
+Balilla - arcade,Arch 3 right,last before figure,644,296,643.5,296.7,644.5,296.5,A27,tentative,1.0,0.7,4,,AIAL-18
+Balilla - arcade,Pier 1 capital,visible left,555,179,555,175.2,555,175.5,A28,tentative,0,3.8,4,Short dark lip. Not necessarily the spring.,AIAL-18
+Balilla - arcade,Pier 1 capital,visible right,568,180,568,178.5,568,178.5,A29,tentative,0,1.5,3,Short dark lip. Not necessarily the spring.,AIAL-18
+Balilla - arcade,Pier 2 capital,visible left,608,189,608,187.5,608,187.5,A30,tentative,0,1.5,3,Short dark lip. Not necessarily the spring.,AIAL-18
+Balilla - arcade,Pier 2 capital,visible right,618,190,618,188.9,618,188.5,A31,tentative,0,1.5,3,Short dark lip. Not necessarily the spring.,AIAL-18
+Balilla - arcade,Arcade support 1,street foot,,,,,,,A32,can't tell,,,,"Raised apron, planting and figures obscure street contact.",AIAL-18
+Balilla - arcade,Arcade support 2,street foot,,,,,,,A33,can't tell,,,,"Raised apron, planting and figures obscure street contact.",AIAL-18
+Balilla - arcade,Arcade support 3,street foot,,,,,,,A34,can't tell,,,,"Raised apron, planting and figures obscure street contact.",AIAL-18
+Balilla - arcade,Arcade support 4,street foot,,,,,,,A35,can't tell,,,,"Raised apron, planting and figures obscure street contact.",AIAL-18
+Balilla - arcade,Behind arch 1 - dark frame,head left,510,183,509.7,182.3,509.5,182.5,A36,tentative,0.5,0.7,3,Inclined head. Right foot merges into shadow.,AIAL-18
+Balilla - arcade,Behind arch 1 - dark frame,head right,544,187,546.1,186.9,546.5,186.5,A37,tentative,2.5,0.5,3,Inclined head. Right foot merges into shadow.,AIAL-18
+Balilla - arcade,Behind arch 1 - dark frame,foot left,509,319,509.1,318.5,508.5,318.5,A38,tentative,0.6,0.5,3,Inclined head. Right foot merges into shadow.,AIAL-18
+Balilla - arcade,Behind arch 1 - dark frame,foot right,,,,,,,A39,can't tell,,,,Inclined head. Right foot merges into shadow.,AIAL-18
+Balilla - arcade,Arch 2 - inner vertical,crest,585,225,585.7,228.2,585.5,228.5,A40,tentative,0.7,3.5,4,Light strip behind opening. Joinery uncertain.,AIAL-18
+Balilla - arcade,Arch 2 - inner vertical,foot,585,318,585.8,318.2,584.5,318.5,A41,tentative,1.3,0.5,4,Light strip behind opening. Joinery uncertain.,AIAL-18
+Balilla - arcade,Arch 3 - inner return,crest,624,233,623.1,233.2,623.5,231.5,A42,tentative,0.9,1.7,4,Farther back than the front spring.,AIAL-18
+Balilla - arcade,Arch 3 - inner return,foot,624,319,624.7,318.5,622.5,318.5,A43,tentative,2.2,0.5,4,Farther back than the front spring.,AIAL-18
+Balilla - arcade,Right rectangular recess,head left,654,146,654.2,145.7,654.5,145.5,A44,tentative,0.5,0.5,3,Tall narrow shadow beyond third arch. Base obscured.,AIAL-18
+Balilla - arcade,Right rectangular recess,head right,671,150,669.4,148.7,669.5,148.5,A45,tentative,1.6,1.5,3,Tall narrow shadow beyond third arch. Base obscured.,AIAL-18
+Balilla - arcade,Right rectangular recess,foot left,,,,,,,A46,can't tell,,,,Tall narrow shadow beyond third arch. Base obscured.,AIAL-18
+Balilla - arcade,Right rectangular recess,foot right,,,,,,,A47,can't tell,,,,Tall narrow shadow beyond third arch. Base obscured.,AIAL-18
+Balilla - arcade,Right rectangular recess,left last visible,654,304,654.2,304,653.5,304,A48,tentative,0.7,0,4,Ends obscured by figures.,AIAL-18
+Balilla - arcade,Right rectangular recess,right last visible,670,309,670.9,309,670.5,309,A49,tentative,0.9,0,4,Ends obscured by figures.,AIAL-18
+Balilla - arcade,Right outer edge,crest,685,133,685,131.5,685.5,131.5,A50,tentative,0.5,1.5,4,"Foot is last visible over head, not street.",AIAL-18
+Balilla - arcade,Right outer edge,foot,685,301,685.3,300,684.5,300.5,A51,tentative,0.8,1.0,4,"Foot is last visible over head, not street.",AIAL-18
+Balilla - arcade,Pier 1 lit arris,crest,551,172,549.3,173,549.5,173.5,A52,tentative,1.7,1.5,4,Return of arch 1 right. Shared with A05.,AIAL-18
+Balilla - arcade,Pier 1 lit arris,foot,549,319,551.8,320.4,549.5,320.5,A53,tentative,2.8,1.5,4,Return of arch 1 right. Shared with A05.,AIAL-18
+Balilla - arcade,Pier 2 lit arris,crest,600,182,599.8,181.6,599.5,184.5,A54,tentative,0.5,2.9,4,Arch 2 right. Shared with A10.,AIAL-18
+Balilla - arcade,Pier 2 lit arris,foot,600,319,600.7,318.3,600.5,318.5,A55,tentative,0.7,0.7,4,Arch 2 right. Shared with A10.,AIAL-18
+Balilla - arcade,Pier 3 outer arris,crest,654,190,653.9,189.5,653.5,188.5,A56,tentative,0.5,1.5,4,Lower part behind figures.,AIAL-18
+Balilla - arcade,Pier 3 outer arris,foot,,,,,,,A57,can't tell,,,,Lower part behind figures.,AIAL-18
+Balilla - arcade,Vertical slot at end,crest,676,132,674.2,128.8,676.5,129.5,A58,tentative,2.3,3.2,4,Shadow or narrow return.,AIAL-18
+Balilla - arcade,Vertical slot at end,foot,,,,,,,A59,can't tell,,,,Shadow or narrow return.,AIAL-18
+Balilla - arcade,Dark triangle above arch 3,head left,634,126,633.1,125.8,632.5,125.5,A60,tentative,1.5,0.5,5,Shadow or recessed wall. No secure window.,AIAL-18
+Balilla - arcade,Dark triangle above arch 3,head right,649,130,648.9,128.6,648.5,128.5,A61,tentative,0.5,1.5,5,Shadow or recessed wall. No secure window.,AIAL-18
+Balilla - arcade,Dark triangle above arch 3,foot left,634,139,633,140.6,633.5,140.5,A62,tentative,1.0,1.6,5,Shadow or recessed wall. No secure window.,AIAL-18
+Balilla - arcade,Dark triangle above arch 3,foot right,649,162,649.6,160,648.5,160.5,A63,tentative,1.1,2.0,5,Shadow or recessed wall. No secure window.,AIAL-18
+Balilla - steps,Bar in arch 3 1,visible left,614,292,614,290,614,291.5,S01,tentative,0,2.0,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 1,visible right,623,292,623,291.3,623,291.5,S02,tentative,0,0.7,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 2,visible left,614,299,614,297,614,297.5,S03,tentative,0,2.0,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 2,visible right,623,299,623,297.5,623,297.5,S04,tentative,0,1.5,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 3,visible left,614,305,614,303.1,614,303.5,S05,tentative,0,1.9,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 3,visible right,623,305,623,303.3,623,303.5,S06,tentative,0,1.7,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 4,visible left,614,311,614,309.4,614,310.5,S07,tentative,0,1.6,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 4,visible right,623,311,623,309.5,623,310.5,S08,tentative,0,1.5,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 5,visible left,614,318,614,317.2,614,317.5,S09,tentative,0,0.8,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Bar in arch 3 5,visible right,623,318,623,316.5,623,320.5,S10,tentative,0,4.0,4,Dark horizontal seen inside third bay. Probably rails.,AIAL-18
+Balilla - steps,Possible outer tread 1,visible left,663,332,663,334.5,663,335.5,S11,tentative,0,3.5,5,Small exposed fragment between figures. Count insecure.,AIAL-18
+Balilla - steps,Possible outer tread 1,visible right,674,332,674,330.1,674,330.5,S12,tentative,0,1.9,5,Small exposed fragment between figures. Count insecure.,AIAL-18
+Balilla - steps,Possible outer tread 2,visible left,663,338,663,340,663,340.5,S13,tentative,0,2.5,5,Small exposed fragment between figures. Count insecure.,AIAL-18
+Balilla - steps,Possible outer tread 2,visible right,674,338,674,337.2,674,335.5,S14,tentative,0,2.5,5,Small exposed fragment between figures. Count insecure.,AIAL-18
+Balilla - steps,Forecourt stair,upper left,,,,,,,S15,can't tell,,,,People and planting conceal true stair width and lower landing.,AIAL-18
+Balilla - steps,Forecourt stair,upper right,,,,,,,S16,can't tell,,,,People and planting conceal true stair width and lower landing.,AIAL-18
+Balilla - steps,Forecourt stair,bottom left,,,,,,,S17,can't tell,,,,People and planting conceal true stair width and lower landing.,AIAL-18
+Balilla - steps,Forecourt stair,bottom right,,,,,,,S18,can't tell,,,,People and planting conceal true stair width and lower landing.,AIAL-18
+Balilla - round room,Coping upper lip,left end,283,155,283,158.5,283,158.5,R01,tentative,0,3.5,18,Broad pale edge. Station of high point approximate.,AIAL-18
+Balilla - round room,Coping upper lip,high point,366,146,366,147.4,366,144.5,R02,tentative,0,2.9,18,Broad pale edge. Station of high point approximate.,AIAL-18
+Balilla - round room,Coping upper lip,right joint,501,163,501,162.7,501,163.5,R03,tentative,0,0.8,18,Broad pale edge. Station of high point approximate.,AIAL-18
+Balilla - round room,Coping shadow,left end,285,158,285,157.7,285,157.5,R04,tentative,0,0.5,3,Below the bright lip.,AIAL-18
+Balilla - round room,Coping shadow,upper middle,371,150,371,148.8,371,150.5,R05,tentative,0,1.7,3,Below the bright lip.,AIAL-18
+Balilla - round room,Coping shadow,right joint,501,166,501,162.4,501,163.5,R06,tentative,0,3.6,4,Below the bright lip.,AIAL-18
+Balilla - round room,Lower curved moulding,left end,287,188,287,184.6,287,184.5,R07,tentative,0,3.5,4,,AIAL-18
+Balilla - round room,Lower curved moulding,high point,359,180,359,180.2,359,180.5,R08,tentative,0,0.5,4,,AIAL-18
+Balilla - round room,Lower curved moulding,right end,458,188,458,185.3,458,185.5,R09,tentative,0,2.7,4,,AIAL-18
+Balilla - round room,Left silhouette,crest,282,156,282.7,156,282.5,155.5,R10,tentative,0.7,0.5,5,Column and low plinth merge. Soft ground contact.,AIAL-18
+Balilla - round room,Left silhouette,foot,275,353,275.6,355.6,271.5,356.5,R11,tentative,4.1,3.5,5,Column and low plinth merge. Soft ground contact.,AIAL-18
+Balilla - round room,Right return,crest,501,165,503,162.1,502.5,163.5,R12,tentative,2.0,2.9,3,Foot covered by planting.,AIAL-18
+Balilla - round room,Right return,foot,,,,,,,R13,can't tell,,,,Foot covered by planting.,AIAL-18
+Balilla - round room,Right return,plinth junction,499,319,497.8,319.6,498.5,319.5,R14,tentative,1.2,0.6,4,,AIAL-18
+Balilla - round room,Shallow reveal 1,crest,291,186,292.9,184.2,287.5,184.5,R15,tentative,5.4,1.8,6,Moulding to sill. Separate from dark opening.,AIAL-18
+Balilla - round room,Shallow reveal 1,foot,289,284,291.5,282,291.5,284.5,R16,tentative,2.5,2.5,3,Moulding to sill. Separate from dark opening.,AIAL-18
+Balilla - round room,Shallow reveal 2,crest,380,183,378,181.2,378.5,181.5,R17,tentative,2.0,1.8,3,Moulding to sill. Separate from dark opening.,AIAL-18
+Balilla - round room,Shallow reveal 2,foot,379,285,377.9,285.1,378.5,284.5,R18,tentative,1.1,0.6,3,Moulding to sill. Separate from dark opening.,AIAL-18
+Balilla - round room,Shallow reveal 3,crest,456,189,458.4,185.5,457.5,187.5,R19,tentative,2.4,3.5,4,Moulding to sill. Separate from dark opening.,AIAL-18
+Balilla - round room,Shallow reveal 3,foot,453,286,449.1,286.8,450.5,286.5,R20,tentative,3.9,0.8,4,Moulding to sill. Separate from dark opening.,AIAL-18
+Balilla - round room,Window 1,head left,310,200,309.7,200.3,310.5,200.5,R21,read,0.8,0.5,2,,AIAL-18
+Balilla - round room,Window 1,head right,347,199,347.3,199.4,347.5,199.5,R22,read,0.5,0.5,2,,AIAL-18
+Balilla - round room,Window 1,foot left,309,283,308.6,283,308.5,282.5,R23,read,0.5,0.5,2,,AIAL-18
+Balilla - round room,Window 1,foot right,346,283,346.1,282.6,346.5,282.5,R24,read,0.5,0.5,2,,AIAL-18
+Balilla - round room,Window 2,head left,395,199,394.6,199.4,394.5,199.5,R25,read,0.5,0.5,2,,AIAL-18
+Balilla - round room,Window 2,head right,442,202,442.2,201.4,442.5,201.5,R26,read,0.5,0.6,2,,AIAL-18
+Balilla - round room,Window 2,foot left,394,285,393.7,285,393.5,284.5,R27,read,0.5,0.5,2,,AIAL-18
+Balilla - round room,Window 2,foot right,441,286,441,285.6,441.5,285.5,R28,read,0.5,0.5,2,,AIAL-18
+Balilla - round room,Sill projection,left end,279,285,279,283.5,279,284.5,R29,tentative,0,1.5,3,,AIAL-18
+Balilla - round room,Sill projection,right end,462,289,462,289.1,462,290.5,R30,tentative,0,1.5,3,,AIAL-18
+Balilla - round room,Plinth seam,left,276,315,276,315.3,276,311.5,R31,tentative,0,3.8,4,Low contrast band above plants.,AIAL-18
+Balilla - round room,Plinth seam,middle,365,316,365,312.5,365,316.5,R32,tentative,0,4.0,4,Low contrast band above plants.,AIAL-18
+Balilla - round room,Plinth seam,right,475,319,475,319,475,318.5,R33,tentative,0,0.5,4,Low contrast band above plants.,AIAL-18
+Balilla - round room,Round room base,left,276,353,276,349.8,276,350.5,R34,tentative,0,3.2,5,Only left portion visible. Planting to the right.,AIAL-18
+Balilla - round room,Round room base,middle,340,355,340,351.5,340,351.5,R35,tentative,0,3.5,5,Only left portion visible. Planting to the right.,AIAL-18
+Balilla - round room,Round room base,right,,,,,,,R36,can't tell,,,,Only left portion visible. Planting to the right.,AIAL-18
+Balilla - high block,High left corner,crest,262,95,260,96.4,259.5,95.5,H01,tentative,2.5,1.4,4,Canopy cuts off base.,AIAL-18
+Balilla - high block,High left corner,foot,,,,,,,H02,can't tell,,,,Canopy cuts off base.,AIAL-18
+Balilla - high block,High left corner,last at canopy,264,208,263.9,207.5,264.5,208.5,H03,tentative,0.6,1.0,4,,AIAL-18
+Balilla - high block,High roof turn,crest,484,66,483.8,65.5,483.5,69.5,H04,tentative,0.5,4.0,4,Round room in front.,AIAL-18
+Balilla - high block,High roof turn,foot,,,,,,,H05,can't tell,,,,Round room in front.,AIAL-18
+Balilla - high block,High roof turn,last before light front,484,113,482.6,114.4,482.5,114.5,H06,tentative,1.5,1.5,4,,AIAL-18
+Balilla - high block,High right corner,crest,685,132,683.2,131.4,685.5,131.5,H07,tentative,2.3,0.6,3,Same top as A right outer edge. No foot.,AIAL-18
+Balilla - high block,High right corner,foot,,,,,,,H08,can't tell,,,,Same top as A right outer edge. No foot.,AIAL-18
+Balilla - high block,Upper window,head left,296,119,296.2,119.2,296.5,119.5,H09,read,0.5,0.5,2,Bottom behind curved roof.,AIAL-18
+Balilla - high block,Upper window,head right,328,117,327.5,117.4,327.5,117.5,H10,read,0.5,0.5,2,Bottom behind curved roof.,AIAL-18
+Balilla - high block,Upper window,foot left,,,,,,,H11,can't tell,,,,Bottom behind curved roof.,AIAL-18
+Balilla - high block,Upper window,foot right,,,,,,,H12,can't tell,,,,Bottom behind curved roof.,AIAL-18
+Balilla - high block,Upper window,last visible left,296,150,295.5,150.1,295.5,149.5,H13,tentative,0.5,0.6,3,Interruption at coping. Not sill.,AIAL-18
+Balilla - high block,Upper window,last visible right,328,147,327,145.6,327.5,146.5,H14,tentative,1.0,1.4,3,Interruption at coping. Not sill.,AIAL-18
+Balilla - high block,Upper window surround,upper left,289,111,288.3,110.4,288.5,110.5,H15,tentative,0.7,0.6,4,,AIAL-18
+Balilla - high block,Upper window surround,upper right,332,107,335.6,105.2,335.5,105.5,H16,tentative,3.6,1.8,4,,AIAL-18
+Balilla - high block,High block break,crest,527,85,529.8,83.1,528.5,83.5,H17,tentative,2.8,1.9,4,Obscured below arch return.,AIAL-18
+Balilla - high block,High block break,foot,,,,,,,H18,can't tell,,,,Obscured below arch return.,AIAL-18
+Balilla - high block,High block break,last at return,527,108,523.9,106.9,524.5,107.5,H19,tentative,3.1,1.1,4,,AIAL-18
+Balilla - canopy,Canopy post 1,head left,51,230,50.8,228.5,50.5,228.5,C01,tentative,0.5,1.5,3,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 1,head right,60,230,59.2,230.9,59.5,231.5,C02,tentative,0.8,1.5,3,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 1,foot left,49,337,47.6,337.4,47.5,340.5,C03,tentative,1.5,3.5,4,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 1,foot right,58,337,57.8,337,57.5,340.5,C04,tentative,0.5,3.5,4,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 2,head left,153,231,153,229.1,152.5,228.5,C05,tentative,0.5,2.5,3,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 2,head right,163,231,161.8,230.5,161.5,227.5,C06,tentative,1.5,3.5,4,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 2,foot left,150,341,150.9,341.3,150.5,341.5,C07,tentative,0.9,0.5,3,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Canopy post 2,foot right,161,341,160.8,341.3,160.5,342.5,C08,tentative,0.5,1.5,3,Bright face only. Roof slab above.,AIAL-18
+Balilla - canopy,Support at building,crest,262,231,261.1,232.4,261.5,228.5,C09,tentative,0.9,3.9,4,Shadow against wall. Ends at plinth.,AIAL-18
+Balilla - canopy,Support at building,foot,260,311,259.6,310.4,259.5,310.5,C10,tentative,0.5,0.6,4,Shadow against wall. Ends at plinth.,AIAL-18
+Balilla - canopy,Canopy lip,left clipped,7,207,7,210.5,7,204.5,C11,tentative,0,6.0,6,Partly masked by tree.,AIAL-18
+Balilla - canopy,Canopy lip,before tree,158,207,158,206.5,158,206.5,C12,tentative,0,0.5,4,Partly masked by tree.,AIAL-18
+Balilla - canopy,Canopy lip,after tree,224,211,224,210.6,224,210.5,C13,tentative,0,0.5,4,Partly masked by tree.,AIAL-18
+Balilla - canopy,Canopy lip,at building,286,208,286,206.9,286,207.5,C14,tentative,0,1.1,4,Partly masked by tree.,AIAL-18
+Balilla - canopy,Canopy underside,left clipped,8,218,8,216.4,8,216.5,C15,tentative,0,1.6,4,Shadow below concrete edge.,AIAL-18
+Balilla - canopy,Canopy underside,before tree,150,214,150,213.7,150,213.5,C16,tentative,0,0.5,4,Shadow below concrete edge.,AIAL-18
+Balilla - canopy,Canopy underside,after tree,228,225,228,222.9,228,224.5,C17,tentative,0,2.1,4,Shadow below concrete edge.,AIAL-18
+Balilla - canopy,Canopy underside,at building,271,228,271,229.5,271,229.5,C18,tentative,0,1.5,4,Shadow below concrete edge.,AIAL-18
+Balilla - canopy,Canopy upper break,visible left,59,338,59,337.5,59,337.5,C19,tentative,0,0.5,3,Dark top edge. Ends of visible run only.,AIAL-18
+Balilla - canopy,Canopy upper break,visible right,160,343,160,341.5,160,342.5,C20,tentative,0,1.5,3,Dark top edge. Ends of visible run only.,AIAL-18
+Balilla - canopy,Canopy lower break,visible left,52,344,52,340.2,52,341.5,C21,tentative,0,3.8,4,Dark top edge. Ends of visible run only.,AIAL-18
+Balilla - canopy,Canopy lower break,visible right,160,349,160,347.3,160,347.5,C22,tentative,0,1.7,3,Dark top edge. Ends of visible run only.,AIAL-18
+Balilla - canopy,Canopy step near building,break 1,268,342,268,339.1,268,340.5,C23,tentative,0,2.9,4,Tree interrupts continuity.,AIAL-18
+Balilla - canopy,Canopy step near building,break 2,271,348,271,347,271,347.5,C24,tentative,0,1.0,4,Tree interrupts continuity.,AIAL-18
+Balilla - canopy,Canopy step near building,break 3,271,354,271,351.1,271,352.5,C25,tentative,0,2.9,4,Tree interrupts continuity.,AIAL-18
+Balilla - canopy,Canopy post 1 rear edge,crest,70,231,70.5,229.7,70.5,231.5,C26,tentative,0.5,1.8,4,,AIAL-18
+Balilla - canopy,Canopy post 1 rear edge,foot,67,334,66.9,333.2,66.5,335.5,C27,tentative,0.5,2.3,4,,AIAL-18
+Balilla - canopy,Canopy post 2 rear edge,crest,,,,,,,C28,can't tell,,,,Tree hides top.,AIAL-18
+Balilla - canopy,Canopy post 2 rear edge,foot,175,334,175.4,334.8,171.5,334.5,C29,tentative,3.9,0.8,4,Tree hides top.,AIAL-18
+Balilla - canopy,Dark return at wall,head left,261,229,261.3,229.8,261.5,229.5,C30,tentative,0.5,0.8,3,Includes C09 and C10. Not an additional door.,AIAL-18
+Balilla - canopy,Dark return at wall,head right,271,230,271.5,229.6,271.5,229.5,C31,tentative,0.5,0.5,3,Includes C09 and C10. Not an additional door.,AIAL-18
+Balilla - canopy,Dark return at wall,foot left,260,311,259.6,310.3,259.5,310.5,C32,tentative,0.5,0.7,3,Includes C09 and C10. Not an additional door.,AIAL-18
+Balilla - canopy,Dark return at wall,foot right,270,311,270.1,310.6,270.5,310.5,C33,tentative,0.5,0.5,3,Includes C09 and C10. Not an additional door.,AIAL-18
+Balilla - canopy,Platform at x75,upper line,75,338,75,338.3,75,338.5,C34,tentative,0,0.5,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x75,lower line,75,345,75,342.3,75,343.5,C35,tentative,0,2.7,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x140,upper line,140,342,140,340.5,140,341.5,C36,tentative,0,1.5,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x140,lower line,140,347,140,346.4,140,346.5,C37,tentative,0,0.6,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x180,upper line,180,344,180,342.4,180,343.5,C38,tentative,0,1.6,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x180,lower line,180,349,180,348.5,180,348.5,C39,tentative,0,0.5,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x225,upper line,225,346,225,345.1,225,345.5,C40,tentative,0,0.9,3,Visible breaks below canopy.,AIAL-18
+Balilla - canopy,Platform at x225,lower line,225,351,225,350.9,225,351.5,C41,tentative,0,0.6,3,Visible breaks below canopy.,AIAL-18
+Balilla - background,Distant dark patch 1,top left,12,232,11.4,231.4,11.5,231.5,B01,tentative,0.6,0.6,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 1,top right,51,232,50.7,230.6,50.5,232.5,B02,tentative,0.5,1.9,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 1,lower left,12,245,10.8,242,12.5,241.5,B03,tentative,1.7,3.5,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 1,lower right,51,244,50.6,243.1,50.5,243.5,B04,tentative,0.5,0.9,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 2,top left,70,230,70.1,230.2,70.5,231.5,B05,tentative,0.5,1.5,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 2,top right,86,230,87.7,229.8,85.5,230.5,B06,tentative,2.2,0.7,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 2,lower left,70,245,69.4,246,69.5,245.5,B07,tentative,0.6,1.0,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 2,lower right,86,244,85,243,84.5,243.5,B08,tentative,1.5,1.0,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 3,top left,97,230,96.6,230.4,97.5,230.5,B09,tentative,0.9,0.5,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 3,top right,126,230,125.9,229.1,125.5,229.5,B10,tentative,0.5,0.9,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 3,lower left,97,245,97.6,246.7,97.5,246.5,B11,tentative,0.6,1.7,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 3,lower right,126,244,127.9,245.4,127.5,245.5,B12,tentative,1.9,1.5,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 4,top left,140,231,139.4,231.2,139.5,230.5,B13,tentative,0.6,0.7,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 4,top right,153,231,152.4,231.8,152.5,231.5,B14,tentative,0.6,0.8,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 4,lower left,140,245,138.5,246.5,138.5,246.5,B15,tentative,1.5,1.5,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Distant dark patch 4,lower right,153,244,150.9,241.7,152.5,242.5,B16,tentative,2.1,2.3,4,Upper row behind canopy. Post edges are interruptions. Ownership uncertain.,AIAL-18
+Balilla - background,Low dark band 1,visible top left,6,268,2.6,267.5,2.5,267.5,B17,tentative,3.5,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 1,visible top right,50,269,49.3,268.8,49.5,268.5,B18,tentative,0.7,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 1,visible lower left,6,294,2.6,292.1,2.5,291.5,B19,tentative,3.5,2.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 1,visible lower right,50,294,48.8,295.3,48.5,292.5,B20,tentative,1.5,2.8,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 2,visible top left,69,270,69.2,270,68.5,269.5,B21,tentative,0.7,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 2,visible top right,152,271,151.9,272.5,151.5,271.5,B22,tentative,0.5,1.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 2,visible lower left,69,295,68.3,294.9,68.5,295.5,B23,tentative,0.7,0.6,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 2,visible lower right,152,295,151.3,295.1,151.5,295.5,B24,tentative,0.7,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 3,visible top left,176,273,176.7,276,176.5,272.5,B25,tentative,0.7,3.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 3,visible top right,187,274,190.1,274,190.5,273.5,B26,tentative,3.5,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 3,visible lower left,176,296,176.2,295,176.5,295.5,B27,tentative,0.5,1.0,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 3,visible lower right,187,296,185.1,294.2,188.5,294.5,B28,tentative,3.4,1.8,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 4,visible top left,221,279,221.6,277.9,221.5,278.5,B29,tentative,0.6,1.1,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 4,visible top right,235,280,231.4,276.3,234.5,279.5,B30,tentative,3.6,3.7,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 4,visible lower left,221,294,219,295.9,218.5,295.5,B31,tentative,2.5,1.9,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 4,visible lower right,235,294,234.6,297.6,234.5,294.5,B32,tentative,0.5,3.6,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 5,visible top left,238,279,235.8,279.3,236.5,279.5,B33,tentative,2.2,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 5,visible top right,255,280,254.7,279.9,254.5,279.5,B34,tentative,0.5,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 5,visible lower left,238,294,238.9,294.9,234.5,294.5,B35,tentative,4.4,0.9,5,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Low dark band 5,visible lower right,255,294,254.4,294.1,254.5,294.5,B36,tentative,0.6,0.5,4,Interrupted by posts and tree. Not an opening count.,AIAL-18
+Balilla - background,Far right low wing window,head left,692,221,692.1,220.8,692.5,220.5,B37,tentative,0.5,0.5,3,Beyond flagpole. Relationship to front unresolved.,AIAL-18
+Balilla - background,Far right low wing window,head right,723,221,722.3,220.5,722.5,220.5,B38,tentative,0.7,0.5,3,Beyond flagpole. Relationship to front unresolved.,AIAL-18
+Balilla - background,Far right low wing window,foot left,692,252,691.9,252.1,691.5,252.5,B39,tentative,0.5,0.5,3,Beyond flagpole. Relationship to front unresolved.,AIAL-18
+Balilla - background,Far right low wing window,foot right,723,252,722,251.5,722.5,251.5,B40,tentative,1.0,0.5,3,Beyond flagpole. Relationship to front unresolved.,AIAL-18

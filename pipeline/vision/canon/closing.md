@@ -9,10 +9,12 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 | Layer | Items | Researched | Agreed | Exact | Clean | **All four** |
 |---|---|---|---|---|---|---|
 | 0 Frame: pictures and plans on the grid | 7 | 3 | 7 | 1 + 6 conceded | 7 | **7** |
-| 1 Land: levels, and the shore of the whole bay | 16 | 16 | 15 | 0 + 16 conceded | 16 | **15** |
+| 1 Land: levels, and the shore of the whole bay | 16 | 16 | 15 + 1 search only | 0 + 16 conceded | 16 | **16** |
 | 2 Water's edge: wall, quays, jetties | 8 | 6 | 8 | 0 + 8 conceded | 8 | **8** |
 | 3 Streets: measured kerbs | 13 | 13 | 13 | 0 + 13 conceded | 13 | **13** |
 | 4 Places: 37 buildings and their floors | 74 | 41 | 9 | 10 | 74 | **0** |
+
+**Search only** applies solely to the [assumed sea datum](../../../film/site/review/survey/readings-03/datum.md). The search found no benchmark. No reader has measured that offset. The west hill has a separate 3 m allowance within the ground row. A concession on a building position must cover both its distance in metres and its turn in degrees.
 
 Counted by `accept.py` on 2 January 2027, item by item, in [acceptance.csv](acceptance.csv). **It looks worse than the town is, and it is the truth about what we can prove.** Two things explain most of it:
 

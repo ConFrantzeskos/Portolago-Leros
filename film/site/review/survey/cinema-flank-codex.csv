@@ -1,0 +1,380 @@
+building,point,edge,x1,y1,x2,y2,x3,y3,id,reading,spread_x_px,spread_y_px,allow_px,note,source
+Via Nazionale - left street flank and distant low return,High flank,outer top at print cut,32,247,32,246,32,246,L01,read,0.0,1.0,2,Crop address. Near end outside print,V938
+Via Nazionale - left street flank and distant low return,High flank,bottom of coping shade at cut,32,264,32,267,32,268,L02,tentative,0.0,4.0,5,End of diffuse dark band. Dark bead L103,V938
+Via Nazionale - left street flank and distant low return,High flank,outer top sample,80,297,80,296,80,296,L03,read,0.0,1.0,2,Straight upper run against sky,V938
+Via Nazionale - left street flank and distant low return,High flank,bottom of coping shade sample,80,314,80,313,80,316,L04,tentative,0.0,3.0,4,End of diffuse dark band. Dark bead L104,V938
+Via Nazionale - left street flank and distant low return,High flank,outer end of high straight run,159,380,159,380,159,380,L05,read,0.0,0.0,2,Projected end of straight coping,V938
+Via Nazionale - left street flank and distant low return,High flank,coping underside at straight end,154,389,153,389,154,387,L06,tentative,1.0,2.0,3,Lower tip against wall,V938
+Via Nazionale - left street flank and distant low return,High flank,far corner upper,155,404,155,404,155,404,L07,tentative,0.0,0.0,2,Above wall bracket,V938
+Via Nazionale - left street flank and distant low return,High flank,far corner lower,156,480,156,480,155,480,L08,read,1.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,High flank,far corner between windows,157,562,156,562,156,562,L09,tentative,1.0,0.0,2,Against lighter low section,V938
+Via Nazionale - left street flank and distant low return,High flank,far corner at base of hedge,157,658,158,656,159,656,L10,tentative,2.0,2.0,4,Hedge meets pavement and masks exact foot,V938
+Via Nazionale - left street flank and distant low return,Pale field,upper edge of trim at cut,32,294,32,292,32,292,L11,read,0.0,2.0,2,Top of dark groove at cut,V938
+Via Nazionale - left street flank and distant low return,Pale field,pale top at cut,32,300,32,299,32,299,L12,read,0.0,1.0,2,Start of pale field below groove. Left corner beyond cut,V938
+Via Nazionale - left street flank and distant low return,Pale field,top right of trim,106,363,106,362,106,362,L13,read,0.0,1.0,2,Upper outside corner of dark groove,V938
+Via Nazionale - left street flank and distant low return,Pale field,top right,106,366,105,366,105,365,L14,read,1.0,1.0,2,Inside corner below groove,V938
+Via Nazionale - left street flank and distant low return,Pale field,right side,106,448,106,448,105,448,L15,tentative,1.0,0.0,2,Narrow shadow on right margin,V938
+Via Nazionale - left street flank and distant low return,Pale field,right vertical at upper joint over slab,106,511,106,509,105,510,L16,tentative,1.0,2.0,4,Faint joint above projecting slab. Different level from D19.,V938
+Via Nazionale - left street flank and distant low return,Pale field,lower edge at cut,32,478,32,479,32,479,L17,tentative,0.0,1.0,3,Along faint joint. Left corner beyond cut,V938
+Via Nazionale - left street flank and distant low return,Pale field,top sample,72,336,72,335,72,336,L18,read,0.0,1.0,2,Inside edge below groove,V938
+Via Nazionale - left street flank and distant low return,Pale field,bottom sample,72,496,72,496,72,496,L19,tentative,0.0,0.0,3,Faint joint,V938
+Via Nazionale - left street flank and distant low return,High projection,top at print cut,32,489,32,490,32,488,L20,read,0.0,2.0,2,Upper edge of dark front band,V938
+Via Nazionale - left street flank and distant low return,High projection,lower edge at cut,32,506,32,508,32,506,L21,tentative,0.0,2.0,3,Underside meets wall. Front bead L105,V938
+Via Nazionale - left street flank and distant low return,High projection,front edge,70,506,70,505,70,504,L22,read,0.0,2.0,2,Upper edge of dark front band,V938
+Via Nazionale - left street flank and distant low return,High projection,underside,70,521,70,523,70,521,L23,tentative,0.0,2.0,3,Underside meets wall. Front bead L106,V938
+Via Nazionale - left street flank and distant low return,High projection,leading corner,141,534,142,533,141,532,L24,read,1.0,2.0,2,End of projecting edge above windows,V938
+Via Nazionale - left street flank and distant low return,High projection,inner return,98,534,97,533,98,533,L25,read,1.0,1.0,2,Recess returns under slab,V938
+Via Nazionale - left street flank and distant low return,High recess,right reveal,98,594,98,594,99,594,L26,read,1.0,0.0,2,Shade to light transition,V938
+Via Nazionale - left street flank and distant low return,High recess,inner lower corner,99,638,99,637,98,637,L27,tentative,1.0,1.0,3,Shadow stops against bright pier,V938
+Via Nazionale - left street flank and distant low return,High recess,outer lower corner,,,,,,,L28,can't tell,,,,Washed out,V938
+Via Nazionale - left street flank and distant low return,High recess,outer cheek,106,584,106,584,108,584,L29,tentative,2.0,0.0,4,Faint tone change at right of pier,V938
+Via Nazionale - left street flank and distant low return,Upper round slot,top,121,412,121,413,121,413,L30,read,0.0,1.0,2,Small upright oval in oblique view,V938
+Via Nazionale - left street flank and distant low return,Upper round slot,bottom,121,434,120,434,119,433,L31,tentative,2.0,1.0,3,Lower reveal fades into wall,V938
+Via Nazionale - left street flank and distant low return,Upper round slot,left,119,425,119,425,118,425,L32,read,1.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Upper round slot,right,124,425,124,425,124,425,L33,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Lower round slot,top,123,538,122,538,123,539,L34,read,1.0,1.0,2,Small upright oval under overhang,V938
+Via Nazionale - left street flank and distant low return,Lower round slot,bottom,123,558,121,558,120,557,L35,tentative,3.0,1.0,4,Lower reveal fades into wall,V938
+Via Nazionale - left street flank and distant low return,Lower round slot,left,120,550,120,550,120,550,L36,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Lower round slot,right,125,550,125,550,125,550,L37,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,First slit,upper left,147,418,146,418,147,418,L38,read,1.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,First slit,upper right,153,422,153,422,153,422,L39,tentative,0.0,0.0,2,Thin light return,V938
+Via Nazionale - left street flank and distant low return,First slit,left,147,438,147,438,146,438,L40,read,1.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,First slit,right,154,438,153,438,154,438,L41,tentative,1.0,0.0,2,Thin light return,V938
+Via Nazionale - left street flank and distant low return,First slit,lower left,147,454,147,453,147,452,L42,tentative,0.0,2.0,2,End of recess above sill,V938
+Via Nazionale - left street flank and distant low return,First slit,lower right,153,459,154,458,153,457,L43,tentative,1.0,2.0,3,Sill rises into recess,V938
+Via Nazionale - left street flank and distant low return,First slit,sill underside,150,460,150,459,150,460,L44,read,0.0,1.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Middle slit,upper left,147,496,147,496,147,496,L45,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Middle slit,upper right,154,500,154,499,154,500,L46,tentative,0.0,1.0,2,Compressed against return,V938
+Via Nazionale - left street flank and distant low return,Middle slit,left,147,514,147,514,147,514,L47,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Middle slit,right,154,514,154,514,153,514,L48,tentative,1.0,0.0,2,Thin light return,V938
+Via Nazionale - left street flank and distant low return,Middle slit,lower left,147,533,147,531,147,531,L49,tentative,0.0,2.0,2,End of recess above sill,V938
+Via Nazionale - left street flank and distant low return,Middle slit,lower right,154,536,154,534,154,534,L50,tentative,0.0,2.0,3,Light return fades,V938
+Via Nazionale - left street flank and distant low return,Middle slit,sill underside,150,538,150,537,150,538,L51,read,0.0,1.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,upper left,148,574,148,575,148,575,L52,read,0.0,1.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,upper right,155,575,154,576,154,575,L53,read,1.0,1.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,left,148,590,148,590,148,590,L54,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,right,155,590,154,590,155,590,L55,tentative,1.0,0.0,2,Edge or identification uncertain in this view.,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,lower left,148,609,148,608,148,608,L56,read,0.0,1.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,lower right,155,609,154,608,154,609,L57,tentative,1.0,1.0,2,Light return fades,V938
+Via Nazionale - left street flank and distant low return,Bottom slit,sill underside,151,615,151,615,151,615,L58,read,0.0,0.0,2,Visible edge in this view.,V938
+Via Nazionale - left street flank and distant low return,First low dark bay,left,39,614,39,614,39,614,L59,tentative,0.0,0.0,3,Low contrast jamb,V938
+Via Nazionale - left street flank and distant low return,First low dark bay,right,55,614,51,614,51,614,L60,tentative,4.0,0.0,5,Low contrast. Lower row L107,V938
+Via Nazionale - left street flank and distant low return,First low dark bay,head,46,575,46,570,46,571,L61,tentative,0.0,5.0,6,Head vanishes into shade,V938
+Via Nazionale - left street flank and distant low return,First low dark bay,bottom left,39,674,39,674,39,674,L62,tentative,0.0,0.0,3,Weak pavement contact,V938
+Via Nazionale - left street flank and distant low return,First low dark bay,bottom right,,,,,,,L63,can't tell,,,,No definite corner in shadow,V938
+Via Nazionale - left street flank and distant low return,Middle low dark bay,left,56,614,56,614,56,614,L64,tentative,0.0,0.0,2,Low contrast jamb,V938
+Via Nazionale - left street flank and distant low return,Middle low dark bay,right,71,614,67,614,68,614,L65,tentative,4.0,0.0,5,Low contrast. Lower row L108,V938
+Via Nazionale - left street flank and distant low return,Middle low dark bay,head,63,575,63,573,63,573,L66,tentative,0.0,2.0,4,Head vanishes into shade,V938
+Via Nazionale - left street flank and distant low return,Middle low dark bay,bottom left,56,671,56,671,56,671,L67,tentative,0.0,0.0,3,Weak pavement contact,V938
+Via Nazionale - left street flank and distant low return,Middle low dark bay,bottom right,,,,,,,L68,can't tell,,,,No definite corner in shadow,V938
+Via Nazionale - left street flank and distant low return,Third low dark bay,left,73,614,73,614,73,614,L69,tentative,0.0,0.0,2,Low contrast jamb,V938
+Via Nazionale - left street flank and distant low return,Third low dark bay,right,83,614,83,614,83,614,L70,tentative,0.0,0.0,2,Low contrast jamb,V938
+Via Nazionale - left street flank and distant low return,Third low dark bay,head,78,575,78,575,78,576,L71,tentative,0.0,1.0,4,Subtle darkening under deep shadow,V938
+Via Nazionale - left street flank and distant low return,Third low dark bay,bottom left,73,668,73,668,73,668,L72,tentative,0.0,0.0,2,Narrow pale strip below,V938
+Via Nazionale - left street flank and distant low return,Third low dark bay,bottom right,83,667,83,667,83,667,L73,tentative,0.0,0.0,3,Diffused by light at threshold,V938
+Via Nazionale - left street flank and distant low return,Low return,coping first visible,156,538,156,538,156,538,L74,tentative,0.0,0.0,3,Same light structure behind. Visible join only,V938
+Via Nazionale - left street flank and distant low return,Low return,rim underside first visible,156,541,156,541,156,541,L75,tentative,0.0,0.0,3,Top left of low pale strip at overlap,V938
+Via Nazionale - left street flank and distant low return,Low return,coping sample,211,540,211,540,211,540,L76,read,0.0,0.0,2,Fixed column on apparent curve,V938
+Via Nazionale - left street flank and distant low return,Low return,rim underside sample,211,544,211,543,211,543,L77,tentative,0.0,1.0,2,Base of thin cap shadow,V938
+Via Nazionale - left street flank and distant low return,Low return,coping over bend,246,543,246,543,246,543,L78,read,0.0,0.0,2,Fixed column on apparent curve,V938
+Via Nazionale - left street flank and distant low return,Low return,rim underside over bend,246,547,246,546,246,547,L79,tentative,0.0,1.0,2,Base of thin cap shadow,V938
+Via Nazionale - left street flank and distant low return,Low return,top outer extremity,253,547,252,546,253,546,L80,read,1.0,1.0,2,Extreme right silhouette. Cannot locate geometric tip,V938
+Via Nazionale - left street flank and distant low return,Low return,underside outer extremity,251,550,251,548,251,548,L81,tentative,0.0,2.0,3,Top right of low pale strip. Narrow rim,V938
+Via Nazionale - left street flank and distant low return,Low return,right edge,251,560,251,560,251,560,L82,read,0.0,0.0,2,Pale wall against trees,V938
+Via Nazionale - left street flank and distant low return,Low return,lower turn at projecting roof,252,570,252,570,253,570,L83,read,1.0,0.0,2,Bottom right of low pale strip,V938
+Via Nazionale - left street flank and distant low return,Low canopy,first visible top,157,571,157,571,157,571,L84,tentative,0.0,0.0,2,Bottom left of low pale strip at overlap,V938
+Via Nazionale - left street flank and distant low return,Low canopy,first dark underside,157,584,157,584,157,584,L85,read,0.0,0.0,2,Start of dark band below shaded soffit,V938
+Via Nazionale - left street flank and distant low return,Low canopy,top sample,210,571,210,570,210,570,L86,tentative,0.0,1.0,2,Faint top seam. Lip underside L112,V938
+Via Nazionale - left street flank and distant low return,Low canopy,underside sample,210,584,210,584,210,584,L87,read,0.0,0.0,2,Start of dark band below shaded soffit,V938
+Via Nazionale - left street flank and distant low return,Low canopy,top second sample,265,575,265,575,265,575,L88,read,0.0,0.0,2,Skyward side against foliage,V938
+Via Nazionale - left street flank and distant low return,Low canopy,underside second sample,265,589,265,588,265,587,L89,read,0.0,2.0,2,Dark break against foliage,V938
+Via Nazionale - left street flank and distant low return,Low canopy,outer tip top,286,584,286,583,285,583,L90,read,1.0,1.0,2,Projected pale slab against trees,V938
+Via Nazionale - left street flank and distant low return,Low canopy,outer tip underside,285,587,285,587,285,586,L91,read,0.0,1.0,2,Dark break below slab,V938
+Via Nazionale - left street flank and distant low return,Low return,horizontal recess lower edge,195,598,195,598,195,598,L92,read,0.0,0.0,2,Start of pale opening below dark band,V938
+Via Nazionale - left street flank and distant low return,Low return,first upright left,168,616,167,616,167,616,L93,read,1.0,0.0,2,Post runs into hedge,V938
+Via Nazionale - left street flank and distant low return,Low return,first upright right,175,616,175,616,175,616,L94,tentative,0.0,0.0,2,Post runs into hedge,V938
+Via Nazionale - left street flank and distant low return,Low return,first upright head,171,585,171,585,171,584,L95,tentative,0.0,1.0,4,Band edge only. Post fades into it,V938
+Via Nazionale - left street flank and distant low return,Low return,first far thin upright left,226,608,225,608,225,608,L96,tentative,1.0,0.0,2,Narrow upright before light gap,V938
+Via Nazionale - left street flank and distant low return,Low return,second far upright left,232,608,231,608,230,608,L97,tentative,2.0,0.0,3,After narrow light gap. See L113 and L114,V938
+Via Nazionale - left street flank and distant low return,Low return,upper band over far posts,229,585,228,585,229,585,L98,tentative,1.0,0.0,4,Band edge only. Post fades into it,V938
+Via Nazionale - left street flank and distant low return,Low return,outer pale support left,,,,,,,L99,can't tell,,,,Bright surfaces merge. Wider mass at L115,V938
+Via Nazionale - left street flank and distant low return,Low return,outer pale support right,258,604,257,604,258,604,L100,tentative,1.0,0.0,3,Narrow dark break before trees,V938
+Via Nazionale - left street flank and distant low return,Low return,outer pale support head,,,,,,,L101,can't tell,,,,Soffit and support merge,V938
+Via Nazionale - left street flank and distant low return,Low return,outer thin post,,,,,,,L102,can't tell,,,,Dark against dark foliage,V938
+Via Nazionale - left street flank and distant low return,High flank,dark bead near cut,32,258,32,259,32,258,L103,tentative,0.0,1.0,3,Dark line within coping shadow,V938
+Via Nazionale - left street flank and distant low return,High flank,dark bead sample,80,308,80,307,80,308,L104,tentative,0.0,1.0,2,Dark line within coping shadow,V938
+Via Nazionale - left street flank and distant low return,High projection,under front bead at cut,32,496,32,495,32,496,L105,tentative,0.0,1.0,2,Bottom of front dark stripe,V938
+Via Nazionale - left street flank and distant low return,High projection,under front bead sample,70,510,70,509,70,509,L106,tentative,0.0,1.0,2,Bottom of front dark stripe,V938
+Via Nazionale - left street flank and distant low return,First low dark bay,right lower sample,50,651,49,651,49,651,L107,tentative,1.0,0.0,3,Sample below shadow,V938
+Via Nazionale - left street flank and distant low return,Middle low dark bay,right lower sample,67,651,66,651,66,651,L108,tentative,1.0,0.0,3,Sample below shadow,V938
+Via Nazionale - left street flank and distant low return,Low return,first clear coping top over trees,176,538,176,538,176,538,L109,read,0.0,0.0,2,Tree behind top rather than pale wall,V938
+Via Nazionale - left street flank and distant low return,Low return,first clear coping underside over trees,176,542,176,541,176,542,L110,tentative,0.0,1.0,2,Narrow underside against low pale strip,V938
+Via Nazionale - left street flank and distant low return,Low canopy,underside of pale lip near left,157,576,157,576,157,576,L111,tentative,0.0,0.0,2,Short narrow trim below seam,V938
+Via Nazionale - left street flank and distant low return,Low canopy,underside of pale lip at centre,210,575,210,574,210,574,L112,tentative,0.0,1.0,2,Lip beneath upper seam,V938
+Via Nazionale - left street flank and distant low return,Low return,first far thin upright right,227,608,227,608,227,608,L113,tentative,0.0,0.0,2,Before light gap,V938
+Via Nazionale - left street flank and distant low return,Low return,second far upright right,237,608,237,608,237,608,L114,tentative,0.0,0.0,2,Before broad pale mass,V938
+Via Nazionale - left street flank and distant low return,Low return,outer canopy support left of pale main mass,237,604,237,604,237,604,L115,tentative,0.0,0.0,2,Against shadow beside paired uprights,V938
+Via Nazionale - left street flank and distant low return,Low return,far vertical dark edge at band,237,588,237,587,237,587,L116,tentative,0.0,1.0,3,Junction of soffit and broad pale mass,V938
+Via Nazionale - left street flank and distant low return,Low return,far opening at canopy underside,264,588,264,588,264,588,L117,read,0.0,0.0,2,Right under thin end of canopy,V938
+Via Nazionale - left street flank and distant low return,Pale field,top left,,,,,,,L118,can't tell,,,,Runs beyond x31,V938
+Via Nazionale - left street flank and distant low return,Pale field,bottom left,,,,,,,L119,can't tell,,,,Runs beyond x31,V938
+Via Nazionale - left street flank and distant low return,High projection,left tip,,,,,,,L120,can't tell,,,,Beyond cut,V938
+Via Nazionale - left street flank and distant low return,High flank,near top corner,,,,,,,L121,can't tell,,,,Beyond cut,V938
+Via Nazionale - left street flank and distant low return,High flank,near underside corner,,,,,,,L122,can't tell,,,,Beyond cut,V938
+Via Nazionale - left street flank and distant low return,Tall portal,head left,,,,,,,L123,can't tell,,,,No securely identifiable tall portal,V938
+Via Nazionale - left street flank and distant low return,Tall portal,head centre,,,,,,,L124,can't tell,,,,No securely identifiable tall portal,V938
+Via Nazionale - left street flank and distant low return,Tall portal,head right,,,,,,,L125,can't tell,,,,No securely identifiable tall portal,V938
+Via Nazionale - left street flank and distant low return,Tall portal,left jamb,,,,,,,L126,can't tell,,,,Low repeated openings cannot be assigned to portal,V938
+Via Nazionale - left street flank and distant low return,Tall portal,right jamb,,,,,,,L127,can't tell,,,,Low repeated openings cannot be assigned to portal,V938
+Via Nazionale - left street flank and distant low return,Tall portal,left foot,,,,,,,L128,can't tell,,,,No securely identifiable tall portal,V938
+Via Nazionale - left street flank and distant low return,Tall portal,right foot,,,,,,,L129,can't tell,,,,No securely identifiable tall portal,V938
+Via Nazionale - left street flank and distant low return,Round end,tip coping top,,,,,,,L130,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,tip coping underside,,,,,,,L131,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,left shoulder coping top,,,,,,,L132,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,left shoulder coping underside,,,,,,,L133,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,right shoulder coping top,,,,,,,L134,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,right shoulder coping underside,,,,,,,L135,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,left end of curve coping top,,,,,,,L136,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,left end of curve coping underside,,,,,,,L137,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,right end of curve coping top,,,,,,,L138,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,right end of curve coping underside,,,,,,,L139,can't tell,,,,No secure station on this view. Low return samples kept separate,V938
+Via Nazionale - left street flank and distant low return,Round end,canopy edge,,,,,,,L140,can't tell,,,,Identity unclear. Visible projections listed separately,V938
+Via Nazionale - left street flank and distant low return,Low return,first upright foot,,,,,,,L141,can't tell,,,,Planting,V938
+Via Nazionale - left street flank and distant low return,Low return,far upright feet,,,,,,,L142,can't tell,,,,People and planting,V938
+Via Nazionale - left street flank and distant low return,Low return,outer supports feet,,,,,,,L143,can't tell,,,,People and cyclist,V938
+Via Nazionale - left street flank and distant low return,Low return,far attachment to high flank,,,,,,,L144,can't tell,,,,Hidden at overlap,V938
+Via Nazionale - left street flank and distant low return,Round end coping,tip top,,,,,,,D01,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,tip underside,,,,,,,D02,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,left shoulder top,,,,,,,D03,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,left shoulder underside,,,,,,,D04,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,right shoulder top,,,,,,,D05,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,right shoulder underside,,,,,,,D06,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,left end of curve top,,,,,,,D07,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,left end of curve underside,,,,,,,D08,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,right end of curve top,,,,,,,D09,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round end coping,right end of curve underside,,,,,,,D10,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round canopy,left edge,,,,,,,D11,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round canopy,tip,,,,,,,D12,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Round canopy,right edge,,,,,,,D13,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Tall portal,head,,,,,,,D14,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Tall portal,left jamb,,,,,,,D15,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Tall portal,right jamb,,,,,,,D16,can't tell,,,,no identified round end in frame,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,upper left,,,,,,,D17,can't tell,,,,field crosses left print boundary,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,upper right,181,336,181,336,180,335,D18,read,1.0,1.0,2,top dark return meets vertical break,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,right vertical at plinth,181,595,181,594,181,594,D19,tentative,0.0,1.0,3,pale field to plinth in shade. Different level from L16.,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,lower left,,,,,,,D20,can't tell,,,,field crosses left print boundary,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,top at x45,45,213,45,213,45,215,D21,read,0.0,2.0,3,dark lower line at bright wall,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,top at x130,130,290,130,290,130,291,D22,read,0.0,1.0,3,dark lower line at bright wall,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,right at y411,181,411,181,411,181,411,D23,read,0.0,0.0,2,left of thin vertical band,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,right at y539,181,539,181,539,181,539,D24,read,0.0,0.0,2,left of thin vertical band,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,base at x45,45,602,45,602,45,603,D25,read,0.0,1.0,2,plinth top,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,base at x135,135,597,135,596,135,596,D26,tentative,0.0,1.0,3,touches fourth opening so prefer D121,V824
+Via Nazionale - left street flank and distant low return,Flank coping,top at x45,45,158,45,159,45,159,D27,read,0.0,1.0,3,dark band to sky,V824
+Via Nazionale - left street flank and distant low return,Flank coping,dark band lower lip at x45,45,184,45,184,45,184,D28,read,0.0,0.0,3,dark band to pale trim,V824
+Via Nazionale - left street flank and distant low return,Flank coping,top at x105,105,222,105,222,105,222,D29,read,0.0,0.0,2,dark band to sky,V824
+Via Nazionale - left street flank and distant low return,Flank coping,dark band lower lip at x105,105,242,105,242,105,243,D30,read,0.0,1.0,3,dark band to pale trim,V824
+Via Nazionale - left street flank and distant low return,Flank coping,top at x179,179,299,179,299,179,299,D31,read,0.0,0.0,2,dark band to sky,V824
+Via Nazionale - left street flank and distant low return,Flank coping,dark band lower lip at x179,179,314,179,314,179,315,D32,read,0.0,1.0,2,dark band to pale trim,V824
+Via Nazionale - left street flank and distant low return,Flank coping,far right tip,228,351,228,351,227,351,D33,read,1.0,0.0,2,projection against sky,V824
+Via Nazionale - left street flank and distant low return,Flank coping,far right underside,223,358,223,358,223,358,D34,read,0.0,0.0,2,lower corner above upright,V824
+Via Nazionale - left street flank and distant low return,Far flank,upright at y380,224,380,224,380,224,380,D35,tentative,0.0,0.0,3,little contrast with sky,V824
+Via Nazionale - left street flank and distant low return,Far flank,upright at y433,224,433,225,433,225,433,D36,tentative,1.0,0.0,3,little contrast with sky,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,outer left top,48,438,48,438,48,438,D37,read,0.0,0.0,2,near square corner,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,outer left underside,50,447,48,446,49,446,D38,tentative,2.0,1.0,2,end of short edge. Diagonal spread 2.24 px. Keep out of precise comparisons.,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,near top turn,110,437,109,437,109,437,D39,read,1.0,0.0,2,short cap starts descending,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,near turn underneath,105,446,106,446,106,445,D40,tentative,1.0,1.0,3,narrow black strip begins,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,far top point,216,480,215,479,214,480,D41,tentative,2.0,1.0,3,pale oblique fascia ends by window,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,far underside of lip,215,486,214,486,215,485,D42,tentative,1.0,1.0,3,shallow lower return,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,return to wall at back,171,485,170,485,171,485,D43,read,1.0,0.0,2,wall shade begins below,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,sloping top at x150,150,454,150,454,150,453,D44,read,0.0,1.0,2,fascia to wall,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,sloping lower lip at x150,150,464,150,464,150,462,D45,tentative,0.0,2.0,2,dark band to fascia,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,inner dark edge at x150,150,466,150,466,150,466,D46,read,0.0,0.0,2,dark band to lighter soffit,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,soffit to wall at x120,,,,,,,D47,can't tell,,,,Soffit in shadow. At x120 y470/466/465 exceeds allowance 3.,V824
+Via Nazionale - left street flank and distant low return,Canopy shadow,left limit at y547,,,,,,,D48,can't tell,,,,Double shadow. At y547 x55/59/59 exceeds allowance 3.,V824
+Via Nazionale - left street flank and distant low return,Canopy shadow,right limit at y547,170,547,171,547,171,547,D49,read,1.0,0.0,2,dark shade meets narrow strip,V824
+Via Nazionale - left street flank and distant low return,Canopy shadow,lower left corner,61,575,62,576,61,576,D50,read,1.0,1.0,2,shade only,V824
+Via Nazionale - left street flank and distant low return,Canopy shadow,lower right corner,171,578,171,577,171,577,D51,read,0.0,1.0,2,shade only,V824
+Via Nazionale - left street flank and distant low return,Opening 1,left at y550,78,550,78,550,79,550,D52,read,1.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 1,right at y550,94,550,94,550,94,550,D53,read,0.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 1,outer head at x86,86,503,86,503,86,504,D54,tentative,0.0,1.0,2,thin upper slot,V824
+Via Nazionale - left street flank and distant low return,Opening 1,inner head at x86,86,511,86,511,86,511,D55,read,0.0,0.0,2,wider dark opening,V824
+Via Nazionale - left street flank and distant low return,Opening 1,left foot,80,614,80,614,80,614,D56,tentative,0.0,0.0,3,threshold in shadow,V824
+Via Nazionale - left street flank and distant low return,Opening 1,right foot,94,613,93,613,92,613,D57,tentative,2.0,0.0,3,threshold fades into plinth,V824
+Via Nazionale - left street flank and distant low return,Opening 2,left at y550,99,550,99,550,99,550,D58,read,0.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 2,right at y550,113,550,112,550,112,550,D59,read,1.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 2,outer head at x106,106,506,106,506,106,507,D60,tentative,0.0,1.0,2,thin upper slot,V824
+Via Nazionale - left street flank and distant low return,Opening 2,inner head at x106,106,515,106,515,106,514,D61,read,0.0,1.0,2,wider dark opening,V824
+Via Nazionale - left street flank and distant low return,Opening 2,left foot,100,612,99,611,100,612,D62,tentative,1.0,1.0,3,threshold in shadow,V824
+Via Nazionale - left street flank and distant low return,Opening 2,right foot,112,611,112,610,111,611,D63,tentative,1.0,1.0,3,threshold fades into plinth,V824
+Via Nazionale - left street flank and distant low return,Opening 3,left at y550,116,550,117,550,116,550,D64,read,1.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 3,right at y550,129,550,128,550,128,550,D65,read,1.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 3,outer head at x123,123,510,123,510,123,510,D66,tentative,0.0,0.0,2,thin upper slot,V824
+Via Nazionale - left street flank and distant low return,Opening 3,inner head at x123,123,517,123,518,123,518,D67,read,0.0,1.0,2,wider dark opening,V824
+Via Nazionale - left street flank and distant low return,Opening 3,left foot,117,610,118,609,118,609,D68,tentative,1.0,1.0,3,threshold in shadow,V824
+Via Nazionale - left street flank and distant low return,Opening 3,right foot,129,609,128,608,127,609,D69,tentative,2.0,1.0,3,threshold fades into plinth,V824
+Via Nazionale - left street flank and distant low return,Opening 4,left at y550,132,550,133,550,133,550,D70,read,1.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 4,right at y550,143,550,143,550,143,550,D71,read,0.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 4,outer head at x137,137,513,137,513,137,513,D72,tentative,0.0,0.0,2,thin upper slot,V824
+Via Nazionale - left street flank and distant low return,Opening 4,inner head at x137,137,520,137,520,137,520,D73,read,0.0,0.0,2,wider dark opening,V824
+Via Nazionale - left street flank and distant low return,Opening 4,left foot,134,608,133,608,133,607,D74,tentative,1.0,1.0,3,threshold in shadow,V824
+Via Nazionale - left street flank and distant low return,Opening 4,right foot,144,607,143,607,142,607,D75,tentative,2.0,0.0,3,threshold fades into plinth,V824
+Via Nazionale - left street flank and distant low return,Opening 5,left at y550,147,550,147,550,148,550,D76,read,1.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 5,right at y550,157,550,157,550,157,550,D77,read,0.0,0.0,2,dark recess,V824
+Via Nazionale - left street flank and distant low return,Opening 5,outer head at x152,152,515,152,515,152,516,D78,tentative,0.0,1.0,2,thin upper slot,V824
+Via Nazionale - left street flank and distant low return,Opening 5,inner head at x152,152,523,152,522,152,523,D79,read,0.0,1.0,2,wider dark opening,V824
+Via Nazionale - left street flank and distant low return,Opening 5,left foot,148,606,148,605,148,604,D80,tentative,0.0,2.0,3,threshold in shadow,V824
+Via Nazionale - left street flank and distant low return,Opening 5,right foot,156,605,156,604,155,603,D81,tentative,1.0,2.0,3,threshold fades into plinth,V824
+Via Nazionale - left street flank and distant low return,Flank plinth,foot at x45,45,625,45,623,45,624,D82,tentative,0.0,2.0,3,joins paving with little contrast,V824
+Via Nazionale - left street flank and distant low return,Flank plinth,foot under right field edge,182,603,183,602,181,602,D83,tentative,2.0,1.0,3,joins paving with little contrast,V824
+Via Nazionale - left street flank and distant low return,Far flank high round light,head,194,380,194,380,194,380,D84,read,0.0,0.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank high round light,bottom,194,397,193,396,194,396,D85,read,1.0,1.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank high round light,left at y390,192,390,192,390,191,390,D86,read,1.0,0.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank high round light,right at y390,197,390,197,390,197,390,D87,read,0.0,0.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank low round light,head,194,492,194,491,194,491,D88,read,0.0,1.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank low round light,bottom,192,508,192,507,192,507,D89,read,0.0,1.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank low round light,left at y500,191,500,191,500,191,500,D90,read,0.0,0.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank low round light,right at y500,196,500,196,500,196,500,D91,read,0.0,0.0,2,small vertical oval,V824
+Via Nazionale - left street flank and distant low return,Far flank high window,head left,218,385,218,385,218,385,D92,read,0.0,0.0,2,dark left corner,V824
+Via Nazionale - left street flank and distant low return,Far flank high window,left at y400,217,400,217,400,217,400,D93,read,0.0,0.0,2,dark upright,V824
+Via Nazionale - left street flank and distant low return,Far flank high window,right at y400,222,400,221,400,223,400,D94,tentative,2.0,0.0,3,low contrast at right,V824
+Via Nazionale - left street flank and distant low return,Far flank high window,sill at x220,220,420,220,420,220,420,D95,read,0.0,0.0,2,short dark return,V824
+Via Nazionale - left street flank and distant low return,Far flank middle window,head left,218,454,217,454,218,454,D96,read,1.0,0.0,2,dark left corner,V824
+Via Nazionale - left street flank and distant low return,Far flank middle window,left at y470,217,470,217,470,217,470,D97,read,0.0,0.0,2,dark upright,V824
+Via Nazionale - left street flank and distant low return,Far flank middle window,right at y470,222,470,221,470,222,470,D98,tentative,1.0,0.0,3,weak light edge,V824
+Via Nazionale - left street flank and distant low return,Far flank middle window,sill at x220,220,490,220,489,220,490,D99,read,0.0,1.0,2,short diagonal sill,V824
+Via Nazionale - left street flank and distant low return,Far flank low window,head left,217,523,217,523,217,523,D100,read,0.0,0.0,2,dark left corner,V824
+Via Nazionale - left street flank and distant low return,Far flank low window,left at y538,217,538,216,538,216,538,D101,read,1.0,0.0,2,shaded upright,V824
+Via Nazionale - left street flank and distant low return,Far flank low window,right at y538,222,538,221,538,221,538,D102,tentative,1.0,0.0,3,light to darker reveal,V824
+Via Nazionale - left street flank and distant low return,Far flank low window,sill at x220,220,558,220,558,220,558,D103,read,0.0,0.0,2,short sill,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,left top,225,489,224,490,225,491,D104,tentative,1.0,2.0,3,meets taller wall,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,right top turn,310,497,311,496,310,497,D105,tentative,1.0,1.0,3,top against trees,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,right side at y508,310,508,311,508,310,508,D106,read,1.0,0.0,2,right edge against trees,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,canopy left top,225,520,225,521,225,521,D107,tentative,0.0,1.0,3,end against taller wall,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,canopy left underside,225,531,225,531,225,531,D108,read,0.0,0.0,2,lower break to shadow,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,canopy leading turn,310,522,310,520,310,520,D109,tentative,0.0,2.0,3,turn at pale coping,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,canopy far tip,341,533,340,531,340,532,D110,tentative,1.0,2.0,2,bright lip against trees. Diagonal spread 2.24 px. Keep out of precise comparisons.,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,canopy far underside,340,536,340,535,340,535,D111,read,0.0,1.0,2,bright lip against trees,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,dark strip head at x258,258,531,258,531,258,531,D112,read,0.0,0.0,2,lower edge of slab,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,dark strip base at x258,258,544,258,544,258,544,D113,read,0.0,0.0,2,shade to wall behind,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,left post left at y551,234,551,234,551,234,551,D114,read,0.0,0.0,2,left side of upright,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,left post right at y551,241,551,240,551,241,551,D115,read,1.0,0.0,2,right side of upright,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,middle post left at y551,286,551,286,551,285,551,D116,tentative,1.0,0.0,2,narrow upright with additional dark line to right,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,middle post right at y551,292,551,291,551,291,551,D117,tentative,1.0,0.0,3,darker strip at right,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,far post left at y550,308,550,310,550,310,550,D118,tentative,2.0,0.0,3,possible post in glare,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,far post right at y550,313,550,315,550,315,550,D119,tentative,2.0,0.0,3,people beyond,V824
+Via Nazionale - left street flank and distant low return,Low wing behind flank,post feet,,,,,,,D120,can't tell,,,,hidden behind people and planting,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,base at x170,170,594,170,594,170,594,D121,read,0.0,0.0,2,plinth top near right corner,V824
+Via Nazionale - left street flank and distant low return,Pale flank field,edge at x65,65,598,65,599,65,599,D122,tentative,0.0,1.0,3,narrow bright band below shaded wall,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,lowest dark edge at x190,190,485,190,485,190,485,D123,read,0.0,0.0,2,lower return over pale strip,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,soffit return at x152,152,476,152,476,152,475,D124,tentative,0.0,1.0,3,shadow to light,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,dark ridge at x190,190,481,190,480,190,479,D125,read,0.0,2.0,2,middle of thin black line,V824
+Via Nazionale - left street flank and distant low return,Straight canopy,left inboard soffit turn,72,447,74,448,73,447,D126,tentative,2.0,1.0,3,short light wedge below cap,V824
+Via Nazionale - left street flank and distant low return,Under canopy,left pale strip at y549,50,549,50,549,51,549,D127,read,1.0,0.0,2,field to intermediate grey,V824
+Via Nazionale - left street flank and distant low return,Under canopy,left strip foot,50,599,51,599,50,599,D128,tentative,1.0,0.0,3,tone change only,V824
+Via Nazionale - left street flank and distant low return,Under canopy,right top of wall shade at x166,166,483,166,483,166,481,D129,tentative,0.0,2.0,3,shadow only,V824
+Via Nazionale - left street flank and distant low return,Under canopy,end of shade toward base at x165,165,578,165,577,165,577,D130,read,0.0,1.0,2,shade to pale wall,V824
+Via Nazionale - left street flank and distant low return,Under canopy,other pale edge at y549,59,549,59,549,59,549,D131,tentative,0.0,0.0,2,upper part of double shadow also D48,V824
+Via Nazionale - left street flank and distant low return,Far flank,foot at x219,219,595,219,594,219,595,D132,tentative,0.0,1.0,3,wall meets paving,V824
+Cinema - square and waterfront,Round coping over portal,top at x2510,2510,1727,2510,1725,2510,1724,A01,tentative,0.0,3.0,5,Column over arch as visible proxy for tip. Spread over 2 px.,K02
+Cinema - square and waterfront,Round coping over portal,underside at x2510,2510,1734,2510,1733,2510,1735,A02,read,0.0,2.0,5,Lower limit of warm trim,K02
+Cinema - square and waterfront,Round coping low point in image,top at x2403,2403,1745,2403,1745,2403,1745,A03,tentative,0.0,0.0,5,Wide shallow crest below grey roof,K02
+Cinema - square and waterfront,Round coping low point in image,underside at x2403,2403,1752,2403,1752,2403,1752,A04,tentative,0.0,0.0,4,Edge grades into bright wall. Very weak local change.,K02
+Cinema - square and waterfront,Round coping rightmost silhouette,top at x2544,2544,1704,2544,1703,2544,1698,A05,tentative,0.0,6.0,8,Very blurred against buildings beyond,K02
+Cinema - square and waterfront,Round coping rightmost silhouette,underside at x2544,2544,1711,2544,1711,2544,1712,A06,tentative,0.0,1.0,6,Last light into background gap,K02
+Cinema - square and waterfront,Round coping left shoulder,top at x2435,2435,1743,2435,1742,2435,1742,A07,read,0.0,1.0,5,Over left attachment of canopy,K02
+Cinema - square and waterfront,Round coping left shoulder,underside at x2435,2435,1750,2435,1750,2435,1751,A08,read,0.0,1.0,4,Lower limit of warm strip,K02
+Cinema - square and waterfront,Round coping right shoulder,top at x2535,2535,1714,2535,1714,2535,1709,A09,tentative,0.0,5.0,8,Bright rooftop detail merges with narrow lip,K02
+Cinema - square and waterfront,Round coping right shoulder,underside at x2535,2535,1721,2535,1722,2535,1718,A10,tentative,0.0,4.0,7,Faint dark to pale change,K02
+Cinema - square and waterfront,Coping above flank end,top at x2320,2320,1730,2320,1732,2320,1729,A11,tentative,0.0,3.0,4,Above vertical trim on long flank. Spread over 2 px.,K02
+Cinema - square and waterfront,Coping above flank end,underside at x2320,2320,1737,2320,1738,2320,1737,A12,read,0.0,1.0,4,Darkest line under bright lip,K02
+Cinema - square and waterfront,Round coping near side,top at exact end of curve,,,,,,,A13,can't tell,,,,Continuous bend without seam,K02
+Cinema - square and waterfront,Round coping near side,underside at exact end of curve,,,,,,,A14,can't tell,,,,No discrete break,K02
+Cinema - square and waterfront,Round coping far side,top at exact end of curve,,,,,,,A15,can't tell,,,,Rear edge merges with roof fittings,K02
+Cinema - square and waterfront,Round coping far side,underside at exact end of curve,,,,,,,A16,can't tell,,,,Hidden on far side,K02
+Cinema - square and waterfront,Main flat roof,near corner by grey end terrace,2385,1740,2386,1740,2386,1741,A17,tentative,1.0,1.0,6,End of straight pale border above outer lip,K02
+Cinema - square and waterfront,Main flat roof,far corner by grey end terrace,2518,1682,2519,1681,2519,1682,A18,tentative,1.0,1.0,6,Partial overlap by fittings,K02
+Cinema - square and waterfront,Raised roof with three lights,near end of step along long roof,2050,1652,2050,1652,2051,1652,A19,read,1.0,0.0,4,Top of visible grey change in level,K02
+Cinema - square and waterfront,Raised roof with three lights,far end of step along long roof,2220,1609,2222,1608,2219,1607,A20,tentative,3.0,2.0,7,Blends into bright wall,K02
+Cinema - square and waterfront,Nearest rooflight,dark centre,2014,1622,2016,1624,2015,1624,A21,read,2.0,2.0,4,Nearest to court,K02
+Cinema - square and waterfront,Middle rooflight,dark centre,2068,1603,2066,1605,2067,1605,A22,read,2.0,2.0,4,Visible black centre,K02
+Cinema - square and waterfront,Far rooflight,dark centre,2119,1589,2117,1590,2117,1590,A23,read,2.0,1.0,4,Farthest from court,K02
+Cinema - square and waterfront,Raised roof with three lights,left end of near white lip,1947,1626,1946,1626,1946,1625,A24,tentative,1.0,1.0,5,Close to roof equipment,K02
+Cinema - square and waterfront,Raised roof with three lights,far rear corner,,,,,,,A25,can't tell,,,,No separate corner among fittings,K02
+Cinema - square and waterfront,Entrance canopy,left attachment,2437,1864,2436,1861,2435,1861,A26,tentative,2.0,3.0,7,Light edge in bright wall,K02
+Cinema - square and waterfront,Entrance canopy,upper lip at left nose x2450,2450,1872,2450,1866,2450,1867,A27,tentative,0.0,6.0,8,Very soft left end of band,K02
+Cinema - square and waterfront,Entrance canopy,underside at left nose x2450,2450,1883,2450,1881,2450,1883,A28,tentative,0.0,2.0,6,Dark transition below pale tip,K02
+Cinema - square and waterfront,Entrance canopy,upper lip at x2510,2510,1861,2510,1860,2510,1860,A29,read,0.0,1.0,4,Front under arched slit,K02
+Cinema - square and waterfront,Entrance canopy,underside at x2510,2510,1874,2510,1872,2510,1871,A30,tentative,0.0,3.0,5,Front under arched slit. Spread over 2 px.,K02
+Cinema - square and waterfront,Entrance canopy,upper lip at x2545,2545,1856,2545,1853,2545,1850,A31,tentative,0.0,6.0,8,Narrow rising end against paving,K02
+Cinema - square and waterfront,Entrance canopy,underside at x2545,2545,1864,2545,1861,2545,1857,A32,tentative,0.0,7.0,9,Shade merges with upright,K02
+Cinema - square and waterfront,Entrance canopy,outermost right tip upper,2569,1822,2568,1820,2568,1820,A33,read,1.0,2.0,5,Bright band against dark roadway,K02
+Cinema - square and waterfront,Entrance canopy,outermost right tip lower,2567,1836,2567,1835,2567,1836,A34,tentative,0.0,1.0,6,Rounded outer margin changes direction,K02
+Cinema - square and waterfront,Entrance canopy,right attachment,2544,1820,2543,1819,2544,1819,A35,tentative,1.0,1.0,5,Wall meets darker top,K02
+Cinema - square and waterfront,Tall portal outer frame,left head,2490,1772,2490,1772,2491,1772,A36,tentative,1.0,0.0,6,Pale tan surround against shaded wall,K02
+Cinema - square and waterfront,Tall portal outer frame,right head,2530,1754,2531,1755,2531,1754,A37,tentative,1.0,1.0,7,Low contrast curved wall,K02
+Cinema - square and waterfront,Tall portal outer frame,left foot at canopy,2490,1857,2489,1855,2490,1855,A38,tentative,1.0,2.0,6,Shadow masks join,K02
+Cinema - square and waterfront,Tall portal outer frame,right foot at canopy,2532,1835,2532,1836,2532,1836,A39,tentative,0.0,1.0,6,Soft pale base,K02
+Cinema - square and waterfront,Upper dark grille,left head,2499,1770,2499,1770,2499,1770,A40,read,0.0,0.0,4,Inside portal,K02
+Cinema - square and waterfront,Upper dark grille,right head,2517,1762,2517,1763,2517,1764,A41,read,0.0,2.0,4,Inside portal,K02
+Cinema - square and waterfront,Pale inset below grille,upper left,2499,1786,2500,1785,2499,1785,A42,read,1.0,1.0,4,Grille lower edge,K02
+Cinema - square and waterfront,Pale inset below grille,upper right,2518,1779,2518,1779,2518,1779,A43,read,0.0,0.0,4,Grille lower edge,K02
+Cinema - square and waterfront,Pale inset below grille,lower left,2502,1850,2502,1849,2503,1849,A44,tentative,1.0,1.0,5,Fades into canopy,K02
+Cinema - square and waterfront,Pale inset below grille,lower right,2521,1842,2520,1843,2520,1843,A45,tentative,1.0,1.0,5,Fades into canopy,K02
+Cinema - square and waterfront,Arched slit in inset,crown,2512,1809,2512,1809,2512,1809,A46,read,0.0,0.0,3,Dark arch head,K02
+Cinema - square and waterfront,Arched slit in inset,left jamb at y1835,2506,1835,2506,1835,2506,1835,A47,read,0.0,0.0,3,Outer edge of dark,K02
+Cinema - square and waterfront,Arched slit in inset,right jamb at y1835,2514,1835,2514,1835,2514,1835,A48,read,0.0,0.0,3,Outer edge of dark,K02
+Cinema - square and waterfront,Arched slit in inset,left visible foot,2506,1847,2507,1845,2507,1846,A49,tentative,1.0,2.0,4,Lower margin dissolves into grey,K02
+Cinema - square and waterfront,Arched slit in inset,right visible foot,2514,1846,2514,1844,2514,1845,A50,tentative,0.0,2.0,4,Lower margin dissolves into grey,K02
+Cinema - square and waterfront,Long pale flank,upper left exposed limit,1993,1672,1994,1674,1994,1675,A51,tentative,1.0,3.0,7,Adjoining wing meets wall in glare,K02
+Cinema - square and waterfront,Long pale flank,upper right,2320,1763,2319,1762,2319,1762,A52,tentative,1.0,1.0,5,Thin cream border on white,K02
+Cinema - square and waterfront,Long pale flank,lower left,1997,1768,1998,1768,1998,1767,A53,read,1.0,1.0,4,Court wall junction at terrace,K02
+Cinema - square and waterfront,Long pale flank,lower right,2320,1859,2320,1861,2320,1861,A54,tentative,0.0,2.0,5,Cream trim at terrace,K02
+Cinema - square and waterfront,Left flank panel,upper left,2079,1754,2080,1753,2079,1753,A55,tentative,1.0,1.0,4,Recess edge shaded,K02
+Cinema - square and waterfront,Left flank panel,upper right,2096,1758,2097,1758,2097,1759,A56,tentative,1.0,1.0,6,Faint reveal,K02
+Cinema - square and waterfront,Left flank panel,lower left,2080,1795,2081,1794,2082,1794,A57,tentative,2.0,1.0,4,At terrace,K02
+Cinema - square and waterfront,Left flank panel,lower right,2098,1799,2098,1800,2098,1799,A58,tentative,0.0,1.0,5,At terrace,K02
+Cinema - square and waterfront,Middle flank opening,upper left,2140,1773,2141,1773,2141,1773,A59,read,1.0,0.0,4,Above dark divided opening,K02
+Cinema - square and waterfront,Middle flank opening,upper right,2159,1777,2158,1777,2158,1777,A60,read,1.0,0.0,4,Above dark divided opening,K02
+Cinema - square and waterfront,Middle flank opening,lower left,2142,1813,2142,1814,2142,1813,A61,read,0.0,1.0,4,At terrace,K02
+Cinema - square and waterfront,Middle flank opening,lower right,2159,1818,2159,1817,2159,1817,A62,read,0.0,1.0,4,At terrace,K02
+Cinema - square and waterfront,Right flank panel,upper left,2204,1790,2204,1791,2204,1791,A63,tentative,0.0,1.0,5,Very bright field,K02
+Cinema - square and waterfront,Right flank panel,upper right,2223,1795,2225,1796,2224,1797,A64,tentative,2.0,2.0,7,Nearly washed out,K02
+Cinema - square and waterfront,Right flank panel,lower left,2206,1833,2206,1833,2207,1833,A65,tentative,1.0,0.0,5,At terrace,K02
+Cinema - square and waterfront,Right flank panel,lower right,2225,1838,2225,1839,2225,1838,A66,tentative,0.0,1.0,5,At terrace,K02
+Cinema - square and waterfront,Court arcade at cinema end,outer pier front corner at upper lip,2278,1882,2275,1883,2275,1879,A67,tentative,3.0,4.0,7,White wall and trim merge,K02
+Cinema - square and waterfront,Court arcade at cinema end,outer pier front corner at foot,2280,1955,2277,1956,2277,1956,A68,tentative,3.0,1.0,6,Faint against paving,K02
+Cinema - square and waterfront,Court arcade short return,rear head of open end,2319,1880,2318,1882,2317,1882,A69,tentative,2.0,2.0,5,Bright edge next to wall,K02
+Cinema - square and waterfront,Court arcade short return,rear foot of open end,2319,1932,2319,1933,2319,1933,A70,tentative,0.0,1.0,6,Paving and shade,K02
+Cinema - square and waterfront,Entrance below canopy,left edge of first dark bay at head,2463,1884,2463,1884,2463,1884,A71,read,0.0,0.0,4,Light wall to dark,K02
+Cinema - square and waterfront,Entrance below canopy,left edge of first dark bay at foot,2463,1933,2464,1933,2464,1932,A72,tentative,1.0,1.0,5,Steps and shade,K02
+Cinema - square and waterfront,Entrance below canopy,first free pier centre at head,2498,1881,2497,1878,2497,1879,A73,tentative,1.0,3.0,5,Upper join shaded,K02
+Cinema - square and waterfront,Entrance below canopy,first free pier centre at foot,2498,1922,2498,1922,2498,1920,A74,tentative,0.0,2.0,6,Meets steps,K02
+Cinema - square and waterfront,Entrance below canopy,second free pier centre at head,2526,1870,2524,1869,2525,1867,A75,tentative,2.0,3.0,6,Upper join shaded,K02
+Cinema - square and waterfront,Entrance below canopy,second free pier centre at foot,2526,1911,2526,1908,2526,1907,A76,tentative,0.0,4.0,6,Meets steps,K02
+Cinema - square and waterfront,Small dark opening on curved wall,centre,2341,1915,2341,1914,2341,1914,A77,read,0.0,1.0,3,Below blank light wall,K02
+Cinema - square and waterfront,Tall portal left jamb,outer limit at y1810,2490,1810,2490,1810,2489,1810,A78,tentative,1.0,0.0,5,Faint change to tan,K02
+Cinema - square and waterfront,Tall portal left jamb,inside edge at y1810,2500,1810,2501,1810,2500,1810,A79,read,1.0,0.0,3,Pale field begins,K02
+Cinema - square and waterfront,Tall portal right jamb,inside edge at y1810,2520,1810,2520,1810,2520,1810,A80,read,0.0,0.0,3,Pale field ends,K02
+Cinema - square and waterfront,Tall portal right jamb,outer limit at y1810,2532,1810,2533,1810,2533,1810,A81,tentative,1.0,0.0,5,Tan fades to white,K02
+Cinema - square and waterfront,Round wall,right silhouette at y1760,2544,1760,2543,1760,2543,1760,A82,read,1.0,0.0,3,Dark background beyond,K02
+Cinema - square and waterfront,Round coping near shoulder,upper lip at x2465,2465,1737,2465,1736,2465,1735,A83,tentative,0.0,2.0,5,Fittings behind lip,K02
+Cinema - square and waterfront,Round coping near shoulder,underside at x2465,2465,1745,2465,1745,2465,1746,A84,read,0.0,1.0,4,Shaded margin of tan,K02
+Cinema - square and waterfront,Far straight roof edge,visible upper limit at x2464,2464,1670,2464,1667,2464,1662,A85,tentative,0.0,8.0,10,Faint against similar roof beyond,K02
+Cinema - square and waterfront,Long pale flank,true upper left corner,,,,,,,A86,can't tell,,,,Bright adjoining roof may hide actual start,K02
+Cinema - street flank,Pale field,left upper corner,959,1030,959,1030,959,1030,H01,tentative,0.0,0.0,5,Narrow warm trim on cool wall. Upper turn soft.,H06
+Cinema - street flank,Pale field,right upper corner,1072,910,1072,910,1071,910,H02,tentative,1.0,0.0,5,Colour change stronger than brightness change.,H06
+Cinema - street flank,Pale field,left lower visible limit,969,1088,970,1088,970,1087,H03,tentative,1.0,1.0,5,Trim disappears by the seats at grade. Not a discrete corner.,H06
+Cinema - street flank,Pale field,right lower visible limit,1080,971,1079,971,1079,972,H04,tentative,1.0,1.0,5,Limit at sloping pavement. Not an identifiable joint above the canopy.,H06
+Cinema - street flank,Side canopy,left at wall,976,1058,977,1057,977,1057,H05,read,1.0,1.0,3,Top of dark slab by entrance end.,H06
+Cinema - street flank,Side canopy,left outside,987,1062,987,1061,987,1061,H06,read,0.0,1.0,3,Dark nose above pale strip.,H06
+Cinema - street flank,Side canopy,right at wall,1069,956,1069,956,1068,956,H07,read,1.0,0.0,3,Inner corner below the two small lights.,H06
+Cinema - street flank,Side canopy,right outside,1078,961,1078,960,1078,960,H08,read,0.0,1.0,3,Short end against trim.,H06
+Cinema - street flank,High round light,dark core centre,1092,901,1092,901,1091,902,H09,read,1.0,1.0,3,Dark aperture on upper wall.,H06
+Cinema - street flank,Low round light,dark core centre,1096,928,1095,927,1095,927,H10,tentative,1.0,1.0,3,Dark aperture below first.,H06
+Cinema - street flank,Upper rectangular slot,dark centre,1128,858,1127,858,1129,856,H11,read,2.0,2.0,3,Farthest upper slot.,H06
+Cinema - street flank,Middle rectangular slot,dark centre,1129,877,1129,876,1129,877,H12,read,0.0,1.0,3,Middle dark slot.,H06
+Cinema - street flank,Lower rectangular slot,dark centre,1131,896,1130,895,1132,895,H13,read,2.0,1.0,3,Lower dark slot above the road.,H06
+Cinema - street flank,Side entry,head centre,1106,911,1105,911,1105,910,H14,tentative,1.0,1.0,3,Light to shade where door starts.,H06
+Cinema - street flank,Side entry,foot centre,1108,935,1107,935,1107,936,H15,tentative,1.0,1.0,3,Shade ends on pavement.,H06
+Cinema - street flank,Pale field,lower left construction corner,,,,,,,H16,can't tell,,,,Nearby visible trim limit is H03. No corner at a single square joint.,H06
+Cinema - street flank,Pale field,lower right construction corner,,,,,,,H17,can't tell,,,,H04 is the visible limit. Sloping ground and slab obscure the joint.,H06

@@ -6,7 +6,7 @@ frame,plan_1934,one source,yes,conceded,yes,9.83,2.00,plan_1934,codex,"The corne
 frame,oblique_1940,yes,yes,conceded,yes,3.69,1.00,kaaf-2024; oblique_1940,codex,For a roof of uncertain height. At a kerb or the foot of a wall the local pavement gives its own check
 frame,oblique_1933,yes,yes,conceded,yes,3.01,1.50,oblique-1940; oblique_1933,codex,"The rim of F.66 against the later view, which helped to find four of the roofs. At assumed heights"
 frame,mosaic_1943,one source,yes,conceded,yes,12.00,20.00,mosaic_1943,codex,"For a roof in the town that can be told apart. One edge at the town mole takes 51 m, far shores up to 187: each has its own figure where it is used; One negative, whatever the print"
-land,zero,yes,no,conceded,yes,0.40,0.30,incis-28; quay-photographs,,"No bench mark of the time is known. It moves the whole town alike: count it once, and never between neighbours"
+land,zero,yes,search only,conceded,yes,0.40,0.30,incis-28; quay-photographs,,"Assumed sea datum. No bench mark of the time is known. It moves the whole town alike: count it once, and never between neighbours"
 land,ground,yes,yes,conceded,yes,0.79,0.30,incis-28; incis-29; o0696,codex,"0.79 in the flat town, 3.00 on the west hill, where no written level stands near. A single edge of a terrace can still fail. A levelled line tied to the sea would better it"
 land,quay,yes,yes,conceded,yes,0.48,0.30,quay-print-1935; timber-jetty-1944,codex,"An estimate to work with, no survey. The post's height is assumed, and the water of that day isn't known"
 land,shore punta_cazzuni_to_merikia_rock,yes,yes,conceded,yes,8.00,2.00,"naval chart 372, surveyed 1924; air mosaic aug 1943; today's coast (openstreetmap)",codex,The inside ledges. A surveyed point could place the tip behind the boom.

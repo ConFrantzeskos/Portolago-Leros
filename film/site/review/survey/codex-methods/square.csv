@@ -1,0 +1,21 @@
+use,point,x,y,z,u,v
+fit,wing south light head,21,9.32,8.14,37,242
+fit,wing north light head,21,12.72,8.14,74,245
+fit,wing arcade south jamb,21,7.095,3.30,13,294
+fit,wing arcade north jamb,21,18.295,3.30,132,299
+fit,inside corner coping,21,20,9.60,150,234
+fit,arcade first left head,22,20,3.30,155,300
+fit,arcade second right head,30.3,20,3.30,206,300
+fit,upper strip centre,26.45,20,5.62,183.5,271.5
+fit,curved opening east head,39.463,22.899,3.30,304,302
+fit,south slot sill,32.5,23.77,10.12,266,225
+fit,drum eye,35.385,24.965,11.40,296,211
+fit,east slot sill,36.58,27.85,10.12,331,226
+test,wing middle light head,21,11.02,8.14,55,243
+test,wing round light,21,16.52,7.94,114,247.5
+test,wing low light,21,16.45,5.81,113,270
+test,wing arcade middle head,21,12.695,3.30,74,297
+test,inside corner string,21,20,4.91,149,281
+test,arcade first right head,25.5,20,3.30,175.5,300
+test,arcade third left head,31.65,20,3.30,216,300
+test,curved opening west head,37.101,20.537,3.30,261,301
