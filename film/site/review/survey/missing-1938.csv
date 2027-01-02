@@ -1,0 +1,28 @@
+key,name,east,north,long,short,turn,height,height_out_by,height_from,april_1938,why,ground,touches,to_street_edge
+f104,"F.104, still standing",2744.9,-3769.8,9.5,7.2,82.4,7.8,0.5,photograph,yes,"photographs of about 1935 and 1940, registry, stands today",2.3 to 2.5,,2.5
+f66,F.66,2753.9,-3792.4,11.5,4.5,167.4,4.3,0.5,photograph,yes,"photographs of about 1935 and 1940, registry",2.1 to 2.1,,3.6
+f59,F.59,2774.9,-3798.6,10.1,4.7,171.1,4.4,0.5,photograph,yes,"photographs of about 1935 and 1940, registry",2.0 to 2.1,,3.3
+f65-south,"F.65, its southern part",2778.8,-3788.4,6.7,4.1,168.8,4.8,0.5,photograph,yes,"photographs of about 1935 and 1940, registry",2.2 to 2.3,,13.3
+f45,F.45,2883.6,-3835.9,6.1,4.2,156.5,4.2,0.5,photograph,yes,"photograph of 1940, registry; the one of about 1935 has a palm in the way",2.1 to 2.2,,-1.1
+f118,F.118,2656.9,-3859.9,7.1,4.1,102.3,2.4,0.5,photograph,yes,"photograph of 1940, registry",1.5 to 1.6,,6.7
+f70,"F.70, still standing",2789.9,-3699.9,10.4,5.4,179,7.1,0.8,photograph,yes,"photograph of about 1935, registry, stands today",3.5 to 3.6,,4.2
+f40,"F.40, still standing",2973.0,-3842.3,10.0,6.2,172,6.9,1.3,photograph,yes,"photograph of about 1935, registry, stands today",7.6 to 10.4,,28.0
+f47,F.47,2854.8,-3708.5,9.2,8.2,13,6.3,0.9,photograph,yes,"photograph of about 1935, registry, August 1943",3.6 to 3.8,,7.6
+f36,F.36,3027.8,-3910.3,11.1,7.1,94,7.7,1.8,photograph,yes,"photograph of about 1935, registry, August 1943",25.6 to 28.0,,89.1
+f24,F.24,3022.3,-3734.7,9.5,5.5,39,4.4,1.6,photograph,yes,"photograph of about 1935, registry",9.5 to 10.7,,41.1
+f108,F.108,2652.3,-3817.9,15.9,10.0,141,4.0,1,photograph,yes,"photograph of about 1935, registry",1.9 to 2.1,,1.7
+f113,"F.113, the house that stood on arches in the sea",2598,-3941,19,10,27,7.1,1,"photograph before 1934, 8.0 above the sea",yes,"chart of 1924, photograph of about 1935, registry. The size is the registry's; about 1935 its sea front is 35 m",0.9 to 1.0,,3.2
+f110,"F.110, the long building behind the town hall",2644,-3904,53,7,111,,,"two heights: two floors at the sea, one low floor inland",yes,"photographs of about 1935 and 1940, registry. Our old house at the sea is part of it. The join is open",0.9 to 1.5,townhall 3 m2,-5.5
+base-pool,"The house by the round basin, still standing",2379.1,-3905.8,15.6,12.0,-6.4,7.3,1,"two photographs crossed, 10.9 above the sea at the roof",yes,"photograph before 1934, the navy's plan, stands today",3.3 to 4.0,,0.1
+base-stores,"The navy's stores, still standing",2303.3,-3942.8,36.0,11.5,6.5,7.5,1.5,practice: two storeys,"yes, inferred","view and plan of the navy, stands today. Two storeys, no height measured",2.7 to 3.5,,-4.2
+base-petty,"Quarters of the unmarried petty officers, still standing",2354.9,-3935.3,47.2,13.8,7.5,7.5,1.5,practice: two storeys,"yes, inferred","view and plan of the navy, stands today. Two storeys, no height measured",1.8 to 2.5,,-4.4
+hospital-south-a,"House south of the hospital, south wing",2215.3,-3816.1,22.4,11.6,29.2,,,not known,open,"the navy's plan, August 1943, stands today",9.7 to 10.2,,113.5
+hospital-south-b,"House south of the hospital, west wing",2206.9,-3801.4,18.3,8.4,-58.5,,,not known,open,"the navy's plan, August 1943, stands today",10.0 to 10.9,,125.3
+hospital-north,House north of the hospital,2245.1,-3631.2,12.4,9.8,-75.7,,,not known,open,"the navy's plan, stands today",10.6 to 11.9,,21.5
+hospital-east,House in the hospital grounds,2265.8,-3666.2,28.1,20.2,28.3,,,not known,open,"the navy's plan, stands today",9.3 to 9.9,,4.7
+hospital-west,House west of the hospital,2150.7,-3762.0,18.4,15.9,28.6,,,not known,open,"the navy's plan, August 1943, stands today",13.7 to 13.7,,151.4
+hospital-mound,Building on the round mound,2144.8,-3704.1,13.9,9.1,-62.8,,,not known,open,"the navy's plan, stands today",outside the town survey,,141.3
+slope-south,House on the slope west of the hospital road,2151.1,-3809.9,12.8,11.3,-57.3,,,not known,open,"the navy's plan, stands today",outside the town survey,,132.9
+west-a,"Small house by the lane west of the Mercato, a",2569.9,-3816.1,7.7,4.7,5.3,3.0,0.5,photograph,open,photograph of about 1935 alone,2.3 to 2.4,,18.7
+west-c,"Small house by the lane west of the Mercato, c",2597.1,-3825.1,13.8,5.0,13.4,2.1,0.5,photograph,open,photograph of about 1935 alone,2.1 to 2.2,,12.4
+west-d,"Small house by the lane west of the Mercato, d",2604.4,-3814.3,5.0,4.6,102.4,2.8,0.5,photograph,open,photograph of about 1935 alone,2.2 to 2.2,,21.5
