@@ -9,6 +9,7 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 | Layer | Items | Researched | Agreed | Exact | Clean | **All four** |
 |---|---|---|---|---|---|---|
 | 0 Frame: pictures and plans on the grid | 9 | 0 | 0 | 7 | 9 | **0** |
+| 7b | The direction of the walls where the sum has none: the Mercato, Via Querini, the Casa del Balilla, house 29 by the barracks. Without it each may stand two degrees askew, and that alone is most of their margin | Codex, blind, on the pictures of 2024 and of 1940 | to do |
 | 1 Land: levels, and the shore of the whole bay | 16 | 13 | 0 | 1 | 16 | **0** |
 | 2 Water's edge: wall, quays, jetties | 10 | 3 | 0 | 1 | 10 | **0** |
 | 3 Streets: measured kerbs | 13 | 13 | 0 | 9 | 13 | **0** |
