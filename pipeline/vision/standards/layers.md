@@ -13,11 +13,11 @@
 | 4 | **Places** | where every building stands, its turn, the level of its ground floor | what still stands, read at the foot of the wall and not at the roof, the architects' plan, air photographs of the time | 0.5 m, 0.5°, 0.15 m in height |
 | 5 | **Shells** | outline, heights, openings, roofs | dimensioned drawings compared with the building as built, photographs of the time solved for the camera, surveys | 0.1 m on the plan, 0.2 m in height |
 | 6 | **Rooms** | walls, stairs, floors, ceilings, doors | drawings, what survives | 0.1 m |
-| 7 | **Fittings and furniture** | joinery, lamps as objects, furniture, signs, flags | the sheets for rooms and buildings | |
+| 7 | **Fittings and furniture** | joinery, lamps as objects, furniture, signs, flags. **For each door, window and shutter its hinge, its swing and its stop:** which side it hangs on, whether it opens in, out, slides, folds or rolls, and how far | the sheets for rooms and buildings | |
 | 8 | **Street life** | lamps, rails, trees, gardens, cars, boats | photographs, the sheets for streets and nature | |
 | 9 | **Surfaces** | materials and colours | the sheet for materials | |
 | 10 | **Light** | sun and sky, and the design of the lighting | the sheets for light and lighting | |
-| 11 | **Life** | everything that moves: water, flags, doors, clocks, shadows through a day, bicycles, cars, boats, aircraft. People stand here too, last of all | films and photographs of the time for how a thing moves, the sheets for speed and weight | see below |
+| 11 | **Life** | everything that moves: water, trees and plants in the wind, flags, awnings, doors and shutters as they open, clocks, shadows through a day, bicycles, cars, boats, aircraft. People stand here too, last of all | films and photographs of the time for how a thing moves, the sheets for speed and weight | see below |
 | 12 | **Pictures** | cameras, stills, films, the page | everything above | |
 
 **People.** The layer is there and stays empty. The owner's word is no people in the pictures, because they looked false. It opens only when the owner says so, by a test shown to the owner first.
@@ -68,16 +68,16 @@ A lock used to be given to a layer as a whole, and a layer as a whole can look b
 |---|---|---|---|
 | 5 Shells | wall, opening, roof of every building | 0.1 m on plan, 0.2 m in height, and the overlay falls on two photographs | whoever didn't build it |
 | 6 Rooms | room, stair, door | 0.1 m, and every door leads to where the drawing says | the same |
-| 7 Fittings and furniture | kind of thing, and each that stands alone | the right form, size and number, by a sheet or a photograph; else its grade says D | the same |
+| 7 Fittings and furniture | kind of thing, and each that stands alone; every door and shutter | the right form, size and number, by a sheet or a photograph; else its grade says D. Hinge and swing by the arc on the plan, the hinges in a photograph or the door that survives | the same |
 | 8 Street life | lamp, tree, rail, garden, car, boat | stands where a photograph shows it, or is labelled inferred | the same |
 | 9 Surfaces | material | beside a real photograph at full size, in two lights | the same |
 | 10 Light | scene | sun by date and hour, lamps by kind and number, a written design | the same |
-| 11 Life | thing that moves | speed, weight and path by a film or by physics; no wheel, flag or wave stands still that should turn | the same |
+| 11 Life | thing that moves | speed, weight and path by a film or by physics; no wheel, flag or wave stands still that should turn. **One wind for the whole scene:** its direction and strength are written down, and trees, flags, awnings, smoke and water all obey it. Each kind of tree moves as that tree does: a palm bends its fronds from a stiff trunk, a eucalyptus hangs and shivers, a cypress sways whole, a tamarisk ripples. A door turns on the hinge that layer 7 gave it, clears the floor and the furniture, and stops where it stops | the same |
 | 12 Pictures | picture, film, page | nothing in it from an open layer; somebody who didn't make it has looked at it at full size beside a real photograph | a second person, then the owner |
 
 **The lock itself.** The sealed files get a number that people can read (ground 1.0), a fingerprint of every file, the acceptance sheet of that day, the list of concessions, and a mark in the history of the repository. A sealed number is never written over. What comes later is 1.1, with a line that says what changed, why, by which new source and who agreed.
 
-*Where this comes from:* accuracy by points that had no part in the fit and blunders at three times the limit, as surveyors do (ASPRS 2024); the doubt taken off the limit and never added (JCGM 106); work in progress, shared and published kept apart, as in building (ISO 19650); the reasoning published and open to be refuted (London Charter, Seville Principles). Read in [how-others-verify.md](../../../film/site/review/evidence/how-others-verify.md), but for ISO 19650, which we know by its name only and have not opened.
+*Where this comes from:* accuracy by points that had no part in the fit and blunders at three times the limit, as surveyors do (ASPRS 2024); the doubt taken off the limit and never added (JCGM 106); work in progress, shared and published kept apart, as in building (ISO 19650); the reasoning published and open to be refuted (London Charter, Seville Principles). Read in [how-others-verify.md](../../../film/site/review/evidence/how-others-verify.md) and, item by item against our own work, in [practice.md](practice.md). ISO 19650 we know from the published British guidance to its second part, and not from the standard itself.
 
 ## The photograph as surveyor
 

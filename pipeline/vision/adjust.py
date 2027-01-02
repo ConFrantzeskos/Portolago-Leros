@@ -3,6 +3,7 @@ each reader slips. What comes out is where each building stands by all the evide
 
     python adjust.py            every building: move, turn, and the margin at two chances in three
     python adjust.py townhall   one building, with each source left out in turn
+    python adjust.py tests      the surveyor's tests of the whole net, and every margin at 19 chances in 20
 """
 import sys
 from math import hypot, radians
@@ -24,8 +25,10 @@ def table():
     for k, v in canon.layer("places").items():
         for who, rows in v.get("measured", {}).items():
             s = surveys[who]
+            moved = canon.step(k, s["root"])                                                   # a picture that lies off just here, by what its neighbours say: the same knowledge as canon.py
             for name, e, n, *_ in rows:
-                h, a, b = v.get("reads_at", {}).get(name, v.get("high", 9.0)), s["reading"], s["reading"]
+                h = v.get("reads_at", {}).get(name, v.get("high", 9.0))
+                a = b = max(s["reading"], 0.05)                                                # nobody reads a wall better than 5 cm; a survey whose whole doubt stands in `common` says 0
                 if name in v.get("points", {}):
                     x, y = canon.on_grid(k, [v["points"][name]])[0]
                     normal = None
@@ -38,7 +41,10 @@ def table():
                     a = ALONG
                 if s["root"].startswith("plan"):
                     a, b = hypot(a, MEANT), hypot(b, MEANT)
-                out.append((k, (x, y), h, s["root"], who, e - x, n - y, a, b, normal))
+                de, dn = e - x, n - y
+                if moved:
+                    de, dn, a, b = de - moved[0], dn - moved[1], hypot(a, moved[2]), hypot(b, moved[2])
+                out.append((k, (x, y), h, s["root"], who, de, dn, a, b, normal))
     return out
 
 
@@ -49,6 +55,7 @@ def solve(rows, leave=()):
     off = {r: 3 * len(houses) + 4 * i for i, r in enumerate(roots)}
     n = 3 * len(houses) + 4 * len(roots)
     middle = {k: np.mean([r[1] for r in rows if r[0] == k], axis=0) for k in houses}
+    solve.rows = rows
     A, y, w, tag = [], [], [], []
 
     def add(row, value, error, name):
@@ -89,7 +96,37 @@ def solve(rows, leave=()):
         soft = np.array([1.0 if t is None or abs(q) < 1.5 else 1.5 / abs(q) for q, t in zip(miss, tag)])
     s = np.sqrt(soft) * w
     C = np.linalg.inv((A * s[:, None]).T @ (A * s[:, None]))
+    J = A * (np.sqrt(soft) * w)[:, None]
+    spare = 1 - np.einsum("ij,jk,ik->i", J, C, J)                                              # the share of each reading that the others check: 0 is nobody, 1 is fully
+    solve.told = [(t, float(q), float(r)) for q, t, r in zip(miss, tag, spare) if t is not None]
     return houses, roots, at, off, x, C, [(rows[t], float(q)) for q, t in zip(miss, tag) if t is not None], middle
+
+
+def margins(got):
+    """How far out each house may be at 19 chances in 20: the long half-axis of its ellipse, in metres."""
+    return {k: (5.991 * np.linalg.eigvalsh(got[5][i:i + 2, i:i + 2])[-1]) ** .5 for k, i in got[2].items()}
+
+
+def tests(got):
+    """What a surveyor asks of a solved net, before any single answer counts. Are the margins that we gave the readings true, all of them together (the global test)?
+    Which reading stands out (the local test, at 3.29, one in a thousand)? How much of each place is checked by others at all? And the margin of each house at 19
+    chances in 20, as an ellipse, not at 2 in 3."""
+    from scipy.stats import chi2
+    houses, roots, at, off, x, C, miss, _ = got
+    told = solve.told
+    dof = sum(r for _, _, r in told)
+    square = sum(q * q for _, q, _ in told)
+    low, high = chi2.ppf(0.025, dof), chi2.ppf(0.975, dof)
+    print(f"global test: {len(told)} readings, {dof:.0f} of them spare, {square:.0f} where {low:.0f} to {high:.0f} was to be expected: "
+          + ("passes" if low <= square <= high else "the margins we gave are too wide" if square < low else "the margins we gave are too narrow"), f"(factor {(square / dof) ** .5:.2f})")
+    out = [(abs(q) / max(r, 1e-6) ** .5, t, r) for t, q, r in told]
+    rows_ = solve.rows
+    print("local test:", "; ".join(f"{rows_[t][0]} by {rows_[t][4]} {z:.1f}" for z, t, r in sorted(out, reverse=True) if z > 3.29 and r > 0.05) or "no reading stands out")
+    far = margins(got)
+    for k in houses:
+        e = far[k]
+        mine = [(rows_[t][3], r) for t, _, r in told if rows_[t][0] == k]
+        print(f"{k:14s} within {e:.2f} m at 19 in 20, {sum(r for _, r in mine):.1f} spare readings from {len({r for r, _ in mine})} roots")
 
 
 def report(k, got):
@@ -101,6 +138,19 @@ def report(k, got):
 if __name__ == "__main__":
     rows = table()
     got = solve(rows)
+    if sys.argv[1:] == ["tests"]:
+        tests(got)
+        house = "palazzina-05"                                                                 # and the net tried itself: one house moved by 0.9 m, and one reading spoilt by 3 m
+        off = [(*r[:5], r[5] + 0.9, *r[6:]) if r[0] == house else r for r in rows]
+        found = report(house, solve(off))[0] - report(house, got)[0]
+        print(f"planted 0.90 m east at {house}: found {found:.2f}")
+        spoilt = next(i for i, r in enumerate(rows) if r[0] == "barracks" and r[9] is None)
+        solve([(*r[:5], r[5] + 3.0, *r[6:]) if i == spoilt else r for i, r in enumerate(rows)])
+        z = {spoilt: max(abs(q) / max(s, 1e-6) ** .5 for t, q, s in solve.told if t == spoilt)}
+        print(f"planted 3 m in one reading of the barracks by {rows[spoilt][4]}: it stands out at {z[spoilt]:.1f}, the limit is 3.29")
+        if abs(found - 0.9) > 0.1 or z[spoilt] <= 3.29:
+            raise SystemExit("adjust.py is broken: a planted mistake went through")
+        sys.exit()
     if len(sys.argv) > 1:
         for k in sys.argv[1:]:
             print(k, "all together: east %+.2f north %+.2f turn %+.1f, give or take %.2f, %.2f, %.1f" % report(k, got))

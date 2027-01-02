@@ -259,6 +259,8 @@ def main(argv: list[str] | None = None) -> int:
     errors += run_script([args.python, "film/site/review/ideas/check-canon-sources.py"], "check-canon-sources.py")
     if args.canon:
         errors += run_script([args.python, "pipeline/vision/canon.py"], "pipeline/vision/canon.py")
+        errors += run_script([args.python, "pipeline/vision/adjust.py", "tests"], "pipeline/vision/adjust.py tests")
+        errors += run_script([args.python, "pipeline/vision/accept.py"], "pipeline/vision/accept.py")
 
     if errors:
         print("\n=== REPO CHECK FAILED ===", file=sys.stderr)
