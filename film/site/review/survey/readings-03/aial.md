@@ -9,6 +9,8 @@
 
 ## Coverage
 
+[The follow-up on all 83 links without an exact catalogue URL](aial-editions.md) separates translations, companion papers, event listings and date conflicts. The linked Issuu files still await inspection.
+
 [Issuu’s profile](https://issuu.com/aial.leros) returned 403. Its direct reader supplied zero documents. The [inventory](aial-listings.csv) counts the 133 links and embeds in the body of 27 selected public AIAL pages. Removing repeated document keys leaves 107. Of those, 24 match catalogue URLs in 571 records, mostly individual leaves. The other 83 include translations, stand-alone slides and material outside scope. A further key already in the catalogue was absent from these listings. The complete profile total remains unknown.
 
 [One round of 25 searches](../../../../../research/searches.csv) AIAL03-01–25 includes 35 web listings with repeats. [Addresses](aial-links.csv) identify opened pages and failures. [The bibliography](../../../../../research/bibliography/codex.csv) distinguishes original texts, abstracts and leads known by citation. Eight new [catalogue entries](../../../../../research/catalogue/codex.csv) run from X0402 through X0409. A [separate file manifest](aial-sources.csv) preserves the 40 supporting copies, including site maps, alternate versions, and a proceedings volume checked and excluded. Their presence is no claim that they give independent evidence. The library already holds G0088 and X0136. No new ground survey or works drawings emerged.
