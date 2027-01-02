@@ -1,0 +1,37 @@
+item,reference_m,offered_m,signed_m,decision,quantity,site_basis,reason
+market,1.93,0.30,0.30,sign,floor,inferred,Keep the 1.93 trial as a floor tied by the street solution. Road and pavement vary. A single pavement label would reverse the north approach.
+barracks,1.10,0.50,0.79,widen,waterside yard,assumed,The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
+church,2.90,0.60,0.60,sign,exterior approach,inferred,Written nave +0.90 from the design zero. The 1939–40 print gives a flight but no precise platform.
+cinema,1.45,0.25,0.25,sign,drum foot,inferred,Agreed for the drum foot. The five possible edges at the centre do not define its level.
+customs,1.36,0.15,0.20,widen,avenue foot,inferred,The other pavement differs by up to 0.10. Keeping the old 0.08 comparison allowance as well gives 0.18. Allow 0.20 for transfer across dates.
+warehouse-25,1.10,0.60,0.79,widen,waterside yard,assumed,The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
+gonia-26,1.10,0.60,0.79,widen,waterside yard,assumed,The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
+casarossa-27,1.20,0.60,0.79,widen,waterside yard,assumed,The quay alone carries 0.48. No separate measurement of the rise behind it. Use the town allowance as an assumption at the apron only.
+iceworks-28,1.80,1.00,1.00,sign,trial entrance,assumed,Sign the assigned yard level as an assumption. Retain the west hill limit wherever the natural slope alone supplies the surface.
+mattantou-29,2.50,1.00,1.00,sign,trial entrance,assumed,Sign the assigned yard level as an assumption. Retain the west hill limit wherever the natural slope alone supplies the surface.
+hospital,10.50,1.50,3.00,widen,trial platform,assumed,The 10 and 15 contours predate the platform. A narrower 1.50 about 10.50 needs independent grading evidence. Use the existing hill allowance at the front.
+hotel,1.30,0.40,0.40,sign,trial door,inferred,Covers the full range 0.90 to 1.50. Keep the door and the sea arcade distinct.
+palazzina-05,5.29,0.20,0.60,widen,drawing zero,site mark,"Floor 5.59 less 0.30. E84 gives 4.99 as an alternative in this plot, 0.60 below 5.59. If excluded with reason, 5.29 as an inside reading still needs 0.30."
+palazzina-06,4.89,0.20,0.20,sign,drawing zero,site mark,"Agreed for the translation of 5.19 by 0.30. This is the north boundary value. If used for both inner gates, allow at least 0.33 or use the individual grades."
+palazzina-07,4.49,0.20,0.40,widen,drawing zero,site mark,E54 gives up to 5.19 against 4.79. First check whether plot 2 was repeated on plot 3 before discounting the difference.
+palazzina-08,3.84,0.20,0.30,widen,drawing zero,site mark,The place record itself allows 4.44 as well as 4.14 indoors. The difference propagates through the fixed plinth. Rear spot separate.
+palazzina-09,5.21,0.40,0.40,sign,drawing zero,site mark,5.51 less 0.30. Covers tentative 5.31 to 5.84. The side road is separate. No choice of digit.
+palazzina-10,4.34,0.30,0.30,sign,drawing zero,site mark,4.64 less 0.30. Covers high alternative 4.86. South corner 3.88 is 0.46 below zero. Carry the slope explicitly.
+querini,1.40,0.50,0.50,sign,southern frontage,inferred,The 1.40 reference must move with the grade of the street. Do not carry it flat to the northern shops.
+regina,5.20,0.60,0.60,sign,portal grade,inferred,A rising walk cuts across a low flight. No independent street tie to improve this.
+rifugio,10.40,1.50,3.00,widen,mouth,assumed,Inherits the hospital allowance even if the 0.10 drop is known exactly. Do not add another independent hill error.
+school,1.30,0.70,0.70,sign,approach,inferred,Portico and atrium tie to separate chains. Keep the written rises distinct.
+townhall,1.25,0.15,0.45,widen,main front,inferred,"Retain the 1.30 ±0.40 comparison. At 1.25 this needs 0.45. If the quay front also shares this bound, 1.00 ±0.35 needs 0.60. Keep it separate."
+club,1.20,0.80,0.80,sign,hall approach,assumed,Carry the proposed 0.80 as an assumption. Covers the 0.79 town allowance. No measured doorstep.
+balilla,1.50,0.80,0.80,sign,west porch approach,assumed,Carry the proposed 0.80 as an assumption. Covers the 0.79 town allowance. No measured doorstep.
+villa-01,4.78,0.20,0.20,sign,drawing zero,site mark,5.38 less 0.60. Covers the earlier reading allowance. The street bends away.
+villa-02,4.10,0.50,0.50,sign,drawing zero,site mark,4.70 less 0.60. Covers the two outside spots at 4.00 and 3.60. Keep each approach.
+villa-03,3.69,0.30,0.30,sign,drawing zero,site mark,4.29 less 0.60. Covers the 4.59 high alternative. Retain the uncertain digit.
+villa-04,2.69,0.20,0.20,sign,drawing zero,site mark,3.29 less 0.60. Covers the 3.19 alternative. The 2.22 east frontage is another station.
+workers-11,2.05,0.90,0.90,sign,type zero,assumed,Assumed site tie. Retain the 0.90 rise separately.
+workers-12,2.20,0.90,0.90,sign,type zero,assumed,Assumed site tie. Retain the 0.90 rise separately. The extra 0.15 starts below zero. Allow 1.05 only if the lower line is substituted.
+workers-13,2.10,0.90,0.90,sign,type zero,assumed,Assumed site tie. Retain the 0.90 rise separately.
+workers-14,1.60,0.90,0.90,sign,type zero,assumed,Assumed site tie. Retain the 0.90 rise separately.
+workers-15,1.20,0.90,0.90,sign,type zero,assumed,Assumed site tie. Retain the 0.90 rise separately. The extra 0.15 starts below zero. Allow 1.05 only if the lower line is substituted.
+regina-low,4.40,1.20,1.20,sign,trial ground,assumed,Conditional on presence. No level measured from a roof. No date assigned.
+regina-long,4.60,1.20,1.20,sign,trial ground,assumed,Conditional on presence. No level measured from a roof. No date assigned.

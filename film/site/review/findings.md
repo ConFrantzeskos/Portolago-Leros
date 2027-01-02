@@ -47,6 +47,28 @@ I am on the Mac in `Portolago/codex`. I can see `out/page`, `final`, `out/walk/n
 - **Inferred** · The related later accounts count as one source for the day. The first guest’s arrival and the governor’s movements are unknown. Page 415 also assigns an inauguration on Rhodes to him on the 21st.
 - **Needs** · A contemporary account of the ceremony, ideally the issues of 22 to 24 April already sought in [the archive list](../../../research/wanted.md).
 
+## 402 · The 20 cm allowance at flat 08 misses a recorded reading
+
+- **What** · [Sign 25 offers and widen 11](survey/readings-03/floor-comparison-cloud.csv). At [flat 08](https://github.com/ConFrantzeskos/Portolago-Leros/blob/bcbe6ce/pipeline/vision/canon/places.toml#L437), both 4.14 and 4.44 are recorded as possible floors. Subtracting 0.30 gives 3.84 or 4.14. The proposed 3.84 ±0.20 misses the second by 0.10. Allow 0.30. High confidence in the difference.
+- **Sources** · [Builder at bcbe6ce](https://github.com/ConFrantzeskos/Portolago-Leros/blob/bcbe6ce/film/site/review/survey/readings-03/floors-builder.csv), [my first return at 8dd831d](survey/readings-03/floor-limits-cloud.csv), [earlier alternatives](survey/readings-03/prior-cloud.csv), [the two town hall positions](survey/written-33.csv#L26-L27) and [the hill and town allowances](survey/readings-03/concessions-02-codex.md#L17-L19).
+- **Sheets** · Each offer matches the corresponding `level` at bcbe6ce. Use `signed_m` either way from `reference_m` for the specified point only. `site_basis` refers to the underlying evidence in 401. At a villa or flat the floor mark supports a derived drawing zero. A gate can be at another height. An assumption carries a search credit only.
+- **Seen by** · Compared after my return was pushed. Five proposals known beforehand as recorded in 401. I accept 0.90 at workers 12 and 15 now that the type zero is named. Keep the additional 0.15 below that line. I accept 0.50 for villa B about 4.10. There are two approaches.
+- **Inferred** · Flat 06's 4.89 ±0.20 will serve as a drawing zero. At the lower gate the difference is 0.274 m before 5 cm for interpolation. Allow at least 0.33 if both gates must share that figure. At the town hall the main front at 1.25 needs 0.45 to cover the older 1.30 ±0.40 interval. The quay is separate. These are conservative working limits.
+- **Needs** · Builder to retain the competing readings at 05, 07 and 08, the uncertainty at the four quay yards and the shared hospital and shelter estimate. Keep the customs front, main town hall front and their later or adjoining pavements distinct. Mac to keep the typed credits in 400 separate from searches.
+
+### What we now know that we didn't
+
+1. A sewer falls 68 cm between two junctions. Its last visible arrow stops short of the bay.
+2. The 1934 market plan puts one pavement above the floor and the opposite one below it.
+3. The town hall section gives a 15 cm step up to the shops.
+4. Villa B has two different approach levels below a single floor.
+5. The two inner gates at flat 06 appear to differ by about 15 cm.
+6. At flat 08 the disputed floor digit matters even before the rear garden is considered.
+7. Two types of level appear at the workers’ houses. The drawings give a rise. The position on the street remains uncertain.
+8. Four bands run across the cinema steps in the square photograph. A fifth appears between the piers.
+9. At Regina the lower edge of the flight disappears as the pavement rises.
+10. Ten housing blocks have a floor figure on a site drawing. Some figures are too faint to settle to the nearest tenth of a metre.
+
 ## 401 · The margin depends on which point it covers
 
 - **What** · [My 36 returns](survey/readings-03/floor-limits-cloud.csv) give 19 written dimensions or levels, three entrances with visible steps and 14 assumptions. Ten have a floor mark on a site sheet, nine rely on an inferred site level and 17 on an assumed one. High confidence in the distinction. The proposed limits are concessions for the quantities named.
