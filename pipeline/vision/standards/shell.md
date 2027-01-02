@@ -14,7 +14,7 @@ This page is the way that the Mercato, the hotel, the cinema, the town hall, Via
 
 **1. Take the building.** One line in your push: what you take, and that nobody else has it. [PLAN.md](../../../PLAN.md) says who has what.
 
-**2. Everything that is known about it, on one sheet.** Its file 01, its evidence notes, `python3 research/catalogue.py find …`, the drawings, a survey if anybody ever made one, and every photograph, those too where it stands in the background. Lay them all out before you look at the model. Then the six questions of [layers.md](layers.md#before-a-wall-is-drawn).
+**2. Everything that is known about it, on one sheet.** Its file 01, its evidence notes, `python3 research/library.py ask …`, the drawings, a survey if anybody ever made one, and every photograph, those too where it stands in the background. Lay them all out before you look at the model. Then the six questions of [layers.md](layers.md#before-a-wall-is-drawn).
 
 **3. The ground at its feet.** `canon.pavement(e, n)` at every door and corner. The ground is not yours to change. Where it can't be right, say so.
 

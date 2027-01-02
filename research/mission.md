@@ -61,7 +61,7 @@ Two pages at most. Tables go into a `.csv` beside it.
 
 Eight ways in, for every subject. Try them all before you write "not known".
 
-1. **Our own shelves.** `python3 research/catalogue.py find …`, then ask the builder, who holds material that isn't in the public lists and will look.
+1. **Our own shelves.** `python3 research/library.py ask …`, then ask the builder, who holds material that isn't in the public lists and will look.
 2. **Down through the footnotes,** until you hold the paper itself or its shelf mark. A book that cites a book is one step, not an end. Most of what is in print about Portolago goes back to a handful of writers.
 3. **Up through those who cite it.** Who used the same source later, and saw a different sheet?
 4. **The holder's own catalogue, in the holder's language.** Portolago is also Porto Lago, Porto-Lago, Lakki, Laki, Λακκί, Λακκίον, Πόρτο Λάγκο; Leros is Lero, Λέρος, İleryoz. Then the bay's parts: Gonia, Lepida, San Giorgio, Temenia, Merikia, Serocampo. Ships, units, firms and people are often filed where the town isn't.

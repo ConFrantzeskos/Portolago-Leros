@@ -1,0 +1,52 @@
+# One idea to a line, in every language our sources use. A question that uses one of the words finds them all.
+# A star stands for any ending. Accents and capitals don't matter.
+market, markets, mercat*, αγορα*, markt, marche
+clock, clocks, orologi*, ρολο*
+hotel, hotels, alberg*, ξενοδοχ*
+cinema, cinemas, cinematograf*, teatr*, theatre*, κινηματογρ*, θεατρ*
+church, churches, chies*, εκκλησ*, ναος, ναου, san francesco
+school, schools, scuol*, σχολει*
+town hall, municip*, casa del fascio, δημαρχ*
+customs, dogan*, τελων*
+barracks, caserm*, στρατων*
+hospital, hospitals, ospedal*, infermeri*, νοσοκομ*
+harbour, harbor, λιμαν*, λιμην*
+quay, quays, banchin*, προκυμ*, seafront, lungomare
+jetty, jetties, pier, piers, molo, moli, pontil*, προβλητ*
+seaplane*, flying boat*, idrovolant*, idroscal*, υδροπλαν*
+submarine*, sommergibil*, υποβρυχ*
+hangar*, aviorimess*, υποστεγ*
+arsenal*, ναυσταθμ*
+warehouse*, magazzin*, αποθηκ*
+housing, alloggi*, case operaie, palazzin*, villin*, κατοικι*, εργατικ*
+garden*, giardin*, κηπο*
+tree, trees, alber*, δεντρ*, δενδρ*
+eucalypt*, eucalipt*, gum tree*, ευκαλυπτ*
+arch, arches, arcad*, arco, archi, portic*, καμαρ*, αψιδ*
+palm, palms, palma, palme, φοινικ*
+marsh*, swamp*, palud*, acquitrin*, ελος, ελωδ*, βαλτ*
+street*, road, roads, viale, viali, strad*, δρομο*, οδος, λεωφορ*
+square, piazz*, πλατει*
+water, acqua, acque, acquedott*, υδρευσ*, νερο, νερα
+sewer*, drain*, fognatur*, αποχετευσ*
+window*, finestr*, παραθυρ*
+door, doors, porta, porte, πορτ*, θυρα*
+roof, roofs, tetto, tetti, copertur*, terrazz*, στεγη*, δωμα*
+plaster*, intonac*, επιχρισμ*, σοβα*
+colour*, color, colors, tinta, tinte, χρωμ*
+tile, tiles, piastrell*, mattonell*, πλακακ*
+marble, marm*, graniglia, terrazzo, μαρμαρ*, μωσαικ*
+shop, shops, botteg*, negozi*, καταστημ*, μαγαζ*
+butcher*, macell*, κρεοπωλ*, χασαπ*
+fish, pesce, pescher*, ιχθυ*, ψαρι*
+bank, banks, banca, banche, banco, τραπεζα*
+plan, plans, pianta, piante, piano regolatore, κατοψ*, σχεδι*
+map, maps, mappa, mappe, χαρτη*, χαρτες
+photograph*, photo, photos, fotografi*, φωτογραφ*
+bomb*, βομβ*
+earthquake*, terremot*, σεισμ*
+census, censiment*, απογραφ*
+worker*, operai*, εργατ*
+contractor*, impresa, imprese, appalt*, εργολαβ*
+architect, architects, architett*, αρχιτεκτ*
+inaugurat*, inauguraz*, opening, opened, εγκαινι*

@@ -69,7 +69,7 @@ python3 scripts/check_island.py
 # Canon, engine unit & planted-fault tests, and lint
 make canon BPY_PYTHON=.venv/bin/python
 make test BPY_PYTHON=.venv/bin/python
-ruff check pipeline/engine scripts/check_repo.py research/index.py tests
+ruff check pipeline/engine scripts/check_repo.py research/library.py research/twins.py tests
 ```
 
 6. Open a pull request against `main` (or the active integration branch noted in the issue). Cite your sources, attach before/after views from the same camera for visual changes, and report which checks you ran.
@@ -91,7 +91,7 @@ Autonomous models working on Portolago follow [`AGENTS.md`](AGENTS.md) and [`PLA
 
 ## 4. Zero-Cost CI Policy
 
-This repository is public and runs GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) strictly on standard free `ubuntu-latest` runners with zero paid minutes and zero uploaded build artifacts. Every CI check can also be run completely offline via `make check`, `make canon BPY_PYTHON=.venv/bin/python`, `make test BPY_PYTHON=.venv/bin/python`, and `ruff check pipeline/engine scripts/check_repo.py research/index.py tests`.
+This repository is public and runs GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) strictly on standard free `ubuntu-latest` runners with zero paid minutes and zero uploaded build artifacts. Every CI check can also be run completely offline via `make check`, `make canon BPY_PYTHON=.venv/bin/python`, `make test BPY_PYTHON=.venv/bin/python`, and `ruff check pipeline/engine scripts/check_repo.py research/library.py research/twins.py tests`.
 
 ---
 

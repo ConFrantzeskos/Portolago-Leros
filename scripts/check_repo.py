@@ -253,6 +253,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.strict_media:
         errors += check_media()
     errors += run_script([args.python, "research/catalogue.py"], "research/catalogue.py")
+    errors += run_script([args.python, "research/library.py", "check"], "research/library.py check")
+    errors += run_script([args.python, "research/test_library.py"], "research/test_library.py")
     errors += run_script([args.python, "research/test_review.py"], "research/test_review.py")
     errors += run_script([args.python, "research/test_record.py"], "research/test_record.py")
     errors += run_script([args.python, "research/test_record_review.py"], "research/test_record_review.py")

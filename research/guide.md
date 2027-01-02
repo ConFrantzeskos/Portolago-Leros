@@ -13,7 +13,7 @@ Use [the research questions](questions.csv) and the [current board](../pipeline/
 Run the following from the Git checkout with Python 3.9 or later.
 
 ```sh
-python3 -B research/catalogue.py find Portolago
+python3 -B research/library.py ask Portolago
 python3 -B research/review.py review Q01
 python3 -B research/review.py find 'Λακκί' --limit 15
 python3 -B research/review.py find 'C002' --json --limit 0

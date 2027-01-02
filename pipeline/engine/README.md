@@ -16,7 +16,7 @@ See [ARCHITECTURE.md](../../ARCHITECTURE.md) for how this suite connects to `pip
 | From a pixel to the ground | `python3 pipeline/engine/photogrammetry.py ray <camera> x y z` | `reading_error_m` is pixel-reading uncertainty alone; the camera's own pose margin comes on top. |
 | Before a town or shell goes to the judge | `python3 pipeline/engine/mesh_audit.py blend <file> [--prefix name] [--ground pattern]` | Feet in the air with loose points, broken meshes, thin sheets (UE 5.8+ backface/ray leaks), and albedos `> 0.80`. ~20 s for 2,256 objects. Checks whether another piece carries the foot (`stands_on_another_piece_count`); pieces `≥ 1 m` up are listed (`aloft_not_judged`) and not misflagged. If it says `NO GROUND IN THIS FILE`, no foot was checked. **It takes nobody's look away.** |
 | Stray coordinate burndown | `python3 pipeline/engine/mesh_audit.py strays` | Structured count of legacy hardcoded coordinates across `pipeline/vision/`. |
-| Before searching the web | `python3 research/index.py query "words" [--kind photograph]` | Searches all three desks and the dossiers in one go (auto-rebuilds `work/research.db` when any table changes). `catalogue.py find` still works. |
+| Before searching the web | `python3 research/library.py ask hotel arches` | The library's one door: what we say, how sure, the sources, the pages we hold, our notes and earlier searches, in English, Italian or Greek. |
 | On the M5, for anything using the GPU | `python3 pipeline/engine/gpu_queue.py run --owner unreal --job "…" -- <cmd>`; `gpu_queue.py status` | One shared kernel `fcntl.flock` lock across clones and Unreal (`../work/gpu.lock` on the render Mac, or `$PORTOLAGO_GPU_LOCK`). Killing a wrapper keeps the lock held while the child process runs. Blender's queue takes it picture by picture via `gpu_queue.turn()`. |
 | Several houses together, without the full town | `python3 pipeline/engine/scene_graph.py build customs cinema --out work/modular` | Linked `.blend` houses and an OpenUSD `.usda` stage with `canon.version()` + SHA-256 caching. `out_of_date_in_town` names houses built from older code. The Mercato still comes from `town.py` alone. |
 | For somebody with QGIS / GIS | `make gpkg BPY_PYTHON=.venv/bin/python` (or `pipeline/engine/gis.py export` / `transform`) | Exports canon Layers 1–4 and solved cameras as an OGC GeoPackage (`EPSG:32635`), WGS 84 GeoJSON (`EPSG:4326`), and transforms to/from GGRS87 (`EPSG:2100`). |
@@ -47,7 +47,7 @@ Run checks and tests anytime with:
 make check                                      # Zero-dependency stdlib gate
 make canon BPY_PYTHON=.venv/bin/python          # Canon planted-fault checks
 make test BPY_PYTHON=.venv/bin/python           # Engine planted-fault tests
-ruff check pipeline/engine scripts/check_repo.py research/index.py tests
+ruff check pipeline/engine scripts/check_repo.py research/library.py research/twins.py tests
 ```
 
 ---
@@ -75,6 +75,6 @@ Ten of ten tests passed on Antigravity's machine, while the first run on GitHub 
 4. On a real town of 2,256 objects, `mesh_audit.py` originally missed a house 1.5 m up, ignored a wall with `"garden"` in its name, treated a Market `"street"` column as ground, and flagged 151 interior/upper objects; it now checks whether another piece carries the foot, leaving six real leads by the villas and customs house (verified on a planted Blender scene).
 5. `verify-blind` previously returned "Blind, proven" for a nonexistent filename.
 6. A cached building in `scene_graph.py` stayed stale when one of its imported helper modules changed.
-7. `research/index.py` served stale results after CSV updates and broke FTS5 syntax on `dell'albergo`, `sea-wall`, and `O0616/X0016`; it now auto-rebuilds on mtime change and safely escapes queries.
+7. The first search tool (`research/index.py`) gave stale results and broke on `dell'albergo`, `sea-wall` and `O0616/X0016`. `research/library.py` took its place on 2 January 2027 and is tested on all three.
 8. Initial focal-length guesses could trigger false RANSAC suspicion on good ties, and non-square scan aspect ratios were dropped (mended; no separate test yet).
 9. `coordination.py` now includes an executable `rotate` command alongside `rotate-plan`.

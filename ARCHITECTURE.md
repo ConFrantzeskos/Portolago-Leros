@@ -8,7 +8,7 @@ This note explains how the archive, the measurements, the Blender scenes, the ch
 
 ```mermaid
 flowchart TD
-    S["Primary Sources & Archives<br/>(Full Working Library Outside Git · Selected Credited Prints in film/site/archive/)"] --> R["Research Library (research/)<br/>Per-Desk CSV Catalogues · Mission Dossiers · SQLite FTS5 & dHash (index.py)"]
+    S["Primary Sources & Archives<br/>(Full Working Library Outside Git · Selected Credited Prints in film/site/archive/)"] --> R["Research Library (research/)<br/>Per-Desk CSV Catalogues · Mission Dossiers · One door (library.py)"]
     R --> P["Photogrammetry & Geodesy (pipeline/engine/)<br/>OpenCV RANSAC, Lens Distortion & Covariance (photogrammetry.py)<br/>pyproj UTM35N / GGRS87 & QGIS GeoPackage (gis.py)"]
     P --> C["Shared Canon (pipeline/vision/canon/)<br/>Layers 0 to 5 (Frame .. Shells) · canon.py · adjust.py"]
     C --> B["3D Building & Town Scripts<br/>pipeline/vision/*.py · bench.py · scene_graph.py"]
@@ -36,7 +36,8 @@ We let people and language models do what requires reading, judgement, and histo
 | Layer checks, version fingerprints, and joint placement adjustment | `canon.py`, `adjust.py` | [`pipeline/vision/canon.py`](pipeline/vision/canon.py), [`adjust.py`](pipeline/vision/adjust.py) |
 | Modular linked `.blend` scenes and OpenUSD stage export | Blender `bpy`, SHA-256 cache | [`pipeline/engine/scene_graph.py`](pipeline/engine/scene_graph.py) |
 | Path-traced rendering and single-GPU sharing on the Mac M5 | Blender Cycles, Unreal (pilot), OS `fcntl.flock` | `farm.py`, [`pipeline/engine/gpu_queue.py`](pipeline/engine/gpu_queue.py) |
-| Full-text lookup across desks and duplicate-image detection | SQLite FTS5, 64-bit dHash | [`research/index.py`](research/index.py) |
+| One question to everything we say, cite and hold, in three languages; what we hold and haven't read | SQLite FTS5 | [`research/library.py`](research/library.py) |
+| The same picture on several sites | 64-bit dHash | [`research/twins.py`](research/twins.py) |
 | Table, canon, privacy, path, media, and unit-test checks on every push | GitHub Actions (`ubuntu-latest`, free on public repos) & local pre-push hook | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`scripts/check_repo.py`](scripts/check_repo.py), [`tests/`](tests/) |
 | Editorial direction, publishing live, spending, outside letters, and film approval | The owner | [`AGENTS.md`](AGENTS.md) |
 

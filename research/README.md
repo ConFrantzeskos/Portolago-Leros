@@ -1,19 +1,38 @@
-# The Library: Where a Find Goes, and What Is Written About It (`research/`)
+# The library
 
-For everyone who searches: the builder, Codex, Antigravity, human researchers, and any helper. **The builder keeps it:** sets the rules, checks every list before it comes into the main branch, and answers for what is in it. What we search for, and who leads what, is in [the research mission](mission.md). The pictures and papers belong to their makers and holders, not to us.
+**One door. Ask it before you search anywhere else:**
 
-Four kinds of thing are kept in four places and tied together by one permanent identifier:
+```bash
+python3 research/library.py ask hotel arches
+```
 
-| What | Where | Rule |
+It answers from everything at once: what we say and how sure we are, the sources with their links, the pages we hold, our own notes, and what somebody has already looked for. English, Italian and Greek questions find the same things ([words.txt](words.txt)). `ask X0183` gives one source and everything that rests on it.
+
+**Three questions, three places. Each fact is written once.**
+
+| The question | Where the answer is kept | Its rule |
 | --- | --- | --- |
-| **The record** of a source | `research/catalogue/`, one list per desk: `builder.csv`, `codex.csv`, `antigravity.csv` | One row per thing. Only its own desk writes in a list, so two branches never collide |
-| **The original**, the file itself | Never in Git. On the machine that fetched it, in `Portolago/library/<identifier>/`, under the name it came with | Never edited, cropped, or renamed. Work on a copy. Its SHA-256 goes into the record |
-| **A reading**: a point, a figure, a quotation | `film/site/review/survey/*.csv` for points, `film/site/review/evidence/*.md` for text, `research/dossiers/` for mission dossiers | The identifier stands beside every reading, with page, frame, or sheet |
-| **What we conclude** | `pipeline/vision/canon/*.toml` | Its grade, its margin, and its sources. [`verified.md`](../pipeline/vision/standards/verified.md) decides what counts as a second witness |
+| **What is true, and how sure?** | [The record](record.md), joined from the files where each claim stands | Every claim names its source, its margin and its reader. [`verified.md`](../pipeline/vision/standards/verified.md) says what counts as a second witness |
+| **Where does it come from?** | The catalogue: `catalogue/builder.csv`, `codex.csv`, `antigravity.csv` | One number for each thing, never changed. Only its own desk writes in a list |
+| **What do we hold, and has it been read?** | The shelf: `shelf/<desk>.csv`, one row for each work | Done when a named reader has gone through all of it, said whether it bears on the town and, if it does, given it a number |
+
+**The day's work at a desk, in three commands:**
+
+```bash
+python3 research/library.py scan <your folder> <your desk>
+```
+```bash
+python3 research/library.py left
+```
+```bash
+python3 research/library.py check
+```
+
+`scan` takes in whatever has come onto your machine: nothing stays off the list, and a work that has changed since it was read is opened again. `left` shows what nobody has finished, the works that name the town most often first. `check` runs before every push. The originals stay on the machine that fetched them, never edited, never in Git; private pictures are named in a `not-sources.txt` beside them and are only counted. The pictures and papers belong to their makers and holders, not to us.
+
+**How it came to this, 2 January 2027.** The owner asked whether everything on disk had been read. We had eight tools and forty lists and couldn't say. The first question put through this door found the Banco di Roma's dates in our own notes, four hours after three new searches had found nothing. So: the door first, the web second.
 
 ---
-
-**To ask what something rests on, start with [the record](record.md):** `python3 research/record.py about market`, or `on X0183` for everything that one source carries.
 
 ## Working from a Question & Mission Dossiers
 
@@ -23,33 +42,11 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 
 ---
 
-**Seen means numbered.** Whoever looks through a book, a deck or a folder gives every picture that bears on Portolago its own row in the catalogue the same day. A note in a file of readings isn't enough: 111 pictures lay unfound for two days because they were described there and had no number.
+**Seen means numbered.** Whoever looks through a book, a deck or a folder gives every picture that bears on Portolago its own row in the catalogue the same day, and then writes the work off on the shelf.
 
-## Searching & Indexing (`catalogue.py` and `index.py`)
+**One picture on five sites is one witness.** `python3 research/twins.py <folder>` finds the same picture in another size. Compare each pair yourself before you count.
 
-Before starting any new external search:
-
-1. **Search the three catalogues and the dossiers.**
-   A query refreshes the SQLite index in `work/research.db` if a source has changed. Use `stats` to check the counts or `build` to rebuild it explicitly.
-   ```bash
-   python3 research/index.py build
-   python3 research/index.py stats
-   python3 research/index.py query "hospital 1936 balustrade" --limit 15
-   # Or via Makefile:
-   make index
-   ```
-   The index also stores readings, assessments, receipts and searches. The query above returns catalogue and dossier matches. Use the [reading guide](guide.md) to trace a result through earlier work. Check [originals](originals.csv) and [cuts](cuts.csv) separately for the parent of a reproduction.
-
-   Scan a local image folder for possible duplicates and compare each suggested pair before counting witnesses.
-   ```bash
-   python3 research/index.py duplicates film/site/archive --max-dist 8
-   ```
-2. **Classic CSV lookup (`catalogue.py`):**
-   ```bash
-   python3 research/catalogue.py find hospital 1936
-   ```
-3. **Check known unexamined archival shelf marks:** [wanted.md](wanted.md) lists papers whose shelf marks are known but that nobody here has seen yet.
-4. **Log every search (including zero-hit searches):** Write where you looked and for what in `research/searches.csv` (`date, desk, question, collection, words used, looked through, kept`). Recording an empty search saves the next desk from repeating it.
+**An empty search is a find.** Write it in `searches.csv` (`date, desk, question, collection, words used, looked through, kept`), so that nobody does it again. What has a shelf mark and hasn't been seen goes into [wanted.md](wanted.md).
 
 ---
 

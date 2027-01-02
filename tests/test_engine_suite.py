@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "pipeline/vision"))
 sys.path.insert(0, str(ROOT / "pipeline/atlas"))
 
 from pipeline.engine import coordination, gis, gpu_queue, mesh_audit, photogrammetry, scene_graph  # noqa: E402
-from research import index as research_index  # noqa: E402
+from research import twins  # noqa: E402
 from scripts import check_repo  # noqa: E402
 
 
@@ -312,27 +312,10 @@ def test_gap5_coordination_board_and_rotation_plan(tmp_path: Path):
 
 
 # ---------------------------------------------------------------------------
-# Gap 6: Compiled SQLite + FTS5 Research Engine & Perceptual dHash
+# Gap 6: The same picture in two sizes (the library's search has its own tests in research/test_library.py)
 # ---------------------------------------------------------------------------
 
-def test_gap6_research_fts5_and_dhash_duplicates(tmp_path: Path):
-    db = tmp_path / "research.db"
-    stats = research_index.build_index(db)
-    assert stats["catalogue_rows"] >= 1700
-    assert stats["build_seconds"] < 5.0
-
-    res = research_index.query_index("town hall", db_path=db, kind="photograph", limit=10)
-    assert res["elapsed_ms"] < 200.0
-    assert len(res["catalogue_hits"]) >= 1
-
-    # An apostrophe, a slash and a hyphen are part of our words
-    for q in ("dell'albergo", "O0616/X0016", "sea-wall", "town OR hall", "alberg*"):
-        research_index.query_index(q, db_path=db)
-    # An index older than its sources is built again before it answers
-    assert not research_index.stale(db)
-    os.utime(db, (1, 1))
-    assert research_index.stale(db)
-
+def test_gap6_same_picture_found(tmp_path: Path):
     # Perceptual duplicate test: original vs resized/re-saved JPEG vs completely different image
     img_dir = tmp_path / "prints"
     img_dir.mkdir()
@@ -349,7 +332,7 @@ def test_gap6_research_fts5_and_dhash_duplicates(tmp_path: Path):
         od.line([(x, 0), (255 - x, 255)], fill=(10, 10, 10), width=6)
     other.save(img_dir / "different.png")
 
-    dups = research_index.find_near_duplicates(img_dir, max_dist=6)
+    dups = twins.find_near_duplicates(img_dir, max_dist=6)
     found = {(p["a"], p["b"]) for p in dups["pairs"]}
     assert ("copy_small.jpg", "orig.png") in found
     assert all("different.png" not in pair for pair in found)

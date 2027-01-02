@@ -27,7 +27,7 @@ Stop and say so if there is less than 32 GB of memory or 40 GB of free disk.
 git clone --depth 1 --branch claude/eloquent-lamport-3ip2o5 https://github.com/ConFrantzeskos/Portolago-Leros.git repo
 ```
 
-Read `repo/pipeline/vision/README.md`, and [the tools on one page](../engine/README.md): `make -C repo check PYTHON=../bl/bin/python` for the repository, `mesh_audit.py blend` for a town you have built, `photogrammetry.py` for a photographer, `research/index.py query` for a search in the library, `gpu_queue.py` for the graphics chip. The first and the last two need no packages, but Python 3.11 or newer: once section 3 is done, use `bl/bin/python`.
+Read `repo/pipeline/vision/README.md`, and [the tools on one page](../engine/README.md): `make -C repo check PYTHON=../bl/bin/python` for the repository, `mesh_audit.py blend` for a town you have built, `photogrammetry.py` for a photographer, `research/library.py ask` for a search in the library, `gpu_queue.py` for the graphics chip. The first and the last two need no packages, but Python 3.11 or newer: once section 3 is done, use `bl/bin/python`.
 
 The town is built on the island model, which is a release file and not in the clone. Once section 3 has made `reelenv`, fetch it, checked against `SHA256SUMS`:
 

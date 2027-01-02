@@ -2,14 +2,14 @@ PYTHON ?= python3
 # Give your own: make test BPY_PYTHON=path/to/python
 BPY_PYTHON ?= $(if $(wildcard /tmp/bpy311/bin/python),/tmp/bpy311/bin/python,python3)
 
-.PHONY: help check canon test index gpkg board hook
+.PHONY: help check canon test ask gpkg board hook
 
 help:
 	@echo "Portolago deterministic verification & engine targets:"
 	@echo "  make check   - Run stdlib repo, CSV, TOML/JSON, privacy, catalogue & review checks"
 	@echo "  make canon   - Run canon.py (planted-fault tests + 6-layer audit)"
 	@echo "  make test    - Run pytest engine test suite (tests/)"
-	@echo "  make index   - Compile SQLite FTS5 research database (work/research.db)"
+	@echo "  make ask Q=\"hotel arches\" - Ask the library"
 	@echo "  make gpkg    - Export QGIS-ready GeoPackage & GeoJSON (work/portolago_canon.gpkg)"
 	@echo "  make board   - Generate machine-readable agent coordination state (work/board.json)"
 	@echo "  make hook    - Install local zero-cost git pre-push hook running scripts/check_repo.py"
@@ -23,8 +23,8 @@ canon:
 test:
 	$(BPY_PYTHON) -m pytest tests/
 
-index:
-	$(PYTHON) research/index.py build
+ask:
+	$(PYTHON) research/library.py ask $(Q)
 
 gpkg:
 	$(BPY_PYTHON) pipeline/engine/gis.py export work/portolago_canon.gpkg --geojson work/portolago_canon.geojson

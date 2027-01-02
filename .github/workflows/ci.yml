@@ -50,4 +50,4 @@ jobs:
       - name: Run engine & research pytest suite
         run: .venv/bin/pytest tests/
       - name: Lint new engine & script modules with ruff
-        run: .venv/bin/ruff check pipeline/engine scripts/check_repo.py research/index.py tests
+        run: .venv/bin/ruff check pipeline/engine scripts/check_repo.py research/library.py research/twins.py tests
