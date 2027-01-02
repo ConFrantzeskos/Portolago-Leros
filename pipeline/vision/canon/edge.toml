@@ -20,13 +20,16 @@ read_at = [
     "film/site/review/survey/codex-2021.csv#60",
     "film/site/review/survey/wall-check.md#19",
     "film/site/review/survey/wall-check.md#20",
+    "film/site/review/survey/readings-03/wall-check.csv#13",
+    "film/site/review/survey/readings-03/wall-check.csv#91",
+    "film/site/review/survey/readings-03/confirmation.md#3",
 ]
 name = "The sea wall before the town, from the round head by the sailors' barracks to the end of the mole"
 grade = "A"
 state = "built"
 sources = ["air photograph from the south-west, mid-1930s", "air photograph of 1940", "vertical photographs of August 1943", "Esri World Imagery, 10 August 2024", "O0693", "E0050", "E0051"]
 measured = "First line from 86 readings, one every 5 m, on the picture of 2024. Off that line 0.31 m on average and 1.0 m at worst, where rock hides the edge. The photographs of 1940 and 1943 fell on the same curve within 1 to 1.4 m"
-second = "Surveyor A's six points of today lay 0.4 to 1.4 m from that line. Codex, blind, 129 places, 0.41 m root mean square"
+second = "Surveyor A's six points of today lay 0.4 to 1.4 m from the first line. The 108 matched Codex sections on the main sweep gave 0.41 m RMS on that line on the 2024 picture. The corrected bend needs the local reductions. See readings-03/confirmation.md."
 note = "At the school the first line shared the satellite picture's step. The new arcs run between O0693 and the corrected satellite readings, returning to the same straight of the mole. See film/site/review/survey/school-settled-30.md and ground-30.md"
 roots = ["esri-2024", "esri-2021", "oblique-1940", "oblique-1933", "mosaic-1943"]
 may_be_out = 0.5
@@ -64,6 +67,8 @@ read_at = [
     "film/site/review/survey/codex-2021.csv#17",
     "film/site/review/survey/wall-check.md#22",
     "film/site/review/survey/wall-check.md#23",
+    "film/site/review/survey/readings-03/wall-check.csv#110",
+    "film/site/review/survey/readings-03/wall-check.csv#115",
 ]
 name = "The quay of the naval base, from the root of its pier to the round head"
 grade = "A"

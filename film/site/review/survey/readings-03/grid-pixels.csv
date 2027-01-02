@@ -1,0 +1,22 @@
+mark,source,location,g_u,g_v,w_u,w_v,allow_G_px,allow_W_px
+J1,osm,west intersection below barracks range,234,414,,,5,
+J2,osm,west of market,676,664,,,4,
+J3,osm,north of market,815,640,,,5,
+J4,osm,east of market,838,727,,,4,
+J5,osm,near planted island,1072,729,,,6,
+J6,osm,hotel approach,697,745,,,4,
+M1,microsoft,west slant centre 76/172 100/160 119/194 96/205,97.75,182.75,,,3,
+M2,microsoft,iceworks white roof centre 84/909 119/902 129/964 92/971,106,936.5,,,3,
+M3,microsoft,range west of court centre 426/126 454/119 489/255 460/263,457.25,190.75,,,4,
+M4,microsoft,small roof on diagonal centre 648/72 673/64 682/82 656/93,664.75,77.75,,,3,
+M5,microsoft,short strip south of L centre 890/258 926/249 932/271 888/278,909,264,,,4,
+M6,microsoft,block by sea above old Balilla centre 1062/865 1108/877 1099/910 1054/896,1080.75,887,,,4,
+V1,wv03,west slant upper left,76,173,75.5,168.5,2,2
+V2,wv03,range west of court upper right,454.5,119.5,456,114,2,2
+V3,wv03,short range nearest plaza upper right,493,275,493.5,273,2,2
+V4,wv03,west bright roof in row upper left,720,466,720.5,460,2,2
+V5,wv03,square roof west of L upper left,845,222,845,218,2,2
+V6,wv03,iceworks lower left white edge,92,971,95,961.5,2,3
+V7,wv03,parade disk centre,589,318.5,588.5,320.5,1.5,1.5
+V8,wv03,tennis court lower right blue corner,533,199,532,202,2,2
+V9,wv03,road crossing by market,676,664,676,667,5,5
