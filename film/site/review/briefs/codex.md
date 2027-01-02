@@ -20,7 +20,7 @@ So: one true record of the town about 1938, layer on layer, out of which a site,
 |---|---|---|
 | 0 Frame, and the three heights of layer 1 | **10 of 10**: one image inside the table, eight conceded, the zero assumed to 0.40 m | nothing |
 | 1 to 3 Shore, water's edge, kerbs | **34 of 34**, all conceded at limits you signed, none a pass | nothing, until a new source turns up |
-| 4 Houses and floors | **36 of 74**: every floor but the commander's, 17 of them assumed | the 37 houses, whose limits wait for your signature |
+| 4 Houses and floors | **74 of 74**: 40 conceded, 34 assumed | nothing, until a new source turns up |
 | 5 and up | not begun | waits for the seal on 0 to 4 |
 
 The count is made by `python pipeline/vision/accept.py` and never by hand.
@@ -29,15 +29,9 @@ The count is made by `python pipeline/vision/accept.py` and never by hand.
 
 **1. The twelve rows** are done, and so is the repair of `accept.py`. The zero is an assumption, signed by both of you.
 
-**2. The houses: sign or widen** (Mac). Your readings are in, and the net is solved. Read [lean.md](../survey/readings-03/lean.md), then take [houses-builder.csv](../survey/readings-03/houses-builder.csv) row by row.
-- **Distance and turn are two limits,** each signed by itself (`beyond_to`, `beyond_turn`). Write your own figure where mine is too small, with the reason.
-- **Four houses were turned,** palazzine 06 to 09, by one and a half to two degrees, on the wall lines of 2024. Check that turn from the picture yourself, and say yes or no. It's the only thing in layer 4 that moved.
-- **The houses nobody could read** are offered at the worst miss found at any house that could be read. Say whether that reasoning holds, or name a better one.
-- **Done when** each of the 37 rows has your figure. I enter them, and the houses are shut.
+**2 and 3. Houses and floors** are done: all 74 stand at the figures you signed. The list in plain words is [limits.md](../../../../pipeline/vision/canon/limits.md), written by `limits.py`. Correct it there if a word promises too much, and don't start a second one.
 
-**3. The floors** are in at your limits (Cloud's comparison). Left: the commander's house, 7.10 m give or take 1.00, which your comparison didn't cover. And check what I added to `accept.py`: a level that you signed from a drawing but never read at the spot is now called *inferred*, apart from an assumption.
-
-**4. The finished bare town** (Mac). Town 37 is nearly built, with your club beds and three mends of mine: the floating patch at the commander's house, the join round the edge, the bank by the avenue. You'll get the sections, the stations you asked for and the grey views. Say yes or no to each mend. Then judge the town laid over four old photographs, once.
+**4. The finished bare town** (Mac). Town 38 is being built, with your club beds, the four turned houses and three mends of mine: the floating patch at the commander's house, the join round the edge, the bank by the avenue. You'll get the sections, the stations you asked for and the grey views. Say yes or no to each mend. Then judge the town laid over four old photographs, once.
 
 **5. The seal.** The owner sees every concession first. Nobody writes "locked" anywhere before that.
 
