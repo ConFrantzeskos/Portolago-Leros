@@ -15,6 +15,12 @@
 
 [lines.town_wall]
 read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/codex.csv#113",
+    "film/site/review/survey/codex-2021.csv#60",
+    "film/site/review/survey/wall-check.md#19",
+    "film/site/review/survey/wall-check.md#20",
+]
 name = "The sea wall before the town, from the round head by the sailors' barracks to the end of the mole"
 grade = "A"
 state = "built"
@@ -51,6 +57,14 @@ parts = [ { to = [[2885.08, -4124.84], [2902.9, -4135.6], [2908.6, -4135.6], [29
 
 [lines.naval_quay]
 read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/codex.csv#50",
+    "film/site/review/survey/codex.csv#67",
+    "film/site/review/survey/codex-2021.csv#2",
+    "film/site/review/survey/codex-2021.csv#17",
+    "film/site/review/survey/wall-check.md#22",
+    "film/site/review/survey/wall-check.md#23",
+]
 name = "The quay of the naval base, from the root of its pier to the round head"
 grade = "A"
 state = "built"

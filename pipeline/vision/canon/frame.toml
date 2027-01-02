@@ -107,6 +107,14 @@ common = 0.6
 
 [surveys.roofs21]
 by = ["codex"]
+read_at = [
+    "film/site/review/survey/codex-methods/roofs21.csv#10",
+    "film/site/review/survey/codex-methods/roofs21.csv#18",
+    "film/site/review/survey/codex-methods/roofs21.csv#25",
+    "film/site/review/survey/codex-methods/roofs21.csv#29",
+    "film/site/review/survey/roofs21.md#19",
+    "film/site/review/survey/older-01.md#49",
+]
 name = "Roof corners on the picture of 2021, read blind by Codex and brought down to the ground by the lean measured along the sea wall"
 root = "wv03-2021"
 reading = 0.8
@@ -115,6 +123,13 @@ lean = 0.17            # not known better than this, in metres for each metre of
 
 [surveys.roofs21_near]
 by = ["codex"]
+read_at = [
+    "film/site/review/survey/eaves21-codex.csv#16",
+    "film/site/review/survey/eaves21-codex.csv#32",
+    "film/site/review/survey/eaves21-codex.csv#33",
+    "film/site/review/survey/eaves21-codex.csv#44",
+    "film/site/review/survey/eaves21-codex.csv#45",
+]
 name = "The north corners of two houses on the picture of 2021, read by Codex, against the same corners of nine like houses round them. The picture's shift and lean drop out, and the nine scatter by 0.7 m east and west and 1.4 m north and south"
 root = "wv03-2021"
 reading = 0.5
@@ -126,11 +141,19 @@ root = "esri-2024"
 
 [surveys.eaves24]
 by = ["codex"]
+read_at = [
+    "film/site/review/survey/codex-methods/hall-turn.csv#2",
+    "film/site/review/survey/hall-turn.md#9",
+]
 name = "Codex: the long south eave of the town hall on the picture of 2024, three passes"
 root = "esri-2024"
 
 [surveys.eaves21]
 by = ["codex"]
+read_at = [
+    "film/site/review/survey/codex-methods/hall-turn.csv#138",
+    "film/site/review/survey/hall-turn.md#10",
+]
 name = "Codex: the same eave on the picture of 2021, three passes"
 root = "wv03-2021"
 

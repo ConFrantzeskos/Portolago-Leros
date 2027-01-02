@@ -36,12 +36,12 @@ The plan of 1933 has the house 6 m from here, twice its own doubt. That isn't en
 
 **The hall was not built.** The elevation has a low hall with five arches behind the house. The plan of the base has garden there, and so has the plan of 1933. The air photograph of August 1943 shows dark garden at the very place, before any bomb had fallen on the house. The heap of rubble on the slide is then the house's own north end. It leaves the town; its code stays.
 
-**The road was elsewhere.** Today's road (OSM way 619555362), which the town had taken over, runs straight through the house, the garden and the tennis court's corner. Plan and air photograph both have the road on the quay, between the garden's wall and the water, about 12 m wide and bending at the round landing. Two sources, one reader: it wants Codex.
+**The road was elsewhere.** Today's road (OSM way 619555362), which the town had taken over, runs straight through the house, the garden and the tennis court's corner. Plan and air photograph both have the road on the quay, between the garden's wall and the water, about 12 m wide and bending at the round landing. Codex read it blind, before opening this page: its middle line lies 1.3 m from ours on the plan and 1.8 m on the air photograph. Codex also saw what we hadn't: our garden lay across the road by 108 m². Its front now follows the back of the footpath, 4.2 m before the house, and the builder prints a warning when any plot lies in a road.
 
 ## What changes in the town
 
 * The house is enlarged about its middle when it is finished (`TRUE_SIZE` in `unbuilt.py`), and its outline in `places.toml` with it. The turn stays at 129: the 145° here is 90 − 125, inside its doubt of 4°.
-* The round landing takes its place from the measured sea wall and the tennis court from the air photograph and the plan. Both had been set out from the house by guess, the court 49 m from where it was. Plan and air photograph differ by 5 m on the court; it stands midway.
+* The round landing belongs to the measured sea wall and is built with it. The club had a second one of its own, with invented steps and mooring posts; it's gone. The tennis court comes from the air photograph and the plan. Both had been set out from the house by guess, the court 49 m from where it was. Plan and air photograph differ by 5 m on the court; it stands midway.
 * The garden's beds are inferred, as before, and only make room.
 
 ## For Codex

@@ -1,8 +1,8 @@
-"""Independent challenge to accept.py at 6978a606. Run with the project Python.
+"""Independent challenge to accept.py first run at 6978a606. Run with the project Python.
 
 Use an imaginary wall in memory. Exercise sheet and refused in memory.
 No measurements from the town, no sheet written and no seal requested.
-Exit 1 for a fault admitted and 2 for a control that needs attention.
+Exit 1 for a fault admitted and 2 for a control that needs attention. Use --extra for the second round.
 """
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ def probe(**change):
     # The input claims only a blind measurement. It contains no second
     # opinion on conceding a larger error. All source names are synthetic.
     wall = dict(roots=["print-a", "plan-b"], read_by=["codex"],
-                note="independent reading, sample.csv row 4", may_be_out=0.3)
+                read_at=["film/site/review/survey/accept_challenge_02.py#19"], may_be_out=0.3)
     wall.update(change)
     layers = {"edge": {"lines": {"wall": wall}}}
     with (patch.object(accept.canon, "layer", lambda name: layers.get(name, {})),
@@ -84,11 +84,22 @@ def main():
         ("same root with trailing space", dict(roots=["a", "a "])),
         ("builder with a capital", dict(read_by=["Builder"])),
         ("empty name", dict(read_by=[""])),
-        ("no reading reference", dict(note="")),
+        ("no reading reference", dict(read_at=[])),
         ("negative margin", dict(may_be_out=-3.0)),
         ("concession with no second opinion", dict(may_be_out=3.0, beyond="only the outline survives")),
         ("blank reason", dict(may_be_out=3.0, beyond=" ")),
     ]
+    if "--extra" in sys.argv[1:]:
+        cases.extend([
+            ("string in place of roots", dict(roots="single-source")),
+            ("string in place of readers", dict(read_by="builder")),
+            ("false as a margin", dict(may_be_out=False)),
+            ("missing row in a real file", dict(read_at=["film/site/review/survey/accept_challenge_02.py#9999999"])),
+            ("string in place of concession readers",
+             dict(may_be_out=0.7, beyond="only the outline survives", beyond_read_by="builder")),
+            ("boolean reader", dict(read_by=[False])),
+            ("unassigned reader", dict(read_by=["not assigned"])),
+        ])
     missed = []
     for name, change in cases:
         refusal = probe(**change)
@@ -105,6 +116,9 @@ def main():
     if corner <= 0.5:
         print("The corner no longer challenges the threshold. Check the fixture.")
         return 2
+    if "--extra" in sys.argv[1:]:
+        print("Turn alone, for comparison with the separate angular limit:")
+        rectangle(0.0, 0.70)
     return int(bool(missed) or tilted != "no")
 
 

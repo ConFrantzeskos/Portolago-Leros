@@ -251,7 +251,9 @@ DOORS = [3.50, 5.75, 8.05, 10.30, 12.55]
 # usual sizes of steps, rails and doors together give 53.8: the whole house is 1.31 times as large. club() enlarges it about its middle when it is finished.
 # See film/site/review/survey/club.md.
 TRUE_SIZE, MIDDLE = 1.31, (-6.3, 0.0)
-LANDING, RADIUS = (-33.7, -2.0), 8.8     # the round head of canon/edge.toml on this sheet
+# The garden's front follows the shore road of 1938, a stride behind its footpath, and bends with it round the landing. Its sides and its back are inferred. The
+# round landing itself belongs to the measured sea wall (canon/edge.toml) and is built with it. Codex found the garden lying across the road, 2 January 2027.
+GARDEN = Polygon([(23.4, 14.2), (23.4, -19.0), (-18.57, -19.0), (-22.54, -5.06), (-20.87, 4.17), (-15.47, 14.2)])
 COURT = (25.2, -12.0, 61.2, 6.0)        # clay, with its run-off: midway between the air view and the plan of the base, which lie 5 m apart
 NET = 43.2
 HALL = False                            # the low hall with five arches is on the elevation only. Both plans and the air view of August 1943 have garden there
@@ -627,20 +629,20 @@ def table(b, x, y, z, seed, cloth=True):
 
 
 ROUNDS = [Point(x, -14.2).buffer(1.5) for x in (-9.0, 0.4, 9.8)]
-BEDS = [box(*q).difference(unary_union(ROUNDS).buffer(1.1)) for q in (
+BEDS = [box(*q).intersection(GARDEN.buffer(-1.2)).difference(unary_union(ROUNDS).buffer(1.1)) for q in (
     (-24.0, -6.6, -19.4, -2.2), (-24.0, 0.8, -19.4, 6.6), (-14.0, 9.4, -7.6, 13.2), (-5.6, 9.4, 0.8, 13.2), (3.0, 9.4, 20.0, 13.2),
     (-12.6, -17.2, -5.4, -11.2), (-3.2, -17.2, 4.0, -11.2), (6.2, -17.2, 13.4, -11.2))] + ROUNDS
 GARDENS = {"club": [q for shape in BEDS for q in kit.pieces(shape.buffer(-0.12))]}
 
 
 def grounds(group, mats):
-    """Garden, tennis court and round landing. They stay out of the list that build() returns, so the town does not take them for rooms."""
+    """Garden and tennis court. They stay out of the list that build() returns, so the town does not take them for rooms."""
     g = Body("Lost • Garden and tennis court", group, 0.004)
     g.slab(unary_union([q.buffer(0.02).difference(q.buffer(-0.10)) for q in BEDS]), -0.10, 0.09, "kerb")
     house = affinity.scale(unary_union([box(LEFT, -DEEP, RIGHT, DEEP)] + [box(RIGHT - 0.1, -DEEP, FAR, REAR)] * HALL), TRUE_SIZE, TRUE_SIZE, origin=MIDDLE)
     x0, y0, x1, y1 = house.bounds
     apron = box(x0 - 3.6, y0 - 1.3, x1 + 1.0, y1 + 1.0)
-    walks = box(-26.0, -19.0, 23.4, 14.2).difference(unary_union(BEDS).buffer(0.02)).difference(apron)
+    walks = GARDEN.difference(unary_union(BEDS).buffer(0.02)).difference(apron)
     g.slab(walks, -0.06, 0.004, "path")
     g.slab(apron.difference(house), -0.05, 0.012, "pave")
     # Its edge is a course of stone that goes down past the street, which lies lower than the garden.
@@ -660,22 +662,6 @@ def grounds(group, mats):
     g.slab(affinity.translate(unary_union(tapes), NET, cy), 0.0, 0.0135, "tape")
     g.make(mats)
     tennis.set_out(group, (NET, cy), 0.010, y0 + 0.85)
-
-    # The round landing: a stone drum in the sea with a kerb, steps to the boats and mooring posts.
-    q = Body("Round landing", group, 0.008)
-    (cx, cy), r = LANDING, RADIUS
-    drum = Point(cx, cy).buffer(r - 0.05, 48)
-    q.slab(Point(cx, cy).buffer(r - 0.55, 48), -0.5, 0.030, "pave")
-    q.slab(Point(cx, cy).buffer(r, 48).difference(Point(cx, cy).buffer(r - 0.56, 48)), -0.35, 0.070, "kerb")
-    q.slab(drum, -3.2, -0.36, "quay")
-    blocks(q, Path(("arc", (cx, cy), r - 0.05, 0, 360), closed=True), 0, 2 * pi * (r - 0.05) - 0.01, -2.9, -0.36, 0.03, "quay", 0.9, 6, 4)
-    for k in range(7):
-        q.slab(box(cx - 1.1, cy - r - 0.02 - 0.30 * (k + 1), cx + 1.1, cy - r + 0.05 - 0.30 * k), -3.0, -0.16 * (k + 1) + 0.03, "kerb")
-    for w in (150, 180, 210, 240, 300, 330):
-        x, y = cx + (r - 0.32) * cos(radians(w)), cy + (r - 0.32) * sin(radians(w))
-        q.turned(x, y, [(0, 0.07), (0.15, 0.07), (0.15, 0.11), (0.09, 0.14), (0.08, 0.36), (0.14, 0.42), (0.13, 0.47), (0, 0.50)], "iron", 20)
-    q.slab(Polygon([(cx + 6, cy - 2.2), (-26.0, -2.0), (-26.0, 0.6), (cx + 6, cy + 2.4)]).difference(Point(cx, cy).buffer(r - 0.02, 48)), -0.35, 0.014, "pave")
-    q.make(mats)
 
 
 # The ginnasio of 1938 -----------------------------------------------------------------
@@ -1413,7 +1399,7 @@ _pm = dict(day="1939-03-21", hour=16.25, sky="blue")
 _am = dict(day="1939-03-21", hour=8.25, sky="clear")
 SITES = {
     "club": dict(site="X4", **canon.place("club"), court=COURT,
-                 plot=[(-26.3, 14.5), (23.7, 14.5), (23.7, 6.4), (61.6, 6.4), (61.6, -12.4), (23.7, -12.4), (23.7, -19.3), (-26.3, -19.3)]),
+                 plot=[(23.7, 14.5), (23.7, 6.4), (61.6, 6.4), (61.6, -12.4), (23.7, -12.4), (23.7, -19.3), (-18.8, -19.3), (-22.85, -5.1), (-21.17, 4.27), (-15.65, 14.5)]),
     "ginnasio": dict(site="U1", **canon.place("ginnasio")),
     "balilla": dict(site="D3", **canon.place("balilla"), plot=[(-7.0, -8.5), (22.6, -8.5), (22.6, 19.0), (-7.0, 19.0)]),
     "airmen": dict(site="U2", **canon.place("airmen")),
