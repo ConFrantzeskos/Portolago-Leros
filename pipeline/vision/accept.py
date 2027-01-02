@@ -67,15 +67,39 @@ def within(misses):
     return m[ceil(0.95 * (len(m) - 1))] if m else None
 
 
-def confirmed():
-    """The same for every item of the comparison sheet. Where a run was read on pictures of two dates, the one nearer to 1938 speaks. That was settled by the date and
-    not by the size of a miss."""
+def evidence(rows, ends):
+    """Use the historical checks except where the entire modern set is identified as the same exposed rock.
+    A kerb mark beyond the end tests the direction across the street. Its full miss stays in the source table."""
     by = {}
+    for q in rows:
+        if not q["offset_m"] or q["note"] in ANOTHER:
+            continue
+        k = q["item"]
+        modern = q["source"].startswith("2024")
+        miss = float(q["offset_m"])
+        if q["file"] == "kerbs.csv" and (k, q["line"], q["end"]) in ends:
+            end = ends[k, q["line"], q["end"]]
+            if abs(float(end["offset_m"]) - miss) > 0.006:
+                raise ValueError(f"{k} row {q['line']}: stale end comparison")
+            miss = float(end["across_m"])
+        by.setdefault(k, {}).setdefault(modern, []).append((q, miss))
+
+    result = {}
+    for k, dates in by.items():
+        today = dates.get(True, [])
+        fixed = (len({(r["file"], r["line"]) for r, _ in today}) >= 3
+                 and all(r["file"].startswith("coast-") and r["note"] == "same rock" for r, _ in today))
+        chosen = today if fixed else dates.get(False) or today
+        result[k] = within([miss for _, miss in chosen])
+    return result
+
+
+def confirmed():
+    with open(SEEN.with_name("kerb-ends.csv"), encoding="utf8") as f:
+        ends = {(r["item"], r["kerbs_csv_line"], {"A": "1", "B": "2"}[r["point"]]): r
+                for r in csv.DictReader(f) if r["nearest"] in ("start", "finish")}
     with open(SEEN, encoding="utf8") as f:
-        for q in csv.DictReader(f):
-            if q["offset_m"] and q["note"] not in ANOTHER:
-                by.setdefault(q["item"], {}).setdefault(q["source"][:4] == "2024", []).append(float(q["offset_m"]))
-    return {k: within(v.get(False) or v[True]) for k, v in by.items()}
+        return evidence(csv.DictReader(f), ends)
 
 
 def widest(own, seen):
@@ -146,6 +170,16 @@ def prove():
         r = item("places", "planted", g["roots"], g["readers"], g["margin"], 0.5, g["v"], g["wrong"], g.get("turn", 0.0))
         if [a for a in ASKS if r[a] == "no"] != ([asks] if asks else []):
             raise SystemExit(f"accept.py is broken: {fault} planted in '{asks}' came out as {r}")
+    old = dict(file="shore.csv", item="test", line="2", end="1", source="O0633", offset_m="4", note="reading")
+    rocks = [dict(old, file="coast-west.csv", line=str(i), source="2024", offset_m=str(i), note="same rock") for i in (2, 3, 7)]
+    locator = dict(rocks[0], line="8", offset_m="90", note="neighbouring stretch")
+    for rows, want in [([old, *rocks, locator], 7), ([old, *rocks[:2]], 4), ([old, *rocks[:2], rocks[0]], 4),
+                       ([old, *rocks[:2], dict(rocks[2], note="reading")], 4), ([old, dict(rocks[0], note="reading")], 4)]:
+        if evidence(rows, {}) != {"test": want}:
+            raise SystemExit("accept.py is broken: the edge and date must decide which checks count")
+    end = {("test", "2", "1"): dict(offset_m="4", across_m="0.8")}
+    if evidence([dict(old, file="kerbs.csv")], end) != {"test": 0.8} or evidence([old], end) != {"test": 4.0}:
+        raise SystemExit("accept.py is broken: only the named kerb takes the transverse component")
     if (within([0.1] * 19 + [-9.0]), within([0.1] * 20 + [-9.0]), within([0.2, -0.4]), within([])) != (9.0, 0.1, 0.4, None) or (widest(0.2, 0.9), widest(0.9, 0.2), widest(None, 0.2)) != (0.9, 0.9, None):
         raise SystemExit("accept.py is broken: a margin may not be smaller than what the second reading bears out")
     if item("places", "planted", ["a", "b"], [("codex", here)], 2.0, 0.5, lost, [])["exact"] != "conceded":

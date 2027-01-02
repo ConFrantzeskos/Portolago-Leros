@@ -1,0 +1,49 @@
+item,kerbs_csv_line,point,street_level_m,across_at_1.20_m,across_at_the_street_m,past_the_end,note
+north_block,2,A,1.82,-0.46,-0.59,,reading
+north_block,2,B,2.05,-0.27,+0.20,,reading
+north_block,3,A,2.14,-1.20,+0.19,,reading
+north_block,3,B,2.48,+0.28,+0.03,,reading
+upper_shops,4,A,1.36,-0.19,-0.06,,reading
+upper_shops,4,B,1.50,-0.33,-0.25,,reading
+upper_shops,5,A,1.44,+0.32,+0.52,,reading
+upper_shops,5,B,1.99,+0.10,+0.25,,reading
+lower_shops,6,A,1.08,+0.28,+0.29,,reading
+lower_shops,6,B,1.26,-0.18,-0.10,,reading
+lower_shops,7,A,1.42,+0.28,+0.45,,reading
+lower_shops,7,B,1.41,+0.47,+0.49,,reading
+market,8,A,1.31,+0.32,+0.30,,reading
+market,8,B,1.22,-0.01,-0.02,yes,reading
+market,9,A,1.61,-0.85,-1.78,,reading
+market,9,B,1.86,-0.99,-0.76,,reading
+hotel_and_cinema,10,A,0.98,-0.69,-0.15,,hotel boundary uncertain
+hotel_and_cinema,10,B,1.01,-16.69,-16.27,,hotel boundary uncertain
+hotel_and_cinema,11,A,1.44,+0.68,+1.16,,reading
+hotel_and_cinema,11,B,1.46,+0.55,+1.08,,reading
+post_office,12,A,0.97,+1.16,+1.29,yes,reading
+post_office,12,B,1.00,-0.14,+0.13,,reading
+post_office,13,A,1.02,-0.30,+0.19,,reading
+post_office,13,B,1.22,+2.89,+2.84,yes,reading
+customs_north,14,A,1.40,-0.98,-1.25,,reading
+customs_north,14,B,1.43,-0.85,-1.17,,reading
+side_street_south,15,A,1.62,+1.10,+0.54,,reading
+side_street_south,15,B,1.65,+0.89,+0.43,,reading
+side_street_south,16,A,1.72,+0.49,+0.52,,reading
+side_street_south,16,B,1.78,+0.51,+0.54,yes,reading
+side_street_north,17,A,1.85,+0.43,+0.43,,reading
+side_street_north,17,B,1.77,+0.41,+0.41,,reading
+side_street_north,18,A,1.77,+1.01,+0.38,,reading
+side_street_north,18,B,2.28,+1.52,+0.03,,reading
+customs_sea,19,A,1.27,+0.89,+0.95,,reading
+customs_sea,19,B,1.27,+0.52,+0.59,,reading
+customs_sea,20,A,1.28,+0.82,+0.90,,reading
+customs_sea,20,B,1.28,+0.86,+0.95,,reading
+planted_island,21,A,2.59,+1.39,-0.07,yes,reading
+planted_island,21,B,2.36,+1.16,-0.06,,reading
+planted_island,22,A,2.30,+0.34,+0.14,,reading
+planted_island,22,B,2.61,-1.77,+0.27,,reading
+north_street,23,A,1.99,+0.88,-0.05,,reading
+north_street,23,B,2.64,+1.11,-0.58,,reading
+north_street_west,24,A,1.87,+0.49,-0.27,,reading
+north_street_west,24,B,1.93,+0.85,+0.03,yes,reading
+hotel_and_cinema,40,A,0.98,-4.86,-4.36,,hotel boundary uncertain
+hotel_and_cinema,40,B,1.00,-14.21,-13.77,,hotel boundary uncertain

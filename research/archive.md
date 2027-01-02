@@ -1,5 +1,13 @@
 # Shared archive handover · 2 January 2027
 
+## The bay and the town seen from above
+
+X0290–X0339 and X0341–X0357 hold 67 more zoom 18 tiles used to check the [bay](../film/site/review/survey/readings-03/coast.md), [walls](../film/site/review/survey/readings-03/confirmation.md), [streets](../film/site/review/survey/readings-03/kerb-ends.md) and [frame](../film/site/review/survey/readings-03/grid-check.md). X0265 was already held. Four of the sea wall tiles were retrieved again from the current service for the recorded positions. For the new coastal observations the original JPEGs agree pixel for pixel with all 34 measurement windows. The [catalogue](catalogue/codex.csv) gives coordinates, marks, service addresses and hashes.
+
+X0340 and X0358 are the two Esri coverage responses for the full bay. They identify GE01 on 10 August 2024 and WV03 on 2 July 2021. Each layer counts once. The tiles are sections of a mosaic, never separate photographic witnesses or a licence to publish.
+
+The 69 additions total 889,264 bytes. All 69 private copies, the 316 receipts and the 445-entry inventory were verified by size and SHA-256. The 316 originals and 87 comparisons total 1,295,730,679 bytes. There are also 34 links and eight blocked downloads. The builder already holds O0337. Its copy of the AIAL slide matched the recorded digest.
+
 ## Checking the survey method
 
 X0289 is the American Society for Photogrammetry and Remote Sensing’s 2024 standard cited in the builder’s practice review. The [independent check](../film/site/review/evidence/acceptance-02.md) refers to printed pages 5–7, PDF 7–9. Its 20,733,992 bytes, the updated receipts and the 376-entry inventory match the private copies. The inventory contains 247 originals and 87 comparisons totalling 1,294,841,415 bytes, plus 34 links and eight blocked downloads.

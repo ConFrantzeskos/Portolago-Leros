@@ -34,8 +34,9 @@ Settled on 2 January, after [Codex's comparison](comparison.md) and [his check o
 2. **Nothing is taken off for the reader's own unsteadiness.** The builder had proposed to divide by √2. Codex showed why not: nobody knows how the noise is shared, and a shift that both have in common doesn't show at all.
 3. **Where a run was read on pictures of two dates, the one nearer to 1938 speaks.** The date decides that and never the size of a miss.
 4. **A check is left out only if the reader had a different edge before him,** and that is written beside it. A big miss alone is no reason.
-5. **Natural rock that nobody has built on is where it was.** For such a stretch a blind reading on today's picture speaks, if the same points and inlets can be told apart on both. The mosaic of 1943 then says how well that print was laid on the grid out there. Where anything was built since, the mosaic keeps the word. This was settled before either of us had seen the new figures.
-6. Small differences can't prove what both readings share. So what this gives is the smallest margin we may write, not the truth.
+5. **Natural rock that nobody has built on is where it was.** For such a stretch a blind reading on today's picture speaks, if the same points and inlets can be told apart on both. The mosaic of 1943 then says how well that print was laid on the grid out there. Where anything was built since, the mosaic keeps the word. The builder settled this before receiving the figures. Codex had seen the differences by then. See the [four identifications and all nine comparisons](coast.md).
+6. **At an open kerb end** keep the full miss and the distance beyond the end in [the return](kerb-ends.md). Use the component across the end tangent for the street check. This says nothing about where the kerb stops.
+7. Small differences can't prove what both readings share. So what this gives is the smallest margin we may write, not the truth.
 
 `accept.py` works it out from [comparison.csv](comparison.csv) each time. For the two walls it's written in `canon/edge.toml` as `confirmed_to`.
 

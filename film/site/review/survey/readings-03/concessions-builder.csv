@@ -1,0 +1,34 @@
+layer,item,margin,why no surviving source can do better
+land,shore punta_cazzuni_to_merikia_rock,45.32,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore merikia_beach_and_rocks,13.19,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore merikia_to_gonia_rock,27.52,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore gonia_west_quay,10.00,"Nobody measured this shore before the works. The chart of 1924 and the air photographs of 1943 are all there is, and both are laid on the grid over points in town, far from here"
+land,shore gonia_north_quay,8.00,"Nobody measured this shore before the works. The chart of 1924 and the air photographs of 1943 are all there is, and both are laid on the grid over points in town, far from here"
+land,shore town_mole_on_the_east_horn,20.00,"Nobody measured this shore before the works. The chart of 1924 and the air photographs of 1943 are all there is, and both are laid on the grid over points in town, far from here"
+land,shore temenia_bight,22.81,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore east_shore_rock,20.93,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore lepida_head_of_the_bay,39.03,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore lepida_north_quay,8.00,"Nobody measured this shore before the works. The chart of 1924 and the air photographs of 1943 are all there is, and both are laid on the grid over points in town, far from here"
+land,shore lepida_point_to_san_giorgio,36.77,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore san_giorgio_quays,46.97,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+land,shore san_giorgio_to_punta_angistro_rock,66.88,"NOT YET: the second reading came from a print laid on the grid a mile away. Rock that nobody built on is where it was, so the satellite picture of 2024 can confirm it far better"
+edge,town_wall,0.78,The coping still stands and is read on satellite pictures of half a metre to the pixel. A survey on foot can do better; until then this is the margin
+edge,mole_end,4.00,Rebuilt since. 1943 shows it on a print of three metres to the pixel
+edge,naval_quay,1.07,As the sea wall
+edge,main,10.22,"Nothing of it stands. It shows in air photographs only, where a pixel is half a metre to three metres, and on no dated drawing with figures"
+edge,short,6.26,"Nothing of it stands. It shows in air photographs only, where a pixel is half a metre, in the one of 1940, and on no dated drawing with figures"
+edge,thin,4.95,"Nothing of it stands. It shows in air photographs only, where a pixel is about a metre, in one picture, and on no dated drawing with figures"
+edge,mooring,7.70,"Nothing of it stands. It shows in air photographs only, where a pixel is three metres, and on no dated drawing with figures"
+edge,stub,13.93,"Nothing of it stands. It shows in air photographs only, where a pixel is three metres, in one picture, and on no dated drawing with figures"
+edge,south,9.76,"Nothing of it stands. It shows in air photographs only, where a pixel is three metres, and on no dated drawing with figures"
+edge,north,7.79,"Nothing of it stands. It shows in air photographs only, where a pixel is three metres, in one picture, and on no dated drawing with figures"
+streets,north_block,1.20,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,market,0.99,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,post_office,5.04,NOT YET: the miss is too large to be a margin. Look again at which edge was read
+streets,customs_north,0.98,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,side_street_south,1.10,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,side_street_north,1.52,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,customs_sea,1.00,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,planted_island,3.39,NOT YET: the miss is too large to be a margin. Look again at which edge was read
+streets,north_street,1.11,"No drawing of the kerbs has been found, no print shows them nearer than the air photograph of 1940, where a pixel is about half a metre on the ground, and today's kerbs are later where they can't be followed. Only a survey of the old stones in place could do better"
+streets,north_street_west,4.32,NOT YET: the miss is too large to be a margin. Look again at which edge was read

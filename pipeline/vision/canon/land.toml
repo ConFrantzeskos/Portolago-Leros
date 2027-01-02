@@ -183,6 +183,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#2",
     "film/site/review/survey/readings-03/shore.csv#3",
     "film/site/review/survey/readings-03/shore.csv#4",
+    "film/site/review/survey/readings-03/coast-west.csv#3",
+    "film/site/review/survey/readings-03/coast-west.csv#4",
+    "film/site/review/survey/readings-03/coast-west.csv#13",
 ]
 name = "Punta Cazzuni to Merikia, rock"
 kind = "natural"
@@ -197,6 +200,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#6",
     "film/site/review/survey/readings-03/shore.csv#7",
     "film/site/review/survey/readings-03/shore.csv#41",
+    "film/site/review/survey/readings-03/coast-west.csv#6",
+    "film/site/review/survey/readings-03/coast-west.csv#7",
+    "film/site/review/survey/readings-03/coast-west.csv#11",
 ]
 name = "Merikia beach and rocks"
 kind = "natural, pier added after 1924"
@@ -211,6 +217,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#8",
     "film/site/review/survey/readings-03/shore.csv#9",
     "film/site/review/survey/readings-03/shore.csv#10",
+    "film/site/review/survey/readings-03/coast-west.csv#9",
+    "film/site/review/survey/readings-03/coast-west.csv#10",
+    "film/site/review/survey/readings-03/coast-west.csv#12",
 ]
 name = "Merikia to Gonia, rock"
 kind = "natural"
@@ -267,6 +276,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#20",
     "film/site/review/survey/readings-03/shore.csv#21",
     "film/site/review/survey/readings-03/shore.csv#22",
+    "film/site/review/survey/readings-03/coast-east.csv#11",
+    "film/site/review/survey/readings-03/coast-east.csv#12",
+    "film/site/review/survey/readings-03/coast-east.csv#13",
 ]
 name = "Temenia bight"
 kind = "natural"
@@ -281,6 +293,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#24",
     "film/site/review/survey/readings-03/shore.csv#25",
     "film/site/review/survey/readings-03/shore.csv#42",
+    "film/site/review/survey/readings-03/coast-east.csv#5",
+    "film/site/review/survey/readings-03/coast-east.csv#6",
+    "film/site/review/survey/readings-03/coast-east.csv#7",
 ]
 name = "East shore, rock"
 kind = "natural"
@@ -295,6 +310,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#26",
     "film/site/review/survey/readings-03/shore.csv#27",
     "film/site/review/survey/readings-03/shore.csv#28",
+    "film/site/review/survey/readings-03/coast-east.csv#8",
+    "film/site/review/survey/readings-03/coast-east.csv#9",
+    "film/site/review/survey/readings-03/coast-east.csv#14",
 ]
 name = "Lepida, head of the bay"
 kind = "partly built"
@@ -323,6 +341,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#32",
     "film/site/review/survey/readings-03/shore.csv#33",
     "film/site/review/survey/readings-03/shore.csv#34",
+    "film/site/review/survey/readings-03/coast-south.csv#2",
+    "film/site/review/survey/readings-03/coast-south.csv#3",
+    "film/site/review/survey/readings-03/coast-south.csv#4",
 ]
 name = "Lepida point to San Giorgio"
 kind = "natural, partly filled"
@@ -337,6 +358,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#35",
     "film/site/review/survey/readings-03/shore.csv#36",
     "film/site/review/survey/readings-03/shore.csv#37",
+    "film/site/review/survey/readings-03/coast-south.csv#5",
+    "film/site/review/survey/readings-03/coast-south.csv#6",
+    "film/site/review/survey/readings-03/coast-south.csv#7",
 ]
 name = "San Giorgio quays"
 kind = "built"
@@ -351,6 +375,9 @@ read_at = [
     "film/site/review/survey/readings-03/shore.csv#38",
     "film/site/review/survey/readings-03/shore.csv#39",
     "film/site/review/survey/readings-03/shore.csv#40",
+    "film/site/review/survey/readings-03/coast-south.csv#8",
+    "film/site/review/survey/readings-03/coast-south.csv#9",
+    "film/site/review/survey/readings-03/coast-south.csv#10",
 ]
 name = "San Giorgio to Punta Angistro, rock"
 kind = "natural"

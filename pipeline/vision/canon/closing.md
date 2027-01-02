@@ -11,7 +11,7 @@ The owner, 2 January 2027: *"It feels like you keep marking out territory / surv
 | 0 Frame: pictures and plans on the grid | 9 | 0 | 6 | 7 | 9 | **0** |
 | 1 Land: levels, and the shore of the whole bay | 16 | 13 | 13 | 1 | 16 | **0** |
 | 2 Water's edge: wall, quays, jetties | 10 | 6 | 9 | 0 | 10 | **0** |
-| 3 Streets: measured kerbs | 13 | 13 | 13 | 2 | 13 | **2** |
+| 3 Streets: measured kerbs | 13 | 13 | 13 | 2 | 11 | **0** |
 | 4 Places: 37 buildings and their floors | 74 | 41 | 9 | 10 | 74 | **0** |
 
 Counted by `accept.py` on 2 January 2027, item by item, in [acceptance.csv](acceptance.csv). **It looks worse than the town is, and it is the truth about what we can prove.** Two things explain most of it:
