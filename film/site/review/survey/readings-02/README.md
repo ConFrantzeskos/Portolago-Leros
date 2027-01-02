@@ -1,0 +1,13 @@
+# Survey returns · 2 January 2027
+
+- [School ground and the rebuilt cut](../school-ground-02.md). Keep the new grading and check the full town.
+- [The customs roof](square.md). Three coping corners agree with the first reading. Hold the square east to west.
+- [The bay in 1924](chart.md). Eleven waterfront symbols and three more in the gardens. [Read every 25 m](offsets-25m.csv).
+- [The naval base](base.md). Both long buildings are on the plan. The full key identifies a wall on line 19.
+- [The ruined house beyond the cart](cart.md). The bearings agree. Distance and height depend on the hidden foot.
+- [Five old houses near the market](houses.md). Four roofs correspond. Keep the fifth and two dimensions open.
+- [Regina and the seafront](shore.md). About 44 m behind the raised end of F.110. One possible strip on the later aerial.
+- [The cemetery sheets and officers’ club](dates-scale.md). One date still ambiguous. Only a rough scale on the club elevation.
+- [The electricity plan](power.md). The line reaches the market by a fork and several turns. The street island is about 62 m on the drawing.
+
+The readings distinguish original marks from measurements made after comparison. Subsequent checks are identified separately. Reprints share one root. No change to any building or seal follows from these sheets.
