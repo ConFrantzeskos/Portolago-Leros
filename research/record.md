@@ -73,7 +73,7 @@ Two heights had no source at all, those of the officers' club and the Casa del B
 2. Every reading is tied to its thing: [record/links.csv](record/links.csv). The builder has done files 07 to 10 and 22. Codex does his own: 03 to 06, 15 to 19 and the rest of `readings.csv`.
 3. The Mercato part by part: [record/market.csv](record/market.csv). Started with what the plan of July 1934 writes. **What was built is asked separately for each,** because agreement with the drawing has to be shown and not assumed.
 4. Done on 1 January: the notes in the building code are claims now. Each building has its own file in [record/](record/), one row to a part, with the size, how far it may be out, the pictures it was read on and who has judged it. Until then those margins sat in comments that no search reached. **Whoever changes a building changes its file in the same push.**
-5. The model carries the names: a wall picked in Blender, in Unreal or in the browser answers with its claims.
+5. The model carries the names: a wall picked in Blender, in Unreal or in the browser answers with its claims. **Begun with the Mercato on 2 January:** `python3 objects.py market` ties its 300 objects to their parts, `python3 objects.py market "market_column_01"` tells what stands behind one of them. It answers the other way round too: what in the model no source speaks for, and what in the record the model hasn't got. Its first catch was two palms.
 
 ## How others will read it
 

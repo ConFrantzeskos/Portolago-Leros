@@ -38,9 +38,11 @@ Two readings again, each made without the other's.
 | Chart of 1924 | 18 × 10 m | the same house |
 | About 1935, O0338 | Stands. An L, its sea front 35.7 m, 5.7 deep, a wing of some 12 m at the western end. The old terrace still before it, on dry land | Stands. Whole front 32.9 ± 2.6 m, its eastern part alone 20.4, depth 5.4, the western return 17 to 19 |
 | Registry, about 1938 | F.113, 19 × 10 m | the same |
-| From the north-east before the raids, O0619 | The roof taken from 1935, at 8 m above the sea, falls on a white house along its whole right edge. High part 20 m | Probably stands. Upper edge 7.4 to 8.9 m above the sea. A lower building farther west isn't ruled out |
+| From the north-east before the raids, O0619 | The roof taken from 1935, at 8 m above the sea, meets a white house along its right edge. High part 20 m | Probably stands. Upper edge 7.4 to 8.9 m above the sea. A lower building farther west isn't ruled out |
 | August 1943, O0633 | bright roof, dark west end | fits better than 72 trials nearby |
 | Late 1940s, O0626 | bare ground | no standing house, perhaps a low remnant |
+
+[Codex's check across the three views](readings-02/front.md) holds the outline open. Of the three points that meet on O0619 one is an inside corner of the roof, and the two ends of the sea front would fall where no clear end is seen. So 8 m is a good trial for the height, and nobody should draw one straight front of 33 to 36 m at one level from it. Nor need the house have kept its shape when the shore was filled.
 
 **So the house outlived the building of the town.** The sea wall went up 16 m in front of it, the sea under its arches became a road, and it stood there through April 1938. It was gone by the late 1940s. What became of the arches, and who lived there, we don't know.
 

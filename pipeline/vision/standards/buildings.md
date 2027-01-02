@@ -17,7 +17,7 @@ What a building of Portolago has to be before anybody makes a picture of it. Eac
 
 | Building | Holds | Don't use |
 |---|---|---|
-| Market | ring built 5.8 % larger than the figures of 1934, about 19 m across; turned by 10.54°; tower to 19.85 m; one long window in the tower; fish market in the south-east corner, butchers at the west gate; two palms in the court | 18 m; 17.1°; today's shopfronts; the colours of today, which the municipality put on |
+| Market | ring built 5.8 % larger than the figures of 1934, about 19 m across; turned by 10.54°; tower to 19.85 m; one long window in the tower; fish market in the south-east corner, butchers at the west gate | 18 m; 17.1°; today's shopfronts; the colours of today, which the municipality put on |
 | Cinema | hall 15 m wide; off-white with cream and red on the parts that stand forward; honeycomb grilles | the red and yellow of 2002 |
 | Hotel | tower without the segmental arches | the flat white tower of 1954–55 |
 | Town hall | round tower with a staff; seaward wing standing; the arms of the municipality in twelve glazed tiles | the torn end, except after 1943 |

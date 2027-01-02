@@ -1554,7 +1554,7 @@ def weed_floors(scene, sown=("Near weeds", "Near wild", "Wall foot", "Rough grou
 
 
 def palms(top, group):
-    """Four palms in the streets, and the two of the market's court, which the aerial print of the 1930s shows still low."""
+    """Four palms in the streets, and two in the market's court. Those two are a guess: the air picture of 1940 can't see below 6 m there, and shows nothing above it."""
     old = [o for o in bpy.data.objects if o.name.startswith("16 • Phoenix")]
     feet = []
     for tag, tall, size in ((".003", 3.6, 0.72), (".004", 4.3, 0.80)):
