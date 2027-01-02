@@ -309,7 +309,7 @@ def run_over(ours, ways=None):
         kerbed = {k for v in layer("streets").get("lines", {}).values() for k in v.get("holds", [])}        # their kerbs are measured and tested with the places
         ours, ways = {k: g for k, g in ours.items() if k not in kerbed}, streets.lines(box(2120, -4250, 3080, -3520))
     return [f"{a} stands {wide / 2 - g.distance(line_):.1f} m in the street {way}, {wide} m wide from wall to wall"
-            for a, g in ours.items() for way, wide, line_ in ways if wide / 2 - g.distance(line_) > RUN_OVER]
+            for a, g in ours.items() for way, wide, line_ in ways if wide / 2 - g.distance(line_) > max(RUN_OVER, layer("places").get(a, {}).get("allowed", 0))]
 
 
 def outlines(only=None):

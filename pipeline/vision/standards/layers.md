@@ -166,7 +166,15 @@ Every element carries its labels with it into every version, as a property of th
 
 ## Opening it again
 
-Whoever finds a fault in a locked layer writes it into `canon/open.md`, with the picture that shows it. The layer opens that minute, and so do all pictures that rest on it. Mending round a fault from the layer above is not allowed: a road narrowed to make a cinema fit is how the fault stayed hidden.
+**Changed on 2 January 2027, on the owner's word that we keep surveying the same ground over and over.** Until then any find at all opened a whole layer, and so none ever closed.
+
+1. **The margin is part of the lock.** A thing is locked as *here, and out by no more than this*. A new reading inside the margin changes nothing and isn't worked on.
+2. **Only a contradiction opens it:** a source that none of the readers had, which misses by more than the margin, read by two. Then that one thing opens, and what touches it. The layer stays shut.
+3. **Something more isn't something wrong.** Another old house, another wall: it goes on the list for the next edition.
+4. **Not known is an answer.** When two readers have looked through every source in the house and can't say, it is written down as not known, with its margin, and closed. It opens again only for a new source, never for another look at an old one.
+5. **Each layer has one closing list,** [closing.md](../canon/closing.md). Nothing may be added to it except by rule 2.
+
+Whoever finds such a contradiction writes it into `canon/open.md`, with the picture that shows it. Mending round a fault from the layer above is not allowed: a road narrowed to make a cinema fit is how the fault stayed hidden.
 
 ## What the two faults have taught
 
