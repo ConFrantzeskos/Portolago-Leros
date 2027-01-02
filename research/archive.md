@@ -1,5 +1,11 @@
 # Shared archive handover · 2 January 2027
 
+## Lepida and the 2023 aviation slides
+
+[GD15](../film/site/review/survey/readings-03/gd15.md) adds ten originals X0412–X0421 (12,445,031 bytes), [five comparisons](source-checks-03-gd15.csv) (385,656 bytes) and the link to the blocked sitting X0422. All 379 original files matched their local receipts. All 15 new file copies matched the private archive by size and SHA-256. The 524 entries are 379 originals and 102 comparisons totalling 1,369,996,310 bytes, plus 34 links and nine blocked items.
+
+The [source register](../film/site/review/survey/readings-03/gd15-sources.csv) includes 49 more supporting files (22,292,510 bytes before compression). Each entry matched the package, which also matched the private copy. The slide table, 42 searches, 48 result addresses with repeats, comparison register, 130-title reading list, receipts and inventory were copied and verified separately. These checks establish file integrity. A reader still needs to confirm receipt.
+
 ## AIAL editions
 
 [The edition check](../film/site/review/survey/readings-03/aial-editions.md) accounts for the 83 links without an exact URL match. The table, notes and 29 search records (ED03-01 to ED03-29) have private copies, 35,427 bytes in all, each checked by size and SHA-256. These are finding aids. The 508-entry inventory and the 40 supporting files below are unchanged. The 83 Issuu files still await inspection.

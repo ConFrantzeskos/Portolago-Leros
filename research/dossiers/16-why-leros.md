@@ -2,6 +2,8 @@
 
 29 December 2026 · First reading. [Questions for the other desk](../../film/site/review/evidence/routes-16-questions.md) · [20 observations and links](16-why-leros.csv)
 
+**2 January 2027** · [The 9 December 1924 debate](../../film/site/review/survey/readings-03/gd15.md#a-request-in-parliament) records a call to develop the seaplane base. Keep the speech separate from works orders, funding and the arrival of a unit. See OBS459–462.
+
 ## The crossing
 
 Keep the camera at the height of a man waiting for the boat. Before we know where he works we can hear the crane on the other side. Another man comes down the steps with a lunch tin. We follow the tin across the water. The boat turns and the waking town comes into view behind them.
