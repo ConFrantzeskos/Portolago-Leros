@@ -22,6 +22,35 @@ Between F.59 and the small house stands a round white tower with a rim, about 5.
 
 **A third camera.** A photograph from the hill behind the school, taken before the raids (O0619, `centre-before-the-raids`), looks at the group from yet another side. The boxes were drawn on it untouched. F.59, F.66 and the small house fall on their walls to within about a metre. F.45 lies 1.3 m to one side. F.104 is half hidden by a tree.
 
+## Houses that still stand today
+
+The picture of 1940 stops short of the slopes. There the third witness is the present: the outlines that Microsoft's machine drew from satellite pictures. They know nothing of the old photographs.
+
+**Three houses are the same then and now**, in place, in size and in angle:
+
+| House | In the old photograph | Today's outline | Apart | Height |
+|---|---|---|---|---|
+| F.104, two floors | 9.5 × 7.2 m, 82° (1940) | 9.5 × 7.6 m, 80°, at E 2746.6, N −3769.7 | 1.7 m | 7.8 |
+| F.70, two floors, north by the avenue | 10.4 × 5.4 m, 179° (about 1935) | 10.7 × 6.2 m, 178°, at E 2792.7, N −3700.3 | 2.8 m | 7.1 ± 0.8 |
+| F.40, on the slope east of the school street | 10.0 × 6.2 m, 172° (about 1935) | 11.4 × 6.1 m, 175°, at E 2971.6, N −3845.4 | 3.5 m | 6.9 ± 1.3 |
+
+All three are on the registry's sheet as well. A house moved to a random spot in the neighbourhood finds such a partner once in 600 tries. Held to this: within 5 m, 2 m in each side and 12° in the turn.
+
+**Four more stand on the same spot, altered or built on to:**
+
+| House | About 1935 or 1940 | Today's outline | Apart |
+|---|---|---|---|
+| F.59 | 10.1 × 4.7 m, 171° | 11.4 × 7.6 m, 179° | 0.9 m |
+| F.47, two floors, about 6.3 high | 9.2 × 8.2 m, 13° | 15.1 × 7.2 m, 11° | 3.4 m |
+| F.36, in its walled garden on the slope | 11.1 × 7.1 m, 94° | 13.6 × 12.9 m, 88° | 3.1 m |
+| F.24 | 9.5 × 5.5 m, 39° | 14.7 × 6.0 m, 46° | 4.8 m |
+
+Whether any of these four is the old house under newer work, or a new one on its plot, only a look on the spot can tell.
+
+**F.108** is gone. About 1935 it was a large house of one floor, 15.9 × 10.0 m at 141°, about 4 m high, at E 2652, N −3818, with a dark flat roof behind a raised edge and a wing towards the road. The registry has it 5 m away. The top edge of the picture of 1940 still catches one white end of it.
+
+F.33 on its round plot and F.42 stand in the picture of about 1935 too, but their corners run together and have no figures here. F.43 is under trees. F.105 can't be told from a wall. F.66, F.45 and the small house in the yard of F.65 have no outline on their spot today.
+
 ## The long building behind the town hall
 
 **F.110 was standing, and ours has only its head.** In the picture of about 1935 it is the largest thing on the shore west of the Mercato: a long white building with a row of small windows and two or three doors towards its yard, running inland from the sea. Its back edge measures 53 m. The registry, read before this and by another road, gave 54 for the whole plot. It runs from about E 2652, N −3928 at the sea to E 2633, N −3879.
@@ -59,3 +88,5 @@ One white house more by the street, near E 2823, N −3792, 4.7 m wide and about
 ## To be read blind
 
 Codex, before opening this page: on the picture of 1940 (`film/site/archive/aerial.jpg`, camera `air-1940`) measure the four white houses right of the Mercato, from x 1350 to 1560 and y 150 to 350, and the one at about (1420, 855). Middle, sides, turn, height. Then the same on O0338. Then: how long is the white building west of the town hall's foundations on O0338, and what of it is left in 1940?
+
+And on O0338 alone: the houses at about (1008, 475), (1240, 412), (1995, 490), (2370, 455), (1766, 260) and (900, 940). Middle, sides, turn and height of each. Only then the outlines of today.
