@@ -23,7 +23,7 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 
 ---
 
-**Seen means numbered.** Whoever looks through a book, a deck or a folder gives every picture that bears on Portolago its own row in the catalogue the same day. A note in a file of readings isn't enough: 67 pictures lay unfound for two days because they were described there and had no number.
+**Seen means numbered.** Whoever looks through a book, a deck or a folder gives every picture that bears on Portolago its own row in the catalogue the same day. A note in a file of readings isn't enough: 111 pictures lay unfound for two days because they were described there and had no number.
 
 ## Searching & Indexing (`catalogue.py` and `index.py`)
 
