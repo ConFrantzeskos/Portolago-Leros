@@ -23,6 +23,8 @@ Four kinds of thing are kept in four places and tied together by one permanent i
 
 ---
 
+**Seen means numbered.** Whoever looks through a book, a deck or a folder gives every picture that bears on Portolago its own row in the catalogue the same day. A note in a file of readings isn't enough: 67 pictures lay unfound for two days because they were described there and had no number.
+
 ## Searching & Indexing (`catalogue.py` and `index.py`)
 
 Before starting any new external search:
@@ -88,7 +90,7 @@ The repository holds records, hashes, and links — never copyrighted files. The
 
 ## What Stays Out
 
-- **Private photographs, family albums, and personal letters.** No row, no hint that a row is missing. They never enter this public repository (`AGENTS.md` rule 5).
+- **Private photographs, family albums, and personal letters.** No row, no hint that a row is missing. They never enter this public repository (`AGENTS.md` rule 5). This means everything that is private. A family photograph that its holder has **published** on an open page gets a row with the link and no name, and the picture itself stays out.
 - **Copies of third-party pictures, scans, and books.** Only the bibliographic record and link go into Git.
 - **Local computer paths.** Never commit machine-specific paths (blocked automatically by `scripts/check_repo.py`).
 
