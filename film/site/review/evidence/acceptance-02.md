@@ -40,3 +40,17 @@ X0289, [ASPRS 2024, edition 2 version 2](https://cnig.gouv.fr/IMG/pdf/251007_gt_
 Keep the project’s **95% decision for each item** and label the result as model-based. Report the independent checkpoint errors separately. If there are 40 field observations, reserve at least 30 suitable points in advance and keep them out of any solution or adjustment. Reusing a control as a checkpoint destroys its independence. Eight corners on two buildings give little geographic coverage. Neither the number of observations in a fit nor the number of documents in the archive establishes the accuracy of a wall.
 
 I would revise [the practice comparison](../../../../pipeline/vision/standards/practice.md) to distinguish a rule written down, a program that enforces it, and a result demonstrated outside the project. The current checks establish useful parts of the first two. They cannot establish professional equivalence. The current global and local diagnostics report excursions but the command fails on missed planted cases only. Keep diagnostics with the fit that produced them. At this revision a second solve overwrites the observations and residuals used to print the first.
+
+## Retest on eef36074
+
+The original five controls and eight challenges now behave as expected on both project Python installations. The whole-house margins for the three trials above are 0.11, 1.01 and **0.54 m**. Both displaced houses fail. The complete control points at the definition of its own imaginary wall. Nothing in the town takes credit for it.
+
+Add `--extra` to run seven further challenges. On this revision **all seven get through**. A string in place of the list of sources, readers or concession readers is taken letter by letter. A false value passes as a zero margin. A list containing only a false value or “not assigned” passes as an independent reading. A real file with a reference to row 9999999 also passes. Require a list of valid entries, a finite numeric margin excluding booleans, and an existing row wherever one is specified. A person still needs to check what the row measures.
+
+The diagnostic at the end turns the centred house 0.70°. It fits the distance test at 0.30 m. The [limit on turn](../../../../pipeline/vision/standards/layers.md) is 0.50°. Check that limit separately. This exercise isolates the position column and does not try to seal the layer.
+
+### Where the readings came from
+
+The two long eaves are [three passes on each date](../survey/hall-turn.md). The [four roof locations](../survey/roofs21.md) were fixed before comparison. The two additional Regina angles come from the [2021 outlines](../survey/older-01.md#L49). For the nearby-house comparison I supplied [pixels](../survey/eaves21-codex.csv) with [prior knowledge recorded](../findings.md#L1624). The builder derived the two positions relative to nine neighbours. Those centres are one reduction of the same photograph.
+
+For the sea wall and naval quay the references start at the relevant runs in both station tables. The [wall test](../survey/wall-check.md#L13) records 108 stations on the main sweep and 38 along the long quay. At the quay the 2024 reading falls 0.89 m landward on average. The shifted 2021 reading falls 0.47 m landward. The references document the measurements. They grant no increase in the allowed error.
