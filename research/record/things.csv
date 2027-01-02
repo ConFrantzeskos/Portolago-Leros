@@ -1,2 +1,3 @@
 key,name,kind,layer,state,why
 cemetery,The Catholic cemetery of Portolago at Temenia,building,4,built,"Outside the ground of canon/places.toml, 450 m east of the school"
+older-houses,The older houses among the new streets,building,4,built,Older than the town. Not in canon/places.toml until a second reader has measured them
