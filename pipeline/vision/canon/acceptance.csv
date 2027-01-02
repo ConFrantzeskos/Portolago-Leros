@@ -35,8 +35,8 @@ edge,stub,no,yes,no,yes,13.93,0.50,mosaic-1943,codex,
 edge,south,yes,yes,no,yes,9.76,0.50,base-plan; mosaic-1943,codex,
 edge,north,no,yes,no,yes,7.79,0.50,mosaic-1943,codex,
 streets,north_block,yes,yes,no,yes,1.20,0.50,esri-2024; oblique-1940; temi-corner; temi-street,codex,
-streets,upper_shops,yes,yes,yes,yes,0.50,0.50,esri-2024; oblique-1940; postcard-1936; street-1938; street-today,codex,
-streets,lower_shops,yes,yes,yes,yes,0.50,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,
+streets,upper_shops,yes,yes,yes,no,0.50,0.50,esri-2024; oblique-1940; postcard-1936; street-1938; street-today,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
+streets,lower_shops,yes,yes,yes,no,0.50,0.50,esri-2024; oblique-1940; postcard-1936; street-1938,codex,Hold the half-metre pass. The 1940 camera used the shops. Check the kerb in an independent frame with street levels. See readings-03/kerb-ends.md
 streets,market,yes,yes,no,yes,0.99,0.50,esri-2024; kaaf-survey; oblique-1940,codex,
 streets,hotel_and_cinema,yes,yes,no,yes,1.50,0.50,esri-2024; oblique-1940,codex,
 streets,post_office,yes,yes,no,yes,5.04,0.50,esri-2024; oblique-1940; postcard-casa-littoria,codex,
