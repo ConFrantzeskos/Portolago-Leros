@@ -1,0 +1,40 @@
+item,source,what,east,north,east2,north2,height,doubt,how,when
+lines.north_block,1940 aerial.jpg,outer band by market turn and south frontage,2762.49,-3857.15,2832.09,-3853.41,,5.20,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:2-3,2027-01-02
+lines.north_block,1940 aerial.jpg,outer band at east turn and north bend,2856.75,-3848.34,2825.27,-3812.82,,5.60,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:4-5,2027-01-02
+lines.upper_shops,1940 aerial.jpg,outer band along inner bend of Querini,2775.94,-3898.93,2810.43,-3890.74,,4.00,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:6-7,2027-01-02
+lines.upper_shops,1940 aerial.jpg,outer band at east end and rounded return,2855.63,-3896.65,2855.35,-3859.52,,3.40,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:8-9,2027-01-02
+lines.lower_shops,1940 aerial.jpg,outer band from seaward bend towards east face,2828.62,-3938.05,2847.41,-3926.36,,3.60,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:10-11,2027-01-02
+lines.lower_shops,1940 aerial.jpg,outer band at east bend and Querini return,2853.12,-3903.24,2830.10,-3897.69,,3.60,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:12-13,2027-01-02
+lines.market,1940 aerial.jpg,outer band at west turn and south side,2698.06,-3864.44,2719.26,-3862.43,,6.00,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:14-15,2027-01-02
+lines.market,1940 aerial.jpg,outer band from southeast turn up east side,2753.05,-3855.40,2740.82,-3822.63,,5.60,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:16-17,2027-01-02
+lines.hotel_and_cinema,1940 aerial.jpg,piazza edge in front of hotel,2703.59,-3904.09,2719.73,-3901.35,,4.70,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:18-19,2027-01-02
+lines.hotel_and_cinema,1940 aerial.jpg,"short cinema line outside columns, possible step",2768.01,-3903.53,2766.43,-3898.69,,4.40,ray_to_z at assumed 1.20 m / weak / kerbs-pixels.csv:20-21,2027-01-02
+lines.post_office,1940 aerial.jpg,outer band at foot of seaward wing to turn,2647.74,-3933.33,2678.68,-3928.54,,5.20,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:22-23,2027-01-02
+lines.post_office,1940 aerial.jpg,outer band from turn into square,2680.14,-3925.70,2673.52,-3909.04,,5.00,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:24-25,2027-01-02
+lines.customs_north,1940 aerial.jpg,outer edge visible between Customs shadow and Balilla roof,2861.76,-3923.56,2862.83,-3917.55,,3.30,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:26-27,2027-01-02
+lines.side_street_south,1940 aerial.jpg,Balilla side from shadow to turn,2868.20,-3888.81,2870.50,-3885.71,,3.30,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:28-29,2027-01-02
+lines.side_street_south,1940 aerial.jpg,south lip into side street to print limit,2880.52,-3884.99,2896.09,-3888.28,,3.20,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:30-31,2027-01-02
+lines.side_street_north,1940 aerial.jpg,north lip from print limit to mouth,2897.43,-3882.25,2878.59,-3878.44,,3.90,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:32-33,2027-01-02
+lines.side_street_north,1940 aerial.jpg,garden corner to palm on road facing shops,2872.36,-3874.27,2876.02,-3847.23,,4.00,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:34-35,2027-01-02
+lines.customs_sea,1940 aerial.jpg,"faint outer turn beside Customs, nearest print edge",2867.84,-3952.48,2865.19,-3951.67,,3.50,ray_to_z at assumed 1.20 m / weak / kerbs-pixels.csv:36-37,2027-01-02
+lines.customs_sea,1940 aerial.jpg,faint outer turn towards roof occlusion,2864.24,-3950.70,2863.25,-3949.88,,3.60,ray_to_z at assumed 1.20 m / weak / kerbs-pixels.csv:38-39,2027-01-02
+lines.planted_island,1940 aerial.jpg,island edge along diagonal towards nose,2846.67,-3807.82,2856.90,-3829.21,,5.40,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:40-41,2027-01-02
+lines.planted_island,1940 aerial.jpg,rounded nose and outer edge by avenue,2861.31,-3834.53,2873.71,-3815.78,,5.00,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:42-43,2027-01-02
+lines.north_street,1940 aerial.jpg,far kerb from lane eastwards to junction,2748.95,-3813.89,2830.24,-3797.35,,7.10,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:44-45,2027-01-02
+lines.north_street_west,1940 aerial.jpg,"far kerb above market to lane, visible limits",2699.50,-3823.03,2737.52,-3815.93,,7.90,ray_to_z at assumed 1.20 m / weak / kerbs-pixels.csv:46-47,2027-01-02
+lines.north_block,2024-08-10 GeoEye-1 z18,south pavement by junction and first shops,2763.30,-3856.88,2783.31,-3856.44,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:48-49",2027-01-02
+lines.north_block,2024-08-10 GeoEye-1 z18,south pavement between parked cars,2815.72,-3855.54,2843.35,-3854.16,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:50-51",2027-01-02
+lines.upper_shops,2024-08-10 GeoEye-1 z18,Querini north pavement by first bays,2775.63,-3896.28,2789.93,-3892.50,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:52-53",2027-01-02
+lines.upper_shops,2024-08-10 GeoEye-1 z18,Querini north pavement towards avenue,2821.86,-3890.18,2844.25,-3892.59,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:54-55",2027-01-02
+lines.lower_shops,2024-08-10 GeoEye-1 z18,seaward paving beside curved shops,2795.58,-3933.47,2823.21,-3937.31,,1.90,"GeoEye tile grid, not checked / fair / kerbs-pixels.csv:56-57",2027-01-02
+lines.lower_shops,2024-08-10 GeoEye-1 z18,turn into avenue,2834.17,-3937.17,2847.05,-3927.70,,1.90,"GeoEye tile grid, not checked / fair / kerbs-pixels.csv:58-59",2027-01-02
+lines.market,2024-08-10 GeoEye-1 z18,south edge near west turn and middle bays,2695.63,-3864.37,2719.94,-3861.08,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:60-61",2027-01-02
+lines.market,2024-08-10 GeoEye-1 z18,southeast corner of market paving,2749.01,-3857.81,2752.82,-3854.49,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:62-63",2027-01-02
+lines.hotel_and_cinema,2024-08-10 GeoEye-1 z18,hotel west paving to square,2696.26,-3867.85,2707.48,-3906.45,,1.90,"GeoEye tile grid, not checked / fair / kerbs-pixels.csv:64-65",2027-01-02
+lines.hotel_and_cinema,2024-08-10 GeoEye-1 z18,cinema east pavement and seaward turn,2759.77,-3880.75,2761.77,-3925.20,,1.90,"GeoEye tile grid, not checked / fair / kerbs-pixels.csv:66-67",2027-01-02
+lines.post_office,2024-08-10 GeoEye-1 z18,"exposed seaward paving only, frontage altered",2665.99,-3929.79,2674.09,-3928.38,,3.30,"GeoEye tile grid, altered / weak / kerbs-pixels.csv:68-69",2027-01-02
+lines.planted_island,2024-08-10 GeoEye-1 z18,outer west pavement between vehicles,2851.98,-3823.80,2860.05,-3839.00,,2.60,"GeoEye tile grid, altered / weak / kerbs-pixels.csv:70-71",2027-01-02
+lines.planted_island,2024-08-10 GeoEye-1 z18,outer east pavement by traffic lane,2869.59,-3834.27,2874.86,-3814.82,,2.60,"GeoEye tile grid, altered / weak / kerbs-pixels.csv:72-73",2027-01-02
+lines.north_street,2024-08-10 GeoEye-1 z18,far pavement on either side of trees,2750.98,-3813.69,2791.01,-3806.63,,3.30,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:74-75",2027-01-02
+lines.north_street_west,2024-08-10 GeoEye-1 z18,far edge of paving north of market,2711.90,-3821.22,2739.06,-3816.04,,2.60,"GeoEye tile grid, not checked / weak / kerbs-pixels.csv:76-77",2027-01-02
+lines.hotel_and_cinema,1940 aerial.jpg,seaward lip of pale band between hotel palm and cinema roof,2707.94,-3903.80,2717.37,-3902.12,,4.60,ray_to_z at assumed 1.20 m / fair / kerbs-pixels.csv:78-79,2027-01-02

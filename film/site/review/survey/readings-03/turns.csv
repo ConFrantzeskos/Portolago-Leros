@@ -1,0 +1,20 @@
+item,source,what,east,north,east2,north2,height,doubt,how,when
+market,GeoEye 2024-08-10,east edge beside the court,2744.15,-3825.77,2751.77,-3851.88,,3.6,mE / 106.28 deg CCW from E / 163.72 deg CW from N / 54 picks / turns-pixels.csv rows 2-5,2027-01-02
+market,GeoEye 2024-08-10,west straight beside the trees,2706.48,-3833.31,2709.19,-3842.33,,3.8,mW / 106.73 deg CCW from E / 163.27 deg CW from N / 20 picks / turns-pixels.csv rows 6-9,2027-01-02
+market,GeoEye 2024-08-10,north composite with a step,2707.35,-3832.24,2740.72,-3824.75,,3.9,mN / 12.65 deg CCW from E / 77.35 deg CW from N / 71 picks / turns-pixels.csv rows 10-13,2027-01-02
+market,1940 aerial.jpg,long near parapet below the ring,2763.09,-3856.43,2755.58,-3829.84,,2.0,aME / 105.77 deg CCW from E / 164.23 deg CW from N / 196 picks / turns-pixels.csv rows 14-17 / assumed Z 10 m for direction only,2027-01-02
+market,1940 aerial.jpg,far return beside tower,2705.27,-3842.37,2702.08,-3832.14,,4.8,aMB / 107.32 deg CCW from E / 162.68 deg CW from N / 66 picks / turns-pixels.csv rows 18-21 / assumed Z 10 m for direction only,2027-01-02
+market,1940 aerial.jpg,oblique end at rear,2702.11,-3831.57,2713.03,-3829.54,,2.5,aMB2 / 10.51 deg CCW from E / 79.49 deg CW from N / 23 picks / turns-pixels.csv rows 22-25 / assumed Z 10 m for direction only,2027-01-02
+querini,GeoEye 2024-08-10,upper north front,2775.92,-3864.53,2850.25,-3859.75,,0.7,qN / 3.68 deg CCW from E / 86.32 deg CW from N / 157 picks / turns-pixels.csv rows 26-29,2027-01-02
+querini,1940 aerial.jpg,upper north front,2781.53,-3865.25,2847.83,-3860.73,,0.8,aQN / 3.89 deg CCW from E / 86.11 deg CW from N / 280 picks / turns-pixels.csv rows 30-33 / assumed Z 10 m for direction only,2027-01-02
+querini,GeoEye 2024-08-10,lower seaward front towards bend,2810.59,-3937.05,2829.65,-3938.36,,4.3,qS / 176.07 deg CCW from E / 93.93 deg CW from N / 41 picks / turns-pixels.csv rows 34-37,2027-01-02
+querini,1940 aerial.jpg,lower seaward straight above bend,2798.42,-3933.14,2823.35,-3935.26,,1.1,aQS / 175.12 deg CCW from E / 94.88 deg CW from N / 116 picks / turns-pixels.csv rows 38-41 / assumed Z 10 m for direction only,2027-01-02
+querini,GeoEye 2024-08-10,upper east shoulder,2861.53,-3871.98,2856.48,-3892.37,,3.7,qNE / 76.11 deg CCW from E / 13.89 deg CW from N / 44 picks / turns-pixels.csv rows 42-45,2027-01-02
+querini,1940 aerial.jpg,upper east end facing cross street,2854.11,-3893.52,2859.53,-3873.21,,1.4,aQ1 / 75.06 deg CCW from E / 14.94 deg CW from N / 237 picks / turns-pixels.csv rows 46-49 / assumed Z 10 m for direction only,2027-01-02
+querini,GeoEye 2024-08-10,lower east shoulder partly under vehicle,2852.24,-3906.60,2850.33,-3917.03,,11.6,qSE / 79.67 deg CCW from E / 10.33 deg CW from N / 23 picks / turns-pixels.csv rows 50-53,2027-01-02
+querini,1940 aerial.jpg,lower east end facing cross street,2848.21,-3917.67,2851.06,-3905.25,,3.1,aQ2 / 77.08 deg CCW from E / 12.92 deg CW from N / 143 picks / turns-pixels.csv rows 54-57 / assumed Z 10 m for direction only,2027-01-02
+balilla,1940 aerial.jpg,high rear coping,2867.21,-3913.56,2870.49,-3899.69,,2.0,aB1 / 76.71 deg CCW from E / 13.29 deg CW from N / 171 picks / turns-pixels.csv rows 58-61 / assumed Z 10 m for direction only,2027-01-02
+balilla,1940 aerial.jpg,opposite high edge with step,2875.76,-3914.95,2879.16,-3901.58,,2.7,aB2 / 75.75 deg CCW from E / 14.25 deg CW from N / 166 picks / turns-pixels.csv rows 62-65 / assumed Z 10 m for direction only,2027-01-02
+balilla,O0338 / X0119,high sunlit roof against dark ground,2878.73,-3902.45,2875.53,-3916.02,,5.2,bB / 76.75 deg CCW from E / 13.25 deg CW from N / 44 picks / turns-pixels.csv rows 66-69 / assumed Z 10 m for direction only,2027-01-02
+mattantou-29,GeoEye 2024-08-10,west edge of bright roof,2405.36,-3922.03,2399.76,-3933.88,,3.0,mattW / 64.72 deg CCW from E / 25.28 deg CW from N / 26 picks / turns-pixels.csv rows 70-73,2027-01-02
+mattantou-29,GeoEye 2024-08-10,northern return at white roof,2405.60,-3920.25,2417.51,-3926.07,,5.1,mattN / 153.93 deg CCW from E / 116.07 deg CW from N / 24 picks / turns-pixels.csv rows 74-77,2027-01-02

@@ -1,0 +1,79 @@
+kerbs_csv_line,point,item,source,origin,x,y,view_scale,east,north,box_px,plane_half_range_m,shift_plus_0.5_m,box_shift_m,camera_m,band_m,doubt_m,grade,confidence,survival
+2,A,lines.north_block,1940 aerial.jpg,codex.csv:401 north.block.south.04,891,337,1,2762.49,-3857.15,3,1,1.10,3.13,1.5,0.55,5.20,A,fair,
+2,B,lines.north_block,1940 aerial.jpg,codex.csv:408 north.block.south.11,1063,610,1,2832.09,-3853.41,3,1,0.85,2.35,1.5,0.55,4.50,A,fair,
+3,A,lines.north_block,1940 aerial.jpg,codex.csv:414 north.block.south.17,1183,734,1,2856.75,-3848.34,3,1.5,0.77,2.88,1.5,0.55,5.00,A,fair,
+3,B,lines.north_block,1940 aerial.jpg,codex.csv:425 north.block.south.28,1422,540,1,2825.27,-3812.82,3,1.5,0.92,3.53,1.5,0.55,5.60,A,fair,
+4,A,lines.upper_shops,1940 aerial.jpg,codex.csv:346 Querini.north.inner.W.01,559,413,1,2775.94,-3898.93,3,0.5,1.03,1.92,1.5,0.55,4.00,A,fair,
+4,B,lines.upper_shops,1940 aerial.jpg,codex.csv:352 Querini.north.inner.W.07,666,545,1,2810.43,-3890.74,3,0.5,0.90,1.63,1.5,0.55,3.70,A,fair,
+5,A,lines.upper_shops,1940 aerial.jpg,codex.csv:361 Querini.north.inner.E.07,662,785,1,2855.63,-3896.65,3,0.5,0.74,1.28,1.5,0.55,3.40,A,fair,
+5,B,lines.upper_shops,1940 aerial.jpg,codex.csv:373 Querini.north.inner.E.19,1062,739,1,2855.35,-3859.52,3,0.5,0.76,1.33,1.5,0.55,3.40,A,fair,
+6,A,lines.lower_shops,1940 aerial.jpg,codex.csv:378 Querini.south.east.02,199,680,1,2828.62,-3938.05,3,0.5,0.84,1.51,1.5,0.55,3.60,A,fair,
+6,B,lines.lower_shops,1940 aerial.jpg,codex.csv:385 Querini.south.east.09,325,772,1,2847.41,-3926.36,3,0.5,0.76,1.36,1.5,0.55,3.50,A,fair,
+7,A,lines.lower_shops,1940 aerial.jpg,codex.csv:392 Querini.south.east.16,586,778,1,2853.12,-3903.24,3,0.5,0.74,1.30,1.5,0.55,3.40,A,fair,
+7,B,lines.lower_shops,1940 aerial.jpg,codex.csv:397 Querini.south.east.21,620,645,1,2830.10,-3897.69,3,0.5,0.83,1.48,1.5,0.55,3.60,A,fair,
+8,A,lines.market,1940 aerial.jpg,codex.csv:326 market.south.04,753,162,1,2698.06,-3864.44,3,1,1.33,3.95,1.5,0.55,6.00,A,fair,
+8,B,lines.market,1940 aerial.jpg,codex.csv:330 market.south.08,791,214,1,2719.26,-3862.43,3,1,1.25,3.67,1.5,0.55,5.80,A,fair,
+9,A,lines.market,1940 aerial.jpg,codex.csv:336 market.southeast.06,890,306,1,2753.05,-3855.40,3,1,1.13,3.25,1.5,0.55,5.40,A,fair,
+9,B,lines.market,1940 aerial.jpg,codex.csv:344 market.east.06,1116,250,1,2740.82,-3822.63,3,1,1.20,3.52,1.5,0.55,5.60,A,fair,
+10,A,lines.hotel_and_cinema,1940 aerial.jpg,codex.csv:314 hotel.piazza.01,476,196,1,2703.59,-3904.09,3,0.5,1.29,2.57,1.5,0.55,4.70,A,fair,
+10,B,lines.hotel_and_cinema,1940 aerial.jpg,codex.csv:317 hotel.piazza.04,504,237,1,2719.73,-3901.35,3,0.5,1.23,2.42,1.5,0.55,4.50,A,fair,
+11,A,lines.hotel_and_cinema,1940 aerial.jpg,codex.csv:318 cinema.east.partial.01,514,388,1,2768.01,-3903.53,4,0.5,1.06,2.31,1.5,0.55,4.40,A,weak,
+11,B,lines.hotel_and_cinema,1940 aerial.jpg,codex.csv:322 cinema.east.partial.05,554,379,1,2766.43,-3898.69,4,0.5,1.06,2.32,1.5,0.55,4.40,A,weak,
+12,A,lines.post_office,1940 aerial.jpg,codex.csv:302 hall.front.01,264,83,1,2647.74,-3933.33,3,0.5,1.50,3.13,1.5,0.55,5.20,A,fair,
+12,B,lines.post_office,1940 aerial.jpg,codex.csv:307 hall.front.06,296,148,1,2678.68,-3928.54,3,0.5,1.39,2.82,1.5,0.55,4.90,A,fair,
+13,A,lines.post_office,1940 aerial.jpg,codex.csv:309 hall.front.08,316,150,1,2680.14,-3925.70,3,0.5,1.38,2.80,1.5,0.55,4.90,A,fair,
+13,B,lines.post_office,1940 aerial.jpg,codex.csv:313 hall.front.12,430,127,1,2673.52,-3909.04,3,0.5,1.40,2.86,1.5,0.55,5.00,A,fair,
+14,A,lines.customs_north,1940 aerial.jpg,direct,360,858,1,2861.76,-3923.56,3,0.5,0.71,1.25,1.5,0.55,3.30,A,fair,
+14,B,lines.customs_north,1940 aerial.jpg,direct,431,857,1,2862.83,-3917.55,3,0.5,0.71,1.24,1.5,0.55,3.30,A,fair,
+15,A,lines.side_street_south,1940 aerial.jpg,direct,770,854,1,2868.20,-3888.81,3,0.5,0.69,1.19,1.5,0.55,3.30,A,fair,
+15,B,lines.side_street_south,1940 aerial.jpg,direct,810,865,1,2870.50,-3885.71,3,0.5,0.69,1.17,1.5,0.55,3.30,A,fair,
+16,A,lines.side_street_south,1940 aerial.jpg,direct,839,933,1,2880.52,-3884.99,3,0.5,0.65,1.10,1.5,0.55,3.20,A,fair,
+16,B,lines.side_street_south,1940 aerial.jpg,direct,833,1057,1,2896.09,-3888.28,3,0.5,0.59,0.99,1.5,0.55,3.10,A,fair,
+17,A,lines.side_street_north,1940 aerial.jpg,direct,913,1058,1,2897.43,-3882.25,3,1,0.59,1.56,1.5,0.55,3.70,A,fair,
+17,B,lines.side_street_north,1940 aerial.jpg,direct,912,910,1,2878.59,-3878.44,3,1,0.66,1.77,1.5,0.55,3.90,A,fair,
+18,A,lines.side_street_north,1940 aerial.jpg,direct,945,862,1,2872.36,-3874.27,3,1,0.69,1.85,1.5,0.55,3.90,A,fair,
+18,B,lines.side_street_north,1940 aerial.jpg,direct,1260,850,1,2876.02,-3847.23,3,1,0.70,1.92,1.5,0.55,4.00,A,fair,
+19,A,lines.customs_sea,1940 aerial.jpg,direct,6,940,1,2867.84,-3952.48,4,0.5,0.70,1.42,1.5,0.55,3.50,A,weak,
+19,B,lines.customs_sea,1940 aerial.jpg,direct,19,920,1,2865.19,-3951.67,4,0.5,0.71,1.44,1.5,0.55,3.50,A,weak,
+20,A,lines.customs_sea,1940 aerial.jpg,direct,32,912,1,2864.24,-3950.70,4,0.5,0.71,1.45,1.5,0.55,3.50,A,weak,
+20,B,lines.customs_sea,1940 aerial.jpg,direct,43,904,1,2863.25,-3949.88,4,0.5,0.72,1.45,1.5,0.55,3.60,A,weak,
+21,A,lines.planted_island,1940 aerial.jpg,direct,1550,636,1,2846.67,-3807.82,3,1.5,0.86,3.28,1.5,0.55,5.40,A,fair,
+21,B,lines.planted_island,1940 aerial.jpg,direct,1380,713,1,2856.90,-3829.21,3,1.5,0.79,2.99,1.5,0.55,5.10,A,fair,
+22,A,lines.planted_island,1940 aerial.jpg,direct,1342,744,1,2861.31,-3834.53,3,1.5,0.77,2.90,1.5,0.55,5.00,A,fair,
+22,B,lines.planted_island,1940 aerial.jpg,direct,1590,795,1,2873.71,-3815.78,3,1.5,0.76,2.86,1.5,0.55,5.00,A,fair,
+23,A,lines.north_street,1940 aerial.jpg,direct,1198,268,1,2748.95,-3813.89,4,1.5,1.19,5.02,1.5,0.55,7.10,A,fair,
+23,B,lines.north_street,1940 aerial.jpg,direct,1580,548,1,2830.24,-3797.35,4,1.5,0.93,3.84,1.5,0.55,5.90,A,fair,
+24,A,lines.north_street_west,1940 aerial.jpg,direct,1037,145,1,2699.50,-3823.03,4,1.5,1.35,5.83,1.5,0.55,7.90,A,weak,
+24,B,lines.north_street_west,1940 aerial.jpg,direct,1158,237,1,2737.52,-3815.93,4,1.5,1.22,5.20,1.5,0.55,7.30,A,weak,
+25,A,lines.north_block,2024-08-10 GeoEye-1 z18,direct,339,208,1,2763.30,-3856.88,3,,,2.02,0,0.55,2.60,B,weak,not checked
+25,B,lines.north_block,2024-08-10 GeoEye-1 z18,direct,381,207,1,2783.31,-3856.44,3,,,2.02,0,0.55,2.60,B,weak,not checked
+26,A,lines.north_block,2024-08-10 GeoEye-1 z18,direct,449,205,1,2815.72,-3855.54,3,,,2.02,0,0.55,2.60,B,weak,not checked
+26,B,lines.north_block,2024-08-10 GeoEye-1 z18,direct,507,202,1,2843.35,-3854.16,3,,,2.02,0,0.55,2.60,B,weak,not checked
+27,A,lines.upper_shops,2024-08-10 GeoEye-1 z18,direct,365,291,1,2775.63,-3896.28,3,,,2.02,0,0.55,2.60,B,weak,not checked
+27,B,lines.upper_shops,2024-08-10 GeoEye-1 z18,direct,395,283,1,2789.93,-3892.50,3,,,2.02,0,0.55,2.60,B,weak,not checked
+28,A,lines.upper_shops,2024-08-10 GeoEye-1 z18,direct,462,278,1,2821.86,-3890.18,3,,,2.02,0,0.55,2.60,B,weak,not checked
+28,B,lines.upper_shops,2024-08-10 GeoEye-1 z18,direct,509,283,1,2844.25,-3892.59,3,,,2.02,0,0.55,2.60,B,weak,not checked
+29,A,lines.lower_shops,2024-08-10 GeoEye-1 z18,codex.csv:468 Querini.modern.south.01,1221,1108,3,2795.58,-3933.47,2,,,1.34,0,0.55,1.90,B,fair,not checked
+29,B,lines.lower_shops,2024-08-10 GeoEye-1 z18,codex.csv:471 Querini.modern.south.04,1395,1132,3,2823.21,-3937.31,2,,,1.34,0,0.55,1.90,B,fair,not checked
+30,A,lines.lower_shops,2024-08-10 GeoEye-1 z18,codex.csv:473 Querini.modern.south.06,1464,1131,3,2834.17,-3937.17,2,,,1.34,0,0.55,1.90,B,fair,not checked
+30,B,lines.lower_shops,2024-08-10 GeoEye-1 z18,codex.csv:476 Querini.modern.south.09,1545,1071,3,2847.05,-3927.70,2,,,1.34,0,0.55,1.90,B,fair,not checked
+31,A,lines.market,2024-08-10 GeoEye-1 z18,direct,197,224,1,2695.63,-3864.37,3,,,2.02,0,0.55,2.60,B,weak,not checked
+31,B,lines.market,2024-08-10 GeoEye-1 z18,direct,248,217,1,2719.94,-3861.08,3,,,2.02,0,0.55,2.60,B,weak,not checked
+32,A,lines.market,2024-08-10 GeoEye-1 z18,direct,309,210,1,2749.01,-3857.81,3,,,2.02,0,0.55,2.60,B,weak,not checked
+32,B,lines.market,2024-08-10 GeoEye-1 z18,direct,317,203,1,2752.82,-3854.49,3,,,2.02,0,0.55,2.60,B,weak,not checked
+33,A,lines.hotel_and_cinema,2024-08-10 GeoEye-1 z18,codex.csv:441 hotel.modern.west.01,595,694,3,2696.26,-3867.85,2,,,1.34,0,0.55,1.90,B,fair,not checked
+33,B,lines.hotel_and_cinema,2024-08-10 GeoEye-1 z18,codex.csv:446 hotel.modern.west.06,666,938,3,2707.48,-3906.45,2,,,1.34,0,0.55,1.90,B,fair,not checked
+34,A,lines.hotel_and_cinema,2024-08-10 GeoEye-1 z18,codex.csv:452 cinema.modern.east.01,995,775,3,2759.77,-3880.75,2,,,1.34,0,0.55,1.90,B,fair,not checked
+34,B,lines.hotel_and_cinema,2024-08-10 GeoEye-1 z18,codex.csv:462 cinema.modern.round.06,1008,1056,3,2761.77,-3925.20,2,,,1.34,0,0.55,1.90,B,fair,not checked
+35,A,lines.post_office,2024-08-10 GeoEye-1 z18,direct,135,362,1,2665.99,-3929.79,4,,,2.69,0,0.55,3.30,B,weak,altered
+35,B,lines.post_office,2024-08-10 GeoEye-1 z18,direct,152,359,1,2674.09,-3928.38,4,,,2.69,0,0.55,3.30,B,weak,altered
+36,A,lines.planted_island,2024-08-10 GeoEye-1 z18,direct,525,138,1,2851.98,-3823.80,3,,,2.02,0,0.55,2.60,B,weak,altered
+36,B,lines.planted_island,2024-08-10 GeoEye-1 z18,direct,542,170,1,2860.05,-3839.00,3,,,2.02,0,0.55,2.60,B,weak,altered
+37,A,lines.planted_island,2024-08-10 GeoEye-1 z18,direct,562,160,1,2869.59,-3834.27,3,,,2.02,0,0.55,2.60,B,weak,altered
+37,B,lines.planted_island,2024-08-10 GeoEye-1 z18,direct,573,119,1,2874.86,-3814.82,3,,,2.02,0,0.55,2.60,B,weak,altered
+38,A,lines.north_street,2024-08-10 GeoEye-1 z18,direct,313,117,1,2750.98,-3813.69,4,,,2.69,0,0.55,3.30,B,weak,not checked
+38,B,lines.north_street,2024-08-10 GeoEye-1 z18,direct,397,102,1,2791.01,-3806.63,4,,,2.69,0,0.55,3.30,B,weak,not checked
+39,A,lines.north_street_west,2024-08-10 GeoEye-1 z18,direct,231,133,1,2711.90,-3821.22,3,,,2.02,0,0.55,2.60,B,weak,not checked
+39,B,lines.north_street_west,2024-08-10 GeoEye-1 z18,direct,288,122,1,2739.06,-3816.04,3,,,2.02,0,0.55,2.60,B,weak,not checked
+40,A,lines.hotel_and_cinema,1940 aerial.jpg,direct,480,207,1,2707.94,-3903.80,3,0.5,1.28,2.53,1.5,0.55,4.60,A,fair,
+40,B,lines.hotel_and_cinema,1940 aerial.jpg,direct,497,231,1,2717.37,-3902.12,3,0.5,1.24,2.44,1.5,0.55,4.50,A,fair,

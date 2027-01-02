@@ -8,6 +8,13 @@
 # `holds` names the buildings that have to stand inside that kerb.
 
 [lines.north_block]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#2",
+    "film/site/review/survey/readings-03/kerbs.csv#3",
+    "film/site/review/survey/readings-03/kerbs.csv#25",
+    "film/site/review/survey/readings-03/kerbs.csv#26",
+]
 holds = ["querini"]
 name = "The block north of the shops"
 kind = "block"
@@ -28,6 +35,13 @@ parts = [
 ]
 
 [lines.upper_shops]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#4",
+    "film/site/review/survey/readings-03/kerbs.csv#5",
+    "film/site/review/survey/readings-03/kerbs.csv#27",
+    "film/site/review/survey/readings-03/kerbs.csv#28",
+]
 holds = ["querini"]
 name = "The block of the upper curved shops, Via Querini"
 kind = "block"
@@ -51,6 +65,13 @@ parts = [
 ]
 
 [lines.lower_shops]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#6",
+    "film/site/review/survey/readings-03/kerbs.csv#7",
+    "film/site/review/survey/readings-03/kerbs.csv#29",
+    "film/site/review/survey/readings-03/kerbs.csv#30",
+]
 holds = ["querini"]
 name = "The block of the lower curved shops, towards the sea"
 kind = "block"
@@ -74,6 +95,13 @@ parts = [
 ]
 
 [lines.market]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#8",
+    "film/site/review/survey/readings-03/kerbs.csv#9",
+    "film/site/review/survey/readings-03/kerbs.csv#31",
+    "film/site/review/survey/readings-03/kerbs.csv#32",
+]
 holds = ["market"]
 name = "The block of the market and its court"
 kind = "block"
@@ -93,6 +121,11 @@ parts = [
 ]
 
 [lines.hotel_and_cinema]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#11",
+    "film/site/review/survey/readings-03/kerbs.csv#34",
+]
 holds = ["hotel", "cinema"]
 name = "The block of hotel, court and cinema, with the terrace to the square"
 kind = "block"
@@ -123,6 +156,12 @@ parts = [
 # was fitted on the sea wall, on kerbs that still stand and on roofs. The two prints agree to 0.05 m, and the blocks above lie 0.14 to 0.3 m from their kerbs in it (market 0.5).
 
 [lines.post_office]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#12",
+    "film/site/review/survey/readings-03/kerbs.csv#13",
+    "film/site/review/survey/readings-03/kerbs.csv#35",
+]
 name = "The kerb round the seaward wing of the town hall, by the post office"
 kind = "kerb"
 grade = "A"
@@ -133,6 +172,10 @@ may_be_out = 0.5
 parts = [ { through = [[2652.78, -3933.33], [2657.0, -3932.36], [2662.3, -3931.35], [2667.8, -3930.46], [2673.2, -3929.72], [2676.8, -3929.1], [2678.5, -3928.5], [2679.55, -3927.3], [2679.87, -3925.9]] }, { to = [2676.79, -3910.65] } ]
 
 [lines.customs_north]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#14",
+]
 name = "The kerb north of the customs house, towards the shops"
 kind = "kerb"
 grade = "A"
@@ -147,6 +190,11 @@ parts = [
 ]
 
 [lines.side_street_south]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#15",
+    "film/site/review/survey/readings-03/kerbs.csv#16",
+]
 name = "The corner south of the side street behind the Balilla house"
 kind = "kerb"
 grade = "A"
@@ -163,6 +211,11 @@ parts = [
 ]
 
 [lines.side_street_north]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#17",
+    "film/site/review/survey/readings-03/kerbs.csv#18",
+]
 name = "The kerb east of Via Querini, north of the side street"
 kind = "kerb"
 grade = "A"
@@ -179,6 +232,11 @@ parts = [
 ]
 
 [lines.customs_sea]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#19",
+    "film/site/review/survey/readings-03/kerbs.csv#20",
+]
 name = "The corner of the customs house towards the sea"
 kind = "kerb"
 grade = "A"
@@ -189,6 +247,13 @@ may_be_out = 1.0
 parts = [ { through = [[2862.16, -3950.09], [2864.11, -3951.61], [2866.28, -3952.81], [2868.59, -3953.71]] } ]
 
 [lines.planted_island]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#21",
+    "film/site/review/survey/readings-03/kerbs.csv#22",
+    "film/site/review/survey/readings-03/kerbs.csv#36",
+    "film/site/review/survey/readings-03/kerbs.csv#37",
+]
 name = "The planted island at the north-east junction"
 kind = "kerb"
 grade = "A"
@@ -204,6 +269,11 @@ parts = [
 ]
 
 [lines.north_street]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#23",
+    "film/site/review/survey/readings-03/kerbs.csv#38",
+]
 name = "The far kerb of the street behind the shops"
 kind = "kerb"
 grade = "A"
@@ -217,6 +287,11 @@ parts = [
 ]
 
 [lines.north_street_west]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/kerbs.csv#24",
+    "film/site/review/survey/readings-03/kerbs.csv#39",
+]
 name = "The far kerb of the street north of the market, up to the lane"
 kind = "kerb"
 grade = "A"

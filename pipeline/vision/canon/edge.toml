@@ -77,6 +77,12 @@ parts = [ { to = [[2277.87, -4292.0], [2244.3, -4129.9], [2257.0, -4112.6], [229
 # Piers and jetties: the middle line, and how wide. -------------------------------------------------------------------------------------------------------------
 
 [piers.main]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#2",
+    "film/site/review/survey/readings-03/jetties.csv#9",
+    "film/site/review/survey/readings-03/jetties.csv#10",
+]
 name = "The main jetty before the town"
 grade = "A"
 state = "lost"
@@ -87,6 +93,10 @@ may_be_out = 2.5
 pieces = [ { line = [[2749.0, -3942.4], [2747.0, -3985.0]], width = 2.2 }, { line = [[2747.0, -3985.0], [2743.5, -4026.0]], width = 6.3 } ]
 
 [piers.short]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#3",
+]
 name = "The short jetty before the shops"
 grade = "A"
 state = "lost"
@@ -97,6 +107,10 @@ may_be_out = 2.0
 pieces = [ { line = [[2776.6, -3945.0], [2776.6, -3954.0]], width = 1.2 } ]
 
 [piers.thin]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#4",
+]
 name = "The thin jetty of 1933"
 grade = "A"
 state = "lost"
@@ -107,6 +121,10 @@ may_be_out = 2.5
 pieces = [ { line = [[2684.5, -3943.0], [2687.5, -3981.0]], width = 1.3 } ]
 
 [piers.mooring]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#5",
+]
 name = "The long mooring pier before the west quay of the base"
 grade = "A"
 state = "altered"
@@ -117,6 +135,10 @@ may_be_out = 1.0
 pieces = [ { line = [[2256.0, -4113.0], [2265.8, -4162.5], [2277.5, -4222.5], [2293.0, -4302.0]], width = 4.3 } ]
 
 [piers.stub]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#6",
+]
 name = "The stub east of the mooring pier"
 grade = "A"
 state = "lost"
@@ -126,6 +148,10 @@ may_be_out = 7.0
 pieces = [ { line = [[2278.0, -4200.0], [2303.0, -4200.0]], width = 6.0 } ]
 
 [piers.south]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#7",
+]
 name = "The pier for local craft"
 grade = "A"
 state = "built"
@@ -135,6 +161,10 @@ may_be_out = 7.0
 pieces = [ { line = [[2290.0, -4298.0], [2362.0, -4303.0]], width = 5.0 } ]
 
 [piers.north]
+read_by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/jetties.csv#8",
+]
 name = "The jetty on the north quay"
 grade = "A"
 state = "lost"

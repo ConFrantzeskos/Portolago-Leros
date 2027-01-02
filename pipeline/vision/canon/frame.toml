@@ -139,6 +139,36 @@ common = 1.0
 name = "The commonest direction of the wall lines on the picture of 2024, house by house, found with no outline laid on it. Its margin comes from drawing the lines again 200 times. The State's survey of the warehouse finds the same turn to 0.3 degrees"
 root = "esri-2024"
 
+[surveys.bearings24]
+name = "Long roof edges on GeoEye of 10 August 2024, three passes"
+root = "esri-2024"
+by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/turns.csv#2",
+    "film/site/review/survey/readings-03/turns.csv#8",
+    "film/site/review/survey/readings-03/turns.csv#10",
+    "film/site/review/survey/readings-03/turns.csv#19",
+]
+
+[surveys.bearings40]
+name = "Long parapets in the air photograph of 1940, three passes"
+root = "oblique-1940"
+by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/turns.csv#5",
+    "film/site/review/survey/readings-03/turns.csv#9",
+    "film/site/review/survey/readings-03/turns.csv#11",
+    "film/site/review/survey/readings-03/turns.csv#16",
+]
+
+[surveys.bearings33]
+name = "High parapet of the Balilla house in the air photograph from the south-west, three passes"
+root = "oblique-1933"
+by = ["codex"]
+read_at = [
+    "film/site/review/survey/readings-03/turns.csv#18",
+]
+
 [surveys.eaves24]
 by = ["codex"]
 read_at = [

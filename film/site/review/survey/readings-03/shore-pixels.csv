@@ -1,0 +1,42 @@
+mark,item,source,u_px,v_px,profile,pick_px,radius_px,fit_spread_m,scale_spread_m,doubt_m,feature
+S01,shore.punta_cazzuni_to_merikia_rock,O0633,290,805,row,3,932.8,14.19,151.37,187,west bank between entrance noses
+S02,shore.punta_cazzuni_to_merikia_rock,O0633,409,675,column,3,758.2,11.30,123.04,156,long bright shelf above Cazzuni
+S03,shore.punta_cazzuni_to_merikia_rock,O0633,473,612,row,3,668.9,9.83,108.55,140,indentation west of boom
+S04,shore.merikia_beach_and_rocks,O0633,552,550,column,3,568.5,8.17,92.25,122,pale west beach below fields
+S05,shore.merikia_beach_and_rocks,O0633,624,484,column,2,471.2,6.57,76.46,102,inner beach below road
+S06,shore.merikia_beach_and_rocks,O0633,690,498,column,2,430.0,5.88,69.78,94,straight beach west of pier
+S07,shore.merikia_to_gonia_rock,O0633,813,468,row,3,326.8,4.22,53.03,79,scallop above Merikia rocks
+S08,shore.merikia_to_gonia_rock,O0633,863,416,row,3,255.8,3.16,41.51,66,short eastern face of broad spur
+S09,shore.merikia_to_gonia_rock,O0633,885,390,column,3,222.1,2.91,36.04,61,last cove before base
+S10,shore.gonia_west_quay,O0633,923,327,row,2,148.5,2.34,24.10,45,upper mainland edge inside parallel pier
+S11,shore.gonia_west_quay,O0633,927,343,row,2,160.6,2.47,26.05,47,middle mainland edge inside parallel pier
+S12,shore.gonia_west_quay,O0633,930,356,row,2,171.0,2.58,27.75,49,lower mainland edge inside parallel pier
+S13,shore.gonia_north_quay,O0633,940,308,column,2,123.5,2.17,20.05,41,rounded west angle by base
+S14,shore.gonia_north_quay,O0633,959,305,column,2,112.7,2.14,18.29,39,pale front below yard
+S15,shore.gonia_north_quay,O0633,985,301,column,2,102.1,2.12,16.57,37,front west of projecting stem
+S16,shore.town_mole_on_the_east_horn,O0633,1136,305,row,2,171.8,3.28,27.88,50,seaward incline of east horn
+S17,shore.town_mole_on_the_east_horn,O0633,1132,312,row,2,173.1,3.26,28.09,50,outer face above end
+S18,shore.town_mole_on_the_east_horn,O0633,1138,320,column,3,182.9,3.39,29.68,55,southern edge of pale loop
+S19,shore.temenia_bight,O0633,1190,292,column,3,211.1,4.11,34.26,60,inner north bank east of horn
+S20,shore.temenia_bight,O0633,1284,310,row,3,304.6,5.69,49.42,77,back of cove east of printed name
+S21,shore.temenia_bight,O0633,1254,350,column,3,295.0,5.37,47.87,75,southern margin east of road turn
+S22,shore.east_shore_rock,O0633,1191,396,row,3,273.7,4.73,44.41,71,steep west rim below cove
+S23,shore.east_shore_rock,O0633,1158,498,row,3,337.3,5.40,54.73,82,projecting rocky tongue
+S24,shore.east_shore_rock,O0633,1174,551,row,3,391.8,6.25,63.57,92,rounded bank outside road
+S25,shore.lepida_head_of_the_bay,O0633,1285,644,row,3,527.6,8.60,85.61,116,shore inside thin outer line
+S26,shore.lepida_head_of_the_bay,O0633,1296,680,row,3,563.9,9.17,91.51,122,elbow south of narrow projection
+S27,shore.lepida_head_of_the_bay,O0633,1303,706,row,3,589.8,9.58,95.71,127,return above quay
+S28,shore.lepida_north_quay,O0633,1260,709,column,2,571.6,9.20,92.75,121,diagonal apron near eastern end
+S29,shore.lepida_north_quay,O0633,1212,692,column,3,535.7,8.53,86.93,117,long front short of bend
+S30,shore.lepida_north_quay,O0633,1124,672,column,2,488.0,7.58,79.19,105,sloped front near western tip
+S31,shore.lepida_point_to_san_giorgio,O0633,1091,691,row,2,499.4,7.68,81.03,107,west face of rounded point
+S32,shore.lepida_point_to_san_giorgio,O0633,1086,710,row,3,517.2,7.95,83.93,114,coast below pale corner
+S33,shore.lepida_point_to_san_giorgio,O0633,1073,730,row,4,535.0,8.21,86.82,120,light rock above deep shade
+S34,shore.san_giorgio_quays,O0633,1041,811,column,2,612.4,9.41,99.37,127,eastern straight below return
+S35,shore.san_giorgio_quays,O0633,1012,813,column,2,613.1,9.37,99.49,127,middle of bright apron
+S36,shore.san_giorgio_quays,O0633,968,824,column,3,624.8,9.50,101.39,133,stepped frontage west of printed leader
+S37,shore.san_giorgio_to_punta_angistro_rock,O0633,866,842,column,3,655.8,9.87,106.42,138,rim by eastern tank group
+S38,shore.san_giorgio_to_punta_angistro_rock,O0633,743,817,column,3,668.4,9.95,108.46,140,rock just west of inlet
+S39,shore.san_giorgio_to_punta_angistro_rock,O0633,651,881,column,5,765.2,11.50,124.17,163,shaded approach to mouth
+S40,shore.merikia_beach_and_rocks,O0633,655,490,column,2,450.7,6.22,73.13,98,pale shore below road between S05 and S06
+S41,shore.east_shore_rock,O0633,1173,538,row,3,379.7,6.07,61.61,89,rock rim before the road bend between S23 and S24
