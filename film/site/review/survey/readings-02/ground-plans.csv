@@ -1,0 +1,43 @@
+sheet,feature,where_xy_px,read_marks,subtotal_m,printed_total_m,total_xy_px,note
+O0711,bottom edge,151/640 437/641 728/643 815/644 858/645 873/642 954/647,2.20 + 36.45 + 6.90? + 4.45 + 2.00 + 90 + 9.85,62.75,62.75,613/666,Vertical stroke crosses the 9 of 6.90. Compact 90 taken as 0.90.
+O0711,right edge,1045/249 1045/466 1045/591,16.70 + 13.30 + 4.80,34.80,34.80,1068/394,Top down. 4.80 recurs at the projection.
+O0711,top edge,640/76 831/76,3.90 + 25.00,28.90,28.90?,822/54,9 in total resembles 4.
+O0711,top left return,578/152 578/303,4.50 + 17.20,21.70,,,Vertical. No separate overall figure seen.
+O0711,across upper wing,667/211 716/212 738/211 789/201 831/211 871/262 938/262 975/202 995/202 1026/203,45? + 5.00 + 45? + 4.90? + 40 + 5.45 + 4.50 + 40 + 3.00 + 45,25.00,25.00,831/76,Composite across two parallel lines. Wall at 738 could read 40 and 4.90 could be 4.40.
+O0711,upper two classrooms,715/212 705/214 705/291,5.00 | 7.60 | 7.60,,,,Shared width and two lengths. Partition unclear.
+O0711,upper rounded space,871/262 938/262,5.45 + 4.50,9.95,?.95,885/202,First digit of possible total looks like 0. Different line. Radius 4.50 matches half of 9.00.
+O0711,upper rounded space upright,836/248 850/247,7.00 | 9.00,,,,Different spans.
+O0711,across rounded end,1026/203 850/155 850/186 850/247 850/309 850/342 1026/203,45 + 3.00 + 40 + 9.00 + 40 + 3.00 + 45,16.70,16.70,1045/249,Composite. Assumes 45 at outer arc also applies at top and bottom.
+O0711,above long wing,194/387 485/389,8.30 + 29.45,37.75,,,Right tick near x 670 differs from the lower chain.
+O0711,left end,89/441 89/518,4.15 + 5.45,9.60,,,Vertical through projecting end.
+O0711,left offsets,149/493 216/580,2.20 | 3.00,,,,Separate horizontal lines.
+O0711,five classrooms,222/529 323/529 425/529 522/529 635/529,7.00 + 7.00 + 7.00 + 7.00 + 7.00,35.00,,,Clear widths only. Faint first 7.
+O0711,classroom walls,153/525 275/526 390/525 480/526 595/525 668/526,40 | 10? | 40 | 10? | 40 | 40,,,,Last wall may lie outside the 36.45 span.
+O0711,classroom wing depth,355/424 355/455 355/483 355/514 355/565,40 + 2.00 + 45 + 5.00 + 45,8.30,8.30,582/513,Repeat across fifth classroom. The horizontal 8.30 above wing is a different measure.
+O0711,corridor opening pairs,300/427 390/427 478/427 568/427,2.80? / 1.30,,,,Upper figure may be 2.30.
+O0711,classroom opening pairs,191/565 291/565 398/565 497/565 603/565,2.50 / 1.40,,,,Repeated.
+O0711,vestibule,717/414 790/414,6.15 + 5.20,11.35,11.35,761/392,Horizontal.
+O0711,vestibule depth,702/400,5.00,,,,
+O0711,office width and depth,808/533 818/511,4.00 | 4.85?,,,,Depth meets label.
+O0711,lower projection width,684/631 727/632 769/632,1.00? + 4.90? + 1.00?,6.90,6.90?,728/643,Thin marks and vertical overprint.
+O0711,lower projection depth beyond classrooms,641/566 641/605,1.50 + 3.30,4.80,4.80,579/589,Vertical on left. Repeats on right of the small rounded room.
+O0711,lower projection inside,731/531 728/580 702/548 718/552,6.00 | 4.00 | 4.10? | 7.40?,,,,Two widths then two depths. First depth may read 4.50.
+O0709,bottom edge,311/768 568/780 777/794,11.50? + 16.70 + 8.70,36.90,36.90,565/799,First 5 faint near tick.
+O0709,top edge,496/120 739/140,?6.90 | 7.50,,,,First digit of total rubbed. Second mark is rightmost section.
+O0709,right edge,847/249 863/442 885/649,7.50 + 14.80 + 8.70,31.00,31.00,878/443,Top down.
+O0709,outer right,959/426,42.45,,,,Appears to span street axes.
+O0709,left side and bottom extension,73/428 106/614 244/751,26.50 | 10.00 | 10.00,,,,Two overlapping vertical spans then a horizontal one. Lower extension shares only part of the bottom chain.
+O0709,edge offsets,467/173 827/375 636/732 155/286,1.50 | 1.50 | 1.50 | 1.50,,,,Top right bottom left.
+O0709,circle diameters,538/407 575/414 586/460,18.00 | 14.30 | 12.00,,,,Three different lines through the centre.
+O0709,diagonal to upper right,628/401 705/352 736/333,9.00 | 50 | 5.00,,,,Twice 9.00 gives 18.00. The 50 by a column may overlap the radius.
+O0709,upper and lower entries,574/181 578/732,4.00 | 4.00,,,,
+O0709,left and right entries,226/447 831/465,3.00 | 3.00,,,,
+O0709,left passage,273/449 282/374 282/528,7.00 | 40 | 40,,,,Vertical through the two butcher bays then wall marks.
+O0709,upper left range,234/262 248/236 325/252,6.20? | 4.80 | 3.80?,,,,Width then depth then next width. Last may be 3.20.
+O0709,upper left partitions,277/255 349/250 252/296,15? | 15 | 10,,,,Small marks near walls.
+O0709,left opening pairs,159/255 165/341,3.50 / 3.00,,,,Repeated.
+O0709,upper stair,367/228 391/219,1.50? | 50?,,,,Intersects treads.
+O0709,lower left range,268/615 186/626 221/563 225/633 311/607,6.20 | 3.00 | 1.30? | 45 | 45,,,,Room width then two smaller spans then walls.
+O0709,beside lower stair,339/527 381/688 429/691 418/703,1.60 | 2.00 | 1.20? | 40?,,,,Short oblique marks on reverse curve are unclear.
+O0709,curved right corners,781/221 816/697 851/707,1.80? | 1.80 | 45,,,,Upper may read 1.50. Last is at outer wall below.
+O0709,level marks,548/461 553/168 542/732,±0.00 | +0.26 | −0.26?,,,,Centre then top and bottom approaches. Lowest mark crosses a rule.

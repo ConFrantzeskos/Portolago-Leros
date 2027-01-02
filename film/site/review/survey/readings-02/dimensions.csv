@@ -1,0 +1,40 @@
+id,figure,object,span,label_x,label_y,start_x,start_y,end_x,end_y,ink,metres,confidence,note
+P1W,4,305,II across,141,480,78,490,193,478,6.00,6.00,firm,Outer wall lines
+P1D,4,305,II along,26,370,23,285,39,452,9.00,9.00,fair,Full depth from stair end
+P1S,4,305,II outer partial depth,47,431,49,409,54,451,2.40,2.40,fair,Ends at bottom wall line. Other reference uncertain
+P1A,4,305,II stair end wall,111,266,116,274,118,284,50,0.50,fair,Text above ticks
+P1B,4,305,II opposite end wall,138,423,133,432,134,442,50,0.50,fair,Text inside room
+P1C,4,305,II stanza along,140,394,128,371,133,432,3.30?,,weak,Faint end and separator. Partition tick crowded
+P1D1,4,305,II cucina along,128,347,122,324,127,369,2.?0,,weak,First digit clearest. Stair end crowded
+P1E,4,305,II small room across at right,156,350,141,351,173,347,1.50?,,weak,Right witness fades against outer wall
+P1F,4,305,II stair landing mark,147,307,,,,,?0,,weak,Adjacent to stair arrow. No secure witness pair
+P2W,4,305,III across,493,478,437,488,553,476,6.00,6.00,fair,Outer wall lines inside projecting outline
+P2D,4,305,III along,400,379,394,283,412,455,9.0?,,weak,Last digit merges with annotation leader. Repetition suggests 9.00
+P2A,4,305,III stair end wall,477,265,483,274,484,284,50?,,weak,Second digit indistinct
+P2B,4,305,III opposite end wall,492,428,500,436,501,446,50?,,weak,Text faint against dimension line
+P2C,4,305,III stanza along,504,398,491,355,500,436,4.20?,,weak,Printed over a crowded inner limit. Decimal digits faint
+P3W,4,305,IV across,853,466,794,477,912,464,6.00,6.00,firm,Between sides extended to terrace end
+P3D,4,305,IV along,735,375,730,287,750,461,9.00,9.00,fair,Includes terrace
+P3A,4,305,IV stair end wall,844,266,839,277,841,286,50,0.50,fair,Text above ticks
+P3B,4,305,IV serbatoio along,847,376,845,328,853,396,3.60?,,weak,Line by tank. Inner and outer edges very close
+P3C,4,305,IV terrazza along,853,436,855,405,858,451,2.40?,,weak,First digit blurred. Outer edge has two strokes
+L,5,313,Left block overall,62,326,69,247,71,430,9.50,9.50,fair,Retraced middle digit. 9.80 possible by ink alone. Ends above lower reference
+L0,5,313,Left outside offset,79,425,71,430,71,436,30,0.30,fair,Text above short span
+A1,5,313,Leftmost bay roof upper band,177,242,166,247,166,252,40,0.40,fair,Roof top to internal rule
+A2,5,313,Leftmost bay roof lower band,174,265,166,252,166,258,30,0.30,fair,Internal rule to underside
+A3,5,313,Leftmost bay upper clear,169,297,166,258,167,334,3.90,3.90,fair,First decimal joins the dimension line. Upper floor top below
+A4,5,313,Leftmost bay floor band,177,327,167,334,168,340,30,0.30,fair,Text immediately above floor
+A5,5,313,Leftmost bay lower clear,167,386,168,340,169,429,4.?0,,weak,6 or 8 beneath stroke. 4.60 by difference if L and A1 through A4 hold
+A0,5,313,Leftmost bay bottom offset,176,442,169,429,169,435,30,0.30,fair,Same offset as L0
+B1,5,313,Adjacent bay full roof band,319,240,308,247,308,257,70,0.70,firm,Same upper and lower roof limits as A1 plus A2
+B2,5,313,Adjacent bay upper clear,320,292,308,257,309,329,3.55,3.55,firm,Floor top higher on page than A3 lower tick
+B3,5,313,Adjacent bay floor band,319,322,309,329,309,334,25,0.25,firm,Text above floor
+B4,5,313,Adjacent bay lower clear,302,378,309,334,310,429,5.00,5.00,firm,Rotated text. From floor underside
+B0,5,313,Adjacent bay bottom offset,320,441,310,429,310,435,30,0.30,fair,Repeated below base of B4
+C1,5,313,Hall upper part,590,310,589,270,590,330,3.20,3.20,firm,Raised roof rim to common line at column heads
+C2,5,313,Hall lower part,593,379,590,330,591,428,5.00,5.00,fair,Column heads to upper floor stroke
+C,5,313,Hall overall,609,355,605,270,607,428,8.20,8.20,firm,Same limits as C1 plus C2
+R1,5,313,Right upper part,846,335,846,312,847,355,2.45,2.45,firm,Wall head above roof to top of outward projection
+R2,5,313,Right lower part,864,391,847,355,848,424,3.75,3.75,firm,Projection top to upper floor stroke
+R,5,313,Right overall,895,369,883,312,885,424,6.2[0],,fair,Last digit clipped at right image edge. R1 plus R2 gives 6.20
+R0,5,313,Right bottom offset,860,418,848,424,848,428,15,0.15,fair,Short span to lower line. Text above ticks
