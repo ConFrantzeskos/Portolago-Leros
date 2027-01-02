@@ -18,7 +18,9 @@ The six long huts and the club's tennis court aren't here. They [stood in August
 
 Each was laid over our streets and our other buildings. None touches a building but F.110, whose sea end is the older house we have already. **Three touch a street:**
 
-1. **The avenue into the base is too wide in our town.** Way 303513038 is 14 m wide from end to end. West of the crossing at about E 2430 it runs over the stores by 4.2 m and over the petty officers' quarters by 4.4, and grazes the house by the basin on the other side. All three stand today. So the street is wrong there and not the houses. Its true width and line are being read by two people apart.
+1. **The avenue into the base is too wide in our town.** Way 303513038 is 14 m wide from end to end. West of the crossing at about E 2430 it runs over the stores by 4.2 m and over the petty officers' quarters by 4.4, and grazes the house by the basin on the other side. All three stand today. Between the last two there are 9.8 m from wall to wall. So the street is wrong there and not the houses. Its true width and line are being read by two people apart.
+
+   *How much this test can bear.* The widths in [streets.py](../../../../pipeline/vision/streets.py) are wall to wall, and the program lets a building cut into them. Our own well-placed buildings overlap their streets by 1.2 m at most, the hotel by 2.2 and the low range of the Caserma Regina by 2.4. The officers' club overlaps by 6.0, and we knew it stood wrong. So 4.2 and 4.4 m, side by side and on the same side, are an error and not noise. Laying all 365 buildings of today on our streets gives thirty-two more overlaps of 1.5 to 4.5 m, but most of those houses are later than 1938 and prove nothing by themselves.
 2. **The lane north of the town hall,** way 303513050, 11 m wide, takes 5.5 m off the inland end of F.110.
 3. **F.45** stands 1.1 m in the street beside it. Its place is good to 1.6.
 
