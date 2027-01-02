@@ -1,0 +1,50 @@
+source,canon_line,station_m,canon_e_m,canon_n_m,chart_u_px,chart_v_px,chart_e_m,chart_n_m,later_seaward_m,screen_m,direction,chart_reach,chart_character,omit_one_min_m,omit_one_max_m,affine_test_m
+X0017 fig 3,naval_quay,0.000,2277.87,-4292.00,1062.25,732.11,2272.86,-4291.71,5.01,20,unresolved,rock-west,natural likely,3.06,6.39,10.86
+X0017 fig 3,naval_quay,25.000,2272.80,-4267.52,1062.29,722.89,2272.98,-4267.50,-0.18,20,unresolved,rock-west,natural likely,-2.02,1.16,6.14
+X0017 fig 3,naval_quay,50.000,2267.73,-4243.04,1060.41,713.52,2268.05,-4242.91,-0.35,20,unresolved,rock-west,natural likely,-1.91,1.05,6.19
+X0017 fig 3,naval_quay,75.000,2262.66,-4218.56,1055.79,706.79,2255.96,-4225.25,9.48,20,unresolved,rock-west,natural likely,7.09,10.77,15.17
+X0017 fig 3,naval_quay,100.000,2257.59,-4194.08,1051.68,694.82,2245.19,-4193.82,12.40,17,unresolved,short-face,unclear,10.41,13.83,19.74
+X0017 fig 3,naval_quay,125.000,2252.52,-4169.60,1051.03,687.82,2243.50,-4175.46,10.76,17,unresolved,base-turn,unclear,8.80,12.10,17.75
+X0017 fig 3,naval_quay,150.000,2247.45,-4145.12,1046.85,674.27,2232.55,-4139.89,15.79,17,unresolved,base-turn,unclear,13.61,17.42,23.10
+X0017 fig 3,naval_quay,175.000,2249.90,-4122.27,1050.90,665.96,2243.19,-4118.07,7.92,17,unresolved,base-turn,unclear,5.75,9.58,12.73
+X0017 fig 3,naval_quay,200.000,2267.95,-4105.59,1058.61,659.21,2263.42,-4100.37,6.91,17,unresolved,flag,artificial likely,4.92,8.94,11.49
+X0017 fig 3,naval_quay,225.000,2289.00,-4092.11,1066.96,653.36,2285.35,-4085.02,7.97,17,unresolved,flag,artificial likely,6.24,10.50,10.90
+X0017 fig 3,naval_quay,250.000,2312.24,-4084.71,1073.51,648.13,2302.55,-4071.32,16.53,17,unresolved,base-bend,unclear,14.55,18.56,20.45
+X0017 fig 3,naval_quay,275.000,2337.06,-4081.66,1084.64,642.90,2331.78,-4057.61,24.62,17,seaward,base-bend,unclear,23.27,27.59,23.45
+X0017 fig 3,naval_quay,300.000,2361.87,-4078.61,1096.52,642.73,2362.96,-4057.18,21.47,17,seaward,garden,artificial likely,20.60,24.64,19.63
+X0017 fig 3,naval_quay,325.000,2386.69,-4075.57,1106.10,643.34,2388.09,-4058.81,16.82,17,unresolved,garden,artificial likely,16.01,20.03,14.69
+X0017 fig 3,naval_quay,350.000,2411.50,-4072.52,1115.02,644.00,2411.51,-4060.55,11.97,17,unresolved,garden,artificial likely,10.99,15.17,10.45
+X0017 fig 3,naval_quay,375.000,2436.31,-4069.48,1124.48,644.00,2436.32,-4060.56,8.91,17,unresolved,garden,artificial likely,7.92,12.13,7.48
+X0017 fig 3,naval_quay,400.000,2461.13,-4066.43,1134.18,643.72,2461.79,-4059.84,6.62,17,unresolved,garden,artificial likely,5.55,9.85,4.28
+X0017 fig 3,naval_quay,425.000,2485.94,-4063.39,1143.42,644.64,2486.05,-4062.28,1.11,17,unresolved,garden,artificial likely,0.25,4.42,-1.26
+X0017 fig 3,naval_quay,427.953,2488.87,-4063.03,1144.52,644.75,2488.92,-4062.57,0.46,17,unresolved,garden,artificial likely,-0.40,3.77,-0.80
+X0017 fig 3,town_wall,0.000,2488.87,-4063.03,1144.52,644.75,2488.92,-4062.57,0.46,17,unresolved,garden,artificial likely,-0.40,3.77,-0.80
+X0017 fig 3,town_wall,25.000,2504.02,-4054.47,1150.20,641.59,2503.83,-4054.29,0.27,17,unresolved,west-approach,artificial likely,-1.79,2.10,4.43
+X0017 fig 3,town_wall,50.000,2514.01,-4034.50,1155.80,635.75,2518.55,-4038.97,-6.37,17,unresolved,west-approach,artificial likely,-8.43,-4.47,-2.32
+X0017 fig 3,town_wall,75.000,2530.52,-4015.74,1162.56,629.83,2536.29,-4023.44,-9.63,17,unresolved,west-approach,artificial likely,-11.59,-7.30,-6.57
+X0017 fig 3,town_wall,100.000,2548.47,-3998.35,1170.32,622.99,2556.67,-4005.48,-10.87,17,unresolved,west-approach,artificial likely,-12.97,-8.97,-5.49
+X0017 fig 3,town_wall,125.000,2567.79,-3982.50,1175.24,614.81,2569.61,-3984.05,-2.39,17,unresolved,west-approach,artificial likely,-4.51,-0.46,2.31
+X0017 fig 3,town_wall,150.000,2589.09,-3969.46,1181.69,608.11,2586.55,-3966.46,3.93,17,unresolved,west-approach,artificial likely,1.88,6.17,6.72
+X0017 fig 3,town_wall,175.000,2612.00,-3959.47,1189.61,603.21,2607.33,-3953.63,7.48,19,unresolved,west-pier,unclear,5.45,9.83,10.90
+X0017 fig 3,town_wall,200.000,2635.69,-3951.50,1199.92,599.26,2634.41,-3943.26,8.34,17,unresolved,town,unclear,6.91,11.73,7.62
+X0017 fig 3,town_wall,225.000,2659.96,-3945.54,1209.51,597.90,2659.57,-3939.71,5.84,17,unresolved,town,unclear,4.54,9.35,4.38
+X0017 fig 3,town_wall,250.000,2684.64,-3941.63,1219.00,597.30,2684.47,-3938.15,3.49,17,unresolved,town,unclear,2.20,7.03,1.84
+X0017 fig 3,town_wall,275.000,2709.57,-3939.81,1228.56,597.00,2709.57,-3937.38,2.43,17,unresolved,town,unclear,1.22,6.03,0.37
+X0017 fig 3,town_wall,300.000,2734.56,-3940.08,1238.02,598.26,2734.41,-3940.69,-0.63,17,unresolved,town,unclear,-1.82,3.06,-4.37
+X0017 fig 3,town_wall,325.000,2759.44,-3942.44,1247.54,599.33,2759.39,-3943.52,-1.08,17,unresolved,town,unclear,-2.22,2.60,-3.73
+X0017 fig 3,town_wall,350.000,2784.07,-3946.70,1256.98,600.28,2784.15,-3946.03,0.67,17,unresolved,town,unclear,-0.40,4.40,-2.28
+X0017 fig 3,town_wall,375.000,2808.41,-3952.39,1267.35,598.35,2811.38,-3940.99,11.78,17,unresolved,town,unclear,9.93,13.11,7.99
+X0017 fig 3,town_wall,400.000,2832.23,-3959.96,1276.79,601.33,2836.14,-3948.81,11.81,17,unresolved,town,unclear,10.48,15.59,8.27
+X0017 fig 3,town_wall,425.000,2855.27,-3969.64,1286.93,605.07,2862.75,-3958.66,13.29,17,unresolved,town,unclear,11.76,16.87,8.04
+X0017 fig 3,town_wall,450.000,2877.50,-3981.07,1294.54,611.21,2882.70,-3974.80,8.15,17,unresolved,east-face,artificial likely,6.56,11.61,2.87
+X0017 fig 3,town_wall,475.000,2898.53,-3994.53,1301.97,616.87,2902.22,-3989.65,6.12,17,unresolved,east-face,artificial likely,4.54,9.67,1.08
+X0017 fig 3,town_wall,500.000,2913.92,-4014.01,1309.22,622.98,2921.22,-4005.70,11.06,17,unresolved,east-face,artificial likely,9.44,14.52,6.04
+X0017 fig 3,town_wall,525.000,2920.48,-4037.96,1314.02,638.11,2933.79,-4045.42,15.26,19,unresolved,spit,unclear,13.14,17.21,12.70
+X0017 fig 3,town_wall,550.000,2917.37,-4062.61,1311.23,645.62,2926.46,-4065.12,9.43,19,unresolved,spit,unclear,7.49,11.24,6.07
+X0017 fig 3,town_wall,575.000,2906.47,-4085.07,1306.67,655.13,2914.47,-4090.08,9.44,19,unresolved,spit,unclear,7.35,11.38,7.44
+X0017 fig 3,town_wall,600.000,2894.63,-4107.09,1302.63,662.50,2903.85,-4109.40,9.51,19,unresolved,spit,unclear,7.63,11.29,6.49
+X0017 fig 3,town_wall,620.158,2885.08,-4124.84,1303.40,666.01,2905.89,-4118.61,21.72,23,unresolved,spit,unclear,20.12,23.78,17.61
+X0017 fig 3,mole_end,0.000,2885.08,-4124.84,1303.40,666.01,2905.89,-4118.61,21.72,23,unresolved,spit,unclear,20.12,23.78,17.61
+X0017 fig 3,mole_end,25.000,2907.08,-4135.60,1304.00,668.00,2907.45,-4123.85,11.76,23,unresolved,spit,unclear,10.76,15.42,9.85
+X0017 fig 3,mole_end,50.000,2919.66,-4114.88,1308.76,664.74,2919.95,-4115.29,-0.50,23,unresolved,rock-east,natural likely,-2.35,1.81,-0.45
+X0017 fig 3,mole_end,66.646,2927.50,-4100.20,1313.00,661.70,2931.08,-4107.33,-7.98,23,unresolved,rock-east,natural likely,-9.76,-5.56,-9.14

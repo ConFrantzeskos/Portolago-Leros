@@ -67,6 +67,26 @@ class Review(unittest.TestCase):
     def test_sheet_and_picture(self):
         self.assertEqual(self.by_id["market.shops.bay.width:where:1"]["sources"], ["X0017", "O0709"])
 
+    def test_roof_matches_and_their_date(self):
+        for house in ("f104", "f66", "f59", "f65-south", "f45"):
+            prefix = f"older-houses.{house}:was-it-there:"
+            seen = self.by_id[prefix + "built"]
+            self.assertEqual(seen["sources"], ["O0338", "X0183"])
+            self.assertEqual(seen["roots"], ["oblique-1933", "oblique-1940"])
+            april = self.by_id[prefix + "april"]
+            self.assertEqual(april["basis"], "inferred")
+            self.assertEqual(record.standing(april), 0)
+        for house in ("f45", "f110"):
+            self.assertLess(record.standing(self.by_id[f"older-houses.{house}:was-it-there:built"]), 3)
+
+    def test_school_grading_is_not_a_surveyed_boundary(self):
+        seen = self.by_id["school.yard:what-shape:built"]
+        self.assertEqual(seen["sources"], ["O0338"])
+        self.assertEqual(seen["basis"], "source")
+        grade = self.by_id["school.yard:where:built"]
+        self.assertEqual(grade["basis"], "inferred")
+        self.assertEqual(record.standing(grade), 0)
+
     def test_positive_control(self):
         self.assertEqual(record.standing(self.by_id["market:what-shape"]), 3)
         self.assertEqual(record.faults(self.r), [])

@@ -1,0 +1,59 @@
+id,u,v,margin_px,degree,ink,mark_uv,mark_guess
+H00,466,218,3,firm,court block outside corners 399/199 479/150 534/238 454/289,479/243,?7
+H01,539,125,3,firm,stepped block NE with spur to SE and narrow link down to 573/189,563/137,?
+H02,456,363,4,firm,elbowed stem with wide southern bar 427/333 to 475/390,,
+H03,348,288,4,firm,dotted enclosure around L with round SW end 326/265 to 367/305,335/297,?
+H04,341,186,2,firm,rectangle 326/178 342/169 357/194 342/203,352/201,?
+H05,505,69,2,firm,square 497/63 to 513/78,519/75,?
+H06,486,70,3,fair,smaller incomplete stepped box 479/65 to 493/77,,
+H07,475,12,4,weak,small box in line of north boundary 466/7 to 482/18,,
+H08,477,112,5,weak,pale oblique strip 442/117 502/93 510/107 454/130,,
+H09,411,162,2,fair,narrow dark-ended stub across road 403/154 to 418/171,,
+H10,389,154,4,weak,two little quadrangles just NW of stub 379/152 to 398/161,,
+H11,352,361,2,firm,square 339/358 352/349 364/364 351/373,352/361,16?
+H12,308,379,2,fair,small box crossing contours 301/375 to 315/384,313/389,?
+H13,428,435,4,firm,stepped block 410/428 416/417 435/416 441/422 445/454 415/458 with round part 423/411,436/459,?
+H14,359,455,2,weak,small oblique square on slope,,
+H15,384,458,2,fair,small square on edge of curving road,,
+H16,513,300,5,weak,hatched rectangle among dots 486/286 513/270 541/312 514/329,,
+H17,584,265,7,weak,wide subdivided hatched plot 536/266 615/224 633/272 561/310,,
+H18,565,46,4,weak,small irregular box across NE boundary,,
+H19,293,188,6,weak,small narrow strip on contour west of H04 283/184 to 302/190,,
+H20,313,151,5,weak,small outline NW of H04 304/151 to 322/153,,
+Y00,683,569,3,firm,long stepped building 646/566 717/553 722/575 649/586,715/579,24?
+Y01,600,580,2,firm,long building 571/575 628/566 631/584 574/594,624/590,25?
+Y02,503,602,3,firm,rectangular bar 481/594 522/587 525/603 483/610 with short west boxes extending to 469/596,516/608,2?
+Y03,780,559,3,firm,stepped block in corner plot 760/566 771/546 781/546 799/558 794/574,764/569,?7
+Y04,716,519,4,fair,subdivided box in triangular plot 704/509 738/513 735/529 704/527,732/524,?1
+Y05,751,498,2,firm,disc about 27 px in triangular plot,,
+Y06,807,536,3,weak,long narrow outline following bend in road by gate,,
+Y07,819,604,3,fair,small oblique rectangle 807/605 to 832/603,,
+Y08,586,549,4,firm,three dark sides of bar 548/548 617/533 622/548 551/565 with small return at E,608/548,31?
+Y09,607,496,4,fair,faint outlined bar 577/496 636/488 641/502 579/513,624/509,33?
+Y10,599,454,4,fair,faint outlined bar 566/452 629/441 631/454 569/465,626/460,34?
+Y11,595,413,8,weak,very faint broken line west of north-south track no secure outline,637/430,?
+Y12,609,318,5,fair,thin tilted box 585/323 626/300 633/316 590/336,630/319,36?
+Y13,623,341,6,weak,return 601/347 through 645/323 to 651/339 across contour,648/340,37?
+Y14,635,532,3,weak,small round-ended inset NE of Y08,,
+Y15,549,503,2,firm,tiny dark ring on open ground,,
+Y16,674,515,3,fair,arrow-like vertical stroke on open ground,671/502,40?
+Y17,489,522,3,firm,long oblique building 468/495 482/487 512/542 498/551,502/548,?
+Y18,459,534,4,fair,divided short return 448/531 462/520 470/537 458/544,,
+Y19,251,521,3,firm,freestanding box next to slope 239/509 266/515 261/532 234/526,255/535,?
+Y20,302,558,3,firm,first broad rectangle 297/537 316/541 307/577 289/574,,
+Y21,329,567,4,fair,second broad rectangle 330/538 345/542 332/589 315/586,,
+Y22,356,573,4,fair,third broad rectangle 356/545 369/549 358/596 342/597,368/581,42?
+Y23,280,552,3,weak,narrow oval-ended strip at west of Y20,,
+Y24,214,500,2,weak,small loop above western edge,,
+Y25,276,519,3,weak,two tiny boxes immediately east of Y19,,
+E01,868,561,2,firm,oblique road-end box 854/550 to 885/573,881/554,?
+E02,886,509,2,firm,rectangle facing road 868/508 to 905/511,,
+E03,939,489,2,firm,rectangle facing road 920/489 to 958/490,944/500,?
+E04,901,612,3,firm,box at bend south of E01 884/603 to 919/617,,
+E05,798,428,2,fair,small box west of paired strips,,
+E06,825,432,3,fair,two narrow parallel strips,,
+E07,953,389,2,fair,tiny box with dot south,,
+E08,904,387,5,weak,incomplete outline at upper road,,
+C01,695,734,3,firm,south yard bar 644/728 742/715 747/741 647/753,,
+C02,594,670,3,firm,west bar 574/607 601/603 615/733 588/736,,
+C03,774,605,3,firm,east bar 758/583 784/580 790/628 763/631,,
