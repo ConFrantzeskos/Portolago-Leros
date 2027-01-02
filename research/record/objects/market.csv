@@ -1,6 +1,6 @@
 objects,parts,note
-East • court  /  openwork hand*,tower,There is no claim for the dial to the court
-East • court  /  12 applied*,tower,There is no claim for the dial to the court
+East • court  /  openwork hand*,tower.dial.east,The two copies of one exposure disagree
+East • court  /  12 applied*,tower.dial.east,The two copies of one exposure disagree
 North • roof  /  openwork hand*,tower.dial.north,
 North • roof  /  12 applied*,tower.dial.north,
 South • street  /  openwork hand*,tower.dial.south,
