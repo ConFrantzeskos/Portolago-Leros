@@ -1,5 +1,9 @@
 # Shared archive handover · 2 January 2027
 
+## Four long edges
+
+X0410 and X0411 are adjacent tiles on the 2024 image used for [the second direction check](../film/site/review/survey/readings-03/long-edges.md). They total 31,925 bytes and both private copies matched by size and SHA-256. The updated 508-entry inventory holds 369 originals and 97 comparisons totalling 1,357,165,623 bytes, plus 34 links and eight blocked entries. The separate set of 40 supporting files below is unchanged.
+
 ## Bari and the AIAL publications
 
 [The Bari search](../film/site/review/survey/readings-03/bari.md) adds X0396–X0401. [The AIAL publication search](../film/site/review/survey/readings-03/aial.md) adds X0402–X0409. X0402 contains the full article listed under E0013. Both are the same work. The 14 original files total 46,085,366 bytes. Each matched the private copy by size and SHA-256.
