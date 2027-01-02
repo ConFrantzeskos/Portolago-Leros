@@ -271,6 +271,7 @@ def club_palette():
         cloth=M.plaster("Club curtains", "eee6d2", 0.95, 0.25, 0), milk=M.paint("Club opal glass", "f4f0e4", 0.2), brass=M.paint("Club brass", "a88746", 0.3, 0.9),
         roof=M.surface("Club terrace", "sandy_gravel", "918877", 0.6, 0.5, 0.004), mast=M.paint("Club mast white", "e9e6dc", 0.35),
         pave=M.surface("Club paving", "marble_01", "c9bda4", 0.7, 0.5, 0.004), path=M.surface("Club garden path", "stadium_limestone_gravel_floor", "cdbf9f"),
+        soil=M.ground("Club garden soil", "6f5a43", "4f3f2f"),
         clay=tennis.clay(), tape=M.paint("Tennis tape", "ece7da", 0.7),
         wicker=M.boards("Club wicker", hexa="b48a55", rough=0.6), quay=M.stone("Landing stone", "c6baa0", "988b74"))
 
@@ -638,7 +639,11 @@ GARDENS = {"club": [q for shape in BEDS for q in kit.pieces(shape.buffer(-0.12))
 def grounds(group, mats):
     """Garden and tennis court. They stay out of the list that build() returns, so the town does not take them for rooms."""
     g = Body("Lost • Garden and tennis court", group, 0.004)
-    g.slab(unary_union([q.buffer(0.02).difference(q.buffer(-0.10)) for q in BEDS]), -0.10, 0.09, "kerb")
+    # The first bed crosses the buried back of the footpath. As at the villas,
+    # fill the beds to the planting level (town.plant_beds) behind the stone.
+    # The ground below the second bed falls 22 cm below the garden datum.
+    g.slab(unary_union([q.buffer(0.02).difference(q.buffer(-0.10)) for q in BEDS]), -0.30, 0.09, "kerb")
+    g.slab(unary_union([q.buffer(-0.096) for q in BEDS]), -0.28, 0.03, "soil")
     house = affinity.scale(unary_union([box(LEFT, -DEEP, RIGHT, DEEP)] + [box(RIGHT - 0.1, -DEEP, FAR, REAR)] * HALL), TRUE_SIZE, TRUE_SIZE, origin=MIDDLE)
     x0, y0, x1, y1 = house.bounds
     apron = box(x0 - 3.6, y0 - 1.3, x1 + 1.0, y1 + 1.0)

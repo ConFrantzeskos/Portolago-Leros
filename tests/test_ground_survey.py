@@ -7,7 +7,7 @@ from pipeline.engine.mesh_audit import section_vegetation, survey_patches
 def test_bare_sections_keep_the_street_and_the_buildings():
     for part in ("carriageway", "gutter", "footpath", "mortar", "edge", "kerb", "joints"):
         assert not section_vegetation("Street • " + part)
-    for name in ("Town streets 00001", "16 • South • street  /  shaft core",
+    for name in ("Town streets 00001", "16 • South • street  /  shaft core", "Palm ring 11", "Palm earth 11",
                  "03 • Central south porch canopy", "F1 • Paired leaves", "A3 • Crown"):
         assert not section_vegetation(name)
     for name in ("tree_small_02_LOD1", "Tamarisk.002", "Palm 2 of the court",

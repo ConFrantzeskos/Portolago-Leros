@@ -2538,6 +2538,11 @@ def build(names, grey=False):
                 outer_walks.append(on(q.exterior.coords))
             for bed in getattr(model, "GARDENS", {}).get(key, []):
                 q = on(bed.exterior.coords if hasattr(bed, "exterior") else bed)
+                if key == "club":
+                    # The planting outline is 12 cm inside the bed. End the
+                    # public footpath beneath the middle of its stone rim,
+                    # 4 cm inside the bed. Leave the road and its kerb alone.
+                    retained.append(q.buffer(0.08, join_style=2))
                 field.kind["bed"] |= field.cells(q)
                 c, fall = q.representative_point(), getattr(model, "fall", None)
                 c = m.inverted() @ Vector((c.x, c.y, 0))

@@ -43,6 +43,8 @@ ALOFT_M = 1.0  # a piece whose lowest point is higher than this is an upper part
 
 def section_vegetation(name: str) -> bool:
     """Mesh names to omit from a bare town section. Retain the hard surfaces below them."""
+    if name.lower().startswith(("palm ring ", "palm earth ")):  # town.tree_ring lays the stone and soil
+        return False
     # "Street" contains "tree". Crown, canopy and leaves can also be
     # architectural parts. Match plant names, including the whole Phoenix
     # palm assembly, instead of guessing from the names of its parts.

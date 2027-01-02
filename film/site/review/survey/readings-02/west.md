@@ -1,5 +1,7 @@
 # The ground west of the naval base · 2 January 2027
 
+**Section correction, 2 January.** The first cuts omitted the streets. The [corrected replay](../readings-03/club-beds.md#what-the-street-check-missed) confirms both western rises and finds two steps at the northern boundary.
+
 **Job 6. Four changes in this trial, four places to keep and two for the builder’s terrace.** Of the 4,088 points flagged in these ten groups, 1,214 remain more than 0.90 m from the model of natural ground. No new point west of E 2250 crosses that threshold. The two largest remaining differences belong to the commander's terrace.
 
 [All ten, including the new worst point in each](west.csv) · [Original groups](../ground-departures-30.csv) · [The survey and its limits](../../../../../pipeline/vision/canon/land.toml) · [Closing list](../../../../../pipeline/vision/canon/closing.md)
