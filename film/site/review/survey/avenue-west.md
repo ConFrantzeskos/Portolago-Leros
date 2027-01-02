@@ -17,3 +17,5 @@
 *Not known.* Which line on the plan is the north kerb and which a garden's edge. Whether there was a footpath at all. Where the rows of trees stood.
 
 Sources: X0183 p. 231; O0633; Microsoft's footprints. Codex: [issue 1, 03:23 UTC](https://github.com/ConFrantzeskos/Portolago-Leros/issues/1). Tested by `run_over` in `canon.py`.
+
+**[Codex's full reading](readings-02/avenue.md).** On the plan the one clear pair of kerbs lies east of the crossing, 8.2 ± 1.1 m apart, and about 8 m is plausible to the west. On the air picture no kerb can be told from a verge or a wall at any of the five places; I had read the same band as about 8 m across, Codex as 11 to 14. With 10.1 m from wall to wall the corner of the petty officers' quarters is 2 cm clear, which is no margin at all. So the line is for a trial and not for the canon.

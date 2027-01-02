@@ -1,5 +1,8 @@
 # Survey returns · 2 January 2027
 
+- [The 27 proposed buildings](votes.md). Eleven trial volumes for April 1938. Check the [two houses at Gonià](casarossa.md) separately.
+- [The avenue into the base and the street at Regina](avenue.md). A fit between the standing walls leaves only 2 cm at the narrowest point.
+- [The parade ground and warehouse](parade.md). The photograph shows the strip of covers. The two deepest cuts lie outside its frame.
 - [School ground and the rebuilt cut](../school-ground-02.md). The shorter yard and a second trial behind the deeper wing. Check the southern bank in the full town.
 - [F.113 across three views](front.md). The short roof and the long frontage. A farther house accounts for the five upper windows.
 - [The bay mosaic of August 1943](mosaic.md). Two roof fits, the square and the naval base. [Three shapes in the trees](triangle.md) and [a morning shadow test](shadows.md).
